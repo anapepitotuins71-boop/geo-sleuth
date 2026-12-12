@@ -31,6 +31,7 @@ Rules are written as code, not left to self-discipline:
   apply      lookup clues (calling code, driving side, territories; plates, area codes… from region packs) add candidates and evidence automatically (uses clues.py)
   move       put a candidate under another candidate (a point under its road) so its supporting evidence counts there
   country    set the country context: apply restricts region-pack lookups to it, next uses its pack's tips
+  ingest     record the clues intake.py found (intake.json); calling codes are looked up, country hints (script, ccTLD, currency, UTC offset) become capped evidence
   log        print the ledger
 
 Examples:
@@ -47,6 +48,7 @@ Examples:
   board.py exclude <district B> --clue K4 --computed frame.json --why "by the view-angle range X should be in frame and ≥40px; it isn't in the image"
   board.py check
   board.py report --merge result.json
+  board.py ingest intake/intake.json                     # after intake.py: its clues on the board, lookups applied
 """
 from __future__ import annotations
 
@@ -1094,6 +1096,146 @@ def cmd_apply(args, p: Path) -> None:
         print(f"  Note: {d['note'][:300]}")
 
 
+_ISO_NAMES: dict | None = None
+
+
+def _iso_names() -> dict:
+    """ISO alpha-2 → [English names], from data/country_names.json."""
+    global _ISO_NAMES
+    if _ISO_NAMES is None:
+        try:
+            _ISO_NAMES = json.loads((HERE.parent / "data" / "country_names.json").read_text(encoding="utf-8")).get("iso3166") or {}
+        except Exception:  # noqa: BLE001
+            _ISO_NAMES = {}
+    return _ISO_NAMES
+
+
+def _iso_of(b: dict, key: str) -> str | None:
+    """ISO code of a country-level candidate: its recorded code, a region pack, or its English name."""
+    c = b["candidates"][key]
+    code = c.get("country")
+    if code and len(code) == 2:
+        return code.upper()
+    name = key.split(" (")[0]
+    pk = regions.resolve(name)
+    if pk:
+        return pk["code"].upper()
+    low = name.lower()
+    for cc, names in _iso_names().items():
+        if any(n.lower() == low for n in names):
+            return cc
+    return None
+
+
+def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int) -> list[str]:
+    """A clue that points to a set of countries: lr for country candidates in the set, 1/lr for the others (never an exclusion).
+    With no country candidates yet and a set of at most add_max countries, the set becomes the country candidates."""
+    want = {c.upper() for c in countries}
+    rows = [k for k, c in b["candidates"].items() if c["level"] == "country" and c.get("status") != "excluded"]
+    if not rows and len(want) <= add_max:
+        names = _iso_names()
+        for cc in sorted(want):
+            rows.append(_ensure(b, "country", (names.get(cc) or [cc])[0], None, cc, None, f"from {why}"))
+    touched = []
+    for k in rows:
+        iso = _iso_of(b, k)
+        if not iso:
+            continue
+        inside = iso in want
+        _put_evidence(b, {"clue": kid, "candidate": k, "lr": lr if inside else 1 / lr,
+                          "why": why if inside else f"{why}: not one of them", "file": "", "cmd": "board.py ingest"})
+        touched.append(f"{k}:{lr if inside else 1 / lr:.2g}")
+    return touched
+
+
+def cmd_ingest(args, p: Path) -> None:
+    """Record the clues of an intake.json; apply calling-code lookups and country hints. Re-ingesting the same file is a no-op."""
+    src = Path(args.intake)
+    if src.is_dir():
+        src = src / "intake.json"
+    if not src.exists():
+        sys.exit(f"No {src}: run intake.py first")
+    data = json.loads(src.read_text(encoding="utf-8"))
+    clues = data.get("clues")
+    if clues is None:
+        sys.exit(f"{src} has no clues list: it was written by an older intake.py; run intake.py again")
+    b = _load(p)
+    done = b.setdefault("ingested", {})
+    key = str(src.resolve())
+    if key in done and not args.force:
+        print(f"{src} was already ingested ({len(done[key])} clues: {', '.join(done[key].values())}); --force records them again")
+        return
+    mapping: dict = {}
+    applied, sets, hints, follow = [], [], [], []
+    n_place = 0
+    for c in clues:
+        status = c.get("status") if c.get("status") in STATUS else "inferred"
+        if c.get("kind") == "place-name":
+            n_place += 1
+            if n_place > args.max_text:
+                continue
+        kid = f"K{len(b['clues']) + 1}"
+        while kid in b["clues"]:
+            kid = f"K{int(kid[1:]) + 1}"
+        b["clues"][kid] = {"text": c.get("text") or str(c.get("value")), "kind": _clue_kind(c.get("kind") or "text"), "status": status,
+                           "file": c.get("file") or "", "source": f"intake {c.get('id', '')}: {c.get('source', '')}".strip(), "used": False}
+        mapping[c.get("id") or kid] = kid
+        if c.get("at"):
+            b["clues"][kid]["at"] = c["at"]
+        if c.get("countries") and c.get("lr"):
+            sets.append((kid, c, status))
+        lk = c.get("lookup")
+        if lk and status == "read":
+            applied.append((kid, lk))
+        kind = c.get("kind")
+        if kind in ("exif-gps", "drone") and c.get("at"):
+            lat, lon = c["at"]
+            follow.append(f"{kid}: metadata position {lat},{lon} → check it against the image first; to test it, `board.py add \"EXIF point\" --level point --bbox "
+                          f"{','.join(map(str, _bbox_around(lat, lon, 300)))}` under the area that contains it, and compare street view there")
+        elif kind == "place-name":
+            follow.append(f"{kid}: `poi.py \"{c.get('value')}\"` (list every same-name place, then `board.py add --from`)")
+        elif kind in ("revimg-place", "revimg-city"):
+            follow.append(f"{kid}: `poi.py \"{c.get('value')}\"` for coordinates; image-search tags are a lead, not evidence")
+        elif kind == "phone-local":
+            follow.append(f"{kid}: once the country is known, `board.py apply --kind area-code --value <prefix> --clue {kid}`")
+        elif kind == "ai-generated":
+            follow.append(f"{kid}: AI-generation markers: tell the user before spending effort on a place that may not exist")
+        elif kind == "sun":
+            follow.append(f"{kid}: compare the shadows in the photo with {c.get('text')}; a match or mismatch is a computed result on the metadata")
+    if args.clues_only:
+        applied, sets = [], []
+    done[key] = mapping
+    _log(b, f"ingest {src} → {len(mapping)} clues")
+    _save(p, b)
+    # Lookups first (they name places and can create the country candidates), then country hints, strongest first,
+    # so a hint read from text can create the candidates that weaker hints (UTC offset, image-search tags) then weigh
+    for kid, lk in applied:
+        ns = argparse.Namespace(kind=lk["kind"], value=lk["value"], country=None, clue=kid, file=b["clues"][kid]["file"], lr=args.lr)
+        try:
+            cmd_apply(ns, p)
+        except SystemExit as e:
+            print(f"{kid}: lookup {lk['kind']} {lk['value']} failed: {e}")
+    if sets:
+        b = _load(p)
+        rank = {"read": 0, "computed": 0, "observed": 1, "inferred": 2}
+        for kid, c, status in sorted(sets, key=lambda t: (rank[t[2]], len(t[1]["countries"]))):
+            lr = min(max(float(c["lr"]), 1.0), LR_CAP[status])
+            if lr <= 1:
+                continue
+            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", 3 if status in ("read", "computed") else 0)
+            if t:
+                b["clues"][kid]["used"] = True
+                hints.append(f"{kid} {c.get('kind')} {c.get('value')} → {', '.join(t[:8])}{' …' if len(t) > 8 else ''}")
+        _save(p, b)
+    print(f"Ingested {len(mapping)} clues from {src}: {', '.join(f'{v}={k}' for k, v in list(mapping.items())[:30])}")
+    for h in hints:
+        print(f"  country hint: {h}")
+    if follow:
+        print("Follow-ups (not automatic):")
+        for f in follow[:20]:
+            print(f"  - {f}")
+
+
 def cmd_log(args, p: Path) -> None:
     b = _load(p)
     print("\n".join(b.get("log", [])[-args.n:]))
@@ -1202,6 +1344,13 @@ def main() -> None:
     mv.add_argument("name")
     mv.add_argument("--parent", required=True)
 
+    ig = sub.add_parser("ingest", help="record the clues intake.py found (intake.json) and apply calling-code lookups and country hints")
+    ig.add_argument("intake", help="intake.json, or the intake output folder")
+    ig.add_argument("--clues-only", action="store_true", help="only record the clues, add no evidence")
+    ig.add_argument("--lr", type=float, default=10.0, help="likelihood ratio for calling-code lookups from text read (default 10)")
+    ig.add_argument("--max-text", type=int, default=8, help="at most this many place-name clues from OCR")
+    ig.add_argument("--force", action="store_true", help="ingest a file that was already ingested again")
+
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)
 
@@ -1210,7 +1359,7 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move}
+          "country": cmd_country, "move": cmd_move, "ingest": cmd_ingest}
     fn[args.cmd](args, p)
 
 
