@@ -22,7 +22,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Ru
 - Look for: a number on a sign, van or banner that begins `+7` or `8` and then a 3-digit code (`+7 495 …`, `8 (812) …`, `8 343 …`)
 - Points to: the federal subject → `clues.py lookup area-code <code> --country ru`. 495 and 499 are Moscow, 812 Saint Petersburg, 3xx the Urals and Siberia, 4xx the Centre and Far East, 8xx the Northwest, Volga and the south; Crimea 365, Sevastopol 8692, Donetsk 856, Luhansk 857, Zaporozhye 810, Kherson 860
 - Strength: medium (names where the number was issued; a business landline is usually local)
-- Counterexamples: 9xx numbers are mobile and say nothing; 800 numbers are free-call; numbers can be ported and a chain's head-office number appears on branches; 495 is also used by towns of the Moscow Oblast near the city (unverified in the source); when typing a number written with the trunk 8, drop that 8 first
+- Counterexamples: 9xx numbers are mobile and say nothing; 800 numbers are free-call; numbers can be ported and a chain's head-office number appears on branches; 495 was once also used by towns of the Moscow Oblast near the city (2006 press; no current source, kept out of the table); when typing a number written with the trunk 8, drop that 8 first
 - Sources: en.wikipedia "Telephone numbers in Russia" (geographic area-code table, 2014 and 2022 additions), https://en.wikipedia.org/wiki/Telephone_numbers_in_Russia
 
 ### Six-digit postal index

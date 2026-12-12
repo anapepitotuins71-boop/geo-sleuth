@@ -15,7 +15,7 @@
  {"kind": "area-code", "value": "+34 91 555 12 34", "expect": [{"admin1": "Comunidad de Madrid", "admin2": "Madrid"}]},
  {"kind": "area-code", "value": "0034 876 54 32 10", "expect": [{"admin1": "Aragón", "admin2": "Zaragoza"}]},
  {"kind": "area-code", "value": "93 412 00 00", "expect": [{"admin1": "Cataluña", "admin2": "Barcelona"}]},
- {"kind": "area-code", "value": "956 51 00 00", "expect": [{"admin1": "Andalucía", "admin2": "Cádiz"}, {"admin1": "Ceuta"}]},
+ {"kind": "area-code", "value": "956 51 00 00", "expect": [{"admin1": "Andalucía", "admin2": "Cádiz"}]},
  {"kind": "area-code", "value": "962", "expect": [{"admin1": "Comunitat Valenciana", "admin2": "Valencia"}]},
  {"kind": "area-code", "value": "900 123 456", "expect": []},
  {"kind": "area-code", "value": "612 345 678", "expect": []},

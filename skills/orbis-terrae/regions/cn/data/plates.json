@@ -14,7 +14,17 @@
   ],
   "fetched": "2026-09-14",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
-  "count": 501
+  "count": 501,
+  "row_sources_required": [
+   "渝A",
+   "渝B",
+   "渝C",
+   "渝D",
+   "渝F",
+   "渝G",
+   "渝H"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "京": [
@@ -2230,50 +2240,64 @@
   "渝A": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: main urban districts",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: main urban area. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝B": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: main urban districts",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: main urban area. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝C": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: 永川、江津、合川、璧山、铜梁、大足、荣昌、潼南 (former 永川 prefecture)",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: Yongchuan, Jiangjin, Hechuan, Tongnan, Tongliang, Bishan, Dazu, Qijiang, Rongchang. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝D": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: main urban districts (added later)",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: urban area, extra series for A and B. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝F": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: 万州、开州、梁平、忠县、云阳、奉节、巫山、巫溪、城口 (former 万县 prefecture)",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: Wanzhou, Liangping, Chengkou, Wushan, Wuxi, Zhong, Kaizhou, Fengjie, Yunyang. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝G": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: 涪陵、南川、垫江、丰都、武隆 (former 涪陵 prefecture)",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: Fuling, Nanchuan, Dianjiang, Fengdu, Wulong. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝H": [
    {
     "admin1": "重庆市",
-    "note": "whole municipality; district split from common knowledge: 黔江、石柱、秀山、酉阳、彭水 (former 黔江 prefecture)",
-    "unverified": true
+    "note": "whole municipality; original area of this letter: Qianjiang, Shizhu, Xiushan, Youyang, Pengshui. Since 2017-05-18 any 渝 letter can be issued in any district, so the letter no longer locates the district",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China#Chongqing"
+    ]
    }
   ],
   "渝N": [

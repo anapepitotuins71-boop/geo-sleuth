@@ -20,127 +20,36 @@
    "https://github.com/C2Call/C2Call-SDK (Pod/Assets/np-54.xml: Argentina numbering plan with area codes and localities, seen as a GitHub code-search result; license of that file unknown, only the numbering facts are used; provinces were assigned by hand from the locality names)",
    "https://www.enacom.gob.ar/indicativos-interurbanos_p143 (ENACOM official list; only the first ten rows were readable: 11, 220, 2202, 221, 2221, 2223–2227, which match the table)",
    "https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000090001PDFS.pdf (CNC notice listing the 21 area code changes of 2011–2012)",
-   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Argentina (2-, 3- and 4-digit area codes, trunk code 0, mobile prefix 15)"
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Argentina (2-, 3- and 4-digit area codes, trunk code 0, mobile prefix 15)",
+   "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
   ],
   "fetched": "2026-12-12",
   "license": "Facts from the ENACOM numbering plan (Argentine regulator); the compiled table is derived data",
-  "count": 282,
+  "count": 298,
   "prefix_keys": true,
-  "unverified_rows": {
-   "2242": [
-    {
-     "admin1": "Buenos Aires",
-     "note": "Lezama",
-     "unverified": true
-    }
-   ],
-   "2264": [
-    {
-     "admin1": "Buenos Aires",
-     "note": "La Dulce",
-     "unverified": true
-    }
-   ],
-   "2265": [
-    {
-     "admin1": "Buenos Aires",
-     "note": "Coronel Vidal",
-     "unverified": true
-    }
-   ],
-   "2274": [
-    {
-     "admin1": "Buenos Aires",
-     "note": "Carlos Spegazzini",
-     "unverified": true
-    }
-   ],
-   "2337": [
-    {
-     "admin1": "Buenos Aires",
-     "note": "América",
-     "unverified": true
-    }
-   ],
-   "2393": [
-    {
-     "admin1": "Buenos Aires",
-     "note": "Salazar",
-     "unverified": true
-    }
-   ],
-   "2335": [
-    {
-     "admin1": "La Pampa",
-     "note": "Caleufú",
-     "unverified": true
-    }
-   ],
-   "3409": [
-    {
-     "admin1": "Santa Fe",
-     "note": "Moisés Ville",
-     "unverified": true
-    }
-   ],
-   "3460": [
-    {
-     "admin1": "Santa Fe",
-     "note": "Santa Teresa",
-     "unverified": true
-    }
-   ],
-   "3466": [
-    {
-     "admin1": "Santa Fe",
-     "note": "Barrancas",
-     "unverified": true
-    }
-   ],
-   "3497": [
-    {
-     "admin1": "Santa Fe",
-     "note": "Llambi Campbell",
-     "unverified": true
-    }
-   ],
-   "3438": [
-    {
-     "admin1": "Entre Ríos",
-     "note": "Alcaraz",
-     "unverified": true
-    }
-   ],
-   "3721": [
-    {
-     "admin1": "Chaco",
-     "note": "Charadai",
-     "unverified": true
-    }
-   ],
-   "3756": [
-    {
-     "admin1": "Corrientes",
-     "note": "Santo Tomé",
-     "unverified": true
-    }
-   ],
-   "3861": [
-    {
-     "admin1": "Tucumán",
-     "note": "Rapelli",
-     "unverified": true
-    }
-   ],
-   "3869": [
-    {
-     "admin1": "Tucumán",
-     "note": "Ranchillos",
-     "unverified": true
-    }
-   ]
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "rejected_rows": {
+   "3861": "Rapelli (Tucumán) claim dropped: libphonenumber's numbering data assigns 3861 to Nueva Esperanza, Santiago del Estero"
   },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "row_sources_required": [
+   "2242",
+   "2264",
+   "2265",
+   "2274",
+   "2335",
+   "2337",
+   "2393",
+   "3409",
+   "3438",
+   "3460",
+   "3466",
+   "3497",
+   "3721",
+   "3756",
+   "3861",
+   "3869"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "220": [
@@ -1837,6 +1746,150 @@
    {
     "admin1": "Buenos Aires",
     "note": "AMBA: the partidos of Greater Buenos Aires around the capital"
+   }
+  ],
+  "2242": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Lezama",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "2264": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "La Dulce",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "2265": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Coronel Vidal",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "2274": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Carlos Spegazzini",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "2337": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "América",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "2393": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Salazar",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "2335": [
+   {
+    "admin1": "La Pampa",
+    "note": "Caleufú (Dpto. Rancul/Realicó)",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3409": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Moisés Ville",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3460": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Santa Teresa",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3466": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Barrancas",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3497": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Llambi Campbell",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3438": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Alcaraz / Bovril (Dpto. La Paz)",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3721": [
+   {
+    "admin1": "Chaco",
+    "note": "Charadai",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3756": [
+   {
+    "admin1": "Corrientes",
+    "note": "Santo Tomé",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3861": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Nueva Esperanza",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
+   }
+  ],
+  "3869": [
+   {
+    "admin1": "Tucumán",
+    "note": "Ranchillos",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/54.txt"
+    ]
    }
   ]
  }

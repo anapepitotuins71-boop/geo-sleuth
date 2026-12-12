@@ -58,17 +58,12 @@ Cómo leer las dos últimas filas:
 - `board.py apply` añade como candidato cada país que casa con una búsqueda cuando ya hay países en el board. Un código de matrícula de 2 dígitos puede añadir hasta 7 países.
 
 ### 3.4 Datos de regiones con dudas
-Filas marcadas `"unverified": true` (fuente única o fuentes en conflicto):
-- **MX:** prefijos LADA, 24 filas; varias listan dos estados porque las fuentes no coinciden.
-- **AR:** prefijos, 16 filas.
-- **US:** prefijos, 10 filas (overlays recientes vistos solo en Wikipedia).
-- **IT:** códigos postales 8, matrículas 3, prefijos 2.
-- **CN:** matrículas, 7 filas.
-- **PL:** matrículas, 6 filas.
-- **AU:** códigos postales, 5 filas.
-- **RU:** matrículas, 2 filas.
-- **ES:** prefijos, 2 filas.
-- **ZA:** NL, sacada de la tabla.
+Pasada de verificación del 2026-12-12 (cada fila confirmada cita sus URL en `sources`; un test falla si faltan):
+- **Confirmadas y pasadas a `entries` (76 filas):** US 10 (overlays, con la web del regulador de cada estado y Wikipedia), MX 12 de dos estados + 8 de fuente única (libphonenumber y listas de localidades de Wikipedia), AR 16 (15 por libphonenumber; en 3861 la fuente da Nueva Esperanza, Santiago del Estero y no Rapelli, Tucumán), AU 5 (ABS: los cinco códigos cruzan QLD/NSW), CN 7 (Chongqing, Wikipedia; desde 2017 cualquier letra vale en todo el municipio), IT 9 (provincias sardas de 2025: prefijos 070 y 0785, matrícula SU, CAP 07/08/09), PL 6 (Dz.U. 2026 poz. 891), ES 1 (952 Melilla), IN 1 (PIN 16, Mohali), RU 1 (matrícula 91 de Kaliningrado).
+- **Eliminada:** ZA `NL` (KwaDukuza es NT en la tabla de Wikipedia; ninguna fuente da NL).
+- **Siguen sin verificar (`_meta.unverified_rows`, no salen en las búsquedas):** DE `VIB` Mühldorf (Wikipedia lo da, la lista derivada del KBA no); ES 956 Ceuta (dos fuentes secundarias en desacuerdo); RU matrícula 188 (Járkov ocupado; el hecho está confirmado pero la provincia no está en la tabla); RU 495 en el óblast de Moscú (solo prensa de 2006).
+- **Una sola fuente, sin cambios:** UA, 108 filas de la serie de matrículas de 2021 (solo Wikipedia en inglés; el Servicio de Centros de Servicio del MVS no publica la lista de letras).
+- **Fuentes que no se pudieron abrir desde la nube:** ENACOM, IFT, NANPA, ELI/Sejm y los reguladores de EE. UU. no cargan en el proxy; las URL de los comunicados de los reguladores salieron de búsquedas web y su contenido se cotejó con la lista de Wikipedia. El texto de Dz.U. 2026 poz. 891 se leyó con WebFetch.
 
 Otras dudas por pack:
 - **US, CA y MX:** las tablas administrativas se compilaron sin volver a comprobar la ortografía de OSM.

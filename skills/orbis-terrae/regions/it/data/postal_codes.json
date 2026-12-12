@@ -23,65 +23,16 @@
   "license": "Derived from comuni-json (ISTAT/ANCI-based public data, CC BY 3.0 IT for the ISTAT part); prefix aggregation by this pack",
   "count": 298,
   "prefix_keys": true,
-  "unverified_rows": {
-   "070": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Gallura Nord-Est Sardegna",
-     "unverified": true,
-     "note": "former Olbia-Tempio comuni, inferred from the 2025 province change"
-    }
-   ],
-   "080": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Ogliastra",
-     "unverified": true,
-     "note": "Ogliastra comuni (CAP 08040-08049), inferred from the 2025 province change"
-    }
-   ],
-   "090": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Sulcis Iglesiente",
-     "unverified": true
-    },
-    {
-     "admin1": "Sardegna",
-     "admin2": "Medio Campidano",
-     "unverified": true
-    }
-   ],
-   "07": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Gallura Nord-Est Sardegna",
-     "unverified": true,
-     "note": "former Olbia-Tempio comuni, inferred from the 2025 province change"
-    }
-   ],
-   "08": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Ogliastra",
-     "unverified": true,
-     "note": "Ogliastra comuni (CAP 08040-08049), inferred from the 2025 province change"
-    }
-   ],
-   "09": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Sulcis Iglesiente",
-     "unverified": true
-    },
-    {
-     "admin1": "Sardegna",
-     "admin2": "Medio Campidano",
-     "unverified": true
-    }
-   ]
-  },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "07",
+   "070",
+   "08",
+   "080",
+   "09",
+   "090"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "000": [
@@ -172,6 +123,15 @@
    {
     "admin1": "Sardegna",
     "admin2": "Sassari"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Gallura Nord-Est Sardegna",
+    "note": "CAP 07020-07055 (Olbia, Tempio Pausania, Arzachena, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-della-gallura-nord-est-sardegna/",
+     "https://en.wikipedia.org/wiki/Province_of_Gallura_North-East_Sardinia"
+    ]
    }
   ],
   "071": [
@@ -184,6 +144,15 @@
    {
     "admin1": "Sardegna",
     "admin2": "Nuoro"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Ogliastra",
+    "note": "CAP 08040-08049 (Lanusei, Tortolì, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-dell-ogliastra/63-cap/",
+     "https://en.wikipedia.org/wiki/Province_of_Ogliastra"
+    ]
    }
   ],
   "081": [
@@ -200,6 +169,22 @@
    {
     "admin1": "Sardegna",
     "admin2": "Oristano"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente",
+    "note": "CAP 09010-09019 (Carbonia, Iglesias, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-del-sulcis-iglesiente/"
+    ]
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Medio Campidano",
+    "note": "CAP 09020-09039 (Sanluri, Villacidro, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-del-medio-campidano/"
+    ]
    }
   ],
   "091": [
@@ -1402,12 +1387,30 @@
    {
     "admin1": "Sardegna",
     "admin2": "Sassari"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Gallura Nord-Est Sardegna",
+    "note": "CAP 07020-07055 (Olbia, Tempio Pausania, Arzachena, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-della-gallura-nord-est-sardegna/",
+     "https://en.wikipedia.org/wiki/Province_of_Gallura_North-East_Sardinia"
+    ]
    }
   ],
   "08": [
    {
     "admin1": "Sardegna",
     "admin2": "Nuoro"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Ogliastra",
+    "note": "CAP 08040-08049 (Lanusei, Tortolì, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-dell-ogliastra/63-cap/",
+     "https://en.wikipedia.org/wiki/Province_of_Ogliastra"
+    ]
    }
   ],
   "09": [
@@ -1418,6 +1421,22 @@
    {
     "admin1": "Sardegna",
     "admin2": "Oristano"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente",
+    "note": "CAP 09010-09019 (Carbonia, Iglesias, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-del-sulcis-iglesiente/"
+    ]
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Medio Campidano",
+    "note": "CAP 09020-09039 (Sanluri, Villacidro, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-del-medio-campidano/"
+    ]
    }
   ],
   "10": [

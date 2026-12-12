@@ -15,7 +15,7 @@ Entries use the shared format (`references/clues/README.md`). Cross-country clue
 - Look for: a phone number with a three-digit area code (`(212) 555-0100`, `1-310-…`) on a van, awning, billboard, bench ad or sign; local trades print the local code
 - Points to: a state, and sometimes a city (212 and 718 New York, 312 Chicago, 213 Los Angeles) → `clues.py lookup area-code <value> --country us`; the table holds the geographic codes of the states, DC and the territories; Canadian codes are in the CA pack
 - Strength: medium (the code names where the line was set up; a local business is usually local)
-- Counterexamples: mobile numbers keep their code after a move; toll-free 800/833/844/855/866/877/888, 900 and 5xx codes carry no place; overlays (212/646/332, 213/323/738) share an area, so a new overlay adds nothing; a chain's national number; the newest overlays (2024-2026, e.g. 621, 679, 729) come from one list only and are marked unverified, and a code newer than the table misses
+- Counterexamples: mobile numbers keep their code after a move; toll-free 800/833/844/855/866/877/888, 900 and 5xx codes carry no place; overlays (212/646/332, 213/323/738) share an area, so a new overlay adds nothing; a chain's national number; the newest overlays (2024-2026, e.g. 621, 679, 729) were checked on 2026-12-12 against the state regulators' announcements (each row cites them), and a code newer than the table misses
 - Sources: https://github.com/google/libphonenumber (geocoding data, Apache-2.0); https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes
 
 ### State name, slogan and design on a plate

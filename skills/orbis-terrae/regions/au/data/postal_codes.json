@@ -17,50 +17,22 @@
   "miss_note": "not four digits (a UK, US or Canadian code), or a leading 0 outside 02, 08 and 09 which no Australian postcode uses; four digits also fit other countries, so confirm with the state abbreviation (NSW, VIC, QLD, SA, WA, TAS, NT, ACT) that usually accompanies it",
   "source": [
    "https://en.wikipedia.org/wiki/Postcodes_in_Australia (state ranges, border and external-territory exceptions; Australia Post is the authority)",
-   "https://auspost.com.au/postcode (Australia Post postcode finder, referenced by the article)"
+   "https://auspost.com.au/postcode (Australia Post postcode finder, referenced by the article)",
+   "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4375 (ABS: postcodes 4375, 4377, 4380, 4383, 4385 each 'cross QLD/NSW')"
   ],
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
   "count": 42,
   "prefix_keys": true,
-  "unverified_rows": {
-   "4375": [
-    {
-     "admin1": "New South Wales",
-     "note": "Cottonvale is listed by Wikipedia as lying in NSW",
-     "unverified": true
-    }
-   ],
-   "4377": [
-    {
-     "admin1": "New South Wales",
-     "note": "Maryland is listed by Wikipedia as lying in NSW",
-     "unverified": true
-    }
-   ],
-   "4380": [
-    {
-     "admin1": "New South Wales",
-     "note": "Mingoola is listed by Wikipedia as lying in NSW",
-     "unverified": true
-    }
-   ],
-   "4383": [
-    {
-     "admin1": "New South Wales",
-     "note": "Jennings is listed by Wikipedia as lying in NSW",
-     "unverified": true
-    }
-   ],
-   "4385": [
-    {
-     "admin1": "New South Wales",
-     "note": "Wikipedia lists Texas as NSW and QLD",
-     "unverified": true
-    }
-   ]
-  },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "4375",
+   "4377",
+   "4380",
+   "4383",
+   "4385"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "02": [
@@ -270,31 +242,83 @@
   "4375": [
    {
     "admin1": "Queensland",
-    "note": "postcode range Queensland"
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4375"
+    ]
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "postcode crosses the Queensland/New South Wales border; Cottonvale, NSW",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4375",
+     "https://auspost.com.au/postcode/cottonvale"
+    ]
    }
   ],
   "4377": [
    {
     "admin1": "Queensland",
-    "note": "postcode range Queensland"
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4377"
+    ]
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4377"
+    ]
    }
   ],
   "4380": [
    {
     "admin1": "Queensland",
-    "note": "postcode range Queensland"
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4380"
+    ]
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4380"
+    ]
    }
   ],
   "4383": [
    {
     "admin1": "Queensland",
-    "note": "postcode range Queensland"
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4383"
+    ]
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "postcode crosses the Queensland/New South Wales border",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4383"
+    ]
    }
   ],
   "4385": [
    {
     "admin1": "Queensland",
-    "note": "Texas"
+    "note": "postcode crosses the Queensland/New South Wales border; Texas",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4385"
+    ]
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "postcode crosses the Queensland/New South Wales border; Texas, NSW",
+    "sources": [
+     "https://www.abs.gov.au/census/find-census-data/quickstats/2021/POA4385",
+     "https://auspost.com.au/postcode/texas"
+    ]
    }
   ],
   "4825": [

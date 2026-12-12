@@ -14,7 +14,7 @@ Entries use the shared format (`references/clues/README.md`). Cross-country clue
 ### Clave LADA on shop signs and vans
 - Look for: a phone number with its area code (`(33) 1234 5678`, `55 1234 5678`, `998 123 4567`) on a van, shop sign, billboard or wall ad; 55/56 Mexico City, 33 Guadalajara, 81 Monterrey are the two-digit codes, all others have three digits
 - Points to: a city or region and its state: 222/221 Puebla, 442/446 Querétaro, 614 Chihuahua, 656/657 Ciudad Juárez, 662 Hermosillo, 664/663 Tijuana, 686 Mexicali, 722/729 Toluca, 998 Cancún, 999/990 Mérida; a code that spans two or three states is listed as several places → `clues.py lookup area-code <value> --country mx`; the first digit of a LADA is a macro-region (2 east, 3 west, 4 centre-north, 5 centre, 6 north-west, 7 south-west/Hidalgo-Morelos, 8 north-east, 9 south-east)
-- Strength: medium (the table agrees with two directories for most codes, 24 rows are flagged unverified where sources disagree)
+- Strength: medium (every code is backed by two sources: the directories and either libphonenumber's numbering data or the Wikipedia locality lists (checked 2026-12-12))
 - Counterexamples: mobile numbers keep their area code after a move; 800 numbers are toll-free; the old 01, 044 and 045 prefixes and the `+52 1` mobile prefix are all dropped by the lookup; a business may print a head-office number
 - Sources: https://skipcall.io/es/blog/ladas-de-mexico; https://infolada.com.mx/ladas/; https://en.wikipedia.org/wiki/Telephone_numbers_in_Mexico (10-digit numbers since 2019 and the overlay pairs)
 

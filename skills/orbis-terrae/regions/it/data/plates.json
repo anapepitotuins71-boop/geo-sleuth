@@ -15,30 +15,12 @@
   ],
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia (CC BY-SA 4.0) and ISTAT data (CC BY 3.0 IT)",
-  "count": 110,
-  "unverified_rows": {
-   "SU": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Sulcis Iglesiente",
-     "unverified": true,
-     "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
-    },
-    {
-     "admin1": "Sardegna",
-     "admin2": "Medio Campidano",
-     "unverified": true,
-     "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
-    },
-    {
-     "admin1": "Sardegna",
-     "admin2": "Cagliari",
-     "unverified": true,
-     "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
-    }
-   ]
-  },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "count": 111,
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "SU"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "AG": [
@@ -703,6 +685,35 @@
     "admin1": "Sardegna",
     "admin2": "Sulcis Iglesiente",
     "note": "Carbonia-Iglesias province, plates 2005–2016"
+   }
+  ],
+  "SU": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente",
+    "note": "Sud Sardegna plates (province 2016-2025, abolished): the comuni now belong to the provinces listed",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Province_of_Sulcis_Iglesiente",
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+    ]
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Medio Campidano",
+    "note": "Sud Sardegna plates (province 2016-2025, abolished): the comuni now belong to the provinces listed",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Province_of_Medio_Campidano",
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+    ]
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Cagliari",
+    "note": "Sud Sardegna plates (province 2016-2025, abolished): the comuni now belong to the provinces listed",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+     "https://en.wikipedia.org/wiki/Provinces_of_Italy"
+    ]
    }
   ]
  }

@@ -21,16 +21,11 @@
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
   "count": 93,
   "prefix_keys": true,
-  "unverified_rows": {
-   "16": [
-    {
-     "admin1": "Punjab",
-     "note": "Mohali area (160xxx)",
-     "unverified": true
-    }
-   ]
-  },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "16"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "11": [
@@ -61,6 +56,15 @@
   "16": [
    {
     "admin1": "Chandigarh"
+   },
+   {
+    "admin1": "Punjab",
+    "note": "Mohali (S.A.S. Nagar) post offices use 160055, 160059 and similar PINs, sorted with Chandigarh",
+    "sources": [
+     "https://www.mapsofindia.com/pincode/160055/",
+     "https://www.mapsofindia.com/pincode/160059/",
+     "https://www.bankbazaar.com/pin-code/punjab/mohali.html"
+    ]
    }
   ],
   "17": [

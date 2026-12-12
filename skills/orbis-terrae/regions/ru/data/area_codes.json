@@ -25,12 +25,13 @@
    "495": [
     {
      "admin1": "Московская область",
-     "note": "495 is also used by some towns of the Moscow Oblast near the city (single source: Wikipedia lists it for Moscow City)",
+     "note": "mk.ru (2006) says Moscow Oblast subscribers then used 495 and were to move to 498; no current source says which oblast towns still use 495, and Moscow Times (2012) lists only Moscow's own 495/499/498. Not confirmed, stays out of entries",
      "unverified": true
     }
    ]
   },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "301": [

@@ -12,62 +12,22 @@
   "source": [
    "https://github.com/gdr-aislop/polskie-tablice-rejestracyjne (app/src/main/assets/plates.json, a transcription of the Ministry of Infrastructure regulation annex via https://samorzad.pap.pl/sites/default/files/2024-01/wyr%C3%B3%C5%BCniki-powiaty.pdf; the file's 2026 additions are flagged unverified here)",
    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland (format, old formats, the 2022 extra leading letters V J A Y X I M)",
-   "https://www.autocentrum.pl/newsy/nowe-tablice-rejestracyjne-w-polsce-sprawdz-co-zmienilo-sie-w-twoim-wojewodztwie/ (2026 report that the new first letters A M X V J Y I are being introduced gradually)"
+   "https://www.autocentrum.pl/newsy/nowe-tablice-rejestracyjne-w-polsce-sprawdz-co-zmienilo-sie-w-twoim-wojewodztwie/ (2026 report that the new first letters A M X V J Y I are being introduced gradually)",
+   "https://eli.gov.pl/api/acts/DU/2026/891/text.html (Dz.U. 2026 poz. 891, amends annex 13 of the 2024 regulation: powiat chełmiński +CE, CM; powiat tarnogórski +TR, TN)"
   ],
   "fetched": "2026-12-12",
   "license": "Facts from a Polish regulation (official legal texts are not protected by copyright, art. 4 of the Polish copyright act); transcription file has no license; Wikipedia CC BY-SA 4.0",
-  "count": 677,
-  "unverified_rows": {
-   "CCE": [
-    {
-     "admin1": "województwo kujawsko-pomorskie",
-     "admin2": "powiat chełmiński",
-     "unverified": true,
-     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-    }
-   ],
-   "CCM": [
-    {
-     "admin1": "województwo kujawsko-pomorskie",
-     "admin2": "powiat chełmiński",
-     "unverified": true,
-     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-    }
-   ],
-   "ITN": [
-    {
-     "admin1": "województwo śląskie",
-     "admin2": "powiat tarnogórski",
-     "unverified": true,
-     "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-    }
-   ],
-   "ITR": [
-    {
-     "admin1": "województwo śląskie",
-     "admin2": "powiat tarnogórski",
-     "unverified": true,
-     "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-    }
-   ],
-   "STN": [
-    {
-     "admin1": "województwo śląskie",
-     "admin2": "powiat tarnogórski",
-     "unverified": true,
-     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-    }
-   ],
-   "STR": [
-    {
-     "admin1": "województwo śląskie",
-     "admin2": "powiat tarnogórski",
-     "unverified": true,
-     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-    }
-   ]
-  },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "count": 683,
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "CCE",
+   "CCM",
+   "ITN",
+   "ITR",
+   "STN",
+   "STR"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "AA": [
@@ -4394,6 +4354,72 @@
    {
     "admin1": "województwo zachodniopomorskie",
     "admin2": "Szczecin"
+   }
+  ],
+  "CCE": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat chełmiński",
+    "note": "new second and third letters CE for powiat chełmiński (voivodeship letter C); added to annex 13 by the Minister of Infrastructure's regulation of 2026-07-01 (Dz.U. 2026 poz. 891)",
+    "sources": [
+     "https://eli.gov.pl/api/acts/DU/2026/891/text.html",
+     "https://api.sejm.gov.pl/eli/acts/DU/2026/891/text/O/D20260891.pdf"
+    ]
+   }
+  ],
+  "CCM": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat chełmiński",
+    "note": "new second and third letters CM for powiat chełmiński (voivodeship letter C); added to annex 13 by the Minister of Infrastructure's regulation of 2026-07-01 (Dz.U. 2026 poz. 891)",
+    "sources": [
+     "https://eli.gov.pl/api/acts/DU/2026/891/text.html",
+     "https://api.sejm.gov.pl/eli/acts/DU/2026/891/text/O/D20260891.pdf"
+    ]
+   }
+  ],
+  "STN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "note": "new letters TN for powiat tarnogórski (voivodeship letter S); added to annex 13 by the Minister of Infrastructure's regulation of 2026-07-01 (Dz.U. 2026 poz. 891)",
+    "sources": [
+     "https://eli.gov.pl/api/acts/DU/2026/891/text.html",
+     "https://api.sejm.gov.pl/eli/acts/DU/2026/891/text/O/D20260891.pdf"
+    ]
+   }
+  ],
+  "STR": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "note": "new letters TR for powiat tarnogórski (voivodeship letter S); added to annex 13 by the Minister of Infrastructure's regulation of 2026-07-01 (Dz.U. 2026 poz. 891)",
+    "sources": [
+     "https://eli.gov.pl/api/acts/DU/2026/891/text.html",
+     "https://api.sejm.gov.pl/eli/acts/DU/2026/891/text/O/D20260891.pdf"
+    ]
+   }
+  ],
+  "ITN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "note": "new letters TN for powiat tarnogórski with the second Silesian voivodeship letter I (introduced from 2022); added to annex 13 by the Minister of Infrastructure's regulation of 2026-07-01 (Dz.U. 2026 poz. 891)",
+    "sources": [
+     "https://eli.gov.pl/api/acts/DU/2026/891/text.html",
+     "https://api.sejm.gov.pl/eli/acts/DU/2026/891/text/O/D20260891.pdf"
+    ]
+   }
+  ],
+  "ITR": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "note": "new letters TR for powiat tarnogórski with the second Silesian voivodeship letter I (introduced from 2022); added to annex 13 by the Minister of Infrastructure's regulation of 2026-07-01 (Dz.U. 2026 poz. 891)",
+    "sources": [
+     "https://eli.gov.pl/api/acts/DU/2026/891/text.html",
+     "https://api.sejm.gov.pl/eli/acts/DU/2026/891/text/O/D20260891.pdf"
+    ]
    }
   ]
  }

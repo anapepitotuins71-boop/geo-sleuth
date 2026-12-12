@@ -22,25 +22,12 @@
   "license": "Apache 2.0 (libphonenumber geocoding data); facts from tuttitalia.it and Wikipedia (CC BY-SA 4.0), hand-compiled",
   "count": 231,
   "prefix_keys": true,
-  "unverified_rows": {
-   "070": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Medio Campidano",
-     "note": "Sardinia's provinces were redrawn in 2025: the district's comuni are placed by the new OSM provinces; this one is inferred, not from a source",
-     "unverified": true
-    }
-   ],
-   "0785": [
-    {
-     "admin1": "Sardegna",
-     "admin2": "Oristano",
-     "note": "Sardinia's provinces were redrawn in 2025: the district's comuni are placed by the new OSM provinces; this one is inferred, not from a source",
-     "unverified": true
-    }
-   ]
-  },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "070",
+   "0785"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "010": [
@@ -1119,6 +1106,24 @@
     "admin1": "Sardegna",
     "admin2": "Cagliari",
     "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Medio Campidano",
+    "note": "26 of the province's 28 comuni (Sanluri, Villacidro, Guspini, Arbus, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-del-medio-campidano/43-prefisso/",
+     "https://en.wikipedia.org/wiki/Province_of_Medio_Campidano"
+    ]
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente",
+    "note": "Teulada only",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-del-sulcis-iglesiente/39-prefisso/",
+     "https://en.wikipedia.org/wiki/Province_of_Sulcis_Iglesiente"
+    ]
    }
   ],
   "071": [
@@ -1312,6 +1317,14 @@
     "admin1": "Sardegna",
     "admin2": "Nuoro",
     "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Oristano",
+    "note": "21 comuni of the Oristano area (Bosa, Abbasanta, Ghilarza, Cuglieri, Paulilatino, ...)",
+    "sources": [
+     "https://www.tuttitalia.it/sardegna/provincia-di-oristano/12-prefisso/"
+    ]
    }
   ],
   "0789": [
