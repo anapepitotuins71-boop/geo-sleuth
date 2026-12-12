@@ -34,6 +34,13 @@ Cómo leer las dos últimas filas:
 
 ## 3. Dónde puede seguir fallando
 
+### Pista «atuendo»: sesgos y falsos positivos
+
+- La ropa indica dónde puede verse una prenda, no la identidad, procedencia, raza ni religión de quien la lleva. Solo se observan prendas, calzado y uniformes visibles. No se usa la cara ni se intenta identificar personas.
+- Turismo, diásporas, festivales, disfraces, recreaciones y moda global pueden situar cualquier prenda lejos de la zona con la que se asocia. Los uniformes escolares y laborales pueden copiar diseños de otros países. Chalecos reflectantes, cascos de moto, velos, turbantes y ropa de abrigo por sí solos no dan puntuación por país.
+- La muestra del catálogo es pequeña y desigual. Las fuerzas son heurísticas, no probabilidades medidas. El observador puede confundir cortes o prendas en fotos borrosas, y el clima local, la estación y la altitud pueden explicar la ropa de abrigo.
+- `attire.py` solo devuelve apoyo débil. `board.py attire` registra una única pista observada, con tope ×5 compartido entre todas las prendas de la foto, y nunca descarta países. Confirma la ubicación con señales independientes del entorno.
+
 ### 3.1 Sin probar con fotos reales
 - Nadie ha ejecutado el flujo completo con fotos reales: intake → board → escaneo → confirmación → informe.
 - La búsqueda inversa (Yandex y Baidu con Chrome/Playwright) no se probó en esta sesión. La nube no tiene acceso a esos sitios.

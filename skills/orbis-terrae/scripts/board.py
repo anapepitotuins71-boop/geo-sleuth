@@ -565,6 +565,8 @@ def cmd_clue(args, p: Path) -> None:
             sys.exit("--resolves requires --file pointing to an existing computed output file")
         output = str(Path(output).resolve())
     kind = _clue_kind(args.kind)
+    if kind == "attire":
+        sys.exit("Use `board.py attire <garment-id> ...` so all clothing in one photo shares one weak clue.")
     b["clues"][kid] = {"text": args.text, "kind": kind, "status": args.status, "file": output,
                        "source": args.source or "", "used": False}
     if resolves:
@@ -610,7 +612,7 @@ def cmd_evidence(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}; run `board.py clue` first")
     cl = b["clues"][args.clue]
-    cap = LR_CAP[cl["status"]]
+    cap = min(LR_CAP[cl["status"]], LR_CAP["observed"]) if cl.get("kind") == "attire" else LR_CAP[cl["status"]]
     fors, againsts = _parse_lr(args.for_, 3.0), _parse_lr(args.against, 1 / 3)
     # The direction is in the flag: --against X:4 used to be recorded as support ×4, --for X:0.3 as opposition
     wrong = [f"--for {n}:{v:g}" for n, v in fors if v < 1] + [f"--against {n}:{v:g}" for n, v in againsts if v > 1]
@@ -652,6 +654,8 @@ def cmd_exclude(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}")
     cl = b["clues"][args.clue]
+    if cl.get("kind") == "attire":
+        sys.exit("Attire is weak visual evidence and can never exclude a country.")
     if cl["status"] not in ("read", "computed"):
         sys.exit(f"Clue {args.clue} is \"{cl['status']}\" (inferred/observed): it can't exclude, only `evidence --against {cname}:0.34`. "
                  f"Hard rule 9: exclusion and confirmation use the same standard.")
@@ -1371,6 +1375,39 @@ def cmd_pattern(args, p: Path) -> None:
     _save(p, b)
 
 
+def cmd_attire(args, p: Path) -> None:
+    """Record all observed garments as one weak, non-excluding visual clue."""
+    import attire
+    import patterns
+
+    try:
+        result = attire.score(args.ids)
+    except ValueError as exc:
+        sys.exit(str(exc))
+    b = _load(p)
+    observed = result["observed"]
+    key = "attire: " + ", ".join(observed)
+    kid = next((k for k, c in b["clues"].items() if c.get("kind") == "attire"), None)
+    if kid is None:
+        kid = f"K{len(b['clues']) + 1}"
+    b["clues"][kid] = {"text": key, "kind": "attire", "status": "observed",
+                       "file": args.file or "", "source": args.source or "", "used": bool(result["candidates"])}
+    b["evidence"] = [e for e in b["evidence"] if e["clue"] != kid]
+    for row in result["candidates"]:
+        code = row["country"]
+        if not _country_cand(b, code):
+            _ensure(b, "country", patterns.country_name(code), None, code, None, "from attire observation")
+        name = _country_cand(b, code)
+        if name and b["candidates"][name].get("status") != "excluded":
+            _put_evidence(b, {"clue": kid, "candidate": name, "lr": row["score"],
+                              "why": "Visible garments: " + ", ".join(row["garments"]),
+                              "file": args.file or "", "cmd": "board.py attire " + " ".join(observed)})
+    _log(b, f"attire {', '.join(observed)} → {len(result['candidates'])} country hints")
+    _save(p, b)
+    print(f"{kid}: attire observed; country hints are capped at ×{attire.MAX_LR:g} and never exclude.")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
 _ISO_NAMES: dict | None = None
 
 
@@ -1721,6 +1758,11 @@ def main() -> None:
     pt_.add_argument("--add-max", type=int, default=8, help="add missing country candidates (listed and 'also') only when the pattern names at most this many (default 8)")
     pt_.add_argument("--official", action="store_true", help="the writing is on official/public signage or repeated across the scene: script patterns' closed lists down-weight other countries")
 
+    at_ = sub.add_parser("attire", help="record visible garments as one weak country-level clue; never excludes")
+    at_.add_argument("ids", nargs="+", help="garment ids from `attire.py --list`")
+    at_.add_argument("--file", help="crop showing the garments")
+    at_.add_argument("--source", help="where in the image")
+
     ig = sub.add_parser("ingest", help="record the clues intake.py found (intake.json) and apply calling-code lookups and country hints")
     ig.add_argument("intake", help="intake.json, or the intake output folder")
     ig.add_argument("--clues-only", action="store_true", help="only record the clues, add no evidence")
@@ -1735,7 +1777,7 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}
+          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "attire": cmd_attire, "ingest": cmd_ingest}
     fn[args.cmd](args, p)
 
 
