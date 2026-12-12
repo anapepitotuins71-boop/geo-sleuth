@@ -118,6 +118,8 @@ def recognize(im: Image.Image, be, upscale: float, tiles: tuple[int, int], min_c
             for old in found:
                 if _iou(old["box"], box) > 0.4:
                     if new["conf"] > old["conf"] + 0.05 or (len(new["text"]) > len(old["text"]) and new["conf"] >= old["conf"] - 0.1):
+                        if new["text"] == old["text"]:
+                            new["pass"] = old["pass"]      # same text: it was already readable in the earlier pass, don't relabel it as zoom-only
                         old.update(new)
                     break
             else:
@@ -175,6 +177,7 @@ def main() -> None:
         Path(args.out).write_text(json.dumps({"image": args.image, "size": [W, H], "backend": be.name, "items": found}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"-> {args.out}")
     if args.draw:
+        im = im.convert("RGB")                       # palette / grayscale / CMYK photos can't take colored outlines
         d = ImageDraw.Draw(im)
         for t in found:
             col = "lime" if t["pass"] == "full" else "yellow"

@@ -47,8 +47,19 @@ def _box(s: str) -> tuple[int, int, int, int]:
     return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
 
 
+def clamp_box(box, size: tuple[int, int]) -> tuple[int, int, int, int]:
+    """Clip a crop box to the image. PIL pads an outside part with black, which reads as image content (and a box
+    entirely outside gives an empty crop that crashes the resize). Exits with a message when nothing is left."""
+    W, H = size
+    x0, y0, x1, y1 = (int(v) for v in box)
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    if x1 <= x0 or y1 <= y0:
+        raise SystemExit(f"box {tuple(int(v) for v in box)} lies outside the {W}x{H} image (pixels of the upright photo, x0,y0,x1,y1)")
+    return x0, y0, x1, y1
+
+
 def zoom(im: Image.Image, box, scale: float) -> Image.Image:
-    c = im.crop(box)
+    c = im.crop(clamp_box(box, im.size))
     c = c.resize((max(1, int(c.width * scale)), max(1, int(c.height * scale))), Image.LANCZOS)
     return c.filter(ImageFilter.UnsharpMask(radius=2, percent=120, threshold=2))
 
@@ -130,6 +141,8 @@ def piers(im: Image.Image, rows: tuple[int, int], cols: tuple[int, int] | None,
     if r1 - r0 < 1:
         raise SystemExit(f"--rows {rows[0]}:{rows[1]} selects no rows in a {W}x{H} image")
     x0, x1 = (0, W) if cols is None else (max(0, cols[0]), min(W, cols[1]))
+    if x1 - x0 < 1:
+        raise SystemExit(f"--cols {cols[0]}:{cols[1]} selects no columns in a {W}x{H} image")
     a = np.asarray(im.convert("L"), dtype=float)
     p = a[r0:r1, x0:x1].mean(axis=0)
     base = _baseline(p, max(3, baseline_win | 1))
@@ -273,7 +286,7 @@ drop non-pier peaks (bright foreground spots, railings, trees); structure segmen
             base.save(p, quality=95)
             outs.append(p)
         if args.box:
-            base = base.crop(args.box)
+            base = base.crop(clamp_box(args.box, base.size))
             p = args.out_dir / f"{stem}_crop.jpg"
             base.save(p, quality=95)
             outs.append(p)

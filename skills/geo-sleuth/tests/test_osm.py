@@ -96,5 +96,72 @@ class IntersectLongSegments(unittest.TestCase):
         self.assertEqual(crossings([rail, tower]), {})
 
 
+def run_with_filters(a: str, b: str, elements: list[dict]) -> dict:
+    args = argparse.Namespace(a=a, b=b, bend_min=0, bend_within="100:1000", bend_filter=False,
+                              rank_near=None, ring=None, cluster=100, proxy=None, cache=None, out=None)
+    with patch.object(osm, "_scope", lambda a: ("", "")), patch.object(osm, "run", lambda *a, **k: {"elements": elements}), contextlib.redirect_stdout(io.StringIO()):
+        return osm.cmd_intersect(args)
+
+
+class TagFilterMatching(unittest.TestCase):
+    def test_regex_and_negated_filters_select_a_only(self):
+        # A regex filter used to be ignored, so every returned way counted as A and B came out empty: no crossings at all
+        lat, lon = 37.9, 95.0
+        kx = 111320 * math.cos(math.radians(lat))
+        rail = line(1, {"railway": "rail"}, [(lat, lon), (lat, lon + 1400 / kx)])
+        tower = line(2, {"power": "minor_line"}, [(lat - 150 / 110540, lon + 700 / kx), (lat + 150 / 110540, lon + 700 / kx)])
+        found = run_with_filters('["railway"~"^(rail|light_rail)$"]', '["power"~"^(line|minor_line)$"]', [rail, tower])
+        self.assertEqual(len(found), 1)
+        found = run_with_filters('["railway"]["service"!="siding"]', '["power"]', [rail, tower])
+        self.assertEqual(len(found), 1)
+
+    def test_match_operators(self):
+        el = {"tags": {"highway": "primary", "bridge": "yes"}}
+        self.assertTrue(osm._match(el, '["highway"~"^(primary|secondary)$"]'))
+        self.assertFalse(osm._match(el, '["highway"~"^(track|path)$"]'))
+        self.assertFalse(osm._match(el, '["highway"!~"^primary$"]'))
+        self.assertTrue(osm._match(el, '["bridge"!="no"]'))
+        self.assertTrue(osm._match(el, '[!"tunnel"]'))
+        self.assertFalse(osm._match(el, '[!"bridge"]'))
+        self.assertFalse(osm._match(el, '["tunnel"]'))
+
+
+class QueryBuilding(unittest.TestCase):
+    def test_route_ref_with_quotes_is_escaped(self):
+        seen = []
+        args = argparse.Namespace(kind="bus", ref='4"5\\', name='a"b', step=100, bbox=(1.0, 2.0, 3.0, 4.0), area=None, proxy=None, cache=None)
+        with patch.object(osm, "run", lambda ql, *a, **k: seen.append(ql) or {"elements": []}), contextlib.redirect_stdout(io.StringIO()):
+            osm.cmd_route(args)
+        self.assertIn('["ref"="4\\"5\\\\"]', seen[0])
+        self.assertIn('["name"~"a\\"b"]', seen[0])
+
+    def test_kind_list_tolerates_spaces(self):
+        seen = []
+        args = argparse.Namespace(kind="bridge, dam", buffer=40, line='["waterway"="river"]', bbox=(1.0, 2.0, 3.0, 4.0), area=None, proxy=None, cache=None)
+        with patch.object(osm, "run", lambda ql, *a, **k: seen.append(ql) or {"elements": []}), contextlib.redirect_stdout(io.StringIO()):
+            osm.cmd_crossings(args)
+        self.assertIn("waterway", seen[0].split(";(")[1])           # the dam clause is present, not silently dropped
+        self.assertIn('way["bridge"]', seen[0])
+
+    def test_swapped_or_inverted_bbox_is_rejected(self):
+        for bad in ((114.05, 22.6, 114.06, 22.7), (22.7, 114.0, 22.6, 114.1), (22.6, 114.1, 22.7, 114.0)):
+            args = argparse.Namespace(area=None, bbox=bad)
+            with self.assertRaises(SystemExit):
+                osm._scope(args)
+        self.assertEqual(osm._scope(argparse.Namespace(area=None, bbox=(-33.5, 151.0, -33.4, 151.1)))[1], "(-33.5,151.0,-33.4,151.1)")
+
+
+class RunCache(unittest.TestCase):
+    def test_truncated_cache_file_is_ignored_not_fatal(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d)
+            ql = "[out:json];node(1);out;"
+            import hashlib
+            (cache / (hashlib.sha1(ql.encode()).hexdigest()[:16] + ".json")).write_text('{"elements": [{"ty', encoding="utf-8")
+            with patch.object(osm, "_post", lambda *a, **k: ({"elements": [{"type": "node", "id": 1}]}, "")):
+                self.assertEqual(osm.run(ql, None, cache), {"elements": [{"type": "node", "id": 1}]})
+
+
 if __name__ == "__main__":
     unittest.main()

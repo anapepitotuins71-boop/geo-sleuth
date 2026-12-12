@@ -46,12 +46,21 @@ SOURCES = {
 
 
 def _get(url: str, path: Path, proxy: str | None) -> bool:
+    """Download one tile into the cache. The file appears at `path` only after a complete, successful (HTTP 2xx) download:
+    a timed-out transfer or an HTTP error page used to be left at `path` and then served from the cache forever."""
     if path.exists() and path.stat().st_size > 1000:
         return True
-    cmd = ["curl", "-q", "-s", "-m", "60", "-o", str(path), url]
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.part")
+    cmd = ["curl", "-q", "-s", "-f", "-m", "60", "-o", str(tmp), url]
     cmd += curl_args(proxy)
-    subprocess.run(cmd, check=False)
-    return path.exists() and path.stat().st_size > 1000
+    try:
+        r = subprocess.run(cmd, check=False)
+        if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 1000:
+            os.replace(tmp, path)
+            return True
+        return False
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def fetch(center: tuple[float, float], zoom: int, radius: int, out: Path, source: str,
@@ -62,9 +71,13 @@ def fetch(center: tuple[float, float], zoom: int, radius: int, out: Path, source
     xs = range(cx - radius, cx + radius + 1)
     ys = range(cy - radius, cy + radius + 1)
     jobs = [(x, y) for x in xs for y in ys]
+    ntiles = 2 ** zoom
 
     def job(t):
         x, y = t
+        if not 0 <= y < ntiles:           # beyond the poles of the Mercator square: no such tile, leave it black
+            return t, None, None
+        x %= ntiles                       # across the antimeridian the tile column wraps (the mosaic keeps the unwrapped position)
         p = cache / f"{source}_{zoom}_{x}_{y}.jpg"
         ok = _get(SOURCES[source].format(x=x, y=y, z=zoom), p, proxy)
         return t, p, ok
@@ -73,6 +86,8 @@ def fetch(center: tuple[float, float], zoom: int, radius: int, out: Path, source
     failed = 0
     with ThreadPoolExecutor(16) as ex:
         for (x, y), p, ok in ex.map(job, jobs):
+            if ok is None:
+                continue
             if not ok:
                 failed += 1
                 continue
@@ -178,13 +193,16 @@ def grid_points(bbox: str, zoom: int, size: int, step: float | None) -> dict:
     mpp = 156543.03392 * math.cos(math.radians((s + n) / 2)) / 2 ** zoom
     step = step or size * mpp * 0.9
     dlat, dlon = step / 110574, step / (111320 * math.cos(math.radians((s + n) / 2)))
-    pts, r, lat = {}, 0, n - dlat / 2
-    while lat > s:
-        c, lon = 0, w + dlon / 2
-        while lon < e:
+    # ceil: a remainder strip at the south / east edge still gets its own row / column, and a bbox smaller than one cell
+    # gets one cell (the old center-based loop dropped both, and an empty grid crashed the scorer). Same count as gazetteer.cost.
+    nr = max(1, math.ceil((n - s) / dlat - 1e-9))
+    nc = max(1, math.ceil((e - w) / dlon - 1e-9))
+    pts = {}
+    for r in range(nr):
+        lat = n - dlat * (r + 0.5) if nr > 1 else (s + n) / 2
+        for c in range(nc):
+            lon = w + dlon * (c + 0.5) if nc > 1 else (w + e) / 2
             pts[f"r{r:02d}c{c:02d}"] = [round(lat, 6), round(lon, 6)]
-            c, lon = c + 1, lon + dlon
-        r, lat = r + 1, lat - dlat
     return pts
 
 
