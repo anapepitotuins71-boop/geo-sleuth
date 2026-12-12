@@ -92,6 +92,13 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell th
 - Counterexamples: some roads are numbered out of zone after re-designation; two unrelated roads can share a number (A594); Northern Ireland has its own A, B and M numbers with no zone rule; the zone is a wide area (for example zone 4 spans the Midlands, Oxfordshire, Bristol and south Wales)
 - Sources: en.wikipedia "Great Britain road numbering scheme" (zones 1–9, out-of-zone exceptions, duplicate numbers), https://en.wikipedia.org/wiki/Great_Britain_road_numbering_scheme
 
+### Direction sign colours: motorway, primary, non-primary
+- Look for: the background of a direction sign: blue with white text for motorways, green with white text for primary routes (with a yellow route number), white with black text for non-primary routes; route numbers start with M or A on the larger signs
+- Points to: the rank of the road: blue = motorway (M or A(M)), green = a primary route of the national network, white = a local or non-primary road; read the whole number and destinations, then `osm.py route --ref <ID>` to get the corridor
+- Strength: medium (official signing system; ranks the road but does not place the photo)
+- Counterexamples: a panel can show a connecting road and not the road being photographed; A-numbered roads can be primary or non-primary, so colour alone does not pick a region; temporary and diversion signs use other colours
+- Sources: DfT "The signing system", https://www.gov.uk/government/publications/know-your-traffic-signs/the-signing-system; The Highway Code "Traffic signs", https://www.gov.uk/guidance/the-highway-code/traffic-signs
+
 ### 20 mph default in built-up areas
 - Look for: a built-up Welsh street with 20 mph limit signs or road markings on ordinary residential roads, where a 30 would be expected elsewhere in the UK
 - Points to: Wales, as a photo taken after 17 September 2023, when 20 mph became the default on restricted roads (street-lit roads) in Wales instead of 30 mph in England, Scotland and Northern Ireland
