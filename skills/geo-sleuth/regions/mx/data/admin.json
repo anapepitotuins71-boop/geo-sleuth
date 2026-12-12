@@ -1,0 +1,315 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/States_of_Mexico (31 states and Mexico City)",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:MX (codes AGU … ZAC)",
+   "OpenStreetMap boundary=administrative admin_level=4 (the 32 federal entities; OSM names vary between the short and the official form, both kept: names not re-checked online)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 32,
+  "note": "Names are the short everyday forms; official forms (Coahuila de Zaragoza, Michoacán de Ocampo, Veracruz de Ignacio de la Llave) and the INEGI/ISO codes are aliases. The Estado de México has the alias 'México' because plain 'México' is also the country."
+ },
+ "items": [
+  {
+   "name": "Aguascalientes",
+   "code": "AGU",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AGU"
+   ]
+  },
+  {
+   "name": "Baja California",
+   "code": "BCN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "BCN"
+   ]
+  },
+  {
+   "name": "Baja California Sur",
+   "code": "BCS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "BCS"
+   ]
+  },
+  {
+   "name": "Campeche",
+   "code": "CAM",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CAM"
+   ]
+  },
+  {
+   "name": "Chiapas",
+   "code": "CHP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CHP"
+   ]
+  },
+  {
+   "name": "Chihuahua",
+   "code": "CHH",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CHH"
+   ]
+  },
+  {
+   "name": "Ciudad de México",
+   "code": "CMX",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CMX",
+    "Distrito Federal",
+    "México, D.F.",
+    "Mexico City",
+    "CDMX"
+   ]
+  },
+  {
+   "name": "Coahuila",
+   "code": "COA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "COA",
+    "Coahuila de Zaragoza"
+   ]
+  },
+  {
+   "name": "Colima",
+   "code": "COL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "COL"
+   ]
+  },
+  {
+   "name": "Durango",
+   "code": "DUR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "DUR"
+   ]
+  },
+  {
+   "name": "Guanajuato",
+   "code": "GUA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "GUA"
+   ]
+  },
+  {
+   "name": "Guerrero",
+   "code": "GRO",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "GRO"
+   ]
+  },
+  {
+   "name": "Hidalgo",
+   "code": "HID",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "HID"
+   ]
+  },
+  {
+   "name": "Jalisco",
+   "code": "JAL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "JAL"
+   ]
+  },
+  {
+   "name": "Estado de México",
+   "code": "MEX",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MEX",
+    "México",
+    "Mexico State",
+    "Edomex",
+    "State of Mexico"
+   ]
+  },
+  {
+   "name": "Michoacán",
+   "code": "MIC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MIC",
+    "Michoacán de Ocampo"
+   ]
+  },
+  {
+   "name": "Morelos",
+   "code": "MOR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MOR"
+   ]
+  },
+  {
+   "name": "Nayarit",
+   "code": "NAY",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NAY"
+   ]
+  },
+  {
+   "name": "Nuevo León",
+   "code": "NLE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NLE"
+   ]
+  },
+  {
+   "name": "Oaxaca",
+   "code": "OAX",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "OAX"
+   ]
+  },
+  {
+   "name": "Puebla",
+   "code": "PUE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "PUE"
+   ]
+  },
+  {
+   "name": "Querétaro",
+   "code": "QUE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "QUE",
+    "Querétaro de Arteaga"
+   ]
+  },
+  {
+   "name": "Quintana Roo",
+   "code": "ROO",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ROO"
+   ]
+  },
+  {
+   "name": "San Luis Potosí",
+   "code": "SLP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SLP"
+   ]
+  },
+  {
+   "name": "Sinaloa",
+   "code": "SIN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SIN"
+   ]
+  },
+  {
+   "name": "Sonora",
+   "code": "SON",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SON"
+   ]
+  },
+  {
+   "name": "Tabasco",
+   "code": "TAB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "TAB"
+   ]
+  },
+  {
+   "name": "Tamaulipas",
+   "code": "TAM",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "TAM"
+   ]
+  },
+  {
+   "name": "Tlaxcala",
+   "code": "TLA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "TLA"
+   ]
+  },
+  {
+   "name": "Veracruz",
+   "code": "VER",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "VER",
+    "Veracruz de Ignacio de la Llave"
+   ]
+  },
+  {
+   "name": "Yucatán",
+   "code": "YUC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "YUC"
+   ]
+  },
+  {
+   "name": "Zacatecas",
+   "code": "ZAC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ZAC"
+   ]
+  }
+ ]
+}

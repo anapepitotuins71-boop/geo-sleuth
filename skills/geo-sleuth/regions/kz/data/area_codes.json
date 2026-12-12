@@ -2,12 +2,16 @@
  "_meta": {
   "kind": "area-code",
   "normalize": {
+   "drop_prefix": [
+    "+7",
+    "007"
+   ],
    "digits_only": true,
    "ensure_prefix": "8"
   },
-  "usage": "landline number in national form: 8 (7172) 12-34-56, (727) 250 12 34, 72772 1 23 45; drop a leading +7. Type the whole number: a code on its own does not match, so that it can't collide with other countries' codes",
+  "usage": "landline number in national form: 8 (7172) 12-34-56, (727) 250 12 34, 72772 1 23 45, or with +7 / 007 in front. Type the whole number: a code on its own does not match, so that it can't collide with other countries' codes",
   "note": "Ten-digit numbers: a three-digit zone (710–729, one per region) plus a city or district code. The regional centre's code ends in 2 (7172 Astana, 7252 Shymkent); Almaty city is 727 followed by 2 or 3. Zones that predate the 2022 regions (710, 722) list both regions.",
-  "miss_note": "not a Kazakh landline code: 70x/747/77x are mobile (any region), 75x/76x non-geographic, 800 toll-free; a number written with +7 (drop the 7); or a Russian number, which shares country code +7 (3xx, 4xx, 8xx, 9xx zones)",
+  "miss_note": "not a Kazakh landline code: 70x/747/77x are mobile (any region), 75x/76x non-geographic, 800 toll-free; or a Russian number, which shares country code +7 (3xx, 4xx, 8xx, 9xx zones)",
   "source": [
    "https://ru.wikipedia.org/wiki/Телефонный_план_нумерации_Казахстана (zones by region after 2022, city and district codes)",
    "https://en.wikipedia.org/wiki/Telephone_numbers_in_Kazakhstan (zone table before 2022, mobile and non-geographic ranges)"

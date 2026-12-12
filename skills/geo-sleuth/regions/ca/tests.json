@@ -1,0 +1,176 @@
+[
+ {
+  "kind": "area-code",
+  "value": "416",
+  "expect": [
+   {
+    "admin1": "Ontario",
+    "city": "Toronto"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+1 604 555 0100",
+  "expect": [
+   {
+    "admin1": "British Columbia"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(514) 555-0100",
+  "expect": [
+   {
+    "admin1": "Québec",
+    "city": "Montréal"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "905",
+  "expect": [
+   {
+    "admin1": "Ontario"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "867",
+  "expect": [
+   {
+    "admin1": "Yukon"
+   },
+   {
+    "admin1": "Northwest Territories"
+   },
+   {
+    "admin1": "Nunavut"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "902 555 0100",
+  "expect": [
+   {
+    "admin1": "Nova Scotia"
+   },
+   {
+    "admin1": "Prince Edward Island"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "212",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "600",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "+1 888 555 0100",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "K1A 0B1",
+  "expect": [
+   {
+    "admin1": "Ontario"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "M5V 3L9",
+  "expect": [
+   {
+    "admin1": "Ontario"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "h3z 2y7",
+  "expect": [
+   {
+    "admin1": "Québec"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "V6B",
+  "expect": [
+   {
+    "admin1": "British Columbia"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "X0A 0H0",
+  "expect": [
+   {
+    "admin1": "Nunavut"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "X1A 2P7",
+  "expect": [
+   {
+    "admin1": "Northwest Territories"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "X",
+  "expect": [
+   {
+    "admin1": "Northwest Territories"
+   },
+   {
+    "admin1": "Nunavut"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "Y1A",
+  "expect": [
+   {
+    "admin1": "Yukon"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "T",
+  "expect": [
+   {
+    "admin1": "Alberta"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "D1A 1A1",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "90210",
+  "expect": []
+ }
+]

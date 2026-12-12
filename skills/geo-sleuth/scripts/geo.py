@@ -266,8 +266,10 @@ def _ll(xy: tuple[float, float], o: tuple[float, float]) -> tuple[float, float]:
 
 
 def ray_from_alignment(near: tuple[float, float], far: tuple[float, float]) -> tuple[tuple[float, float], float]:
-    """In the frame, near is in front of far (or vertically aligned) → the camera position is on the extension of far→near, beyond near. Returns (origin, bearing)."""
-    return near, bearing(far, near)
+    """In the frame, near is in front of far (or vertically aligned) → the camera position is on the extension of far→near, beyond near. Returns (origin, bearing).
+    The bearing is the back-bearing at near (bearing near→far + 180), not the bearing far→near taken at far: on a great circle those differ by the
+    meridian convergence (Δlon·sin lat), ~0.4° for a mountain 40 km away at 50° latitude."""
+    return near, (bearing(near, far) + 180) % 360
 
 
 def ray_from_sighting(landmark: tuple[float, float], seen_bearing: float) -> tuple[tuple[float, float], float]:
@@ -730,8 +732,10 @@ def _pair(s: str) -> tuple[float, float]:
 
 
 def _neg_coords(argv: list[str]) -> list[str]:
-    """argparse treats negative coordinates like -1.45,-48.5 as option names; prefixing a space makes them plain values (float ignores the space). Needed for any photo in the southern or western hemisphere."""
-    return [" " + a if re.match(r"^-\d[\d.]*(,-?[\d.]+)+$", a) else a for a in argv]
+    """argparse treats negative coordinates like -1.45,-48.5 as option names; prefixing a space makes them plain values (float ignores the space). Needed for any photo in the southern or western hemisphere.
+    Covers every value that starts with '-<digit>' (no option name does): also near:far pairs (--align1 -1.4,-48.5:-1.41,-48.51),
+    sightings (--sight1 -1.4,-48.5@90), rings (--ring -1.4,-48.5:100:…) and ranges (--headings -10:30)."""
+    return [" " + a if re.match(r"^-\d", a) else a for a in argv]
 
 
 def main() -> None:

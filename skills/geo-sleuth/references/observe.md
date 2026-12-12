@@ -73,6 +73,10 @@ Details in `sky.md`. Without a time of day, shadow direction is only a weak cons
 - Distant mountain outlines; towers, statues, pylons on peaks (skyline fingerprint).
 - Coastlines; mountain silhouettes across a bay.
 
+## 7b. Pattern reading (country still open)
+
+`uv run scripts/patterns.py checklist` turns layers 1–6 into a list of recognizable designs with the countries they point to: the letters themselves (Hangul, Georgian, Polish ł, Romanian ș…), plate design (Mercosur top band, yellow rear plate, blue bands at both ends), bollards, warning-sign shape and stop-sign word, utility poles, line colors, post boxes, roofs. Check every crop against it; when an item fits, `patterns.py show <id>` and compare with its `compare` image search before `board.py pattern <id> --file <crop>`. A design you can't match to an entry goes in as a plain observed clue, described by shape and color.
+
 ## 8. Negative clues
 
 Write down what is absent: no utility poles, no snow, no palms, no motorcycles, no Chinese-character signs, no office towers. Negative clues can exclude regions just like positive ones.

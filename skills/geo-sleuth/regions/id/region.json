@@ -1,0 +1,28 @@
+{
+ "code": "ID",
+ "name": "Indonesia",
+ "names": ["Indonesia", "Republik Indonesia", "Republic of Indonesia", "NKRI", "ID"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "admin_levels": {"4": "admin1"},
+ "level_names": {"admin1": "provinsi (province)"},
+ "name_suffixes": ["Provinsi", "Daerah Khusus", "Daerah Istimewa"],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "docs": ["clues.md"],
+ "services": {
+  "poi": {"sources": "osm", "country": "id"},
+  "street_view": "gsv.py",
+  "datum": "DGN95 / SRGI2013, within about 1 m of WGS84: report WGS84 only. Older Indonesian maps use the Indonesian 1974 or Bessel 1841 datum (offsets up to 100+ m): never mix them"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "plate prefix letters (B Jakarta area, D Bandung, L Surabaya, AB Yogyakarta, DK Bali), landline area code on shop boards (021, 022, 031, 0361) or 5-digit kode pos → `clues.py lookup plate|area-code|postal-code <value> --country id` + `board.py apply`; the plate says where the car was first registered, the area code and kode pos say where the business is",
+  "livery": "angkot/minibus colours and route numbers are city-specific, so are city bus brands (Transjakarta, Trans Semarang, Trans Metro) → `revimg.py --query \"angkot <kota>\"` per candidate; horse carts (andong, delman, dokar, cidomo) and becak/bentor also pin regions",
+  "municipal": "street-name signs with local script (Balinese, Javanese, Lontara) and gate styles, mosque/church/temple mix, rumah adat roof shapes → `gsv.py sheet --points` per candidate city, one contact sheet each",
+  "network": "road IDs and kilometre posts (patok km), Trans-Java and Trans-Sumatra toll roads → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
+ }
+}

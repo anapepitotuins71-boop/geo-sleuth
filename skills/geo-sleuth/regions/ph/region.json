@@ -1,0 +1,51 @@
+{
+ "code": "PH",
+ "name": "Philippines",
+ "names": [
+  "Philippines",
+  "Pilipinas",
+  "Republika ng Pilipinas",
+  "Republic of the Philippines",
+  "PH"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@gemini"
+ ],
+ "admin_levels": {
+  "3": "admin1",
+  "4": "admin2"
+ },
+ "level_names": {
+  "admin1": "region",
+  "admin2": "province"
+ },
+ "name_suffixes": [
+  " Region",
+  " Province"
+ ],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  },
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "docs": [
+  "clues.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "ph"
+  },
+  "street_view": "gsv.py"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "LTO car plate (3 letters + 3–4 digits; first letter = region) or 10-digit landline (`02` + 8 digits, `03x`–`08x` + 7 digits) → `clues.py lookup plate|area-code <value> --country ph` + `board.py apply`",
+  "municipal": "barangay halls, welcome arches, basketball courts and school gates almost always print `Brgy. <name>, <City/Municipality>, <Province>` → `clues.py lookup admin <province> --country ph`",
+  "livery": "jeepney side panels and windshields list exact origin–destination corridors and local landmarks, and tricycles carry municipal franchise numbers and town names → `poi.py` on those names"
+ }
+}

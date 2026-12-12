@@ -149,6 +149,28 @@ def normalize(value: str, spec: dict) -> str:
     return v
 
 
+def _foreign_international(value: str, spec: dict) -> bool:
+    """A number table (digits_only) given a value that still starts with '+' after strip and drop_prefix: the '+' says the
+    digits begin with a country code, and drop_prefix didn't recognise it as this country's. digits_only used to drop the
+    '+' and read the country code as an area code (+90 212 … → CN 0902, +44 20 … → TR 0442). Tables whose ensure_prefix is
+    their own country code (KG 996, TJ 992, TM 993, UZ 998) still take their own +code."""
+    if not spec.get("digits_only"):
+        return False
+    v = unicodedata.normalize("NFKC", value or "") if spec.get("fullwidth", True) else (value or "")
+    for ch in spec.get("strip", " "):
+        v = v.replace(ch, "")
+    dp = spec.get("drop_prefix")
+    for pre in (dp if isinstance(dp, list) else []):
+        if isinstance(pre, str) and pre and v.startswith(pre):
+            v = v[len(pre):]
+            break
+    v = v.strip()
+    if not v.startswith("+"):
+        return False
+    own = str(spec.get("ensure_prefix") or "")
+    return not (own.strip("0") and re.sub(r"\D", "", v).startswith(own))
+
+
 def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
     """Look a value up in one pack's prefix table.
     Returns {"status": ok|no_match|not_applicable|unsupported, "matches": [...], "note", "source", "fetched"}.
@@ -163,6 +185,11 @@ def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
     meta = t.get("_meta", {})
     src = ", ".join(meta.get("source") or []) if isinstance(meta.get("source"), list) else str(meta.get("source", ""))
     base = {"source": src, "fetched": meta.get("fetched", "")}
+    if _foreign_international(value, meta.get("normalize") or {}):
+        note = f"'{value}' is written with another country's international prefix, not in the {pack['code']} {kind} format"
+        if meta.get("usage"):
+            note += f"; this table takes: {meta['usage']}"
+        return {"status": "not_applicable", "matches": [], "note": note, **base}
     v = normalize(value, meta.get("normalize") or {})
     target = v
     if meta.get("key_pattern"):
@@ -179,7 +206,10 @@ def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
         return {"status": "no_match", "matches": [], "note": meta.get("miss_note", "not in the table"), **base}
     note = ""
     if meta.get("key_pattern") and key != target:
-        note = f"only '{key}' matched; '{target[len(key):]}' is not in the table (new series, or table out of date)"
+        if meta.get("prefix_keys"):   # keys are meant to be shorter than the value: say how much was used, not that it's stale
+            note = f"matched the first {len(key)} of {len(target)} characters ('{key}'); this table ignores '{target[len(key):]}', so the place is no finer than the levels named"
+        else:
+            note = f"only '{key}' matched; '{target[len(key):]}' is not in the table (new series, or table out of date)"
     matches = []
     for e in entries[key]:
         row = {"country": pack.get("name", pack["code"]), "country_code": pack["code"], "key": key}
@@ -608,7 +638,14 @@ def _lint_table(pack: dict, kind: str, spec: dict, errs: list, warns: list) -> N
             if merged:
                 errs.append(f"{spec['file']}: '{key}' names {merged}; list each place as its own match")
                 break
-            extra = [k for k in r if k in BOARD_LEVELS and k not in MATCH_LEVELS]
+            # A disputed territory may name a second country (the recognised sovereign, or the de facto administration)
+            # next to the pack's own: such a row carries "disputed": true and both "country" and a 2-letter "country_code".
+            other = r.get("disputed") is True and isinstance(r.get("country_code"), str) and len(r["country_code"]) == 2 \
+                and r["country_code"].isupper() and isinstance(r.get("country"), str) and r["country"].strip()
+            if ("country" in r or "country_code" in r) and not other:
+                errs.append(f"{spec['file']}: '{key}' names a country; only a row with \"disputed\": true may, with both country and a 2-letter country_code")
+                break
+            extra = [k for k in r if k in BOARD_LEVELS and k not in MATCH_LEVELS and k != "country"]
             if extra:
                 errs.append(f"{spec['file']}: '{key}' uses {extra}; a match names admin levels only")
                 break

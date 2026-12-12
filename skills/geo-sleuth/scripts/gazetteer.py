@@ -222,6 +222,17 @@ def children(parent: str, proxy: str | None, cache: Path, level: int | None, wit
     return p, first or []
 
 
+def _rows_by_name(rows: list[dict]) -> dict[str, dict]:
+    """{name: fields} for the --out file. Two different relations can share a name under one parent (US townships, Spanish
+    municipalities named like a neighbour's): the later one used to overwrite the earlier, silently dropping a candidate.
+    Every relation after the first of its name is listed as "<name>#<osm id>"."""
+    out: dict[str, dict] = {}
+    for r in rows:
+        key = r["name"] if r["name"] not in out else f'{r["name"]}#{r["osm_id"]}'
+        out[key] = {k: r[k] for k in ("osm_id", "admin_level", "bbox", "bbox_km2", "center", "name_en")}
+    return out
+
+
 def also_children(parent: dict, rows: list[dict], proxy: str | None, cache: Path) -> tuple[list[dict], list[str]]:
     """Areas a region pack lists next to a country's first-level divisions (region.json "also_children") that OSM's
     admin tree leaves out or puts at another level. One query for all of them. (rows found, names not found)"""
@@ -406,7 +417,7 @@ def main() -> None:
         names = {r["name"] for r in rows}
         pk = regions.resolve(code) or {}
         missing = [n for n in local if n not in names and not any(regions.strip_suffix(n, pk) == regions.strip_suffix(m, pk) for m in names)]
-        out = {r["name"]: {k: r[k] for k in ("osm_id", "admin_level", "bbox", "bbox_km2", "center", "name_en")} for r in rows}
+        out = _rows_by_name(rows)
         for n in missing:
             out[n] = {"osm_id": None, "admin_level": None, "bbox": None, "bbox_km2": None, "center": None,
                       "name_en": "", "note": "only in the local admin table, no OSM relation found: fill in the bbox with info/urban, or estimate from the parent's extent for now"}

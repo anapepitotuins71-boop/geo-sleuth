@@ -1,0 +1,22 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Provinces_of_South_Africa",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:ZA"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 9
+ },
+ "items": [
+  {"name": "Eastern Cape", "code": "ZA-EC", "level": 4, "parent": "", "aliases": ["EC", "Oos-Kaap", "iMpuma-Koloni"]},
+  {"name": "Free State", "code": "ZA-FS", "level": 4, "parent": "", "aliases": ["FS", "Vrystaat"]},
+  {"name": "Gauteng", "code": "ZA-GP", "level": 4, "parent": "", "aliases": ["GP"]},
+  {"name": "KwaZulu-Natal", "code": "ZA-KZN", "level": 4, "parent": "", "aliases": ["KZN", "ZN"]},
+  {"name": "Limpopo", "code": "ZA-LP", "level": 4, "parent": "", "aliases": ["LP", "L"]},
+  {"name": "Mpumalanga", "code": "ZA-MP", "level": 4, "parent": "", "aliases": ["MP"]},
+  {"name": "North West", "code": "ZA-NW", "level": 4, "parent": "", "aliases": ["NW", "Noordwes"]},
+  {"name": "Northern Cape", "code": "ZA-NC", "level": 4, "parent": "", "aliases": ["NC", "Noord-Kaap"]},
+  {"name": "Western Cape", "code": "ZA-WC", "level": 4, "parent": "", "aliases": ["WC", "Wes-Kaap"]}
+ ]
+}

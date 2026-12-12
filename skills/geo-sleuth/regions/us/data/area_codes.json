@@ -1,0 +1,1954 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://github.com/google/libphonenumber (resources/geocoding/en/1.txt for the area code → state name; resources/PhoneNumberMetadata.xml territories US, PR, GU, MP, VI, AS for which codes are US; Apache-2.0)",
+   "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes (overlays in service 2023–2026 that libphonenumber lacks; rows from this list alone carry unverified: true)",
+   "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-reminds-consumers-of-the-new-dialing-procedure-and-the-new-357-area-code (357)",
+   "https://abc7ny.com/post/new-465-area-code-goes-effect-york-city-covers-bronx-brooklyn-queens-staten-island-marble-hill/19326120/ (465)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Apache-2.0 (libphonenumber data); facts from Wikipedia (CC BY-SA 4.0)",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+1",
+    "001",
+    "1"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[2-9]\\d\\d(?=(\\d{7})?$)",
+  "prefix_keys": true,
+  "usage": "a US phone number (+1 212 555 0100, (212) 555-0100, 1-212-555-0100) or just its 3-digit area code (212)",
+  "note": "A NANP area code names a state; cities are only named where the source labels the code with one city. Overlays (212/646/332, 213/323/738, ...) share a region, so the newest overlay says little more than the old code. Cell numbers keep their code when the owner moves, so a mobile number is weaker evidence than a landline or a business line. Canadian codes (416, 604, ...) and the Caribbean NANP countries (242, 876, ...) use the same +1 and are not in this table: lookups without --country return them from the Canada pack when it has them. Puerto Rico, Guam, the US Virgin Islands, American Samoa and the Northern Marianas are listed as admin1 because they sit in the US numbering plan.",
+  "miss_note": "not an assigned US geographic code: 8xx toll-free (800, 833, 844, 855, 866, 877, 888), 900 premium, 5xx personal-communication/SAC codes (500, 521-529, 532, 533, 544, 566, 577, 588) and 988 are non-geographic; Canadian (416, 604 ...) and Caribbean NANP codes belong to other countries; a code newer than the table (in service after 2026-12) or a misread digit",
+  "count": 377
+ },
+ "entries": {
+  "201": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "202": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "203": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "205": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "206": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "207": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "208": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "209": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "210": [
+   {
+    "admin1": "Texas",
+    "city": "San Antonio"
+   }
+  ],
+  "212": [
+   {
+    "admin1": "New York",
+    "city": "New York"
+   }
+  ],
+  "213": [
+   {
+    "admin1": "California",
+    "city": "Los Angeles"
+   }
+  ],
+  "214": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "215": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "216": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "217": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "218": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "219": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "220": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "223": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "224": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "225": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "227": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "228": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "229": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "231": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "234": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "235": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "239": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "240": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "248": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "251": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "252": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "253": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "254": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "256": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "260": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "262": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "267": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "269": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "270": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "272": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "274": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "276": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "279": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "281": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "283": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "301": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "302": [
+   {
+    "admin1": "Delaware"
+   }
+  ],
+  "303": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "304": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "305": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "307": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "308": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "309": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "310": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "312": [
+   {
+    "admin1": "Illinois",
+    "city": "Chicago"
+   }
+  ],
+  "313": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "314": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "315": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "316": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "317": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "318": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "319": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "320": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "321": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "323": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "324": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "325": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "326": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "327": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "329": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "330": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "331": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "332": [
+   {
+    "admin1": "New York",
+    "city": "New York"
+   }
+  ],
+  "334": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "336": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "337": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "339": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "340": [
+   {
+    "admin1": "United States Virgin Islands",
+    "note": "US territory (dialled as +1)"
+   }
+  ],
+  "341": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "346": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "347": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "350": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "352": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "353": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "357": [
+   {
+    "admin1": "California",
+    "note": "overlay on 559 (Fresno / Central Valley), in service 2025; CPUC and carrier notices"
+   }
+  ],
+  "360": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "361": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "363": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "364": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "369": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "380": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "386": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "401": [
+   {
+    "admin1": "Rhode Island"
+   }
+  ],
+  "402": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "404": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "405": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "406": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "407": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "408": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "409": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "410": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "412": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "413": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "414": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "415": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "417": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "419": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "423": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "425": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "430": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "432": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "434": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "435": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "436": [
+   {
+    "admin1": "Ohio",
+    "note": "overlay on 440, 2024",
+    "unverified": true
+   }
+  ],
+  "440": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "442": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "443": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "445": [
+   {
+    "admin1": "Pennsylvania",
+    "city": "Philadelphia"
+   }
+  ],
+  "447": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "448": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "457": [
+   {
+    "admin1": "Louisiana",
+    "note": "overlay on 318, 2025",
+    "unverified": true
+   }
+  ],
+  "458": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "463": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "464": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "465": [
+   {
+    "admin1": "New York",
+    "note": "overlay on 347/718/917/929 (New York City), in effect 2026; news report (ABC7)"
+   }
+  ],
+  "469": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "470": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "471": [
+   {
+    "admin1": "Mississippi",
+    "note": "overlay on 662, 2026",
+    "unverified": true
+   }
+  ],
+  "472": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "475": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "478": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "479": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "480": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "483": [
+   {
+    "admin1": "Alabama",
+    "note": "overlay on 334, 2026",
+    "unverified": true
+   }
+  ],
+  "484": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "501": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "502": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "503": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "504": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "505": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "507": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "508": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "509": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "510": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "512": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "513": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "515": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "516": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "517": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "518": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "520": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "530": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "531": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "534": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "539": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "540": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "541": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "551": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "557": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "559": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "561": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "562": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "563": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "564": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "567": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "570": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "571": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "572": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "573": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "574": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "575": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "580": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "582": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "585": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "586": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "601": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "602": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "603": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "605": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "606": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "607": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "608": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "609": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "610": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "612": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "614": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "615": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "616": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "617": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "618": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "619": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "620": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "621": [
+   {
+    "admin1": "Texas",
+    "note": "overlay on 713/281/832/346 (Houston), 2025",
+    "unverified": true
+   }
+  ],
+  "623": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "624": [
+   {
+    "admin1": "New York",
+    "note": "overlay on 716 (Buffalo area), 2023",
+    "unverified": true
+   }
+  ],
+  "626": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "628": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "629": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "630": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "631": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "636": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "640": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "641": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "645": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "646": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "650": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "651": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "656": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "657": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "659": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "660": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "661": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "662": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "667": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "669": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "670": [
+   {
+    "admin1": "Northern Mariana Islands",
+    "note": "US territory (dialled as +1)"
+   }
+  ],
+  "671": [
+   {
+    "admin1": "Guam",
+    "note": "US territory (dialled as +1)"
+   }
+  ],
+  "678": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "679": [
+   {
+    "admin1": "Michigan",
+    "note": "overlay on 313 (Detroit), 2025",
+    "unverified": true
+   }
+  ],
+  "680": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "681": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "682": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "684": [
+   {
+    "admin1": "American Samoa",
+    "note": "US territory (dialled as +1)"
+   }
+  ],
+  "686": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "689": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "701": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "702": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "703": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "704": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "706": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "707": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "708": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "712": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "713": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "714": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "715": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "716": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "717": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "718": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "719": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "720": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "724": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "725": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "726": [
+   {
+    "admin1": "Texas",
+    "city": "San Antonio"
+   }
+  ],
+  "727": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "728": [
+   {
+    "admin1": "Florida",
+    "city": "Palm Beach"
+   }
+  ],
+  "729": [
+   {
+    "admin1": "Tennessee",
+    "note": "overlay on 423, 2025",
+    "unverified": true
+   }
+  ],
+  "730": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "731": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "732": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "734": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "737": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "738": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "740": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "743": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "747": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "748": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "754": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "757": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "760": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "762": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "763": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "765": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "769": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "770": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "771": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "772": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "773": [
+   {
+    "admin1": "Illinois",
+    "city": "Chicago"
+   }
+  ],
+  "774": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "775": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "779": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "781": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "785": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "786": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "787": [
+   {
+    "admin1": "Puerto Rico",
+    "note": "US territory (dialled as +1)"
+   }
+  ],
+  "801": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "802": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "803": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "804": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "805": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "806": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "808": [
+   {
+    "admin1": "Hawaii"
+   }
+  ],
+  "810": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "812": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "813": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "814": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "815": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "816": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "817": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "818": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "820": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "826": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "828": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "830": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "831": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "832": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "835": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "837": [
+   {
+    "admin1": "California",
+    "note": "overlay on 530, 2025",
+    "unverified": true
+   }
+  ],
+  "838": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "839": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "840": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "843": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "845": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "847": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "848": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "850": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "854": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "856": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "857": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "858": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "859": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "860": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "862": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "863": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "864": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "865": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "870": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "872": [
+   {
+    "admin1": "Illinois",
+    "city": "Chicago"
+   }
+  ],
+  "878": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "901": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "903": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "904": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "906": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "907": [
+   {
+    "admin1": "Alaska"
+   }
+  ],
+  "908": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "909": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "910": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "912": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "913": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "914": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "915": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "916": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "917": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "918": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "919": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "920": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "924": [
+   {
+    "admin1": "Minnesota",
+    "note": "overlay on 507, 2024",
+    "unverified": true
+   }
+  ],
+  "925": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "928": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "929": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "930": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "931": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "934": [
+   {
+    "admin1": "New York",
+    "city": "New York"
+   }
+  ],
+  "936": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "937": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "938": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "939": [
+   {
+    "admin1": "Puerto Rico",
+    "note": "US territory (dialled as +1)"
+   }
+  ],
+  "940": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "941": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "943": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "945": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "947": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "948": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "949": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "951": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "952": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "954": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "956": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "959": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "970": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "971": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "973": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "975": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "978": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "979": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "980": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "983": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "984": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "985": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "986": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "989": [
+   {
+    "admin1": "Michigan"
+   }
+  ]
+ }
+}

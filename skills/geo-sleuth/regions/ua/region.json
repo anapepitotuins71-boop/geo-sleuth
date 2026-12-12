@@ -1,0 +1,30 @@
+{
+ "code": "UA",
+ "name": "Ukraine",
+ "names": ["Ukraine", "Україна", "Украина", "UA", "UKR"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "docs": ["clues.md"],
+ "admin_levels": {"4": "admin1"},
+ "level_names": {"admin1": "область (oblast), plus Автономна Республіка Крим and the cities Київ and Севастополь"},
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "services": {
+  "poi": {"sources": "osm", "country": "ua", "keyword_scripts": ["CYRILLIC"]},
+  "street_view": "gsv.py",
+  "datum": "UCS-2000 (Ukrainian state datum), within about 1 m of WGS84; older Soviet maps use SK-42 / SK-63, which differ by tens to over 100 m: report WGS84 only and never mix the two"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "two region letters on a 2004+ plate (AA Kyiv, AX Kharkiv, second codes KA, KX, third codes TT, XX) → `clues.py lookup plate <letters> --country ua`; landline code after +380 (44 Kyiv, 32 Lviv) → `area-code`; 5-digit postal index on a sign or parcel → `postal-code`; plates name where a car was registered, and since 2021 any service centre can issue any series",
+  "terrain": "Polissia (north: flat, forest, marsh), forest-steppe (centre), steppe (south and east), Carpathians (west), Crimean mountains (south) → `terrain.py view` or z13 satellite per candidate; Dnipro and its reservoirs split east and west",
+  "livery": "city trams, trolleybuses and marshrutkas → `revimg.py --query \"тролейбус <місто>\"` per candidate; each city has its own trolleybus/tram colours and route-number style; read Ukrainian-only vs Russian words on route boards",
+  "municipal": "street-name plates (вулиця, проспект, провулок; blue plates with house numbers), bus stops, lamp posts → `gsv.py sheet --points` per candidate city; check Ukrainian spellings after 2022 decommunisation street renamings, which postdate older imagery",
+  "network": "state roads M-/H-/P-/T- (M-06 Kyiv–Chop, M-03 Kyiv–Kharkiv–Izvaricheve …) → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers (Dnipro, Dnister, Southern Buh, Siverskyi Donets) and rail",
+  "phenology": "sunflower, maize and wheat fields in the south and centre; beech and spruce in the Carpathians; pine on Polissia sand → weak evidence alone, combine with month"
+ }
+}

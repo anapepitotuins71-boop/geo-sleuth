@@ -1,0 +1,514 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+91",
+    "0091"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[1-8]\\d{1,3}",
+  "usage": "a landline with its STD code (011 2345 6789, 080-2345678, +91 20 2567 1234) or just the code (011, 022, 0471); 2-digit codes = the 8 biggest metros",
+  "note": "STD codes are 2 digits for the biggest metros (11 Delhi, 20 Pune, 22 Mumbai, 33 Kolkata, 40 Hyderabad, 44 Chennai, 79 Ahmedabad, 80 Bengaluru), 3 digits for second-tier cities, 4 or more for smaller towns. This table lists the codes the source names (about 80, mainly 2- and 3-digit); a code not listed is not proof of anything. Mobile numbers have no area code; they start with 6-9 and have 10 digits, so a number like 9xxxxxxxxx should not be fed to this lookup. The code shows where the line was issued, usually the business's town.",
+  "miss_note": "not in the short list of codes this table carries (most 4-digit and smaller-town codes are not covered), a mobile number (10 digits starting 6-9), or toll-free 1800/1860 numbers",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_India (STD code list; National Numbering Plan 2003, DoT)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 80,
+  "prefix_keys": true
+ },
+ "entries": {
+  "011": [
+   {
+    "admin1": "Delhi",
+    "note": "New Delhi"
+   }
+  ],
+  "0120": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Ghaziabad and Noida"
+   }
+  ],
+  "0124": [
+   {
+    "admin1": "Haryana",
+    "note": "Gurugram"
+   }
+  ],
+  "0129": [
+   {
+    "admin1": "Haryana",
+    "note": "Faridabad"
+   }
+  ],
+  "0135": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "Dehradun"
+   }
+  ],
+  "0141": [
+   {
+    "admin1": "Rajasthan",
+    "note": "Jaipur"
+   }
+  ],
+  "0160": [
+   {
+    "admin1": "Punjab",
+    "note": "Kharar"
+   }
+  ],
+  "0161": [
+   {
+    "admin1": "Punjab",
+    "note": "Ludhiana"
+   }
+  ],
+  "0172": [
+   {
+    "admin1": "Chandigarh",
+    "note": "Chandigarh Capital Region"
+   },
+   {
+    "admin1": "Punjab",
+    "note": "Chandigarh Capital Region"
+   },
+   {
+    "admin1": "Haryana",
+    "note": "Chandigarh Capital Region"
+   }
+  ],
+  "0175": [
+   {
+    "admin1": "Punjab",
+    "note": "Patiala"
+   }
+  ],
+  "0181": [
+   {
+    "admin1": "Punjab",
+    "note": "Jalandhar"
+   }
+  ],
+  "0183": [
+   {
+    "admin1": "Punjab",
+    "note": "Amritsar"
+   }
+  ],
+  "0191": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "Jammu"
+   }
+  ],
+  "0194": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "Srinagar"
+   }
+  ],
+  "020": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Pune"
+   }
+  ],
+  "022": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Mumbai"
+   }
+  ],
+  "0233": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Sangli"
+   }
+  ],
+  "0240": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Aurangabad"
+   }
+  ],
+  "0241": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Ahmednagar"
+   }
+  ],
+  "0250": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Vasai-Virar"
+   }
+  ],
+  "0251": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Kalyan-Dombivli"
+   }
+  ],
+  "0253": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Nashik"
+   }
+  ],
+  "0257": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Jalgaon"
+   }
+  ],
+  "0260": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu",
+    "note": "Daman"
+   }
+  ],
+  "0261": [
+   {
+    "admin1": "Gujarat",
+    "note": "Surat"
+   }
+  ],
+  "0265": [
+   {
+    "admin1": "Gujarat",
+    "note": "Vadodara"
+   }
+  ],
+  "03192": [
+   {
+    "admin1": "Andaman and Nicobar Islands",
+    "note": "Port Blair, South Andaman Island"
+   }
+  ],
+  "033": [
+   {
+    "admin1": "West Bengal",
+    "note": "Kolkata"
+   }
+  ],
+  "0343": [
+   {
+    "admin1": "West Bengal",
+    "note": "Durgapur"
+   }
+  ],
+  "040": [
+   {
+    "admin1": "Telangana",
+    "note": "Hyderabad"
+   }
+  ],
+  "0413": [
+   {
+    "admin1": "Puducherry",
+    "note": "Puducherry (city)"
+   }
+  ],
+  "0422": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "Coimbatore"
+   }
+  ],
+  "0431": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "Tiruchirappalli"
+   }
+  ],
+  "0435": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "Kumbakonam"
+   }
+  ],
+  "044": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "Chennai"
+   }
+  ],
+  "0452": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "Madurai"
+   }
+  ],
+  "0462": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "Tirunelveli"
+   }
+  ],
+  "0469": [
+   {
+    "admin1": "Kerala",
+    "note": "Thiruvalla, Pathanamthitta District"
+   }
+  ],
+  "0471": [
+   {
+    "admin1": "Kerala",
+    "note": "Thiruvananthapuram"
+   }
+  ],
+  "0474": [
+   {
+    "admin1": "Kerala",
+    "note": "Kollam"
+   }
+  ],
+  "0477": [
+   {
+    "admin1": "Kerala",
+    "note": "Alappuzha"
+   }
+  ],
+  "0478": [
+   {
+    "admin1": "Kerala",
+    "note": "Cherthala, Alappuzha District"
+   }
+  ],
+  "0481": [
+   {
+    "admin1": "Kerala",
+    "note": "Kottayam"
+   }
+  ],
+  "0483": [
+   {
+    "admin1": "Kerala",
+    "note": "Malappuram"
+   }
+  ],
+  "0484": [
+   {
+    "admin1": "Kerala",
+    "note": "Kochi"
+   }
+  ],
+  "0485": [
+   {
+    "admin1": "Kerala",
+    "note": "Muvattupuzha, Ernakulam District"
+   }
+  ],
+  "0486": [
+   {
+    "admin1": "Kerala",
+    "note": "Pathanamthitta"
+   }
+  ],
+  "0487": [
+   {
+    "admin1": "Kerala",
+    "note": "Thrissur"
+   }
+  ],
+  "04896": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "Kavaratti"
+   }
+  ],
+  "0490": [
+   {
+    "admin1": "Kerala",
+    "note": "Thalassery, Kannur District"
+   }
+  ],
+  "0495": [
+   {
+    "admin1": "Kerala",
+    "note": "Kozhikode"
+   }
+  ],
+  "0497": [
+   {
+    "admin1": "Kerala",
+    "note": "Kannur"
+   }
+  ],
+  "0512": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Kanpur"
+   }
+  ],
+  "0522": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Lucknow"
+   }
+  ],
+  "0532": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Prayagraj"
+   }
+  ],
+  "0542": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Varanasi"
+   }
+  ],
+  "0551": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Gorakhpur"
+   }
+  ],
+  "0562": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Agra"
+   }
+  ],
+  "0581": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Bareilly"
+   }
+  ],
+  "0591": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "Moradabad"
+   }
+  ],
+  "0612": [
+   {
+    "admin1": "Bihar",
+    "note": "Patna"
+   }
+  ],
+  "0621": [
+   {
+    "admin1": "Bihar",
+    "note": "Muzaffarpur"
+   }
+  ],
+  "0641": [
+   {
+    "admin1": "Bihar",
+    "note": "Bhagalpur"
+   }
+  ],
+  "0657": [
+   {
+    "admin1": "Jharkhand",
+    "note": "Jamshedpur"
+   }
+  ],
+  "0712": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Nagpur"
+   }
+  ],
+  "0721": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Amravati"
+   }
+  ],
+  "0724": [
+   {
+    "admin1": "Maharashtra",
+    "note": "Akola"
+   }
+  ],
+  "0751": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "Gwalior"
+   }
+  ],
+  "0761": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "Jabalpur"
+   }
+  ],
+  "079": [
+   {
+    "admin1": "Gujarat",
+    "note": "Ahmedabad"
+   }
+  ],
+  "080": [
+   {
+    "admin1": "Karnataka",
+    "note": "Bengaluru"
+   }
+  ],
+  "0820": [
+   {
+    "admin1": "Karnataka",
+    "note": "Udupi"
+   }
+  ],
+  "0821": [
+   {
+    "admin1": "Karnataka",
+    "note": "Mysore"
+   }
+  ],
+  "0824": [
+   {
+    "admin1": "Karnataka",
+    "note": "Mangalore"
+   }
+  ],
+  "0831": [
+   {
+    "admin1": "Karnataka",
+    "note": "Belgaum"
+   }
+  ],
+  "0836": [
+   {
+    "admin1": "Karnataka",
+    "note": "Hubli-Dharwad"
+   }
+  ],
+  "0863": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "Guntur"
+   }
+  ],
+  "0866": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "Vijayawada"
+   }
+  ],
+  "0870": [
+   {
+    "admin1": "Telangana",
+    "note": "Warangal"
+   }
+  ],
+  "0891": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "Visakhapatnam"
+   }
+  ]
+ }
+}

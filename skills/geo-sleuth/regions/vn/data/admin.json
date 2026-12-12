@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Provinces_of_Vietnam",
+   "National Assembly of Vietnam Resolution No. 202/2025/QH15 (effective 2025-07-01, consolidating 63 units into 34)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia and public resolution)",
+  "count": 34
+ },
+ "items": [
+  {"name": "Hà Nội", "code": "VN-HN", "level": 4, "parent": "", "aliases": ["Hanoi", "Ha Noi", "Thành phố Hà Nội"]},
+  {"name": "Hồ Chí Minh", "code": "VN-SG", "level": 4, "parent": "", "aliases": ["Ho Chi Minh City", "HCMC", "Saigon", "Sài Gòn", "Thành phố Hồ Chí Minh", "Bình Dương", "Binh Duong", "Bà Rịa–Vũng Tàu", "Ba Ria-Vung Tau"]},
+  {"name": "Hải Phòng", "code": "VN-HP", "level": 4, "parent": "", "aliases": ["Hai Phong", "Haiphong", "Thành phố Hải Phòng", "Hải Dương", "Hai Duong"]},
+  {"name": "Đà Nẵng", "code": "VN-DN", "level": 4, "parent": "", "aliases": ["Da Nang", "Danang", "Thành phố Đà Nẵng", "Quảng Nam", "Quang Nam"]},
+  {"name": "Cần Thơ", "code": "VN-CT", "level": 4, "parent": "", "aliases": ["Can Tho", "Thành phố Cần Thơ", "Hậu Giang", "Hau Giang", "Sóc Trăng", "Soc Trang"]},
+  {"name": "Huế", "code": "VN-26", "level": 4, "parent": "", "aliases": ["Hue", "Thành phố Huế", "Thừa Thiên Huế", "Thua Thien Hue"]},
+  {"name": "An Giang", "code": "VN-44", "level": 4, "parent": "", "aliases": ["Kiên Giang", "Kien Giang"]},
+  {"name": "Bắc Ninh", "code": "VN-56", "level": 4, "parent": "", "aliases": ["Bac Ninh", "Bắc Giang", "Bac Giang"]},
+  {"name": "Cà Mau", "code": "VN-59", "level": 4, "parent": "", "aliases": ["Ca Mau", "Bạc Liêu", "Bac Lieu"]},
+  {"name": "Cao Bằng", "code": "VN-04", "level": 4, "parent": "", "aliases": ["Cao Bang"]},
+  {"name": "Đắk Lắk", "code": "VN-33", "level": 4, "parent": "", "aliases": ["Dak Lak", "Phú Yên", "Phu Yen"]},
+  {"name": "Điện Biên", "code": "VN-71", "level": 4, "parent": "", "aliases": ["Dien Bien"]},
+  {"name": "Đồng Nai", "code": "VN-39", "level": 4, "parent": "", "aliases": ["Dong Nai", "Bình Phước", "Binh Phuoc"]},
+  {"name": "Đồng Tháp", "code": "VN-45", "level": 4, "parent": "", "aliases": ["Dong Thap", "Tiền Giang", "Tien Giang"]},
+  {"name": "Gia Lai", "code": "VN-30", "level": 4, "parent": "", "aliases": ["Bình Định", "Binh Dinh"]},
+  {"name": "Hà Tĩnh", "code": "VN-23", "level": 4, "parent": "", "aliases": ["Ha Tinh"]},
+  {"name": "Hưng Yên", "code": "VN-66", "level": 4, "parent": "", "aliases": ["Hung Yen", "Thái Bình", "Thai Binh"]},
+  {"name": "Khánh Hòa", "code": "VN-34", "level": 4, "parent": "", "aliases": ["Khanh Hoa", "Ninh Thuận", "Ninh Thuan"]},
+  {"name": "Lai Châu", "code": "VN-01", "level": 4, "parent": "", "aliases": ["Lai Chau"]},
+  {"name": "Lâm Đồng", "code": "VN-35", "level": 4, "parent": "", "aliases": ["Lam Dong", "Đắk Nông", "Dak Nong", "Bình Thuận", "Binh Thuan"]},
+  {"name": "Lạng Sơn", "code": "VN-09", "level": 4, "parent": "", "aliases": ["Lang Son"]},
+  {"name": "Lào Cai", "code": "VN-02", "level": 4, "parent": "", "aliases": ["Lao Cai", "Yên Bái", "Yen Bai"]},
+  {"name": "Nghệ An", "code": "VN-22", "level": 4, "parent": "", "aliases": ["Nghe An"]},
+  {"name": "Ninh Bình", "code": "VN-18", "level": 4, "parent": "", "aliases": ["Ninh Binh", "Hà Nam", "Ha Nam", "Nam Định", "Nam Dinh"]},
+  {"name": "Phú Thọ", "code": "VN-68", "level": 4, "parent": "", "aliases": ["Phu Tho", "Vĩnh Phúc", "Vinh Phuc", "Hòa Bình", "Hoa Binh"]},
+  {"name": "Quảng Ngãi", "code": "VN-29", "level": 4, "parent": "", "aliases": ["Quang Ngai", "Kon Tum"]},
+  {"name": "Quảng Ninh", "code": "VN-13", "level": 4, "parent": "", "aliases": ["Quang Ninh"]},
+  {"name": "Quảng Trị", "code": "VN-25", "level": 4, "parent": "", "aliases": ["Quang Tri", "Quảng Bình", "Quang Binh"]},
+  {"name": "Sơn La", "code": "VN-05", "level": 4, "parent": "", "aliases": ["Son La"]},
+  {"name": "Tây Ninh", "code": "VN-37", "level": 4, "parent": "", "aliases": ["Tay Ninh", "Long An"]},
+  {"name": "Thái Nguyên", "code": "VN-69", "level": 4, "parent": "", "aliases": ["Thai Nguyen", "Bắc Kạn", "Bac Kan"]},
+  {"name": "Thanh Hóa", "code": "VN-21", "level": 4, "parent": "", "aliases": ["Thanh Hoa"]},
+  {"name": "Tuyên Quang", "code": "VN-07", "level": 4, "parent": "", "aliases": ["Tuyen Quang", "Hà Giang", "Ha Giang"]},
+  {"name": "Vĩnh Long", "code": "VN-49", "level": 4, "parent": "", "aliases": ["Vinh Long", "Bến Tre", "Ben Tre", "Trà Vinh", "Tra Vinh"]}
+ ]
+}

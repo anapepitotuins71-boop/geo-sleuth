@@ -1,0 +1,12 @@
+[
+ {"kind": "plate", "value": "29A-123.45", "expect": [{"admin1": "Hà Nội"}]},
+ {"kind": "plate", "value": "61A-987.65", "expect": [{"admin1": "Hồ Chí Minh"}]},
+ {"kind": "plate", "value": "43C1-234.56", "expect": [{"admin1": "Đà Nẵng"}]},
+ {"kind": "plate", "value": "80A-123.45", "expect": []},
+ {"kind": "plate", "value": "KA01AB1234", "expect": []},
+ {"kind": "area-code", "value": "024-3825-1234", "expect": [{"admin1": "Hà Nội"}]},
+ {"kind": "area-code", "value": "+84 28 3822 1234", "expect": [{"admin1": "Hồ Chí Minh"}]},
+ {"kind": "area-code", "value": "0236-382-1234", "expect": [{"admin1": "Đà Nẵng"}]},
+ {"kind": "area-code", "value": "0912-345-678", "expect": []},
+ {"kind": "area-code", "value": "024", "expect": []}
+]

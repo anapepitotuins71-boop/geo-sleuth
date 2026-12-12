@@ -1,0 +1,566 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "UA-",
+    "UA"
+   ]
+  },
+  "key_pattern": "^\\d{2}(?=\\d{3}$|$)",
+  "usage": "a 5-digit Ukrainian postal index (01001, 79000) or its first two digits",
+  "note": "First two digits = oblast: Ternopil 46-48, Dnipropetrovsk 49-53, Odesa 65-68, Zaporizhzhia 69-72 (each prefix belongs to exactly one oblast; the Wikipedia table prints 49 and 69 as the shared end of two ranges, but Ukrposhta's own indexes put 49000 Dnipro and 69001 Zaporizhzhia, and the oblast prefix lists of postcode.com.ua give Ternopil 46-48, Odesa 65-68). Crimea and occupied parts of Donetsk and Luhansk remain in the Ukrainian index as offices temporarily out of service; Russia uses 6-digit codes 295-299 for Crimea and Sevastopol (see the RU pack).",
+  "miss_note": "not 01-99 or not 5 digits: a 6-digit code (Russia, Belarus), a misread digit, or an internal reference",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Ukraine (table of 2-digit ranges per oblast)",
+   "https://www.ukrposhta.ua/doc/happy-hours/%D0%92%D0%9F%D0%97_%D0%A9%D0%93_2020.pdf (Ukrposhta office list: Ternopil 46001, Dnipro 49000, Odesa 65015, Zaporizhzhia 69001), https://postcode.com.ua/postcodes (prefixes per oblast), checked 2026-12-12 to settle the 49 and 69 overlaps"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 99,
+  "prefix_keys": true
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Київ"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Київ"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Київ"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Київ"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Київ"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Київ"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Київська область"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Київська область"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Київська область"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "Житомирська область"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Житомирська область"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Житомирська область"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Житомирська область"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Чернігівська область"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Чернігівська область"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Чернігівська область"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "Чернігівська область"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "Черкаська область"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "Черкаська область"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "Черкаська область"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Вінницька область"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Вінницька область"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Вінницька область"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Вінницька область"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Кіровоградська область"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "Кіровоградська область"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Кіровоградська область"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Кіровоградська область"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "Хмельницька область"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Хмельницька область"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Хмельницька область"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Хмельницька область"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Рівненська область"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Рівненська область"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Рівненська область"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Полтавська область"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Полтавська область"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Полтавська область"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Полтавська область"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Сумська область"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Сумська область"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Сумська область"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Волинська область"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Волинська область"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Волинська область"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Тернопільська область"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Тернопільська область"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Тернопільська область"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Дніпропетровська область"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Дніпропетровська область"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Дніпропетровська область"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Дніпропетровська область"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Дніпропетровська область"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Миколаївська область"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Миколаївська область"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Миколаївська область"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Миколаївська область"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "Чернівецька область"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "Чернівецька область"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "Чернівецька область"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Харківська область"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Харківська область"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Харківська область"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Харківська область"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Одеська область"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Одеська область"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Одеська область"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Одеська область"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Запорізька область"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "Запорізька область"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "Запорізька область"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "Запорізька область"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "Херсонська область"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "Херсонська область"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Херсонська область"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "Івано-Франківська область"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Івано-Франківська область"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "Івано-Франківська область"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "Львівська область"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "Львівська область"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Львівська область"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Львівська область"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Донецька область"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Донецька область"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Донецька область"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "Донецька область"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "Донецька область"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "Закарпатська область"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "Закарпатська область"
+   }
+  ],
+  "90": [
+   {
+    "admin1": "Закарпатська область"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Луганська область"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "Луганська область"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Луганська область"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "Луганська область"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "96": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "97": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "98": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "99": [
+   {
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ]
+ }
+}

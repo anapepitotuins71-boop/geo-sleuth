@@ -1,0 +1,29 @@
+{
+ "code": "IT",
+ "name": "Italy",
+ "names": ["Italy", "Italia", "Repubblica Italiana", "Italian Republic", "Italien", "Italie", "IT"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "admin_levels": {"4": "admin1", "6": "admin2"},
+ "level_names": {"admin1": "regione (region)", "admin2": "provincia / città metropolitana / libero consorzio (province)"},
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "docs": ["clues.md"],
+ "services": {
+  "poi": {"sources": "osm", "country": "it"},
+  "street_view": "gsv.py",
+  "datum": "ETRS89/ETRF2000, within about 1 m of WGS84: report WGS84 only. Older Italian maps (Gauss-Boaga / Monte Mario, ED50) differ by 100–200 m or more: never mix them"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "landline prefix (0x, 0xx, 0xxx on shop signs, vans, awnings) or CAP (5 digits next to a town name) → `clues.py lookup area-code|postal-code <value> --country it` + `board.py apply`; many prefixes span several provinces, so keep them all as hypotheses. A two-letter sigla on a pre-1994 plate (MI 123456, TO A12345) names the province of registration; 1994+ plates carry none",
+  "livery": "city buses → `revimg.py --query \"autobus urbano <città>\" --text-engines bingintl` per candidate; each local operator (ATM, ATAC, ANM, AMT, GTT, AMAT …) has its own colour; regional coaches (COTRAL, STP, SAD, SITA) say the region; taxis are white everywhere, with the city's coat of arms on the door and a licence number",
+  "municipal": "street-name plates (marble or enamel, with the comune's name; bilingual in South Tyrol and Aosta; Sardinian/Friulian/Ladin in places), bollards, bins and bike lanes → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
+  "network": "SS/SP/SR road numbers and the autostrada ID (A1, A14 …): the SP and SR prefixes name the province or region → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers, coast and bridges",
+  "terrain": "Italy runs from the Alps through the Po plain to the Apennine spine and the islands: flat plain + canals (Po valley), hills with cypress and vineyards (Tuscany, Umbria, Marche), steep coast (Liguria, Amalfi), karst (Apulia) → `terrain.py view` per candidate"
+ }
+}

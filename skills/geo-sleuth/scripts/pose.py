@@ -52,6 +52,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 NAMES = ["east_m", "north_m", "height", "heading", "pitch", "roll", "focal_px"]
+_R_EARTH = 6371008.8
+_K_REFRACTION = 0.13                  # same standard refraction as terrain.py / geo.py
 
 
 def _frame(lat0: float):
@@ -259,7 +261,7 @@ def check(spec: dict, cands: dict, px_sigma: float) -> dict:
     names = [q.get("name", str(i)) for i, q in enumerate(spec["points"])]
     fixed = set(spec.get("fix", []))
     f0 = (W / 2) / math.tan(math.radians(init.get("hfov", 65) / 2))
-    free = [3, 4, 5] + ([] if "hfov" in fixed else [6])
+    free = [3, 4] + ([] if "roll" in fixed else [5]) + ([] if "hfov" in fixed else [6])     # honour "fix" like solve() does
     subsets = [("all_points", list(range(len(obs))))]
     if 2 * (len(obs) - 1) >= len(free) + 1:
         subsets += [(f"drop {names[i]}", [j for j in range(len(obs)) if j != i]) for i in range(len(obs))]
@@ -297,11 +299,15 @@ def sanity(pose: dict, pts: list[dict], horizon_row: float | None = None) -> lis
     e0, n0, h_cam, _yaw, pitch, _roll, f = pose["_params"]
     lat0, lon0 = pose["_frame"]["lat0"], pose["_frame"]["lon0"]
     kx, ky = _frame(lat0)
+    # pitch is positive looking up (project()): a camera tilted down sees the horizon ABOVE the frame centre, row = H/2 + f·tan(pitch + dip).
+    # dip = how far the sea horizon lies below the true horizontal for a camera h_cam above the sea (standard refraction k = 0.13).
+    dip = math.degrees(math.sqrt(2 * h_cam * (1 - _K_REFRACTION) / _R_EARTH)) if h_cam > 0 else 0.0
+    dip_txt = f", {dip:.2f}° dip below level for a camera {h_cam:.0f} m above the sea" if dip >= 0.05 else ""
     out = [(f"Self-check pitch={pitch:.1f}°: the true horizon (sea horizon / distant flat horizon) should fall on row "
-            f"{H / 2 - f * math.tan(math.radians(pitch)):.0f} of the frame ({H} rows, frame center {H // 2}). "
+            f"{H / 2 + f * math.tan(math.radians(pitch + dip)):.0f} of the frame ({H} rows, frame center {H // 2}{dip_txt}). "
             f"If the sea horizon in the photo is not near this row, pitch was filled in wrong: the target's depression angle ≠ the camera's pitch.")]
     if horizon_row is not None:
-        pitch_h = math.degrees(math.atan2(H / 2 - float(horizon_row), f))
+        pitch_h = math.degrees(math.atan2(float(horizon_row) - H / 2, f)) - dip
         d = abs(pitch_h - pitch)
         out.append(f"  Sea horizon in the photo is on row {float(horizon_row):.0f} → pitch should be {pitch_h:.1f}° (current {pitch:.1f}°, off by {d:.1f}°)")
         if d > 2.0:

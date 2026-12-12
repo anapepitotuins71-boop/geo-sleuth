@@ -1,0 +1,533 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/U.S._state (50 states and their USPS two-letter codes)",
+   "https://en.wikipedia.org/wiki/List_of_U.S._state_and_territory_abbreviations (USPS codes for DC and the five inhabited territories)",
+   "https://en.wikipedia.org/wiki/ZIP_Code (USPS codes as used on mail)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia facts)",
+  "count": 56,
+  "note": "Level 4 = OSM admin_level 4 (states, DC and the territories as OSM maps them). USPS codes are in `code` and as aliases. The territories (PR, GU, VI, AS, MP) have their own ISO 3166-1 codes and are listed here because they sit in the US ZIP and NANP systems; the table is compiled from general knowledge of these lists and was not re-fetched page by page."
+ },
+ "items": [
+  {
+   "name": "Alabama",
+   "code": "AL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AL"
+   ]
+  },
+  {
+   "name": "Alaska",
+   "code": "AK",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AK"
+   ]
+  },
+  {
+   "name": "Arizona",
+   "code": "AZ",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AZ"
+   ]
+  },
+  {
+   "name": "Arkansas",
+   "code": "AR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AR"
+   ]
+  },
+  {
+   "name": "California",
+   "code": "CA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CA"
+   ]
+  },
+  {
+   "name": "Colorado",
+   "code": "CO",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CO"
+   ]
+  },
+  {
+   "name": "Connecticut",
+   "code": "CT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CT"
+   ]
+  },
+  {
+   "name": "Delaware",
+   "code": "DE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "DE"
+   ]
+  },
+  {
+   "name": "District of Columbia",
+   "code": "DC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "DC",
+    "Washington, D.C.",
+    "Washington DC",
+    "Washington, DC",
+    "D.C."
+   ]
+  },
+  {
+   "name": "Florida",
+   "code": "FL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "FL"
+   ]
+  },
+  {
+   "name": "Georgia",
+   "code": "GA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "GA"
+   ]
+  },
+  {
+   "name": "Hawaii",
+   "code": "HI",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "HI"
+   ]
+  },
+  {
+   "name": "Idaho",
+   "code": "ID",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ID"
+   ]
+  },
+  {
+   "name": "Illinois",
+   "code": "IL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "IL"
+   ]
+  },
+  {
+   "name": "Indiana",
+   "code": "IN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "IN"
+   ]
+  },
+  {
+   "name": "Iowa",
+   "code": "IA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "IA"
+   ]
+  },
+  {
+   "name": "Kansas",
+   "code": "KS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "KS"
+   ]
+  },
+  {
+   "name": "Kentucky",
+   "code": "KY",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "KY"
+   ]
+  },
+  {
+   "name": "Louisiana",
+   "code": "LA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "LA"
+   ]
+  },
+  {
+   "name": "Maine",
+   "code": "ME",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ME"
+   ]
+  },
+  {
+   "name": "Maryland",
+   "code": "MD",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MD"
+   ]
+  },
+  {
+   "name": "Massachusetts",
+   "code": "MA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MA"
+   ]
+  },
+  {
+   "name": "Michigan",
+   "code": "MI",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MI"
+   ]
+  },
+  {
+   "name": "Minnesota",
+   "code": "MN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MN"
+   ]
+  },
+  {
+   "name": "Mississippi",
+   "code": "MS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MS"
+   ]
+  },
+  {
+   "name": "Missouri",
+   "code": "MO",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MO"
+   ]
+  },
+  {
+   "name": "Montana",
+   "code": "MT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MT"
+   ]
+  },
+  {
+   "name": "Nebraska",
+   "code": "NE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NE"
+   ]
+  },
+  {
+   "name": "Nevada",
+   "code": "NV",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NV"
+   ]
+  },
+  {
+   "name": "New Hampshire",
+   "code": "NH",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NH"
+   ]
+  },
+  {
+   "name": "New Jersey",
+   "code": "NJ",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NJ"
+   ]
+  },
+  {
+   "name": "New Mexico",
+   "code": "NM",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NM"
+   ]
+  },
+  {
+   "name": "New York",
+   "code": "NY",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NY"
+   ]
+  },
+  {
+   "name": "North Carolina",
+   "code": "NC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NC"
+   ]
+  },
+  {
+   "name": "North Dakota",
+   "code": "ND",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ND"
+   ]
+  },
+  {
+   "name": "Ohio",
+   "code": "OH",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "OH"
+   ]
+  },
+  {
+   "name": "Oklahoma",
+   "code": "OK",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "OK"
+   ]
+  },
+  {
+   "name": "Oregon",
+   "code": "OR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "OR"
+   ]
+  },
+  {
+   "name": "Pennsylvania",
+   "code": "PA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "PA"
+   ]
+  },
+  {
+   "name": "Rhode Island",
+   "code": "RI",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "RI"
+   ]
+  },
+  {
+   "name": "South Carolina",
+   "code": "SC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SC"
+   ]
+  },
+  {
+   "name": "South Dakota",
+   "code": "SD",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SD"
+   ]
+  },
+  {
+   "name": "Tennessee",
+   "code": "TN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "TN"
+   ]
+  },
+  {
+   "name": "Texas",
+   "code": "TX",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "TX"
+   ]
+  },
+  {
+   "name": "Utah",
+   "code": "UT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "UT"
+   ]
+  },
+  {
+   "name": "Vermont",
+   "code": "VT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "VT"
+   ]
+  },
+  {
+   "name": "Virginia",
+   "code": "VA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "VA"
+   ]
+  },
+  {
+   "name": "Washington",
+   "code": "WA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "WA",
+    "Washington State",
+    "State of Washington"
+   ]
+  },
+  {
+   "name": "West Virginia",
+   "code": "WV",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "WV"
+   ]
+  },
+  {
+   "name": "Wisconsin",
+   "code": "WI",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "WI"
+   ]
+  },
+  {
+   "name": "Wyoming",
+   "code": "WY",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "WY"
+   ]
+  },
+  {
+   "name": "Puerto Rico",
+   "code": "PR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "PR",
+    "Commonwealth of Puerto Rico",
+    "Porto Rico"
+   ]
+  },
+  {
+   "name": "Guam",
+   "code": "GU",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "GU"
+   ]
+  },
+  {
+   "name": "United States Virgin Islands",
+   "code": "VI",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "VI",
+    "U.S. Virgin Islands",
+    "US Virgin Islands",
+    "Virgin Islands",
+    "Virgin Islands of the United States"
+   ]
+  },
+  {
+   "name": "American Samoa",
+   "code": "AS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AS"
+   ]
+  },
+  {
+   "name": "Northern Mariana Islands",
+   "code": "MP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MP",
+    "Commonwealth of the Northern Mariana Islands",
+    "CNMI"
+   ]
+  }
+ ]
+}

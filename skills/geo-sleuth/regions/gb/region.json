@@ -1,0 +1,56 @@
+{
+ "code": "GB",
+ "name": "United Kingdom",
+ "names": [
+  "United Kingdom",
+  "UK",
+  "U.K.",
+  "Great Britain",
+  "GB",
+  "Britain",
+  "Vereinigtes Königreich",
+  "Royaume-Uni",
+  "Y Deyrnas Unedig",
+  "Rìoghachd Aonaichte"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "constituent country (England, Scotland, Wales, Northern Ireland)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  },
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "gb"
+  },
+  "street_view": "gsv.py",
+  "datum": "OSGB36 (Ordnance Survey National Grid, eastings/northings, letters like TQ 3080) in Great Britain and Irish Grid (TM65/TM75) in Northern Ireland, up to about 100 m from WGS84: a grid reference read off an OS map or a Geograph caption must be converted before it is used as WGS84"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "postcode (shop signs, vans, letterheads; the letters before the first digit are the post-town area), landline (020/0161/01xxx on vans and shopfronts) or plate memory tag (first two letters of AB12 CDE) → `clues.py lookup postal-code|area-code|plate <value> --country gb` + `board.py apply`; plate tags say where the car was first registered and the two digits after them are a date, not a place",
+  "livery": "city buses → `revimg.py --query \"<city> bus livery\" --text-engines bingintl`; operators are local and recognisable (Lothian madder and white in Edinburgh, TfL in London, Translink Metro/Ulsterbus in Northern Ireland, Stagecoach and First in many towns); read the operator name and route numbers first, colour alone is weak",
+  "municipal": "street-name plates and furniture (Welsh and Gaelic names, wynd/gate/ginnel suffixes, post boxes with the Scottish crown, painted kerbs) → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
+  "network": "road IDs: the first digit of an A or B road is its zone (radial from London in England and Wales, from Edinburgh in Scotland), M roads are national → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
+ }
+}

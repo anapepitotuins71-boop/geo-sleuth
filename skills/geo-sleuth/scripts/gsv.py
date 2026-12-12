@@ -220,16 +220,33 @@ def panos_around(lat: float, lon: float, min_d: float, max_d: float, per: int, s
 
 
 def render(pid: str, heading: float, pitch: float, fov: float, w: int, h: int, proxy: str | None,
-           cache: Path) -> Image.Image:
-    """heading: compass bearing; positive pitch = looking up; fov: horizontal field of view."""
+           cache: Path, strict: bool = False) -> Image.Image:
+    """heading: compass bearing; positive pitch = looking up; fov: horizontal field of view.
+    A reply that isn't an image (HTTP error page, truncated transfer) is never cached, so the next call asks again.
+    On failure returns a gray image, or raises RuntimeError with strict=True (match.py, which must not rank a placeholder)."""
     cache.mkdir(parents=True, exist_ok=True)
     p = cache / f"{pid}_{heading:.0f}_{pitch:.0f}_{fov:.0f}_{w}x{h}.jpg"
-    if not (p.exists() and p.stat().st_size > 2000):
-        _curl(THUMB.format(id=pid, w=w, h=h, yaw=heading % 360, pitch=-pitch, fov=fov), proxy, p)
+    if p.exists() and p.stat().st_size > 2000:
+        try:
+            return Image.open(p).convert("RGB")
+        except Exception:  # noqa: BLE001
+            p.unlink(missing_ok=True)       # a bad file cached by an older release
+    tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.part")
     try:
-        return Image.open(p).convert("RGB")
+        _curl(THUMB.format(id=pid, w=w, h=h, yaw=heading % 360, pitch=-pitch, fov=fov), proxy, tmp)
+        if tmp.exists() and tmp.stat().st_size > 2000:
+            im = Image.open(tmp)
+            im.load()
+            im = im.convert("RGB")
+            os.replace(tmp, p)
+            return im
     except Exception:  # noqa: BLE001
-        return Image.new("RGB", (w, h), "gray")
+        pass
+    finally:
+        tmp.unlink(missing_ok=True)
+    if strict:
+        raise RuntimeError(f"Street View render failed for {pid}")
+    return Image.new("RGB", (w, h), "gray")
 
 
 def sheet(items: list[dict], out: Path, proxy: str | None, cache: Path, cols: int = 3, tw: int = 480, th: int = 360) -> None:

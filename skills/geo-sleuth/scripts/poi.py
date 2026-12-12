@@ -59,6 +59,8 @@ def search_so(kw: str, city: str | None, n: int, proxy: str | None = None) -> tu
     raw = _curl("https://restapi.map.so.com/newapi?" + urllib.parse.urlencode(q), proxy=proxy)
     try:
         d = json.loads(raw)
+        if not isinstance(d, dict):
+            raise json.JSONDecodeError("not an object", raw, 0)
     except json.JSONDecodeError:
         print(f"360 Maps did not return JSON: {raw[:120]}", file=sys.stderr)
         return [], []
@@ -83,6 +85,8 @@ def search_osm(kw: str, city: str | None, n: int, proxy: str | None, country: st
                 ua="geo-sleuth/1.0 (photo geolocation research)")
     try:
         d = json.loads(raw)
+        if not isinstance(d, list):                    # an error answer is an object
+            raise json.JSONDecodeError("not a list", raw, 0)
     except json.JSONDecodeError:
         print(f"Nominatim did not return JSON (check service availability with doctor.py --network): {raw[:120]}", file=sys.stderr)
         return []
@@ -104,6 +108,18 @@ def search_sug(kw: str, proxy: str | None = None) -> list[dict]:
             out.append({"src": "sug", "city": parts[0], "area": parts[1], "name": parts[3]})
     return out
 
+
+
+def dedupe(rows: list[dict]) -> list[dict]:
+    """Drop a row that repeats an earlier one: within 150 m and one name contains the other. An empty name is contained in
+    every name, so it must never count as a repeat (an unnamed result used to swallow, or be swallowed by, a named one nearby)."""
+    uniq: list[dict] = []
+    for r in rows:
+        if any(geo.distance(r["wgs"], u["wgs"]) < 150 and (r["name"] == u["name"] or (r["name"] and u["name"] and (r["name"] in u["name"] or u["name"] in r["name"])))
+               for u in uniq):
+            continue
+        uniq.append(r)
+    return uniq
 
 
 def _neg_coords(argv: list[str]) -> list[str]:
@@ -158,11 +174,7 @@ def main() -> None:
             print("  " + "; ".join(f"{s['city']}{s['area']} {s['name']}" for s in sug[:15]))
 
     # Deduplicate when two sources return the same place (within 150 m and one name contains the other)
-    uniq: list[dict] = []
-    for r in rows:
-        if any(geo.distance(r["wgs"], u["wgs"]) < 150 and (r["name"] in u["name"] or u["name"] in r["name"]) for u in uniq):
-            continue
-        uniq.append(r)
+    uniq = dedupe(rows)
     print(f"\n{len(uniq)} candidates with coordinates (WGS84):")
     pts = {}
     for i, r in enumerate(uniq, 1):

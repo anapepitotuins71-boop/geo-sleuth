@@ -1,0 +1,1891 @@
+{
+ "_comment": [
+  "Reviewed cross-country matches of each pack's own test values when looked up without --country (tests/test_pack_overlaps.py).",
+  "Kept because the formats genuinely collide, and the board keeps every country as a hypothesis: bare numeric postcodes (5 digits fit FR, DE, IT, ES, PL, UA, ID, BR), bare 2-digit plate region codes (FR, RU, TR, KZ, KG, TJ, UZ), area codes typed with a leading 0, short letter codes typed on their own (AB, SS, KK).",
+  "Do not add a row without checking that the other country's table really accepts that format.",
+  "Regenerated at v2.2 integration (us/ca/mx/pt/th/ph/vn/za added; foreign +CC values no longer match any table, checked).",
+  "Reviewed at the data-review fix pass: ES plate CAS-1234 no longer matches ZA (ZA plate key_pattern now accepts only listed prefixes); IN 396/362 PINs (Valsad, Silvassa, Daman, Diu) fit RU's 6-digit postal format, UA 49000/69001 and IT 47900 are 5-digit postcodes shared with FR, DE, ES, PL and others."
+ ],
+ "overlaps": {
+  "AR area-code (0221) 456-7890": [
+   "AU",
+   "BR",
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "IT",
+   "VN"
+  ],
+  "AR area-code 011 4321-0987": [
+   "BR",
+   "GB",
+   "IN",
+   "IT"
+  ],
+  "AR area-code 0261 15 456-7890": [
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "IT"
+  ],
+  "AR area-code 2336": [
+   "AU",
+   "CN",
+   "GB",
+   "ID",
+   "IN",
+   "PL"
+  ],
+  "AR area-code 2944 41 2345": [
+   "AU",
+   "CN",
+   "GB",
+   "ID",
+   "MX",
+   "PL",
+   "VN"
+  ],
+  "AR area-code 3834": [
+   "AU",
+   "ID",
+   "RU",
+   "UA"
+  ],
+  "AR plate A 000123": [
+   "ES"
+  ],
+  "AR plate C 123456": [
+   "ES"
+  ],
+  "AR plate V 098765": [
+   "ES"
+  ],
+  "AR postal-code B1900": [
+   "ZA"
+  ],
+  "AR postal-code C1425ABC": [
+   "ZA"
+  ],
+  "AR postal-code CPA Z9400": [
+   "ZA"
+  ],
+  "AR postal-code S": [
+   "CA",
+   "GB"
+  ],
+  "AR postal-code V 9410": [
+   "ZA"
+  ],
+  "AR postal-code X5000": [
+   "ZA"
+  ],
+  "AU area-code (03) 9123 4567": [
+   "CN",
+   "DE",
+   "IT",
+   "ZA"
+  ],
+  "AU area-code 02 6021 0000": [
+   "AR",
+   "CN",
+   "ID",
+   "IN",
+   "IT",
+   "KR",
+   "LK",
+   "PH"
+  ],
+  "AU area-code 02 6162 0000": [
+   "AR",
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "IT",
+   "KR",
+   "LK",
+   "PH"
+  ],
+  "AU area-code 02 9876 5432": [
+   "AR",
+   "CN",
+   "GB",
+   "ID",
+   "IT",
+   "KR",
+   "PH"
+  ],
+  "AU area-code 08 8080 0000": [
+   "PH"
+  ],
+  "AU postal-code 0800": [
+   "ZA"
+  ],
+  "AU postal-code 2000": [
+   "ZA"
+  ],
+  "AU postal-code 2600": [
+   "ZA"
+  ],
+  "AU postal-code 2620": [
+   "ZA"
+  ],
+  "AU postal-code 2650": [
+   "ZA"
+  ],
+  "AU postal-code 2899": [
+   "ZA"
+  ],
+  "AU postal-code 6000": [
+   "ZA"
+  ],
+  "AU postal-code AU-3000": [
+   "ZA"
+  ],
+  "BR area-code (11) 98765-4321": [
+   "IN"
+  ],
+  "BR area-code 051 3333-1234": [
+   "CN",
+   "ID",
+   "IT",
+   "KR",
+   "UA"
+  ],
+  "BR area-code 24 2222-3333": [
+   "AU",
+   "CN",
+   "GB",
+   "ID",
+   "PL",
+   "TR",
+   "VN"
+  ],
+  "BR area-code 42 3522-0000": [
+   "ID",
+   "KR",
+   "MX",
+   "PL",
+   "RU",
+   "US"
+  ],
+  "BR area-code 55": [
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "BR area-code 61": [
+   "ID",
+   "PL",
+   "UA"
+  ],
+  "BR area-code 89": [
+   "AU",
+   "DE",
+   "PL"
+  ],
+  "BR plate ABC-1234": [
+   "PH"
+  ],
+  "BR plate BFA 1234": [
+   "PH"
+  ],
+  "BR plate BRA2E19": [
+   "IT"
+  ],
+  "BR plate MOX-1234": [
+   "IT",
+   "PH"
+  ],
+  "BR plate NEI1234": [
+   "PH"
+  ],
+  "BR plate PUA-0000": [
+   "IT",
+   "PH"
+  ],
+  "BR plate RIO2A18": [
+   "IT"
+  ],
+  "BR plate SAV 0A01": [
+   "IT"
+  ],
+  "BR postal-code 80": [
+   "DE",
+   "FR",
+   "IN",
+   "IT",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "BR postal-code 90010": [
+   "DE",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "CA area-code (514) 555-0100": [
+   "BR",
+   "CN",
+   "KR",
+   "UA"
+  ],
+  "CA area-code 416": [
+   "CN",
+   "PL",
+   "RU",
+   "TR",
+   "UA"
+  ],
+  "CA area-code 867": [
+   "AU",
+   "ES",
+   "MX",
+   "PL",
+   "RU"
+  ],
+  "CA area-code 902 555 0100": [
+   "CN",
+   "ID"
+  ],
+  "CA postal-code T": [
+   "AR"
+  ],
+  "CA postal-code X": [
+   "AR"
+  ],
+  "CN area-code (020) 8888": [
+   "AU",
+   "DE",
+   "GB",
+   "IN",
+   "IT"
+  ],
+  "CN area-code 023": [
+   "AU",
+   "GB",
+   "IT"
+  ],
+  "CN area-code 0520": [
+   "UA"
+  ],
+  "CN area-code 0817-1234567": [
+   "AU",
+   "BR",
+   "IT"
+  ],
+  "DE area-code (0201) 12345": [
+   "AU",
+   "CN",
+   "GB",
+   "IL",
+   "IN",
+   "IT",
+   "TH"
+  ],
+  "DE area-code 030 1234567": [
+   "AU",
+   "IT"
+  ],
+  "DE area-code 04141 1234": [
+   "CN",
+   "ID",
+   "IL",
+   "IT",
+   "TR",
+   "UA"
+  ],
+  "DE area-code 069/12345": [
+   "CN",
+   "IT"
+  ],
+  "DE plate AL-AB 12": [
+   "IT"
+  ],
+  "DE plate B XY 123": [
+   "PH"
+  ],
+  "DE plate M-AB 1234": [
+   "BR",
+   "PH"
+  ],
+  "DE plate MTK AB 99": [
+   "IT"
+  ],
+  "DE plate MTL-AB 1": [
+   "IT"
+  ],
+  "DE postal-code 01": [
+   "BR",
+   "ES",
+   "FR",
+   "IT",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "DE postal-code 80331": [
+   "BR",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "DE postal-code D-10115": [
+   "ES",
+   "TH"
+  ],
+  "DE postal-code DE 20095": [
+   "ES",
+   "TH"
+  ],
+  "ES area-code 93 412 00 00": [
+   "CN"
+  ],
+  "ES area-code 956 51 00 00": [
+   "ID",
+   "PL"
+  ],
+  "ES area-code 962": [
+   "MX"
+  ],
+  "ES area-code 976 123 456": [
+   "CN"
+  ],
+  "ES plate CAS-1234": [
+   "BR",
+   "IT",
+   "PH"
+  ],
+  "ES plate M-6814-ZX": [
+   "ID"
+  ],
+  "ES plate OR-29495": [
+   "IN",
+   "IT"
+  ],
+  "ES plate SS": [
+   "GB",
+   "IT"
+  ],
+  "ES plate TE-1234-A": [
+   "IT"
+  ],
+  "ES plate Z-1234-AB": [
+   "ID"
+  ],
+  "ES postal-code 20": [
+   "BR",
+   "DE",
+   "FR",
+   "IN",
+   "IT",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "ES postal-code 50001": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "ES postal-code 51001": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "ES postal-code CP 48001": [
+   "MX",
+   "TH"
+  ],
+  "FR area-code 0590 12 34 56": [
+   "IT"
+  ],
+  "FR plate 20": [
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "FR plate 29": [
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "FR plate 75": [
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "FR plate 97": [
+   "RU",
+   "UZ"
+  ],
+  "FR postal-code 13001": [
+   "BR",
+   "DE",
+   "ES",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "FR postal-code 20": [
+   "BR",
+   "DE",
+   "ES",
+   "IN",
+   "IT",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "FR postal-code 20000": [
+   "BR",
+   "DE",
+   "ES",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "FR postal-code 20137": [
+   "BR",
+   "DE",
+   "ES",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "FR postal-code 20200": [
+   "BR",
+   "DE",
+   "ES",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "FR postal-code 49123": [
+   "BR",
+   "DE",
+   "ES",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "FR postal-code 75008": [
+   "BR",
+   "DE",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "FR postal-code 97110": [
+   "BR",
+   "DE",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "RU",
+   "UA",
+   "US"
+  ],
+  "GB area-code 01387 123456": [
+   "BR"
+  ],
+  "GB area-code 013873 12345": [
+   "BR"
+  ],
+  "GB area-code 01695 123456": [
+   "BR"
+  ],
+  "GB area-code 020 7946 0000": [
+   "AU",
+   "CN",
+   "IN",
+   "IT",
+   "VN"
+  ],
+  "GB area-code 023 8000 0000": [
+   "AU",
+   "CN",
+   "IT",
+   "VN"
+  ],
+  "GB area-code 028 9000 0000": [
+   "AU",
+   "BR",
+   "CN",
+   "ID",
+   "IT",
+   "VN"
+  ],
+  "GB plate AH12 ABC": [
+   "PL"
+  ],
+  "GB plate CP": [
+   "BR"
+  ],
+  "GB plate LA12 ABC": [
+   "IN"
+  ],
+  "GB plate SK 68 XYZ": [
+   "IN",
+   "PL"
+  ],
+  "GB plate TZ": [
+   "BR"
+  ],
+  "GB postal-code BT1 5GS": [
+   "ES"
+  ],
+  "GB postal-code EH1 1YZ": [
+   "ES"
+  ],
+  "GB postal-code SW1A 1AA": [
+   "ES"
+  ],
+  "GB postal-code m11ae": [
+   "ES"
+  ],
+  "ID area-code (0274) 512345": [
+   "AU",
+   "CN",
+   "IT",
+   "KR",
+   "LK",
+   "PH",
+   "TR",
+   "ZA"
+  ],
+  "ID area-code 021 5551234": [
+   "AU",
+   "CN",
+   "IT",
+   "LK",
+   "PH",
+   "ZA"
+  ],
+  "ID plate AB 1234 CD": [
+   "ES",
+   "PL",
+   "UA"
+  ],
+  "ID plate BK": [
+   "BR",
+   "DE",
+   "GB",
+   "UA"
+  ],
+  "ID plate L 5678 AB": [
+   "ES"
+  ],
+  "ID plate PT 123 A": [
+   "IT"
+  ],
+  "ID postal-code 80361": [
+   "BR",
+   "DE",
+   "FR",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IL area-code (04) 812-3456": [
+   "DE",
+   "ID",
+   "IN",
+   "IT",
+   "UA"
+  ],
+  "IL area-code 02-6234567": [
+   "AU",
+   "CN",
+   "FR",
+   "ID",
+   "IT",
+   "KR",
+   "TH",
+   "TR"
+  ],
+  "IL area-code 03-9051234": [
+   "AU",
+   "IT",
+   "TH"
+  ],
+  "IL area-code 08-6602250": [
+   "AU",
+   "IN"
+  ],
+  "IL area-code 09-7654321": [
+   "CN",
+   "IT"
+  ],
+  "IN area-code (0172) 2700000": [
+   "BR",
+   "GB",
+   "IT"
+  ],
+  "IN area-code 011 2345 6789": [
+   "AR",
+   "BR",
+   "IT"
+  ],
+  "IN area-code 0471-2331234": [
+   "BR",
+   "CN",
+   "DE",
+   "ID",
+   "IT",
+   "UA"
+  ],
+  "IN plate DL 1C AB 1234": [
+   "PL"
+  ],
+  "IN plate TN": [
+   "GB",
+   "IT"
+  ],
+  "IN postal-code 180001": [
+   "RU"
+  ],
+  "IN postal-code 362520": [
+   "RU"
+  ],
+  "IN postal-code 396001": [
+   "RU"
+  ],
+  "IN postal-code 396210": [
+   "RU"
+  ],
+  "IN postal-code 396230": [
+   "RU"
+  ],
+  "IN postal-code 403001": [
+   "RU"
+  ],
+  "IT area-code 0121 345678": [
+   "GB",
+   "ZA"
+  ],
+  "IT area-code 0161-123456": [
+   "GB",
+   "IN",
+   "ZA"
+  ],
+  "IT area-code 0165 12345": [
+   "GB"
+  ],
+  "IT area-code 0331 123456": [
+   "AU",
+   "DE",
+   "ID",
+   "IN",
+   "LK",
+   "PH",
+   "UA",
+   "ZA"
+  ],
+  "IT area-code 0439 12345": [
+   "CN",
+   "IL",
+   "TH",
+   "UA"
+  ],
+  "IT area-code 06 6988 1234": [
+   "LK"
+  ],
+  "IT area-code 070 123456": [
+   "AU",
+   "CN"
+  ],
+  "IT plate AO": [
+   "BR",
+   "GB",
+   "PL",
+   "UA"
+  ],
+  "IT plate SS": [
+   "ES",
+   "GB"
+  ],
+  "IT postal-code 09": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "IT postal-code 09100": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "MX",
+   "PL",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 10121": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 11100": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 20121": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 23800": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 47900": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 86100": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA"
+  ],
+  "IT postal-code I-39100": [
+   "ES",
+   "TH"
+  ],
+  "KG area-code (3922) 5-12-34": [
+   "AU",
+   "CN",
+   "ZA"
+  ],
+  "KG area-code 312 123456": [
+   "AU",
+   "CN",
+   "ID",
+   "KR",
+   "LK",
+   "TR",
+   "UA",
+   "ZA"
+  ],
+  "KG area-code 3138 12345": [
+   "AU",
+   "CN",
+   "ID",
+   "KR",
+   "LK",
+   "TJ",
+   "UA",
+   "ZA"
+  ],
+  "KG area-code 3765 12345": [
+   "AR",
+   "AU",
+   "CN",
+   "ID",
+   "LK",
+   "TR",
+   "UA"
+  ],
+  "KG plate 01": [
+   "FR",
+   "KZ",
+   "RU",
+   "TJ",
+   "TR",
+   "UZ"
+  ],
+  "KG plate 01 123 ABC": [
+   "UZ"
+  ],
+  "KG plate 02 777 AAA": [
+   "UZ"
+  ],
+  "KR area-code (064) 710-2114": [
+   "IT",
+   "PH",
+   "UA"
+  ],
+  "KR area-code 02-2123-4567": [
+   "AR",
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "IT",
+   "PH",
+   "ZA"
+  ],
+  "KR area-code 02-312-3456": [
+   "AU",
+   "CN",
+   "DE",
+   "GB",
+   "ID",
+   "IL",
+   "IT",
+   "TH"
+  ],
+  "KR area-code 042-840-2000": [
+   "ID",
+   "IT",
+   "PH",
+   "TR",
+   "ZA"
+  ],
+  "KR area-code 051-212-3456": [
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "IT",
+   "LK",
+   "UA",
+   "ZA"
+  ],
+  "KR area-code 053-810-1234": [
+   "CN",
+   "ID",
+   "PH",
+   "UA",
+   "ZA"
+  ],
+  "KR area-code 062 613 2114": [
+   "ID",
+   "IT",
+   "PH",
+   "UA"
+  ],
+  "KZ area-code (727) 250 12 34": [
+   "AU",
+   "ID",
+   "MX",
+   "US"
+  ],
+  "KZ area-code 7102 72 00 00": [
+   "AU",
+   "BR",
+   "CN",
+   "PL"
+  ],
+  "KZ area-code 7103 61 12 34": [
+   "AU",
+   "BR",
+   "CN",
+   "PL"
+  ],
+  "KZ area-code 7222 52 00 00": [
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "MX"
+  ],
+  "KZ area-code 7252 53 12 34": [
+   "AU",
+   "ID",
+   "MX",
+   "US"
+  ],
+  "KZ area-code 72533 5 12 34": [
+   "AU",
+   "ID",
+   "MX",
+   "US"
+  ],
+  "KZ area-code 8 (7172) 12-34-56": [
+   "AU",
+   "BR",
+   "CN",
+   "DE",
+   "ES",
+   "PL"
+  ],
+  "KZ area-code 8 72772 1 23 45": [
+   "AU",
+   "BR",
+   "CN",
+   "ES",
+   "PL"
+  ],
+  "KZ area-code 8 728 39 2 12 34": [
+   "AU",
+   "BR",
+   "CN",
+   "ES",
+   "PL"
+  ],
+  "KZ plate 02": [
+   "FR",
+   "KG",
+   "RU",
+   "TJ",
+   "TR",
+   "UZ"
+  ],
+  "KZ plate 17": [
+   "FR",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "KZ plate 20": [
+   "FR",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "KZ plate A644DC": [
+   "ES",
+   "ID"
+  ],
+  "KZ plate W-555-KA": [
+   "ID"
+  ],
+  "KZ plate Z 123 ABC": [
+   "ID"
+  ],
+  "LK area-code (081) 222 3456": [
+   "AU",
+   "CN",
+   "DE",
+   "IT"
+  ],
+  "LK area-code 011-2345678": [
+   "AR",
+   "IN",
+   "IT",
+   "ZA"
+  ],
+  "LK area-code 021-2223456": [
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "IT",
+   "PH",
+   "TR",
+   "ZA"
+  ],
+  "LK area-code 025 325 4810": [
+   "AU",
+   "CN",
+   "ID",
+   "IN",
+   "IT",
+   "KR",
+   "PH"
+  ],
+  "LK area-code 027 225 0329": [
+   "AU",
+   "CN",
+   "ID",
+   "IT",
+   "KR",
+   "PH",
+   "TR",
+   "ZA"
+  ],
+  "LK area-code 036 226 5275": [
+   "AR",
+   "AU",
+   "ID",
+   "IT",
+   "PH",
+   "TR",
+   "UA",
+   "ZA"
+  ],
+  "LK area-code 037 222 3456": [
+   "AU",
+   "CN",
+   "ID",
+   "IT",
+   "TR",
+   "UA"
+  ],
+  "LK area-code 047 226 1674": [
+   "CN",
+   "ID",
+   "IT",
+   "PH",
+   "TR",
+   "UA",
+   "ZA"
+  ],
+  "LK area-code 081 236 9039": [
+   "AU",
+   "CN",
+   "IT"
+  ],
+  "LK area-code 091 228 3315": [
+   "CN",
+   "DE",
+   "IT"
+  ],
+  "LK plate SG KA-5678": [
+   "DE"
+  ],
+  "MX area-code (222) 123-4567": [
+   "AR",
+   "AU",
+   "BR",
+   "CN",
+   "ID",
+   "IN",
+   "PL",
+   "TR",
+   "VN"
+  ],
+  "MX area-code 01 998 123 4567": [
+   "BR",
+   "IT"
+  ],
+  "MX area-code 044 55 1234 5678": [
+   "ID",
+   "IN",
+   "IT",
+   "UA"
+  ],
+  "MX area-code 322 123 4567": [
+   "AU",
+   "BR",
+   "ID",
+   "KR",
+   "PL",
+   "TR",
+   "UA"
+  ],
+  "MX area-code 55 1234 5678": [
+   "BR",
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "PL",
+   "UA",
+   "US"
+  ],
+  "MX area-code 999": [
+   "CN"
+  ],
+  "MX postal-code 06600": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "IT",
+   "PL",
+   "UA",
+   "US"
+  ],
+  "MX postal-code 64": [
+   "BR",
+   "DE",
+   "FR",
+   "IN",
+   "IT",
+   "PL",
+   "UA"
+  ],
+  "MX postal-code 97000": [
+   "BR",
+   "DE",
+   "ID",
+   "IT",
+   "PL",
+   "RU",
+   "UA",
+   "US"
+  ],
+  "MX postal-code C.P. 44100": [
+   "ES",
+   "TH"
+  ],
+  "PH area-code (02) 8123-4567": [
+   "AU",
+   "CN",
+   "DE",
+   "GB",
+   "ID",
+   "IT",
+   "KR",
+   "ZA"
+  ],
+  "PH area-code 035-225-1234": [
+   "AR",
+   "AU",
+   "CN",
+   "ID",
+   "IT",
+   "LK",
+   "TR",
+   "UA",
+   "ZA"
+  ],
+  "PH plate LAA 4567": [
+   "BR"
+  ],
+  "PH plate NBC 1234": [
+   "BR"
+  ],
+  "PL area-code (58) 123-45-67": [
+   "DE",
+   "IN",
+   "ZA"
+  ],
+  "PL area-code 22 123 45 67": [
+   "AR",
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "IN",
+   "KR",
+   "PH",
+   "ZA"
+  ],
+  "PL area-code 85": [
+   "AU",
+   "BR"
+  ],
+  "PL plate DBL 4567": [
+   "BR",
+   "PH"
+  ],
+  "PL plate KR 1AB23": [
+   "IT"
+  ],
+  "PL plate PO-12345": [
+   "ES",
+   "IT"
+  ],
+  "PL postal-code 26": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "IN",
+   "IT",
+   "MX",
+   "UA"
+  ],
+  "PL postal-code 30-001": [
+   "BR",
+   "DE",
+   "ES",
+   "ID",
+   "MX",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "PL postal-code PL-80-001": [
+   "TH"
+  ],
+  "RU area-code 7 (343) 222-33-44": [
+   "AU",
+   "BR",
+   "CN",
+   "ID"
+  ],
+  "RU area-code 812": [
+   "AU",
+   "CN",
+   "ES",
+   "MX",
+   "PL",
+   "US"
+  ],
+  "RU area-code 8692": [
+   "AU",
+   "ES",
+   "PL",
+   "UA"
+  ],
+  "RU plate 02": [
+   "FR",
+   "KG",
+   "KZ",
+   "TJ",
+   "TR",
+   "UZ"
+  ],
+  "RU plate 50": [
+   "FR",
+   "TR",
+   "UZ"
+  ],
+  "RU plate 77": [
+   "FR",
+   "TR",
+   "UZ"
+  ],
+  "RU plate 78": [
+   "FR",
+   "TR",
+   "UZ"
+  ],
+  "RU plate 80": [
+   "FR",
+   "TR",
+   "UA",
+   "UZ"
+  ],
+  "RU plate 82": [
+   "FR",
+   "UA",
+   "UZ"
+  ],
+  "RU plate 92": [
+   "FR",
+   "UA",
+   "UZ"
+  ],
+  "RU postal-code 298000": [
+   "UA"
+  ],
+  "RU postal-code 420": [
+   "BR",
+   "DE",
+   "FR",
+   "IN",
+   "IT",
+   "PL",
+   "US"
+  ],
+  "RU postal-code 619000": [
+   "IN"
+  ],
+  "TH area-code 02-123-4567": [
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "IL",
+   "IT",
+   "TR"
+  ],
+  "TH area-code 076-123-456": [
+   "AU",
+   "DE",
+   "ID",
+   "IN",
+   "IT"
+  ],
+  "TH postal-code 10110": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "UA",
+   "US"
+  ],
+  "TH postal-code 50200": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "UA",
+   "US"
+  ],
+  "TH postal-code 83000": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "UA",
+   "US"
+  ],
+  "TJ area-code (3322) 2-12-34": [
+   "AU",
+   "ID",
+   "IN",
+   "KR",
+   "LK",
+   "PH",
+   "PL",
+   "TR",
+   "UA",
+   "ZA"
+  ],
+  "TJ area-code 3130 2 1234": [
+   "AU",
+   "CN",
+   "ID",
+   "KR",
+   "LK",
+   "UA",
+   "ZA"
+  ],
+  "TJ area-code 3138 2 1234": [
+   "AU",
+   "CN",
+   "ID",
+   "KG",
+   "KR",
+   "LK",
+   "UA",
+   "ZA"
+  ],
+  "TJ area-code 372 21 23 45": [
+   "AU",
+   "CN",
+   "ID",
+   "KG",
+   "LK",
+   "TR",
+   "UA"
+  ],
+  "TJ plate 01": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "TJ plate 02": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "TJ plate 03": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "TJ plate 04": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "TJ plate 05": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "TJ plate 08": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TR",
+   "UZ"
+  ],
+  "TM area-code (322) 5-12-34": [
+   "AU",
+   "ID",
+   "IL",
+   "PL",
+   "TH",
+   "TR",
+   "UA"
+  ],
+  "TM area-code 12 34-56-78": [
+   "GB",
+   "PL"
+  ],
+  "TM area-code 1354 12 34": [
+   "GB",
+   "IN",
+   "PL"
+  ],
+  "TM area-code 243 2 12 34": [
+   "AU",
+   "CN",
+   "GB",
+   "ID",
+   "IL",
+   "KR",
+   "PL",
+   "TH"
+  ],
+  "TM area-code 2444 12 34": [
+   "AU",
+   "CN",
+   "GB",
+   "ID",
+   "IL",
+   "KR",
+   "PL",
+   "TH"
+  ],
+  "TM plate AG": [
+   "BR",
+   "GB",
+   "ID",
+   "IT",
+   "PL"
+  ],
+  "TM plate BN": [
+   "BR",
+   "DE",
+   "GB",
+   "ID",
+   "IT"
+  ],
+  "TM plate DZ": [
+   "BR",
+   "DE",
+   "GB"
+  ],
+  "TM plate LB": [
+   "BR",
+   "DE",
+   "GB",
+   "PL"
+  ],
+  "TM plate MR": [
+   "BR",
+   "DE",
+   "GB"
+  ],
+  "TM plate ag": [
+   "BR",
+   "GB",
+   "ID",
+   "IT",
+   "PL"
+  ],
+  "TR area-code (0216) 444 00 00": [
+   "AU",
+   "BR",
+   "CN",
+   "ID",
+   "IT",
+   "VN"
+  ],
+  "TR area-code 0212 555 12 34": [
+   "AU",
+   "BR",
+   "CN",
+   "DE",
+   "ID",
+   "IT",
+   "VN"
+  ],
+  "TR area-code 0462": [
+   "ID",
+   "IN",
+   "IT",
+   "UA"
+  ],
+  "TR area-code 232 123 45 67": [
+   "AU",
+   "CN",
+   "GB",
+   "ID",
+   "MX",
+   "PL",
+   "VN"
+  ],
+  "TR plate 06": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TJ",
+   "UZ"
+  ],
+  "TR plate 33 K 1234": [
+   "VN"
+  ],
+  "UA area-code 032 245-67-89": [
+   "AU",
+   "ID",
+   "IT",
+   "KR",
+   "LK",
+   "PH",
+   "TR",
+   "ZA"
+  ],
+  "UA area-code 0652 51 11 11": [
+   "ID",
+   "IT",
+   "LK",
+   "PH",
+   "RU"
+  ],
+  "UA area-code 0692": [
+   "CN",
+   "DE",
+   "IT",
+   "RU"
+  ],
+  "UA area-code 380 57 700 11 22": [
+   "AR",
+   "AU",
+   "ID",
+   "TR"
+  ],
+  "UA plate AA 1234 BB": [
+   "ID",
+   "PL"
+  ],
+  "UA plate AX": [
+   "BR",
+   "GB",
+   "PL"
+  ],
+  "UA plate CH": [
+   "BR",
+   "GB",
+   "IN",
+   "IT",
+   "RU"
+  ],
+  "UA plate KK": [
+   "BR",
+   "DE",
+   "GB",
+   "PL",
+   "RU"
+  ],
+  "UA postal-code 01001": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "IT",
+   "MX",
+   "PL",
+   "US"
+  ],
+  "UA postal-code 49000": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "US"
+  ],
+  "UA postal-code 69": [
+   "DE",
+   "FR",
+   "IN",
+   "MX",
+   "PL"
+  ],
+  "UA postal-code 69001": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "US"
+  ],
+  "UA postal-code 99011": [
+   "BR",
+   "DE",
+   "ID",
+   "MX",
+   "PL",
+   "RU",
+   "US"
+  ],
+  "US area-code (310) 555-0100": [
+   "AU",
+   "BR",
+   "CN",
+   "ID",
+   "UA"
+  ],
+  "US area-code 1-415-555-0100": [
+   "BR",
+   "GB",
+   "IN",
+   "PL"
+  ],
+  "US area-code 212": [
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "TR"
+  ],
+  "US area-code 357": [
+   "AU",
+   "CN",
+   "ID",
+   "MX",
+   "UA"
+  ],
+  "US postal-code 00601": [
+   "IT",
+   "PL"
+  ],
+  "US postal-code 06390": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "IT",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "US postal-code 09012": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "IT",
+   "MX",
+   "PL",
+   "UA"
+  ],
+  "US postal-code 100": [
+   "BR",
+   "DE",
+   "FR",
+   "IT",
+   "PL"
+  ],
+  "US postal-code 83414": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA"
+  ],
+  "US postal-code 90210": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "TH",
+   "UA"
+  ],
+  "US postal-code 96799": [
+   "BR",
+   "DE",
+   "ID",
+   "IT",
+   "MX",
+   "PL",
+   "RU",
+   "TH",
+   "UA"
+  ],
+  "UZ area-code (65) 221-23-45": [
+   "ID",
+   "LK",
+   "PH",
+   "PL",
+   "RU",
+   "UA"
+  ],
+  "UZ area-code 70 123 45 67": [
+   "AU",
+   "CN"
+  ],
+  "UZ area-code 71 123 45 67": [
+   "AU",
+   "CN",
+   "DE",
+   "ID",
+   "PL"
+  ],
+  "UZ plate 01": [
+   "FR",
+   "KG",
+   "KZ",
+   "RU",
+   "TJ",
+   "TR"
+  ],
+  "UZ plate 39": [
+   "FR",
+   "RU",
+   "TR"
+  ],
+  "UZ plate 75": [
+   "FR",
+   "RU",
+   "TR"
+  ],
+  "VN area-code 0236-382-1234": [
+   "AR",
+   "AU",
+   "CN",
+   "GB",
+   "IT",
+   "TR"
+  ],
+  "VN area-code 024-3825-1234": [
+   "AU",
+   "BR",
+   "CN",
+   "GB",
+   "ID",
+   "IT"
+  ],
+  "VN plate 29A-123.45": [
+   "TR"
+  ],
+  "VN plate 61A-987.65": [
+   "TR"
+  ],
+  "ZA area-code 011 234 5678": [
+   "AR",
+   "IN",
+   "IT",
+   "LK"
+  ],
+  "ZA area-code 012-345-6789": [
+   "GB",
+   "IT"
+  ],
+  "ZA plate CA 123-456": [
+   "ES",
+   "IT"
+  ],
+  "ZA postal-code 4710": [
+   "AU"
+  ],
+  "ZA postal-code 8001": [
+   "AU"
+  ],
+  "ZA postal-code 9301": [
+   "AU"
+  ]
+ }
+}

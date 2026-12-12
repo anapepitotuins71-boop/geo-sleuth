@@ -117,8 +117,15 @@ def run(ql: str, proxy: str | None, cache: Path, timeout: int = 180, rounds: int
     Error replies are never cached; an empty --area result is cached only when a second mirror agrees."""
     cache.mkdir(parents=True, exist_ok=True)
     key = cache / (hashlib.sha1(ql.encode()).hexdigest()[:16] + ".json")
+    cached = None
     if key.exists():
-        cached = json.loads(key.read_text(encoding="utf-8"))
+        try:
+            cached = json.loads(key.read_text(encoding="utf-8"))
+        except (ValueError, OSError):            # truncated by an interrupted write: query again instead of crashing on every rerun
+            cached = None
+        if not isinstance(cached, dict):
+            cached = None
+    if cached is not None:
         confirmed = cached.pop("_geo_empty_confirmed", False)
         if not _area_empty(cached, ql) or confirmed is True:
             return cached
@@ -185,6 +192,9 @@ def _scope(args) -> tuple[str, str]:
         return _area_sel(args.area, "searchArea", getattr(args, "area_loose", False)), "(area.searchArea)"
     if args.bbox:
         s, w, n, e = args.bbox
+        if not (-90 <= s <= n <= 90) or w > e:
+            sys.exit(f"--bbox must be south,west,north,east with south <= north and west <= east (got {s},{w},{n},{e}); "
+                     "swapped lat/lon, or a box crossing the antimeridian (split it in two)?")
         return "", f"({s},{w},{n},{e})"
     sys.exit("Need --bbox or --area")
 
@@ -249,7 +259,7 @@ def _sample(elements: list[dict], step: float) -> list[list[float]]:
 
 def cmd_crossings(args) -> dict:
     pre, sc = _scope(args)
-    kinds = set(args.kind.split(","))
+    kinds = {k.strip() for k in args.kind.split(",") if k.strip()}
     buf = f"{args.buffer:.0f}"
     parts = []
     if "bridge" in kinds:
@@ -290,13 +300,18 @@ def cmd_crossings(args) -> dict:
     return pts
 
 
+def _qs(value: str) -> str:
+    """Escape a value for an Overpass QL string literal."""
+    return str(value).replace("\\", "\\\\").replace('"', '\\"')
+
+
 def cmd_route(args) -> dict:
     pre, sc = _scope(args)
-    flt = f'["type"="route"]["route"="{args.kind}"]'
+    flt = f'["type"="route"]["route"="{_qs(args.kind)}"]'
     if args.ref:
-        flt += f'["ref"="{args.ref}"]'
+        flt += f'["ref"="{_qs(args.ref)}"]'
     if args.name:
-        flt += f'["name"~"{args.name}"]'
+        flt += f'["name"~"{str(args.name).replace(chr(34), chr(92) + chr(34))}"]'     # a regex fragment: only quotes need escaping
     ql = f"[out:json][timeout:180];{pre}relation{flt}{sc}->.R;.R out tags;way(r.R);out geom;"
     data = run(ql, args.proxy, args.cache)
     rels = [e for e in data.get("elements", []) if e["type"] == "relation"]
@@ -593,14 +608,29 @@ def _rank_rows(rows: list[dict], flt: str, args) -> list[dict]:
     return rows
 
 
+_FILTER = re.compile(r'\[\s*(!?)\s*"([^"]+)"\s*(?:(!=|!~|=|~)\s*"((?:[^"\\]|\\.)*)")?\s*\]')
+
+
 def _match(el: dict, flt: str) -> bool:
-    """Roughly check whether a feature matches A's tag filter (looks only at key=value conditions)."""
+    """Check whether a feature matches a tag filter: ["k"="v"], ["k"!="v"], ["k"~"re"], ["k"!~"re"], ["k"], [!"k"].
+    A condition this can't parse is ignored (it can only make a feature match, never hide one)."""
     tags = el.get("tags") or {}
-    for k, v in re.findall(r'\["([^"]+)"="([^"]+)"\]', flt):
-        if tags.get(k) != v:
-            return False
-    for k in re.findall(r'\["([^"=\]]+)"\]', flt):
-        if k not in tags:
+    for neg, k, op, v in _FILTER.findall(flt):
+        v = v.replace('\\"', '"').replace("\\\\", "\\")
+        t = tags.get(k)
+        if not op:
+            ok = (k not in tags) if neg else (k in tags)
+        elif op == "=":
+            ok = t == v
+        elif op == "!=":
+            ok = t != v
+        else:
+            try:
+                hit = t is not None and re.search(v, t) is not None
+            except re.error:
+                continue
+            ok = hit if op == "~" else not hit
+        if not ok:
             return False
     return True
 

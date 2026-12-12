@@ -32,6 +32,27 @@ class RendererOverlayTests(unittest.TestCase):
             self.assertEqual(match._overlay('gsv'), box)
 
 
+class CandidateLoadingTests(unittest.TestCase):
+    def test_empty_items_file_is_a_clear_error_not_an_index_error(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "empty.index.json"
+            f.write_text(json.dumps([]), encoding="utf-8")
+            args = SimpleNamespace(images=None, items=str(f), panos=None, spread_headings=None, max_candidates=400,
+                                   toward=None, render=None, proxy=None, cache=d)
+            with self.assertRaises(SystemExit) as cm:
+                match._load_candidates(args)
+            self.assertIn("no candidates", str(cm.exception))
+
+    def test_failed_renders_are_skipped_not_ranked_as_gray_placeholders(self):
+        import baidu_pano
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, patch.object(baidu_pano, "_get", side_effect=RuntimeError("curl exit 28")):
+            got = match._render_items([{"id": "PID", "heading": 10}], "baidu", None, Path(d))
+        self.assertEqual(got, [None])
+
+
 class SiftTests(unittest.TestCase):
     def projected_matches(self, H, repeated=False):
         pa = np.float32([(x, y) for x in (20, 40, 60, 70) for y in (20, 40, 60)])

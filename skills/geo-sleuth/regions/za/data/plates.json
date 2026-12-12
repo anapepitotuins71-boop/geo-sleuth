@@ -1,0 +1,63 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:CA|CAA|CAW|CEM|CF|CFG|CG|CJ|CK|CL|CN|CS|CT|CW|CX|CY|CZ|ND|NDH|NES|NJ|NKR|NN|NP|NPN|NPS|NRB|NT|NU|NUF|NUR)(?=\\d{1,6}$)",
+  "usage": "Western Cape (C*) or legacy KwaZulu-Natal (N*) prefix plate: CA 123-456, CY 98765, ND 456-789. Suffix plates (GP, MP, L, NW, FS, EC, NC, ZN) are documented in clues.md. Only the listed prefixes are accepted: a prefix not in the table (NPR 123, NL 123) is refused instead of being cut to a shorter listed one",
+  "note": "Covers major municipal registration prefixes in Western Cape (C*) and KwaZulu-Natal (N*). The other seven provinces (GP, MP, L, NW, FS, EC, NC) and newer KZN plates (ZN) place the province code as a suffix at the end of the plate.",
+  "miss_note": "a suffix-format South African plate (GP/MP/L/NW/FS/EC/NC/ZN), a smaller town code not in this table, or a foreign plate",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+   "Wikipedia table rows checked 2026-12-12: NT = Stanger & Ballito, NJ = Inanda, Ntuzuma, KwaMashu, Verulam, Tongaat, NU = New Germany, Hillcrest, Kloof, Gillitts, NUR = Umhlanga, Umdloti, La Lucia; NL absent"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 31,
+  "unverified_rows": {
+   "NL": [
+    {
+     "admin1": "KwaZulu-Natal",
+     "note": "KwaDukuza (Stanger)",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "NL was listed as KwaDukuza (Stanger) here, but the Wikipedia tables (current and older Natal) do not list it (Stanger is NT); kept out of lookups until a source confirms it."
+ },
+ "entries": {
+  "CA": [{"admin1": "Western Cape", "note": "Cape Town"}],
+  "CAA": [{"admin1": "Western Cape", "note": "Cape Town (overflow series)"}],
+  "CAW": [{"admin1": "Western Cape", "note": "George"}],
+  "CEM": [{"admin1": "Western Cape", "note": "Hermanus"}],
+  "CF": [{"admin1": "Western Cape", "note": "Kuils River and Kraaifontein"}],
+  "CFG": [{"admin1": "Western Cape", "note": "Vredenburg and Saldanha"}],
+  "CG": [{"admin1": "Western Cape", "note": "Oudtshoorn"}],
+  "CJ": [{"admin1": "Western Cape", "note": "Paarl"}],
+  "CK": [{"admin1": "Western Cape", "note": "Malmesbury"}],
+  "CL": [{"admin1": "Western Cape", "note": "Stellenbosch"}],
+  "CN": [{"admin1": "Western Cape", "note": "Wellington"}],
+  "CS": [{"admin1": "Western Cape", "note": "Bredasdorp"}],
+  "CT": [{"admin1": "Western Cape", "note": "Ceres"}],
+  "CW": [{"admin1": "Western Cape", "note": "Worcester"}],
+  "CX": [{"admin1": "Western Cape", "note": "Knysna"}],
+  "CY": [{"admin1": "Western Cape", "note": "Bellville, Durbanville, Goodwood, Parow"}],
+  "CZ": [{"admin1": "Western Cape", "note": "Beaufort West"}],
+  "ND": [{"admin1": "KwaZulu-Natal", "note": "Durban"}],
+  "NDH": [{"admin1": "KwaZulu-Natal", "note": "Dundee"}],
+  "NES": [{"admin1": "KwaZulu-Natal", "note": "Estcourt"}],
+  "NJ": [{"admin1": "KwaZulu-Natal", "note": "Inanda, Ntuzuma, KwaMashu, Verulam and Tongaat"}],
+  "NKR": [{"admin1": "KwaZulu-Natal", "note": "Ladysmith"}],
+  "NN": [{"admin1": "KwaZulu-Natal", "note": "Newcastle"}],
+  "NP": [{"admin1": "KwaZulu-Natal", "note": "Pietermaritzburg"}],
+  "NPN": [{"admin1": "KwaZulu-Natal", "note": "Pinetown"}],
+  "NPS": [{"admin1": "KwaZulu-Natal", "note": "Port Shepstone"}],
+  "NRB": [{"admin1": "KwaZulu-Natal", "note": "Richards Bay"}],
+  "NT": [{"admin1": "KwaZulu-Natal", "note": "Stanger (KwaDukuza) and Ballito"}],
+  "NU": [{"admin1": "KwaZulu-Natal", "note": "New Germany, Hillcrest, Kloof and Gillitts"}],
+  "NUF": [{"admin1": "KwaZulu-Natal", "note": "Empangeni"}],
+  "NUR": [{"admin1": "KwaZulu-Natal", "note": "Umhlanga, Umdloti and La Lucia"}]
+ }
+}

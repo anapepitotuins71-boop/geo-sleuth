@@ -1,0 +1,1250 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+49",
+    "0049"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[2-9]\\d*",
+  "usage": "a German landline with area code (030 1234567, 089/123456, +49 211 1234, (0201) 12345) or the code alone; only the 89 area codes of two or three digits plus 113 longer codes named after a district town are in the table",
+  "note": "Ortsnetzkennzahlen (ONKz) are 2–5 digits after the trunk 0 and prefix-free, so the longest match is the exact code. The table holds the 4 two-digit codes (030 Berlin, 040 Hamburg, 069 Frankfurt, 089 München), all 85 three-digit codes, and 4–5-digit codes whose network name equals a district name or kreisfreie city (113 entries). The other ~5000 four- and five-digit codes are not mapped to districts because a network often spans several Kreise. The network of a city also reaches into neighbouring places; the code shows where the number was allocated, and numbers can be ported or be VoIP. The Ortsnetzkennzahlen list is a 2017 snapshot of the Bundesnetzagentur data (fetched 2026-12-12); codes created or merged since then are missing.",
+  "miss_note": "a miss means a 4/5-digit code not in this table (try the ONKz list at the Bundesnetzagentur or `gazetteer.py` for the town name), or a non-geographic number: 015x/016x/017x mobile, 0800 free, 0900 premium, 032 national, 018x shared-cost, 0700 personal",
+  "source": [
+   "https://github.com/pigulla/ortsnetzkennzahlen (data.json, the Bundesnetzagentur list, snapshot 2017, 5200 active codes)",
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Germany (structure, 2–5 digits, non-geographic ranges)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ISC (pigulla/ortsnetzkennzahlen, list of Bundesnetzagentur data); district assignment hand-made",
+  "count": 201,
+  "prefix_keys": true,
+  "data_as_of": "2017"
+ },
+ "entries": {
+  "0201": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ],
+  "0202": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Wuppertal"
+   }
+  ],
+  "0203": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Duisburg"
+   }
+  ],
+  "02041": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bottrop"
+   }
+  ],
+  "0208": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberhausen"
+   }
+  ],
+  "0209": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Gelsenkirchen"
+   }
+  ],
+  "02104": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Mettmann"
+   }
+  ],
+  "0211": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ],
+  "0212": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Solingen"
+   }
+  ],
+  "0214": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Leverkusen"
+   }
+  ],
+  "02151": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Krefeld"
+   }
+  ],
+  "02161": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mönchengladbach"
+   }
+  ],
+  "02162": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   }
+  ],
+  "02191": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Remscheid"
+   }
+  ],
+  "0221": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "02251": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Euskirchen"
+   }
+  ],
+  "0228": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bonn"
+   }
+  ],
+  "02303": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "0231": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Dortmund"
+   }
+  ],
+  "02323": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Herne"
+   }
+  ],
+  "0234": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bochum"
+   }
+  ],
+  "02361": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "0241": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen"
+   }
+  ],
+  "02421": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren"
+   }
+  ],
+  "0251": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Münster"
+   }
+  ],
+  "02541": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld"
+   }
+  ],
+  "02581": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   }
+  ],
+  "0261": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Koblenz"
+   }
+  ],
+  "02631": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   }
+  ],
+  "02681": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Altenkirchen (Westerwald)"
+   }
+  ],
+  "0271": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   }
+  ],
+  "0281": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "0291": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis"
+   }
+  ],
+  "02921": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Soest"
+   }
+  ],
+  "030": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "0331": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam"
+   }
+  ],
+  "0335": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Frankfurt (Oder)"
+   }
+  ],
+  "03381": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Brandenburg an der Havel"
+   }
+  ],
+  "0340": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Dessau-Roßlau"
+   }
+  ],
+  "0341": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Leipzig",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0345": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Halle (Saale)"
+   }
+  ],
+  "0351": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   }
+  ],
+  "0355": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Cottbus"
+   }
+  ],
+  "03581": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "03591": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "0361": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Erfurt"
+   }
+  ],
+  "03634": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sömmerda"
+   }
+  ],
+  "03641": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Jena"
+   }
+  ],
+  "0365": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Gera"
+   }
+  ],
+  "03661": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Greiz"
+   }
+  ],
+  "03681": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Suhl"
+   }
+  ],
+  "03685": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Hildburghausen"
+   }
+  ],
+  "0371": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Chemnitz"
+   }
+  ],
+  "0375": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "0381": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Rostock",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0385": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Schwerin"
+   }
+  ],
+  "0391": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Magdeburg"
+   }
+  ],
+  "03931": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Stendal"
+   }
+  ],
+  "0395": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "040": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "04101": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Pinneberg"
+   }
+  ],
+  "04131": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Lüneburg"
+   }
+  ],
+  "04141": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Stade"
+   }
+  ],
+  "0421": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen"
+   }
+  ],
+  "04221": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Delmenhorst"
+   }
+  ],
+  "04261": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Rotenburg (Wümme)"
+   }
+  ],
+  "0431": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kiel"
+   }
+  ],
+  "04321": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Neumünster"
+   }
+  ],
+  "0441": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Oldenburg"
+   }
+  ],
+  "04421": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wilhelmshaven"
+   }
+  ],
+  "04441": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Vechta"
+   }
+  ],
+  "04462": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wittmund"
+   }
+  ],
+  "04471": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cloppenburg"
+   }
+  ],
+  "0451": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Lübeck"
+   }
+  ],
+  "04522": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Plön"
+   }
+  ],
+  "0461": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Flensburg"
+   }
+  ],
+  "0471": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremerhaven"
+   }
+  ],
+  "04721": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven"
+   }
+  ],
+  "0481": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Dithmarschen"
+   }
+  ],
+  "0491": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Leer"
+   }
+  ],
+  "04941": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Aurich"
+   }
+  ],
+  "05021": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Nienburg (Weser)"
+   }
+  ],
+  "0511": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "05121": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hildesheim"
+   }
+  ],
+  "05141": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Celle"
+   }
+  ],
+  "05171": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Peine"
+   }
+  ],
+  "0521": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bielefeld"
+   }
+  ],
+  "05221": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Herford"
+   }
+  ],
+  "05241": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh"
+   }
+  ],
+  "05251": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Paderborn"
+   }
+  ],
+  "05271": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Höxter"
+   }
+  ],
+  "0531": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Braunschweig"
+   }
+  ],
+  "05321": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Goslar"
+   }
+  ],
+  "05331": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wolfenbüttel"
+   }
+  ],
+  "05341": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Salzgitter"
+   }
+  ],
+  "05351": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Helmstedt"
+   }
+  ],
+  "05361": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wolfsburg"
+   }
+  ],
+  "05371": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Gifhorn"
+   }
+  ],
+  "0541": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Osnabrück",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "05441": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   }
+  ],
+  "0551": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "05531": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Holzminden"
+   }
+  ],
+  "05551": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Northeim"
+   }
+  ],
+  "0561": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kassel",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0571": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Minden-Lübbecke"
+   }
+  ],
+  "0581": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Uelzen"
+   }
+  ],
+  "0591": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   }
+  ],
+  "06021": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Aschaffenburg",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0611": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wiesbaden"
+   }
+  ],
+  "06131": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Mainz"
+   }
+  ],
+  "06151": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Darmstadt"
+   }
+  ],
+  "0621": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Mannheim"
+   }
+  ],
+  "06221": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Heidelberg"
+   }
+  ],
+  "06232": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Speyer"
+   }
+  ],
+  "06233": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Frankenthal (Pfalz)"
+   }
+  ],
+  "06241": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Worms"
+   }
+  ],
+  "0631": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Kaiserslautern",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "06321": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Neustadt an der Weinstraße"
+   }
+  ],
+  "06322": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Dürkheim"
+   }
+  ],
+  "06331": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Pirmasens"
+   }
+  ],
+  "06332": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Zweibrücken"
+   }
+  ],
+  "06341": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landau in der Pfalz"
+   }
+  ],
+  "06381": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kusel"
+   }
+  ],
+  "0641": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Gießen"
+   }
+  ],
+  "0651": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Trier"
+   }
+  ],
+  "0661": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Fulda"
+   }
+  ],
+  "0671": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Kreuznach"
+   }
+  ],
+  "0681": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken"
+   }
+  ],
+  "06831": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Saarlouis"
+   }
+  ],
+  "06851": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis St. Wendel"
+   }
+  ],
+  "069": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "07031": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Böblingen"
+   }
+  ],
+  "07051": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Calw"
+   }
+  ],
+  "07071": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tübingen"
+   }
+  ],
+  "0711": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "07121": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen"
+   }
+  ],
+  "07161": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Göppingen"
+   }
+  ],
+  "0721": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Karlsruhe",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "07221": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Baden-Baden"
+   }
+  ],
+  "07222": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rastatt"
+   }
+  ],
+  "07231": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Pforzheim"
+   }
+  ],
+  "07274": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Germersheim"
+   }
+  ],
+  "0731": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ulm"
+   }
+  ],
+  "0741": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rottweil"
+   }
+  ],
+  "07441": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt"
+   }
+  ],
+  "07461": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tuttlingen"
+   }
+  ],
+  "0751": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg"
+   }
+  ],
+  "07531": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz"
+   }
+  ],
+  "07571": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   }
+  ],
+  "0761": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Freiburg im Breisgau"
+   }
+  ],
+  "07621": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Lörrach"
+   }
+  ],
+  "07641": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Emmendingen"
+   }
+  ],
+  "0771": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Schwarzwald-Baar-Kreis"
+   }
+  ],
+  "07751": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Waldshut"
+   }
+  ],
+  "0781": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "0791": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall"
+   }
+  ],
+  "08025": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miesbach"
+   }
+  ],
+  "0811": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freising"
+   }
+  ],
+  "08122": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erding"
+   }
+  ],
+  "08131": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dachau"
+   }
+  ],
+  "08141": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürstenfeldbruck"
+   }
+  ],
+  "08151": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg"
+   }
+  ],
+  "08161": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freising"
+   }
+  ],
+  "0821": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Augsburg",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "08221": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   }
+  ],
+  "0831": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Kempten (Allgäu)"
+   }
+  ],
+  "08331": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Memmingen"
+   }
+  ],
+  "08341": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Kaufbeuren"
+   }
+  ],
+  "08382": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Lindau"
+   }
+  ],
+  "0841": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Ingolstadt"
+   }
+  ],
+  "0851": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Passau",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0861": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Traunstein"
+   }
+  ],
+  "08671": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Altötting"
+   }
+  ],
+  "0871": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landshut",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0881": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weilheim-Schongau"
+   }
+  ],
+  "08821": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Garmisch-Partenkirchen"
+   }
+  ],
+  "089": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0906": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Donau-Ries"
+   }
+  ],
+  "0911": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg"
+   }
+  ],
+  "09122": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Schwabach"
+   }
+  ],
+  "09131": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Erlangen"
+   }
+  ],
+  "0921": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Bayreuth",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "09221": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kulmbach"
+   }
+  ],
+  "09261": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kronach"
+   }
+  ],
+  "0931": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Würzburg",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "09321": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kitzingen"
+   }
+  ],
+  "09371": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "0941": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Regensburg",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "09421": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Straubing"
+   }
+  ],
+  "09431": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "09441": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim"
+   }
+  ],
+  "0951": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Bamberg",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "09561": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Coburg",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0961": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Weiden in der Oberpfalz"
+   }
+  ],
+  "09631": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Tirschenreuth"
+   }
+  ],
+  "0971": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Kissingen"
+   }
+  ],
+  "09721": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Schweinfurt",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0981": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Ansbach",
+    "note": "the numbering area is the city and part of the surrounding district"
+   }
+  ],
+  "0991": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Deggendorf"
+   }
+  ],
+  "09921": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regen"
+   }
+  ],
+  "09971": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham"
+   }
+  ]
+ }
+}

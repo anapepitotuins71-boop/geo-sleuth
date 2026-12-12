@@ -139,23 +139,35 @@ LOGO_BOX = (0.0, 0.93, 0.12, 1.0)
 
 
 def render(pid: str, heading: float, pitch: float = 10, fov: float = 80,
-           w: int = 1024, h: int = 768, cache: Path | None = None, proxy: str | None = None) -> Image.Image:
-    """Render a perspective view at a compass heading. heading 0 = north, positive pitch = looking up, fov is the vertical field of view. Max width 1024."""
+           w: int = 1024, h: int = 768, cache: Path | None = None, proxy: str | None = None,
+           strict: bool = False) -> Image.Image:
+    """Render a perspective view at a compass heading. heading 0 = north, positive pitch = looking up, fov is the vertical field of view. Max width 1024.
+    A reply that isn't an image (rate-limit JSON, error page) is never cached. On failure returns a gray image,
+    or raises RuntimeError with strict=True (match.py, which must not rank a placeholder)."""
     w = min(w, 1024)
     key = f"{pid}_{heading:.0f}_{pitch:.0f}_{fov:.0f}_{w}x{h}.jpg"
     if cache:
         cache.mkdir(parents=True, exist_ok=True)
         if (cache / key).exists():
-            return Image.open(cache / key)
+            try:
+                im = Image.open(cache / key)
+                im.load()
+                return im
+            except Exception:
+                (cache / key).unlink(missing_ok=True)       # a bad file cached by an older release
     url = (f"{API}?qt=pr3d&fovy={fov:.0f}&quality=80&panoid={pid}&heading={heading:.1f}"
            f"&pitch={pitch:.1f}&width={w}&height={h}")
     try:
         data = _get(url, 40, proxy)
+        im = Image.open(io.BytesIO(data))
+        im.load()
     except Exception:
+        if strict:
+            raise RuntimeError(f"Baidu panorama render failed for {pid}") from None
         return Image.new("RGB", (w, h), "gray")
     if cache:
         (cache / key).write_bytes(data)
-    return Image.open(io.BytesIO(data))
+    return im
 
 
 # CJK-capable fonts, tried in order; GEO_FONT can point at any other font file.
@@ -295,7 +307,7 @@ def main() -> None:
             items = json.loads(args.spec.read_text(encoding="utf-8"))
         else:
             if args.ids:
-                need_pos = bool(args.within or args.toward)
+                need_pos = bool(args.within or args.toward or args.spread)
                 panos = {p: (info(p, proxy=args.proxy) if need_pos else None) for p in args.ids.split(",")}
             else:
                 panos = json.loads(args.panos.read_text(encoding="utf-8"))

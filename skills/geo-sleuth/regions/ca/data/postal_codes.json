@@ -1,0 +1,10027 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "source": [
+   "https://github.com/zauberware/postal-codes-json-xml-csv (data/CA.zip, GeoNames Canadian forward sortation areas: FSA → province and place description; CC BY 4.0)",
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Canada (first letter = province or territory, X shared by NT and NU, 0 as second character = rural, letters D F I O Q U never used and W Z not as first letter)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY 4.0 (GeoNames) with facts from Wikipedia (CC BY-SA 4.0)",
+  "normalize": {
+   "strip": " -",
+   "upper": true
+  },
+  "key_pattern": "^[ABCEGHJ-NPRSTVXY](?:\\d[A-Z])?(?=(?:\\d[A-Z]\\d)?$)",
+  "prefix_keys": true,
+  "usage": "a Canadian postal code (K1A 0B1, M5V 3L9), its 3-character FSA (M5V) or just the first letter (M)",
+  "note": "The first letter names a province or territory; the 3-character FSA (letter, digit, letter) names a mail district. A 0 as second character is a rural district covering many small places. FSA rows carry the GeoNames place description in note. Quebec uses G, H, J; Ontario K, L, M, N, P; X is shared by the Northwest Territories and Nunavut (the FSA tells them apart); Newfoundland A, Nova Scotia B, PEI C, New Brunswick E, Manitoba R, Saskatchewan S, Alberta T, BC V, Yukon Y.",
+  "miss_note": "not a Canadian postal code: it must start with A B C E G H J K L M N P R S T V X or Y (D, F, I, O, Q, U, W, Z never start one); an FSA missing from the table (new or rare), or another country's code",
+  "count": 1669
+ },
+ "entries": {
+  "A": [
+   {
+    "admin1": "Newfoundland and Labrador"
+   }
+  ],
+  "A0A": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Southeastern Avalon Peninsula (Ferryland)"
+   }
+  ],
+  "A0B": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Western Avalon Peninsula (Argentia)"
+   }
+  ],
+  "A0C": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Bonavista Peninsula (Bonavista)"
+   }
+  ],
+  "A0E": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Burin Peninsula (Marystown)"
+   }
+  ],
+  "A0G": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Northeast Newfoundland (Lewisporte)"
+   }
+  ],
+  "A0H": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Central Newfoundland (Bishops Falls)"
+   }
+  ],
+  "A0J": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Northern Newfoundland (Springdale)"
+   }
+  ],
+  "A0K": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Northwest Newfoundland/Eastern Labrador (Mary's Harbour)"
+   }
+  ],
+  "A0L": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Western Newfoundland (Lark Harbour)"
+   }
+  ],
+  "A0M": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Southwestern Newfoundland (Channel-Port aux Basques)"
+   }
+  ],
+  "A0N": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Port au Port Peninsula region (St. George's)"
+   }
+  ],
+  "A0P": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Central Labrador (Happy Valley-Goose Bay)"
+   }
+  ],
+  "A0R": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "North/Western Labrador (Churchill Falls)"
+   }
+  ],
+  "A1A": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "St. John's North"
+   }
+  ],
+  "A1B": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "St. John's Northwest Newfoundland & Labrador Provincial Government"
+   }
+  ],
+  "A1C": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "St. John's North Central"
+   }
+  ],
+  "A1E": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "St. John's Central"
+   }
+  ],
+  "A1G": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "St. John's South"
+   }
+  ],
+  "A1H": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "St. John's Southwest"
+   }
+  ],
+  "A1K": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Torbay"
+   }
+  ],
+  "A1L": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Paradise"
+   }
+  ],
+  "A1M": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Portugal Cove-St. Philips"
+   }
+  ],
+  "A1N": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Mount Pearl"
+   }
+  ],
+  "A1S": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Goulds"
+   }
+  ],
+  "A1V": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Gander"
+   }
+  ],
+  "A1W": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Manuels"
+   }
+  ],
+  "A1X": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Conception Bay"
+   }
+  ],
+  "A1Y": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Carbonear"
+   }
+  ],
+  "A2A": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Grand Falls"
+   }
+  ],
+  "A2B": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Windsor"
+   }
+  ],
+  "A2H": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Corner Brook"
+   }
+  ],
+  "A2N": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Stephenville"
+   }
+  ],
+  "A2V": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Labrador City"
+   }
+  ],
+  "A5A": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Clarenville"
+   }
+  ],
+  "A8A": [
+   {
+    "admin1": "Newfoundland and Labrador",
+    "note": "Deer Lake"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "Nova Scotia"
+   }
+  ],
+  "B0C": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "North Victoria County (Dingwall)"
+   }
+  ],
+  "B0E": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "West Cape Breton Island (Baddeck)"
+   }
+  ],
+  "B0H": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Canso region (Havre Boucher)"
+   }
+  ],
+  "B0J": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Mainland east shore (Lunenburg)"
+   }
+  ],
+  "B0K": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Southern Northumberland Strait (Pictou)"
+   }
+  ],
+  "B0L": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Isthmus of Chignecto (River Hébert)"
+   }
+  ],
+  "B0M": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Cobequid Bay north shore (Springhill)"
+   }
+  ],
+  "B0N": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Hants County (Shubenacadie)"
+   }
+  ],
+  "B0P": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Kings County (Kingston)"
+   }
+  ],
+  "B0R": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "West Lunenburg County (New Germany)"
+   }
+  ],
+  "B0S": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "West Annapolis County (Middleton)"
+   }
+  ],
+  "B0T": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Queens County (Shelburne)"
+   }
+  ],
+  "B0V": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Digby Neck (Digby)"
+   }
+  ],
+  "B0W": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Southwest Mainland (Weymouth)"
+   }
+  ],
+  "B1A": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Glace Bay"
+   }
+  ],
+  "B1B": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Port Morien"
+   }
+  ],
+  "B1C": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Louisbourg"
+   }
+  ],
+  "B1E": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Reserve Mines"
+   }
+  ],
+  "B1G": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dominion"
+   }
+  ],
+  "B1H": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "New Waterford"
+   }
+  ],
+  "B1J": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "East Bay"
+   }
+  ],
+  "B1K": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Marion Bridge"
+   }
+  ],
+  "B1L": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Sydney Southwest"
+   }
+  ],
+  "B1M": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Sydney East"
+   }
+  ],
+  "B1N": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Sydney North"
+   }
+  ],
+  "B1P": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Sydney North Central"
+   }
+  ],
+  "B1R": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Sydney West"
+   }
+  ],
+  "B1S": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Sydney Central"
+   }
+  ],
+  "B1T": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Christmas Island"
+   }
+  ],
+  "B1V": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "North Sydney North"
+   }
+  ],
+  "B1W": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Eskasoni"
+   }
+  ],
+  "B1X": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Big Bras d'Or"
+   }
+  ],
+  "B1Y": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Alder Point"
+   }
+  ],
+  "B2A": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "North Sydney South Central"
+   }
+  ],
+  "B2C": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Iona"
+   }
+  ],
+  "B2E": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Loch Lomond"
+   }
+  ],
+  "B2G": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Antigonish"
+   }
+  ],
+  "B2H": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "New Glasgow"
+   }
+  ],
+  "B2J": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Fourchu"
+   }
+  ],
+  "B2N": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Truro"
+   }
+  ],
+  "B2R": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Waverley"
+   }
+  ],
+  "B2S": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Lantz"
+   }
+  ],
+  "B2T": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Enfield"
+   }
+  ],
+  "B2V": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth Morris Lake"
+   }
+  ],
+  "B2W": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth East Central"
+   }
+  ],
+  "B2X": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth North Central"
+   }
+  ],
+  "B2Y": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth South Central"
+   }
+  ],
+  "B2Z": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth East"
+   }
+  ],
+  "B3A": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth Southwest"
+   }
+  ],
+  "B3B": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Dartmouth Northwest"
+   }
+  ],
+  "B3E": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Porters Lake"
+   }
+  ],
+  "B3G": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Eastern Passage"
+   }
+  ],
+  "B3H": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax Lower Harbour"
+   }
+  ],
+  "B3J": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax Mid-Harbour Nova Scotia Provincial Government"
+   }
+  ],
+  "B3K": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax Upper Harbour"
+   }
+  ],
+  "B3L": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax Central"
+   }
+  ],
+  "B3M": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax Bedford Basin"
+   }
+  ],
+  "B3N": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax South Central"
+   }
+  ],
+  "B3P": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax North West Arm"
+   }
+  ],
+  "B3R": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax South"
+   }
+  ],
+  "B3S": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Halifax West"
+   }
+  ],
+  "B3T": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Lakeside"
+   }
+  ],
+  "B3V": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Harrietsfield"
+   }
+  ],
+  "B3Z": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Tantallon"
+   }
+  ],
+  "B4A": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Bedford Southeast"
+   }
+  ],
+  "B4B": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Bedford Northwest"
+   }
+  ],
+  "B4C": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Lower Sackville South"
+   }
+  ],
+  "B4E": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Lower Sackville West"
+   }
+  ],
+  "B4G": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Lower Sackville North"
+   }
+  ],
+  "B4H": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Amherst"
+   }
+  ],
+  "B4N": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Kentville"
+   }
+  ],
+  "B4P": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Wolfville"
+   }
+  ],
+  "B4R": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Coldbrook"
+   }
+  ],
+  "B4V": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Bridgewater"
+   }
+  ],
+  "B5A": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Yarmouth"
+   }
+  ],
+  "B6L": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Truro"
+   }
+  ],
+  "B9A": [
+   {
+    "admin1": "Nova Scotia",
+    "note": "Port Hawkesbury"
+   }
+  ],
+  "C": [
+   {
+    "admin1": "Prince Edward Island"
+   }
+  ],
+  "C0A": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Montague"
+   }
+  ],
+  "C0B": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Prince County (Portage)"
+   }
+  ],
+  "C1A": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Charlottetown Southeast Prince Edward Island Provincial Government"
+   }
+  ],
+  "C1B": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Stratford"
+   }
+  ],
+  "C1C": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Charlottetown North"
+   }
+  ],
+  "C1E": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Charlottetown West"
+   }
+  ],
+  "C1N": [
+   {
+    "admin1": "Prince Edward Island",
+    "note": "Summerside"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "New Brunswick"
+   }
+  ],
+  "E1A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Dieppe Moncton East"
+   }
+  ],
+  "E1B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Riverview"
+   }
+  ],
+  "E1C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Moncton Central"
+   }
+  ],
+  "E1E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Moncton West"
+   }
+  ],
+  "E1G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Moncton Northwest"
+   }
+  ],
+  "E1H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Lakeville, Shediac Bridge"
+   }
+  ],
+  "E1J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Coverdale"
+   }
+  ],
+  "E1N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Miramichi South"
+   }
+  ],
+  "E1V": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Miramichi North"
+   }
+  ],
+  "E1W": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Caraquet"
+   }
+  ],
+  "E1X": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Tracadie-Sheila"
+   }
+  ],
+  "E2A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Bathurst"
+   }
+  ],
+  "E2E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Rothesay, Quispamsis"
+   }
+  ],
+  "E2G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Quispamsis"
+   }
+  ],
+  "E2H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John Northeast, Renforth"
+   }
+  ],
+  "E2J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John East"
+   }
+  ],
+  "E2K": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John North"
+   }
+  ],
+  "E2L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John Central"
+   }
+  ],
+  "E2M": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John West"
+   }
+  ],
+  "E2N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John Lakewood"
+   }
+  ],
+  "E2P": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John Red Head"
+   }
+  ],
+  "E2R": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John Grandview"
+   }
+  ],
+  "E2S": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint John Loch Lomond"
+   }
+  ],
+  "E2V": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Oromocto"
+   }
+  ],
+  "E3A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Fredericton North"
+   }
+  ],
+  "E3B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Fredericton South New Brunswick Provincial Government"
+   }
+  ],
+  "E3C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Fredericton Southwest, New Maryland"
+   }
+  ],
+  "E3E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Kingsclear"
+   }
+  ],
+  "E3G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Fredericton"
+   }
+  ],
+  "E3L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "St. Stephen"
+   }
+  ],
+  "E3N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Campbellton"
+   }
+  ],
+  "E3V": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Edmundston"
+   }
+  ],
+  "E3Y": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Grand Falls Northeast"
+   }
+  ],
+  "E3Z": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Grand Falls Central"
+   }
+  ],
+  "E4A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Bathurst"
+   }
+  ],
+  "E4B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Minto"
+   }
+  ],
+  "E4C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Youngs Cove"
+   }
+  ],
+  "E4E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Sussex"
+   }
+  ],
+  "E4G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Smiths Creek"
+   }
+  ],
+  "E4H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Hillsborough"
+   }
+  ],
+  "E4J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Salisbury"
+   }
+  ],
+  "E4K": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Dorchester"
+   }
+  ],
+  "E4L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Sackville"
+   }
+  ],
+  "E4M": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Bayfield"
+   }
+  ],
+  "E4N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Cap-Pelé"
+   }
+  ],
+  "E4P": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Shediac"
+   }
+  ],
+  "E4R": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Cocagne"
+   }
+  ],
+  "E4S": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Bouctouche"
+   }
+  ],
+  "E4T": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Bass River"
+   }
+  ],
+  "E4V": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint-Antoine"
+   }
+  ],
+  "E4W": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Richibucto"
+   }
+  ],
+  "E4X": [
+   {
+    "admin1": "New Brunswick",
+    "note": "St-Louis-de-Kent"
+   }
+  ],
+  "E4Y": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Rogersville"
+   }
+  ],
+  "E4Z": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Petitcodiac"
+   }
+  ],
+  "E5A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Moores Mills"
+   }
+  ],
+  "E5B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "St. Andrews"
+   }
+  ],
+  "E5C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "St. George"
+   }
+  ],
+  "E5E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Campobello Island"
+   }
+  ],
+  "E5G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Grand Manan Island"
+   }
+  ],
+  "E5H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Pennfield"
+   }
+  ],
+  "E5J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Lepreau"
+   }
+  ],
+  "E5K": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Grand Bay-Westfield"
+   }
+  ],
+  "E5L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Fredericton Junction"
+   }
+  ],
+  "E5M": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Gagetown"
+   }
+  ],
+  "E5N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Hampton"
+   }
+  ],
+  "E5P": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Apohaqui"
+   }
+  ],
+  "E5R": [
+   {
+    "admin1": "New Brunswick",
+    "note": "St. Martins"
+   }
+  ],
+  "E5S": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Kingston"
+   }
+  ],
+  "E5T": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Norton"
+   }
+  ],
+  "E5V": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Deer Island"
+   }
+  ],
+  "E6A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Boiestown"
+   }
+  ],
+  "E6B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Stanley"
+   }
+  ],
+  "E6C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Durham Bridge"
+   }
+  ],
+  "E6E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Millville"
+   }
+  ],
+  "E6G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Nackawic"
+   }
+  ],
+  "E6H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Canterbury"
+   }
+  ],
+  "E6J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "McAdam"
+   }
+  ],
+  "E6K": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Harvey"
+   }
+  ],
+  "E6L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Burtts Corner"
+   }
+  ],
+  "E7A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Baker Brook"
+   }
+  ],
+  "E7B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint-Jacques"
+   }
+  ],
+  "E7C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint-Basile"
+   }
+  ],
+  "E7E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint-Leonard"
+   }
+  ],
+  "E7G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Plaster Rock"
+   }
+  ],
+  "E7H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Perth-Andover"
+   }
+  ],
+  "E7J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Bath"
+   }
+  ],
+  "E7K": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Centreville"
+   }
+  ],
+  "E7L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Florenceville"
+   }
+  ],
+  "E7M": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Woodstock"
+   }
+  ],
+  "E7N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Debec"
+   }
+  ],
+  "E7P": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Hartland"
+   }
+  ],
+  "E8A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint-Quentin"
+   }
+  ],
+  "E8B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Kedgwick"
+   }
+  ],
+  "E8C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Dalhousie"
+   }
+  ],
+  "E8E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Balmoral"
+   }
+  ],
+  "E8G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Belledune"
+   }
+  ],
+  "E8J": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Petit-Rocher"
+   }
+  ],
+  "E8K": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Beresford"
+   }
+  ],
+  "E8L": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Allardville"
+   }
+  ],
+  "E8M": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Saint-Isidore"
+   }
+  ],
+  "E8N": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Grande-Anse"
+   }
+  ],
+  "E8P": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Inkerman"
+   }
+  ],
+  "E8R": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Paquetville"
+   }
+  ],
+  "E8S": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Shippagan"
+   }
+  ],
+  "E8T": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Lamèque"
+   }
+  ],
+  "E9A": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Baie-Sainte-Anne"
+   }
+  ],
+  "E9B": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Blackville"
+   }
+  ],
+  "E9C": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Doaktown"
+   }
+  ],
+  "E9E": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Red Bank"
+   }
+  ],
+  "E9G": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Neguac"
+   }
+  ],
+  "E9H": [
+   {
+    "admin1": "New Brunswick",
+    "note": "Brantville"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "G0A": [
+   {
+    "admin1": "Québec",
+    "note": "Capitale-Nationale (Stoneham)"
+   }
+  ],
+  "G0B": [
+   {
+    "admin1": "Québec",
+    "note": "Cap-aux-Meules"
+   }
+  ],
+  "G0C": [
+   {
+    "admin1": "Québec",
+    "note": "Gaspésie-Sud (New Richmond)"
+   }
+  ],
+  "G0E": [
+   {
+    "admin1": "Québec",
+    "note": "Gaspésie-Nord (Grande-Vallée)"
+   }
+  ],
+  "G0G": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-Nord/Anticosti (Schefferville)"
+   }
+  ],
+  "G0H": [
+   {
+    "admin1": "Québec",
+    "note": "Manicouagan (Baie-Trinité)"
+   }
+  ],
+  "G0J": [
+   {
+    "admin1": "Québec",
+    "note": "Gaspésie-Ouest (Causapscal)"
+   }
+  ],
+  "G0K": [
+   {
+    "admin1": "Québec",
+    "note": "Bas-St-Laurent-Est (Sainte-Luce)"
+   }
+  ],
+  "G0L": [
+   {
+    "admin1": "Québec",
+    "note": "Bas-St-Laurent-Ouest (Trois-Pistoles)"
+   }
+  ],
+  "G0M": [
+   {
+    "admin1": "Québec",
+    "note": "Région de Beauce (Saint-Prosper-De-Dorchester)"
+   }
+  ],
+  "G0N": [
+   {
+    "admin1": "Québec",
+    "note": "Chaudière-Sud (Disraeli)"
+   }
+  ],
+  "G0P": [
+   {
+    "admin1": "Québec",
+    "note": "Centre-du-Québec-Est (Saint-Valère)"
+   }
+  ],
+  "G0R": [
+   {
+    "admin1": "Québec",
+    "note": "Appalaches (La Pocatière)"
+   }
+  ],
+  "G0S": [
+   {
+    "admin1": "Québec",
+    "note": "Chaudière-Nord (Saint-Joseph-De-Beauce)"
+   }
+  ],
+  "G0T": [
+   {
+    "admin1": "Québec",
+    "note": "Le Fjord (Forestville)"
+   }
+  ],
+  "G0V": [
+   {
+    "admin1": "Québec",
+    "note": "Saguenay-Lac-St-Jean (Alouette)"
+   }
+  ],
+  "G0W": [
+   {
+    "admin1": "Québec",
+    "note": "Région de Mistassini (Chambord)"
+   }
+  ],
+  "G0X": [
+   {
+    "admin1": "Québec",
+    "note": "Mauricie (Parent)"
+   }
+  ],
+  "G0Y": [
+   {
+    "admin1": "Québec",
+    "note": "L'Erable (Nantes)"
+   }
+  ],
+  "G0Z": [
+   {
+    "admin1": "Québec",
+    "note": "Centre-du-Québec-Nord (Daveluyville)"
+   }
+  ],
+  "G1A": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec Provincial Government"
+   }
+  ],
+  "G1B": [
+   {
+    "admin1": "Québec",
+    "note": "Beauport North"
+   }
+  ],
+  "G1C": [
+   {
+    "admin1": "Québec",
+    "note": "Beauport Central"
+   }
+  ],
+  "G1E": [
+   {
+    "admin1": "Québec",
+    "note": "Beauport South"
+   }
+  ],
+  "G1G": [
+   {
+    "admin1": "Québec",
+    "note": "Jean-Talon Southeast"
+   }
+  ],
+  "G1H": [
+   {
+    "admin1": "Québec",
+    "note": "Charlesbourg South"
+   }
+  ],
+  "G1J": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Lower Riverbank"
+   }
+  ],
+  "G1K": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Mid-Riverbank"
+   }
+  ],
+  "G1L": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Northeast"
+   }
+  ],
+  "G1M": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City North Central"
+   }
+  ],
+  "G1N": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City South Central"
+   }
+  ],
+  "G1P": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City West"
+   }
+  ],
+  "G1R": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City East"
+   }
+  ],
+  "G1S": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City South"
+   }
+  ],
+  "G1T": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Upper Riverbank"
+   }
+  ],
+  "G1V": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Foy Northeast"
+   }
+  ],
+  "G1W": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Foy Southeast"
+   }
+  ],
+  "G1X": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Foy West"
+   }
+  ],
+  "G1Y": [
+   {
+    "admin1": "Québec",
+    "note": "Cap-Rouge"
+   }
+  ],
+  "G2A": [
+   {
+    "admin1": "Québec",
+    "note": "Loretteville North"
+   }
+  ],
+  "G2B": [
+   {
+    "admin1": "Québec",
+    "note": "Loretteville South"
+   }
+  ],
+  "G2C": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Northwest"
+   }
+  ],
+  "G2E": [
+   {
+    "admin1": "Québec",
+    "note": "L'Ancienne-Lorette Northeast"
+   }
+  ],
+  "G2G": [
+   {
+    "admin1": "Québec",
+    "note": "L'Ancienne-Lorette Southwest"
+   }
+  ],
+  "G2J": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Inner North"
+   }
+  ],
+  "G2K": [
+   {
+    "admin1": "Québec",
+    "note": "Quebec City Outer North"
+   }
+  ],
+  "G2L": [
+   {
+    "admin1": "Québec",
+    "note": "Charlesbourg North"
+   }
+  ],
+  "G2M": [
+   {
+    "admin1": "Québec",
+    "note": "Jean-Talon Northeast"
+   }
+  ],
+  "G2N": [
+   {
+    "admin1": "Québec",
+    "note": "Jean-Talon West"
+   }
+  ],
+  "G3A": [
+   {
+    "admin1": "Québec",
+    "note": "St-Augustin-De-Desmaures"
+   }
+  ],
+  "G3B": [
+   {
+    "admin1": "Québec",
+    "note": "Lac-Beauport"
+   }
+  ],
+  "G3C": [
+   {
+    "admin1": "Québec",
+    "note": "Stoneham-et-Tewkesbury"
+   }
+  ],
+  "G3E": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Émile"
+   }
+  ],
+  "G3G": [
+   {
+    "admin1": "Québec",
+    "note": "Lac-Saint-Charles"
+   }
+  ],
+  "G3H": [
+   {
+    "admin1": "Québec",
+    "note": "Pont-Rouge"
+   }
+  ],
+  "G3J": [
+   {
+    "admin1": "Québec",
+    "note": "Val-Bélair North"
+   }
+  ],
+  "G3K": [
+   {
+    "admin1": "Québec",
+    "note": "Val-Bélair South"
+   }
+  ],
+  "G3L": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Raymond"
+   }
+  ],
+  "G3M": [
+   {
+    "admin1": "Québec",
+    "note": "Donnacona"
+   }
+  ],
+  "G3N": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Catherine-de-la-Jacques-Cartier"
+   }
+  ],
+  "G3S": [
+   {
+    "admin1": "Québec",
+    "note": "Shannon"
+   }
+  ],
+  "G3Z": [
+   {
+    "admin1": "Québec",
+    "note": "Baie-Saint-Paul"
+   }
+  ],
+  "G4A": [
+   {
+    "admin1": "Québec",
+    "note": "Clermont"
+   }
+  ],
+  "G4R": [
+   {
+    "admin1": "Québec",
+    "note": "Sept-Îles Southeast"
+   }
+  ],
+  "G4S": [
+   {
+    "admin1": "Québec",
+    "note": "Sept-Îles Northwest"
+   }
+  ],
+  "G4T": [
+   {
+    "admin1": "Québec",
+    "note": "Les Îles-De-La-Madeleine"
+   }
+  ],
+  "G4V": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Anne-Des-Monts"
+   }
+  ],
+  "G4W": [
+   {
+    "admin1": "Québec",
+    "note": "Matane"
+   }
+  ],
+  "G4X": [
+   {
+    "admin1": "Québec",
+    "note": "Gaspé"
+   }
+  ],
+  "G4Z": [
+   {
+    "admin1": "Québec",
+    "note": "Baie-Comeau Northeast"
+   }
+  ],
+  "G5A": [
+   {
+    "admin1": "Québec",
+    "note": "La Malbaie"
+   }
+  ],
+  "G5B": [
+   {
+    "admin1": "Québec",
+    "note": "Port-Cartier"
+   }
+  ],
+  "G5C": [
+   {
+    "admin1": "Québec",
+    "note": "Baie-Comeau Southwest"
+   }
+  ],
+  "G5H": [
+   {
+    "admin1": "Québec",
+    "note": "Mont-Joli"
+   }
+  ],
+  "G5J": [
+   {
+    "admin1": "Québec",
+    "note": "Amqui"
+   }
+  ],
+  "G5L": [
+   {
+    "admin1": "Québec",
+    "note": "Rimouski Central"
+   }
+  ],
+  "G5M": [
+   {
+    "admin1": "Québec",
+    "note": "Rimouski Northeast"
+   }
+  ],
+  "G5N": [
+   {
+    "admin1": "Québec",
+    "note": "Rimouski Southwest"
+   }
+  ],
+  "G5R": [
+   {
+    "admin1": "Québec",
+    "note": "Rivière-du-Loup"
+   }
+  ],
+  "G5T": [
+   {
+    "admin1": "Québec",
+    "note": "Degelis"
+   }
+  ],
+  "G5V": [
+   {
+    "admin1": "Québec",
+    "note": "Montmagny"
+   }
+  ],
+  "G5X": [
+   {
+    "admin1": "Québec",
+    "note": "Beauceville"
+   }
+  ],
+  "G5Y": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Georges Central"
+   }
+  ],
+  "G5Z": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Georges Southeast"
+   }
+  ],
+  "G6A": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Georges Northwest"
+   }
+  ],
+  "G6B": [
+   {
+    "admin1": "Québec",
+    "note": "Lac-Megantic"
+   }
+  ],
+  "G6C": [
+   {
+    "admin1": "Québec",
+    "note": "Pintendre"
+   }
+  ],
+  "G6E": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Marie"
+   }
+  ],
+  "G6G": [
+   {
+    "admin1": "Québec",
+    "note": "Thetford Mines"
+   }
+  ],
+  "G6H": [
+   {
+    "admin1": "Québec",
+    "note": "Black Lake"
+   }
+  ],
+  "G6J": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Etienne-De-Lauzon"
+   }
+  ],
+  "G6K": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Redempteur"
+   }
+  ],
+  "G6L": [
+   {
+    "admin1": "Québec",
+    "note": "Plessisville"
+   }
+  ],
+  "G6P": [
+   {
+    "admin1": "Québec",
+    "note": "Victoriaville Central"
+   }
+  ],
+  "G6R": [
+   {
+    "admin1": "Québec",
+    "note": "Victoriaville South"
+   }
+  ],
+  "G6S": [
+   {
+    "admin1": "Québec",
+    "note": "Victoriaville East"
+   }
+  ],
+  "G6T": [
+   {
+    "admin1": "Québec",
+    "note": "Victoriaville Northwest"
+   }
+  ],
+  "G6V": [
+   {
+    "admin1": "Québec",
+    "note": "Lévis North"
+   }
+  ],
+  "G6W": [
+   {
+    "admin1": "Québec",
+    "note": "Lévis South"
+   }
+  ],
+  "G6X": [
+   {
+    "admin1": "Québec",
+    "note": "Charny"
+   }
+  ],
+  "G6Y": [
+   {
+    "admin1": "Québec",
+    "note": "Lévis"
+   }
+  ],
+  "G6Z": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jean-Chrysostome"
+   }
+  ],
+  "G7A": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Nicolas"
+   }
+  ],
+  "G7B": [
+   {
+    "admin1": "Québec",
+    "note": "La Baie"
+   }
+  ],
+  "G7G": [
+   {
+    "admin1": "Québec",
+    "note": "Chicoutimi North"
+   }
+  ],
+  "G7H": [
+   {
+    "admin1": "Québec",
+    "note": "Chicoutimi East"
+   }
+  ],
+  "G7J": [
+   {
+    "admin1": "Québec",
+    "note": "Chicoutimi West"
+   }
+  ],
+  "G7K": [
+   {
+    "admin1": "Québec",
+    "note": "Chicoutimi Southwest"
+   }
+  ],
+  "G7N": [
+   {
+    "admin1": "Québec",
+    "note": "Laterrière"
+   }
+  ],
+  "G7P": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Ambroise"
+   }
+  ],
+  "G7S": [
+   {
+    "admin1": "Québec",
+    "note": "Jonquière Northeast"
+   }
+  ],
+  "G7T": [
+   {
+    "admin1": "Québec",
+    "note": "Jonquière Southeast"
+   }
+  ],
+  "G7X": [
+   {
+    "admin1": "Québec",
+    "note": "Jonquière Central"
+   }
+  ],
+  "G7Y": [
+   {
+    "admin1": "Québec",
+    "note": "Jonquière Southwest"
+   }
+  ],
+  "G7Z": [
+   {
+    "admin1": "Québec",
+    "note": "Jonquière Northwest"
+   }
+  ],
+  "G8A": [
+   {
+    "admin1": "Québec",
+    "note": "Jonquière West"
+   }
+  ],
+  "G8B": [
+   {
+    "admin1": "Québec",
+    "note": "Alma Southeast"
+   }
+  ],
+  "G8C": [
+   {
+    "admin1": "Québec",
+    "note": "Alma Southwest"
+   }
+  ],
+  "G8E": [
+   {
+    "admin1": "Québec",
+    "note": "Alma North"
+   }
+  ],
+  "G8G": [
+   {
+    "admin1": "Québec",
+    "note": "Métabetchouan-Lac-a-la-Croix"
+   }
+  ],
+  "G8H": [
+   {
+    "admin1": "Québec",
+    "note": "Roberval"
+   }
+  ],
+  "G8J": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Prime"
+   }
+  ],
+  "G8K": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Félicien"
+   }
+  ],
+  "G8L": [
+   {
+    "admin1": "Québec",
+    "note": "Dolbeau-Mistassini"
+   }
+  ],
+  "G8M": [
+   {
+    "admin1": "Québec",
+    "note": "Albanel"
+   }
+  ],
+  "G8N": [
+   {
+    "admin1": "Québec",
+    "note": "Hébertville"
+   }
+  ],
+  "G8P": [
+   {
+    "admin1": "Québec",
+    "note": "Chibougamau"
+   }
+  ],
+  "G8T": [
+   {
+    "admin1": "Québec",
+    "note": "Cap-de-la-Madeleine Central and southeast"
+   }
+  ],
+  "G8V": [
+   {
+    "admin1": "Québec",
+    "note": "Cap-de-la-Madeleine Northeast"
+   }
+  ],
+  "G8W": [
+   {
+    "admin1": "Québec",
+    "note": "Cap-de-la-Madeleine West"
+   }
+  ],
+  "G8Y": [
+   {
+    "admin1": "Québec",
+    "note": "Trois-Rivières Central"
+   }
+  ],
+  "G8Z": [
+   {
+    "admin1": "Québec",
+    "note": "Trois-Rivières Northeast"
+   }
+  ],
+  "G9A": [
+   {
+    "admin1": "Québec",
+    "note": "Trois-Rivières East"
+   }
+  ],
+  "G9B": [
+   {
+    "admin1": "Québec",
+    "note": "Trois-Rivières South"
+   }
+  ],
+  "G9C": [
+   {
+    "admin1": "Québec",
+    "note": "Trois-Rivières West"
+   }
+  ],
+  "G9H": [
+   {
+    "admin1": "Québec",
+    "note": "Becancour"
+   }
+  ],
+  "G9N": [
+   {
+    "admin1": "Québec",
+    "note": "Shawinigan Central"
+   }
+  ],
+  "G9P": [
+   {
+    "admin1": "Québec",
+    "note": "Shawinigan Southeast"
+   }
+  ],
+  "G9R": [
+   {
+    "admin1": "Québec",
+    "note": "Shawinigan Northwest"
+   }
+  ],
+  "G9T": [
+   {
+    "admin1": "Québec",
+    "note": "Grand-Mère"
+   }
+  ],
+  "G9X": [
+   {
+    "admin1": "Québec",
+    "note": "La Tuque"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Québec",
+    "note": "Montréal region (H1-H9)"
+   }
+  ],
+  "H0H": [
+   {
+    "admin1": "Québec",
+    "note": "Reserved (Santa Claus)"
+   }
+  ],
+  "H0M": [
+   {
+    "admin1": "Québec",
+    "note": "Akwesasne Region (Akwesasne)"
+   }
+  ],
+  "H1A": [
+   {
+    "admin1": "Québec",
+    "note": "Pointe-Aux-Trembles"
+   }
+  ],
+  "H1B": [
+   {
+    "admin1": "Québec",
+    "note": "Montreal East"
+   }
+  ],
+  "H1C": [
+   {
+    "admin1": "Québec",
+    "note": "Rivière-des-Prairies Northeast"
+   }
+  ],
+  "H1E": [
+   {
+    "admin1": "Québec",
+    "note": "Rivière-Des-Prairies Southwest"
+   }
+  ],
+  "H1G": [
+   {
+    "admin1": "Québec",
+    "note": "Montreal North North"
+   }
+  ],
+  "H1H": [
+   {
+    "admin1": "Québec",
+    "note": "Montreal North South"
+   }
+  ],
+  "H1J": [
+   {
+    "admin1": "Québec",
+    "note": "Anjou West"
+   }
+  ],
+  "H1K": [
+   {
+    "admin1": "Québec",
+    "note": "Anjou East"
+   }
+  ],
+  "H1L": [
+   {
+    "admin1": "Québec",
+    "note": "Mercier North"
+   }
+  ],
+  "H1M": [
+   {
+    "admin1": "Québec",
+    "note": "Mercier West"
+   }
+  ],
+  "H1N": [
+   {
+    "admin1": "Québec",
+    "note": "Mercier Southeast"
+   }
+  ],
+  "H1P": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Léonard North"
+   }
+  ],
+  "H1R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Léonard West"
+   }
+  ],
+  "H1S": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Léonard Southeast"
+   }
+  ],
+  "H1T": [
+   {
+    "admin1": "Québec",
+    "note": "Rosemont North"
+   }
+  ],
+  "H1V": [
+   {
+    "admin1": "Québec",
+    "note": "Maisonneuve"
+   }
+  ],
+  "H1W": [
+   {
+    "admin1": "Québec",
+    "note": "Hochelaga"
+   }
+  ],
+  "H1X": [
+   {
+    "admin1": "Québec",
+    "note": "Rosemont Central"
+   }
+  ],
+  "H1Y": [
+   {
+    "admin1": "Québec",
+    "note": "Rosemont South"
+   }
+  ],
+  "H1Z": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Michel West"
+   }
+  ],
+  "H2A": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Michel East"
+   }
+  ],
+  "H2B": [
+   {
+    "admin1": "Québec",
+    "note": "Ahuntsic North"
+   }
+  ],
+  "H2C": [
+   {
+    "admin1": "Québec",
+    "note": "Ahuntsic Central"
+   }
+  ],
+  "H2E": [
+   {
+    "admin1": "Québec",
+    "note": "Villeray Northeast"
+   }
+  ],
+  "H2G": [
+   {
+    "admin1": "Québec",
+    "note": "Petite-Patrie Northeast"
+   }
+  ],
+  "H2H": [
+   {
+    "admin1": "Québec",
+    "note": "Plateau Mont-Royal North"
+   }
+  ],
+  "H2J": [
+   {
+    "admin1": "Québec",
+    "note": "Plateau Mont-Royal North Central"
+   }
+  ],
+  "H2K": [
+   {
+    "admin1": "Québec",
+    "note": "Centre-Sud North"
+   }
+  ],
+  "H2L": [
+   {
+    "admin1": "Québec",
+    "note": "Centre-Sud South"
+   }
+  ],
+  "H2M": [
+   {
+    "admin1": "Québec",
+    "note": "Ahuntsic East"
+   }
+  ],
+  "H2N": [
+   {
+    "admin1": "Québec",
+    "note": "Ahuntsic Southeast"
+   }
+  ],
+  "H2P": [
+   {
+    "admin1": "Québec",
+    "note": "Villeray West"
+   }
+  ],
+  "H2R": [
+   {
+    "admin1": "Québec",
+    "note": "Villeray Southeast"
+   }
+  ],
+  "H2S": [
+   {
+    "admin1": "Québec",
+    "note": "Petite-Patrie Southwest"
+   }
+  ],
+  "H2T": [
+   {
+    "admin1": "Québec",
+    "note": "Plateau Mont-Royal West"
+   }
+  ],
+  "H2V": [
+   {
+    "admin1": "Québec",
+    "note": "Outremont"
+   }
+  ],
+  "H2W": [
+   {
+    "admin1": "Québec",
+    "note": "Plateau Mont-Royal South Central"
+   }
+  ],
+  "H2X": [
+   {
+    "admin1": "Québec",
+    "note": "Plateau Mont-Royal Southeast"
+   }
+  ],
+  "H2Y": [
+   {
+    "admin1": "Québec",
+    "note": "Old Montreal"
+   }
+  ],
+  "H2Z": [
+   {
+    "admin1": "Québec",
+    "note": "Downtown Montreal Northeast"
+   }
+  ],
+  "H3A": [
+   {
+    "admin1": "Québec",
+    "note": "Downtown Montreal North"
+   }
+  ],
+  "H3B": [
+   {
+    "admin1": "Québec",
+    "note": "Downtown Montreal East"
+   }
+  ],
+  "H3C": [
+   {
+    "admin1": "Québec",
+    "note": "Griffintown (Includes Île Notre-Dame & Île Sainte-Hélène)"
+   }
+  ],
+  "H3E": [
+   {
+    "admin1": "Québec",
+    "note": "L'Île-Des-Soeurs"
+   }
+  ],
+  "H3G": [
+   {
+    "admin1": "Québec",
+    "note": "Downtown Montreal Southeast"
+   }
+  ],
+  "H3H": [
+   {
+    "admin1": "Québec",
+    "note": "Downtown Montreal South & West"
+   }
+  ],
+  "H3J": [
+   {
+    "admin1": "Québec",
+    "note": "Petite-Bourgogne"
+   }
+  ],
+  "H3K": [
+   {
+    "admin1": "Québec",
+    "note": "Pointe-Saint-Charles"
+   }
+  ],
+  "H3L": [
+   {
+    "admin1": "Québec",
+    "note": "Ahuntsic Southwest"
+   }
+  ],
+  "H3M": [
+   {
+    "admin1": "Québec",
+    "note": "Cartierville Northeast"
+   }
+  ],
+  "H3N": [
+   {
+    "admin1": "Québec",
+    "note": "Parc-Extension"
+   }
+  ],
+  "H3P": [
+   {
+    "admin1": "Québec",
+    "note": "Mount Royal North"
+   }
+  ],
+  "H3R": [
+   {
+    "admin1": "Québec",
+    "note": "Mount Royal Central"
+   }
+  ],
+  "H3S": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-des-Neiges North"
+   }
+  ],
+  "H3T": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-des-Neiges Northeast"
+   }
+  ],
+  "H3V": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-des-Neiges East"
+   }
+  ],
+  "H3W": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-des-Neiges Southwest"
+   }
+  ],
+  "H3X": [
+   {
+    "admin1": "Québec",
+    "note": "Hampstead"
+   }
+  ],
+  "H3Y": [
+   {
+    "admin1": "Québec",
+    "note": "Westmount West"
+   }
+  ],
+  "H3Z": [
+   {
+    "admin1": "Québec",
+    "note": "Westmount East"
+   }
+  ],
+  "H4A": [
+   {
+    "admin1": "Québec",
+    "note": "Notre-Dame-de-Grâce Northeast"
+   }
+  ],
+  "H4B": [
+   {
+    "admin1": "Québec",
+    "note": "Notre-Dame-de-Grâce Southwest"
+   }
+  ],
+  "H4C": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Henri"
+   }
+  ],
+  "H4E": [
+   {
+    "admin1": "Québec",
+    "note": "Ville Émard"
+   }
+  ],
+  "H4G": [
+   {
+    "admin1": "Québec",
+    "note": "Verdun North"
+   }
+  ],
+  "H4H": [
+   {
+    "admin1": "Québec",
+    "note": "Verdun South"
+   }
+  ],
+  "H4J": [
+   {
+    "admin1": "Québec",
+    "note": "Cartierville Central"
+   }
+  ],
+  "H4K": [
+   {
+    "admin1": "Québec",
+    "note": "Cartierville Southwest"
+   }
+  ],
+  "H4L": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Laurent Inner Northeast"
+   }
+  ],
+  "H4M": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Laurent East"
+   }
+  ],
+  "H4N": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Laurent Outer Northeast"
+   }
+  ],
+  "H4P": [
+   {
+    "admin1": "Québec",
+    "note": "Mount Royal South"
+   }
+  ],
+  "H4R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Laurent Central"
+   }
+  ],
+  "H4S": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Laurent Southwest"
+   }
+  ],
+  "H4T": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Laurent Southeast"
+   }
+  ],
+  "H4V": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-Saint-Luc East"
+   }
+  ],
+  "H4W": [
+   {
+    "admin1": "Québec",
+    "note": "Côte-Saint-Luc West"
+   }
+  ],
+  "H4X": [
+   {
+    "admin1": "Québec",
+    "note": "Montreal West"
+   }
+  ],
+  "H4Y": [
+   {
+    "admin1": "Québec",
+    "note": "Dorval Central"
+   }
+  ],
+  "H4Z": [
+   {
+    "admin1": "Québec",
+    "note": "Tour de la Bourse"
+   }
+  ],
+  "H5A": [
+   {
+    "admin1": "Québec",
+    "note": "Place Bonaventure"
+   }
+  ],
+  "H5B": [
+   {
+    "admin1": "Québec",
+    "note": "Place Desjardins"
+   }
+  ],
+  "H7A": [
+   {
+    "admin1": "Québec",
+    "note": "Duvernay-Est"
+   }
+  ],
+  "H7B": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Franþois"
+   }
+  ],
+  "H7C": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Vincent-de-Paul"
+   }
+  ],
+  "H7E": [
+   {
+    "admin1": "Québec",
+    "note": "Duvernay"
+   }
+  ],
+  "H7G": [
+   {
+    "admin1": "Québec",
+    "note": "Pont-Viau"
+   }
+  ],
+  "H7H": [
+   {
+    "admin1": "Québec",
+    "note": "Auteuil West"
+   }
+  ],
+  "H7J": [
+   {
+    "admin1": "Québec",
+    "note": "Auteuil Northeast"
+   }
+  ],
+  "H7K": [
+   {
+    "admin1": "Québec",
+    "note": "Auteuil South"
+   }
+  ],
+  "H7L": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Rose"
+   }
+  ],
+  "H7M": [
+   {
+    "admin1": "Québec",
+    "note": "Vimont"
+   }
+  ],
+  "H7N": [
+   {
+    "admin1": "Québec",
+    "note": "Laval-des-Rapides"
+   }
+  ],
+  "H7P": [
+   {
+    "admin1": "Québec",
+    "note": "Fabreville"
+   }
+  ],
+  "H7R": [
+   {
+    "admin1": "Québec",
+    "note": "Laval-sur-le-Lac"
+   }
+  ],
+  "H7S": [
+   {
+    "admin1": "Québec",
+    "note": "Chomedey Northeast"
+   }
+  ],
+  "H7T": [
+   {
+    "admin1": "Québec",
+    "note": "Chomedey Northwest"
+   }
+  ],
+  "H7V": [
+   {
+    "admin1": "Québec",
+    "note": "Chomedey East"
+   }
+  ],
+  "H7W": [
+   {
+    "admin1": "Québec",
+    "note": "Chomedey South"
+   }
+  ],
+  "H7X": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Dorothée"
+   }
+  ],
+  "H7Y": [
+   {
+    "admin1": "Québec",
+    "note": "Îles-Laval"
+   }
+  ],
+  "H8N": [
+   {
+    "admin1": "Québec",
+    "note": "LaSalle Northwest"
+   }
+  ],
+  "H8P": [
+   {
+    "admin1": "Québec",
+    "note": "LaSalle Southeast"
+   }
+  ],
+  "H8R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Pierre"
+   }
+  ],
+  "H8S": [
+   {
+    "admin1": "Québec",
+    "note": "Lachine East"
+   }
+  ],
+  "H8T": [
+   {
+    "admin1": "Québec",
+    "note": "Lachine West"
+   }
+  ],
+  "H8Y": [
+   {
+    "admin1": "Québec",
+    "note": "Roxboro"
+   }
+  ],
+  "H8Z": [
+   {
+    "admin1": "Québec",
+    "note": "Pierrefonds"
+   }
+  ],
+  "H9A": [
+   {
+    "admin1": "Québec",
+    "note": "Dollard-Des-Ormeaux Northwest"
+   }
+  ],
+  "H9B": [
+   {
+    "admin1": "Québec",
+    "note": "Dollard-Des-Ormeaux East"
+   }
+  ],
+  "H9C": [
+   {
+    "admin1": "Québec",
+    "note": "L'Île Bizard Northeast"
+   }
+  ],
+  "H9E": [
+   {
+    "admin1": "Québec",
+    "note": "L'Île-Bizard Southwest"
+   }
+  ],
+  "H9G": [
+   {
+    "admin1": "Québec",
+    "note": "Dollard-Des-Ormeaux Southwest"
+   }
+  ],
+  "H9H": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Geneviève"
+   }
+  ],
+  "H9J": [
+   {
+    "admin1": "Québec",
+    "note": "Kirkland"
+   }
+  ],
+  "H9K": [
+   {
+    "admin1": "Québec",
+    "note": "Senneville"
+   }
+  ],
+  "H9P": [
+   {
+    "admin1": "Québec",
+    "note": "Dorval Outskirts"
+   }
+  ],
+  "H9R": [
+   {
+    "admin1": "Québec",
+    "note": "Pointe-Claire"
+   }
+  ],
+  "H9S": [
+   {
+    "admin1": "Québec",
+    "note": "L'Île-Dorval"
+   }
+  ],
+  "H9W": [
+   {
+    "admin1": "Québec",
+    "note": "Beaconsfield"
+   }
+  ],
+  "H9X": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Anne-De-Bellevue"
+   }
+  ],
+  "J": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "J0A": [
+   {
+    "admin1": "Québec",
+    "note": "Centre-du-Québec-Sud (Warwick)"
+   }
+  ],
+  "J0B": [
+   {
+    "admin1": "Québec",
+    "note": "Estrie-Est (Stanstead)"
+   }
+  ],
+  "J0C": [
+   {
+    "admin1": "Québec",
+    "note": "Centre-du-Québec-Ouest (Saint-Bonaventure)"
+   }
+  ],
+  "J0E": [
+   {
+    "admin1": "Québec",
+    "note": "Estrie-Ouest (Fulford)"
+   }
+  ],
+  "J0G": [
+   {
+    "admin1": "Québec",
+    "note": "Bois-Francs-Nord (Odanak)"
+   }
+  ],
+  "J0H": [
+   {
+    "admin1": "Québec",
+    "note": "Bois-Francs-Sud (Saint-Nazaire-D'Acton)"
+   }
+  ],
+  "J0J": [
+   {
+    "admin1": "Québec",
+    "note": "Montérégie-Est (Bedford)"
+   }
+  ],
+  "J0K": [
+   {
+    "admin1": "Québec",
+    "note": "Lanaudière-Nord (Saint-Esprit)"
+   }
+  ],
+  "J0L": [
+   {
+    "admin1": "Québec",
+    "note": "Montérégie-Nord (Saint-Antoine-Sur-Richelieu)"
+   }
+  ],
+  "J0M": [
+   {
+    "admin1": "Québec",
+    "note": "Nunavik (Kuujjuaq)"
+   }
+  ],
+  "J0N": [
+   {
+    "admin1": "Québec",
+    "note": "Région d'Oka (Oka)"
+   }
+  ],
+  "J0P": [
+   {
+    "admin1": "Québec",
+    "note": "Vaudreuil-Soulanges (Coteau-du-Lac)"
+   }
+  ],
+  "J0R": [
+   {
+    "admin1": "Québec",
+    "note": "Lanaudière-Sud (Prévost)"
+   }
+  ],
+  "J0S": [
+   {
+    "admin1": "Québec",
+    "note": "Montérégie-Ouest (Saint-Anicet)"
+   }
+  ],
+  "J0T": [
+   {
+    "admin1": "Québec",
+    "note": "Laurentides-Nord (Montcalm)"
+   }
+  ],
+  "J0V": [
+   {
+    "admin1": "Québec",
+    "note": "Laurentides-Sud (Chénéville)"
+   }
+  ],
+  "J0W": [
+   {
+    "admin1": "Québec",
+    "note": "Outaouais-Nord (Ferme-Neuve)"
+   }
+  ],
+  "J0X": [
+   {
+    "admin1": "Québec",
+    "note": "Outaouais-Sud (Thurso)"
+   }
+  ],
+  "J0Y": [
+   {
+    "admin1": "Québec",
+    "note": "Abitibi-Témiscamingue-Est (Radisson)"
+   }
+  ],
+  "J0Z": [
+   {
+    "admin1": "Québec",
+    "note": "Abitibi-Témiscamingue-Ouest (Guigues)"
+   }
+  ],
+  "J1A": [
+   {
+    "admin1": "Québec",
+    "note": "Coaticook"
+   }
+  ],
+  "J1C": [
+   {
+    "admin1": "Québec",
+    "note": "Bromptonville"
+   }
+  ],
+  "J1E": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke Northeast"
+   }
+  ],
+  "J1G": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke East"
+   }
+  ],
+  "J1H": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke Central"
+   }
+  ],
+  "J1J": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke North"
+   }
+  ],
+  "J1K": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke West"
+   }
+  ],
+  "J1L": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke Northwest"
+   }
+  ],
+  "J1M": [
+   {
+    "admin1": "Québec",
+    "note": "Sherbrooke Southeast"
+   }
+  ],
+  "J1N": [
+   {
+    "admin1": "Québec",
+    "note": "Rock Forest"
+   }
+  ],
+  "J1R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Élie-d'Orford"
+   }
+  ],
+  "J1S": [
+   {
+    "admin1": "Québec",
+    "note": "Windsor"
+   }
+  ],
+  "J1T": [
+   {
+    "admin1": "Québec",
+    "note": "Asbestos"
+   }
+  ],
+  "J1X": [
+   {
+    "admin1": "Québec",
+    "note": "Magog"
+   }
+  ],
+  "J1Z": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Cyrille-De-Wendover"
+   }
+  ],
+  "J2A": [
+   {
+    "admin1": "Québec",
+    "note": "Drummondville Southeast"
+   }
+  ],
+  "J2B": [
+   {
+    "admin1": "Québec",
+    "note": "Drummondville South"
+   }
+  ],
+  "J2C": [
+   {
+    "admin1": "Québec",
+    "note": "Drummondville Central"
+   }
+  ],
+  "J2E": [
+   {
+    "admin1": "Québec",
+    "note": "Drummondville Northwest"
+   }
+  ],
+  "J2G": [
+   {
+    "admin1": "Québec",
+    "note": "Granby Central"
+   }
+  ],
+  "J2H": [
+   {
+    "admin1": "Québec",
+    "note": "Granby East"
+   }
+  ],
+  "J2J": [
+   {
+    "admin1": "Québec",
+    "note": "Granby West"
+   }
+  ],
+  "J2K": [
+   {
+    "admin1": "Québec",
+    "note": "Cowansville"
+   }
+  ],
+  "J2L": [
+   {
+    "admin1": "Québec",
+    "note": "Bromont"
+   }
+  ],
+  "J2M": [
+   {
+    "admin1": "Québec",
+    "note": "Shefford"
+   }
+  ],
+  "J2N": [
+   {
+    "admin1": "Québec",
+    "note": "Farnham"
+   }
+  ],
+  "J2R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hyacinthe Northwest"
+   }
+  ],
+  "J2S": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hyacinthe Southwest"
+   }
+  ],
+  "J2T": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hyacinthe East"
+   }
+  ],
+  "J2W": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Luc"
+   }
+  ],
+  "J2X": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jean-sur-Richelieu East"
+   }
+  ],
+  "J2Y": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jean-sur-Richelieu West"
+   }
+  ],
+  "J3A": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jean-sur-Richelieu North"
+   }
+  ],
+  "J3B": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jean-sur-Richelieu Central"
+   }
+  ],
+  "J3E": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Julie"
+   }
+  ],
+  "J3G": [
+   {
+    "admin1": "Québec",
+    "note": "Beloeil West"
+   }
+  ],
+  "J3H": [
+   {
+    "admin1": "Québec",
+    "note": "Beloeil East"
+   }
+  ],
+  "J3L": [
+   {
+    "admin1": "Québec",
+    "note": "Chambly"
+   }
+  ],
+  "J3M": [
+   {
+    "admin1": "Québec",
+    "note": "Marieville"
+   }
+  ],
+  "J3N": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Basile-Le-Grand"
+   }
+  ],
+  "J3P": [
+   {
+    "admin1": "Québec",
+    "note": "Sorel Central"
+   }
+  ],
+  "J3R": [
+   {
+    "admin1": "Québec",
+    "note": "Sorel Southwest"
+   }
+  ],
+  "J3T": [
+   {
+    "admin1": "Québec",
+    "note": "Nicolet"
+   }
+  ],
+  "J3V": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Bruno"
+   }
+  ],
+  "J3X": [
+   {
+    "admin1": "Québec",
+    "note": "Varennes"
+   }
+  ],
+  "J3Y": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hubert Central"
+   }
+  ],
+  "J3Z": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hubert East"
+   }
+  ],
+  "J4B": [
+   {
+    "admin1": "Québec",
+    "note": "Boucherville"
+   }
+  ],
+  "J4G": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil North"
+   }
+  ],
+  "J4H": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil West"
+   }
+  ],
+  "J4J": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil Central"
+   }
+  ],
+  "J4K": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil Southwest"
+   }
+  ],
+  "J4L": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil Southeast"
+   }
+  ],
+  "J4M": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil East"
+   }
+  ],
+  "J4N": [
+   {
+    "admin1": "Québec",
+    "note": "Longueuil Northeast"
+   }
+  ],
+  "J4P": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Lambert North"
+   }
+  ],
+  "J4R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Lambert Central"
+   }
+  ],
+  "J4S": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Lambert South"
+   }
+  ],
+  "J4T": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hubert West"
+   }
+  ],
+  "J4V": [
+   {
+    "admin1": "Québec",
+    "note": "Greenfield Park"
+   }
+  ],
+  "J4W": [
+   {
+    "admin1": "Québec",
+    "note": "Brossard Northwest"
+   }
+  ],
+  "J4X": [
+   {
+    "admin1": "Québec",
+    "note": "Brossard Southwest"
+   }
+  ],
+  "J4Y": [
+   {
+    "admin1": "Québec",
+    "note": "Brossard South"
+   }
+  ],
+  "J4Z": [
+   {
+    "admin1": "Québec",
+    "note": "Brossard Northeast"
+   }
+  ],
+  "J5A": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Constant"
+   }
+  ],
+  "J5B": [
+   {
+    "admin1": "Québec",
+    "note": "Delson"
+   }
+  ],
+  "J5C": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Catherine"
+   }
+  ],
+  "J5J": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Sophie"
+   }
+  ],
+  "J5K": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Colomban"
+   }
+  ],
+  "J5L": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jérôme West"
+   }
+  ],
+  "J5M": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Lin-Laurentides"
+   }
+  ],
+  "J5R": [
+   {
+    "admin1": "Québec",
+    "note": "La Prairie"
+   }
+  ],
+  "J5T": [
+   {
+    "admin1": "Québec",
+    "note": "Lavaltrie"
+   }
+  ],
+  "J5V": [
+   {
+    "admin1": "Québec",
+    "note": "Louiseville"
+   }
+  ],
+  "J5W": [
+   {
+    "admin1": "Québec",
+    "note": "L'Assomption"
+   }
+  ],
+  "J5X": [
+   {
+    "admin1": "Québec",
+    "note": "L'Épiphanie"
+   }
+  ],
+  "J5Y": [
+   {
+    "admin1": "Québec",
+    "note": "Repentigny Northeast"
+   }
+  ],
+  "J5Z": [
+   {
+    "admin1": "Québec",
+    "note": "Repentigny West"
+   }
+  ],
+  "J6A": [
+   {
+    "admin1": "Québec",
+    "note": "Repentigny South"
+   }
+  ],
+  "J6E": [
+   {
+    "admin1": "Québec",
+    "note": "Joliette"
+   }
+  ],
+  "J6J": [
+   {
+    "admin1": "Québec",
+    "note": "Châteauguay North"
+   }
+  ],
+  "J6K": [
+   {
+    "admin1": "Québec",
+    "note": "Châteauguay South"
+   }
+  ],
+  "J6N": [
+   {
+    "admin1": "Québec",
+    "note": "Beauharnois"
+   }
+  ],
+  "J6R": [
+   {
+    "admin1": "Québec",
+    "note": "Mercier"
+   }
+  ],
+  "J6S": [
+   {
+    "admin1": "Québec",
+    "note": "Salaberry-de-Valleyfield North"
+   }
+  ],
+  "J6T": [
+   {
+    "admin1": "Québec",
+    "note": "Salaberry-de-Valleyfield South"
+   }
+  ],
+  "J6V": [
+   {
+    "admin1": "Québec",
+    "note": "Terrebonne East"
+   }
+  ],
+  "J6W": [
+   {
+    "admin1": "Québec",
+    "note": "Terrebonne Central"
+   }
+  ],
+  "J6X": [
+   {
+    "admin1": "Québec",
+    "note": "Terrebonne Northwest"
+   }
+  ],
+  "J6Y": [
+   {
+    "admin1": "Québec",
+    "note": "Terrebonne Southwest"
+   }
+  ],
+  "J6Z": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville Northeast"
+   }
+  ],
+  "J7A": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville East"
+   }
+  ],
+  "J7B": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville North"
+   }
+  ],
+  "J7C": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville Northwest"
+   }
+  ],
+  "J7E": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville Central"
+   }
+  ],
+  "J7G": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville South"
+   }
+  ],
+  "J7H": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Thérèse-de-Blainville Southwest"
+   }
+  ],
+  "J7J": [
+   {
+    "admin1": "Québec",
+    "note": "Mirabel Northeast"
+   }
+  ],
+  "J7K": [
+   {
+    "admin1": "Québec",
+    "note": "Mascouche Extremities"
+   }
+  ],
+  "J7L": [
+   {
+    "admin1": "Québec",
+    "note": "Mascouche Central"
+   }
+  ],
+  "J7M": [
+   {
+    "admin1": "Québec",
+    "note": "La Plaine"
+   }
+  ],
+  "J7N": [
+   {
+    "admin1": "Québec",
+    "note": "Mirabel Southwest"
+   }
+  ],
+  "J7P": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Eustache Northeast"
+   }
+  ],
+  "J7R": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Eustache Southwest"
+   }
+  ],
+  "J7T": [
+   {
+    "admin1": "Québec",
+    "note": "Vaudreuil-Dorion RCM"
+   }
+  ],
+  "J7V": [
+   {
+    "admin1": "Québec",
+    "note": "Vaudreuil-Dorion"
+   }
+  ],
+  "J7W": [
+   {
+    "admin1": "Québec",
+    "note": "Pincourt"
+   }
+  ],
+  "J7X": [
+   {
+    "admin1": "Québec",
+    "note": "Valleyfield"
+   }
+  ],
+  "J7Y": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jérôme North"
+   }
+  ],
+  "J7Z": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Jérôme Southeast"
+   }
+  ],
+  "J8A": [
+   {
+    "admin1": "Québec",
+    "note": "Saint-Hippolyte"
+   }
+  ],
+  "J8B": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Adèle"
+   }
+  ],
+  "J8C": [
+   {
+    "admin1": "Québec",
+    "note": "Sainte-Agathe-Des-Monts"
+   }
+  ],
+  "J8E": [
+   {
+    "admin1": "Québec",
+    "note": "Mont-Tremblant"
+   }
+  ],
+  "J8G": [
+   {
+    "admin1": "Québec",
+    "note": "Chatham"
+   }
+  ],
+  "J8H": [
+   {
+    "admin1": "Québec",
+    "note": "Lachute"
+   }
+  ],
+  "J8L": [
+   {
+    "admin1": "Québec",
+    "note": "Buckingham"
+   }
+  ],
+  "J8M": [
+   {
+    "admin1": "Québec",
+    "note": "Masson-Angers"
+   }
+  ],
+  "J8N": [
+   {
+    "admin1": "Québec",
+    "note": "Val-des-Monts"
+   }
+  ],
+  "J8P": [
+   {
+    "admin1": "Québec",
+    "note": "Gatineau Southeast"
+   }
+  ],
+  "J8R": [
+   {
+    "admin1": "Québec",
+    "note": "Gatineau Northeast"
+   }
+  ],
+  "J8T": [
+   {
+    "admin1": "Québec",
+    "note": "Gatineau Southwest"
+   }
+  ],
+  "J8V": [
+   {
+    "admin1": "Québec",
+    "note": "Gatineau Northwest"
+   }
+  ],
+  "J8X": [
+   {
+    "admin1": "Québec",
+    "note": "Hull Southeast"
+   }
+  ],
+  "J8Y": [
+   {
+    "admin1": "Québec",
+    "note": "Hull Central"
+   }
+  ],
+  "J8Z": [
+   {
+    "admin1": "Québec",
+    "note": "Hull North"
+   }
+  ],
+  "J9A": [
+   {
+    "admin1": "Québec",
+    "note": "Hull Southwest"
+   }
+  ],
+  "J9B": [
+   {
+    "admin1": "Québec",
+    "note": "Chelsea"
+   }
+  ],
+  "J9E": [
+   {
+    "admin1": "Québec",
+    "note": "Maniwaki"
+   }
+  ],
+  "J9H": [
+   {
+    "admin1": "Québec",
+    "note": "Aylmer South"
+   }
+  ],
+  "J9J": [
+   {
+    "admin1": "Québec",
+    "note": "Aylmer North"
+   }
+  ],
+  "J9L": [
+   {
+    "admin1": "Québec",
+    "note": "Mont-Laurier"
+   }
+  ],
+  "J9P": [
+   {
+    "admin1": "Québec",
+    "note": "Val-d'Or"
+   }
+  ],
+  "J9T": [
+   {
+    "admin1": "Québec",
+    "note": "Amos"
+   }
+  ],
+  "J9V": [
+   {
+    "admin1": "Québec",
+    "note": "Ville-Marie"
+   }
+  ],
+  "J9X": [
+   {
+    "admin1": "Québec",
+    "note": "Rouyn-Noranda South"
+   }
+  ],
+  "J9Y": [
+   {
+    "admin1": "Québec",
+    "note": "Rouyn-Noranda North"
+   }
+  ],
+  "J9Z": [
+   {
+    "admin1": "Québec",
+    "note": "La Sarre"
+   }
+  ],
+  "K": [
+   {
+    "admin1": "Ontario",
+    "note": "eastern Ontario including Ottawa (K1A is the House of Commons / Parliament Hill)"
+   }
+  ],
+  "K0A": [
+   {
+    "admin1": "Ontario",
+    "note": "National Capital Region (Almonte)"
+   }
+  ],
+  "K0B": [
+   {
+    "admin1": "Ontario",
+    "note": "Prescott and Russell United Counties (Alfred)"
+   }
+  ],
+  "K0C": [
+   {
+    "admin1": "Ontario",
+    "note": "Stormont, Dundas and Glengarry United Counties (Alexandria)"
+   }
+  ],
+  "K0E": [
+   {
+    "admin1": "Ontario",
+    "note": "South Leeds and Grenville United Counties (Prescott)"
+   }
+  ],
+  "K0G": [
+   {
+    "admin1": "Ontario",
+    "note": "Rideau Lakes area (Kemptville)"
+   }
+  ],
+  "K0H": [
+   {
+    "admin1": "Ontario",
+    "note": "Frontenac County, Addington County, Loyalist Shores and Southwest Leeds (Inverary)"
+   }
+  ],
+  "K0J": [
+   {
+    "admin1": "Ontario",
+    "note": "Renfrew County and Lanark Highlands Township (Deep River)"
+   }
+  ],
+  "K0K": [
+   {
+    "admin1": "Ontario",
+    "note": "Quinte Shores, East Northumberland County & Prince Edward County (Picton)"
+   }
+  ],
+  "K0L": [
+   {
+    "admin1": "Ontario",
+    "note": "Peterborough County and North Hastings County (Lakefield)"
+   }
+  ],
+  "K0M": [
+   {
+    "admin1": "Ontario",
+    "note": "Kawartha lakes and Haliburton County (Bobcaygeon)"
+   }
+  ],
+  "K1A": [
+   {
+    "admin1": "Ontario",
+    "note": "Government of Canada Ottawa and Gatineau offices"
+   }
+  ],
+  "K1B": [
+   {
+    "admin1": "Ontario",
+    "note": "Gloucester (Blackburn Hamlet / Pine View)"
+   }
+  ],
+  "K1C": [
+   {
+    "admin1": "Ontario",
+    "note": "Gloucester (West Orleans)"
+   }
+  ],
+  "K1E": [
+   {
+    "admin1": "Ontario",
+    "note": "Orleans (Queenswood)"
+   }
+  ],
+  "K1G": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Riverview / Hawthorne)"
+   }
+  ],
+  "K1H": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Alta Vista)"
+   }
+  ],
+  "K1J": [
+   {
+    "admin1": "Ontario",
+    "note": "Gloucester (Beacon Hill / Cyrville)"
+   }
+  ],
+  "K1K": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Overbrook)"
+   }
+  ],
+  "K1L": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Vanier)"
+   }
+  ],
+  "K1M": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Rockcliffe Park / New Edinburgh)"
+   }
+  ],
+  "K1N": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Lower Town / Sandy Hill / University of Ottawa)"
+   }
+  ],
+  "K1P": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Parliament Hill)"
+   }
+  ],
+  "K1R": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (West Downtown area)"
+   }
+  ],
+  "K1S": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (The Glebe / Ottawa South / Ottawa East)"
+   }
+  ],
+  "K1T": [
+   {
+    "admin1": "Ontario",
+    "note": "Gloucester (Blossom Park / Hunt Club East / Leitrim)"
+   }
+  ],
+  "K1V": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Riverside Park / Hunt Club West / Riverside South / YOW)"
+   }
+  ],
+  "K1W": [
+   {
+    "admin1": "Ontario",
+    "note": "Gloucester (South Orleans)"
+   }
+  ],
+  "K1X": [
+   {
+    "admin1": "Ontario",
+    "note": "Gloucester South"
+   }
+  ],
+  "K1Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa West"
+   }
+  ],
+  "K1Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Westboro)"
+   }
+  ],
+  "K2A": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Highland Park / Carlingwood)"
+   }
+  ],
+  "K2B": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Britannia / Pinecrest)"
+   }
+  ],
+  "K2C": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Queensway / Copeland / Carlington / Carleton Heights)"
+   }
+  ],
+  "K2E": [
+   {
+    "admin1": "Ontario",
+    "note": "Nepean East"
+   }
+  ],
+  "K2G": [
+   {
+    "admin1": "Ontario",
+    "note": "Nepean (Davidson Heights)"
+   }
+  ],
+  "K2H": [
+   {
+    "admin1": "Ontario",
+    "note": "Nepean (Bells Corners)"
+   }
+  ],
+  "K2J": [
+   {
+    "admin1": "Ontario",
+    "note": "Nepean (Barrhaven)"
+   }
+  ],
+  "K2K": [
+   {
+    "admin1": "Ontario",
+    "note": "Kanata (Beaverbrook / South March)"
+   }
+  ],
+  "K2L": [
+   {
+    "admin1": "Ontario",
+    "note": "Kanata (Katimavik-Hazeldean / Glen Cairn)"
+   }
+  ],
+  "K2M": [
+   {
+    "admin1": "Ontario",
+    "note": "Kanata (Bridlewood)"
+   }
+  ],
+  "K2P": [
+   {
+    "admin1": "Ontario",
+    "note": "Ottawa (Centre Town)"
+   }
+  ],
+  "K2R": [
+   {
+    "admin1": "Ontario",
+    "note": "Nepean (Fallowfield Village / Cedarhill Estates / Orchard Estates)"
+   }
+  ],
+  "K2S": [
+   {
+    "admin1": "Ontario",
+    "note": "Stittsville"
+   }
+  ],
+  "K2T": [
+   {
+    "admin1": "Ontario",
+    "note": "Kanata (Marchwood)"
+   }
+  ],
+  "K2V": [
+   {
+    "admin1": "Ontario",
+    "note": "Kanata (Terry Fox / Palladium)"
+   }
+  ],
+  "K2W": [
+   {
+    "admin1": "Ontario",
+    "note": "Kanata (North March)"
+   }
+  ],
+  "K4A": [
+   {
+    "admin1": "Ontario",
+    "note": "Orleans (Fallingbrook)"
+   }
+  ],
+  "K4B": [
+   {
+    "admin1": "Ontario",
+    "note": "Cumberland Township"
+   }
+  ],
+  "K4C": [
+   {
+    "admin1": "Ontario",
+    "note": "Cumberland"
+   }
+  ],
+  "K4K": [
+   {
+    "admin1": "Ontario",
+    "note": "Rockland"
+   }
+  ],
+  "K4M": [
+   {
+    "admin1": "Ontario",
+    "note": "Manotick"
+   }
+  ],
+  "K4P": [
+   {
+    "admin1": "Ontario",
+    "note": "Greely"
+   }
+  ],
+  "K4R": [
+   {
+    "admin1": "Ontario",
+    "note": "Russell"
+   }
+  ],
+  "K6A": [
+   {
+    "admin1": "Ontario",
+    "note": "Hawkesbury"
+   }
+  ],
+  "K6H": [
+   {
+    "admin1": "Ontario",
+    "note": "Cornwall East"
+   }
+  ],
+  "K6J": [
+   {
+    "admin1": "Ontario",
+    "note": "Cornwall West"
+   }
+  ],
+  "K6K": [
+   {
+    "admin1": "Ontario",
+    "note": "Cornwall North"
+   }
+  ],
+  "K6T": [
+   {
+    "admin1": "Ontario",
+    "note": "Elizabethtown"
+   }
+  ],
+  "K6V": [
+   {
+    "admin1": "Ontario",
+    "note": "Brockville"
+   }
+  ],
+  "K7A": [
+   {
+    "admin1": "Ontario",
+    "note": "Smiths Falls"
+   }
+  ],
+  "K7C": [
+   {
+    "admin1": "Ontario",
+    "note": "Carleton Place"
+   }
+  ],
+  "K7G": [
+   {
+    "admin1": "Ontario",
+    "note": "Gananoque"
+   }
+  ],
+  "K7H": [
+   {
+    "admin1": "Ontario",
+    "note": "Perth"
+   }
+  ],
+  "K7K": [
+   {
+    "admin1": "Ontario",
+    "note": "Kingston (SW Pittsburgh Township)"
+   }
+  ],
+  "K7L": [
+   {
+    "admin1": "Ontario",
+    "note": "Kingston (Downtown)"
+   }
+  ],
+  "K7M": [
+   {
+    "admin1": "Ontario",
+    "note": "Kingston (Reddendale / Cataraqui / Collins Bay)"
+   }
+  ],
+  "K7N": [
+   {
+    "admin1": "Ontario",
+    "note": "Amherstview"
+   }
+  ],
+  "K7P": [
+   {
+    "admin1": "Ontario",
+    "note": "Kingston (Westbrook / Cataraqui Woods / Cedarwood)"
+   }
+  ],
+  "K7R": [
+   {
+    "admin1": "Ontario",
+    "note": "Napanee"
+   }
+  ],
+  "K7S": [
+   {
+    "admin1": "Ontario",
+    "note": "Arnprior"
+   }
+  ],
+  "K7V": [
+   {
+    "admin1": "Ontario",
+    "note": "Renfrew"
+   }
+  ],
+  "K8A": [
+   {
+    "admin1": "Ontario",
+    "note": "Pembroke Central and northern subdivisions"
+   }
+  ],
+  "K8B": [
+   {
+    "admin1": "Ontario",
+    "note": "Pembroke (Pleasant View / Fairview)"
+   }
+  ],
+  "K8H": [
+   {
+    "admin1": "Ontario",
+    "note": "Petawawa"
+   }
+  ],
+  "K8N": [
+   {
+    "admin1": "Ontario",
+    "note": "Belleville East"
+   }
+  ],
+  "K8P": [
+   {
+    "admin1": "Ontario",
+    "note": "Belleville West"
+   }
+  ],
+  "K8R": [
+   {
+    "admin1": "Ontario",
+    "note": "Belleville (SE Sidney Township / Avondale)"
+   }
+  ],
+  "K8V": [
+   {
+    "admin1": "Ontario",
+    "note": "Trenton"
+   }
+  ],
+  "K9A": [
+   {
+    "admin1": "Ontario",
+    "note": "Cobourg"
+   }
+  ],
+  "K9H": [
+   {
+    "admin1": "Ontario",
+    "note": "Peterborough North"
+   }
+  ],
+  "K9J": [
+   {
+    "admin1": "Ontario",
+    "note": "Peterborough South"
+   }
+  ],
+  "K9K": [
+   {
+    "admin1": "Ontario",
+    "note": "Peterborough (Fairbairn Meadows / Jackson Heights)"
+   }
+  ],
+  "K9L": [
+   {
+    "admin1": "Ontario",
+    "note": "Peterborough (Terra View Heights / Woodland Acres / Donwood)"
+   }
+  ],
+  "K9V": [
+   {
+    "admin1": "Ontario",
+    "note": "Lindsay"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "L0A": [
+   {
+    "admin1": "Ontario",
+    "note": "West Northumberland County (Millbrook)"
+   }
+  ],
+  "L0B": [
+   {
+    "admin1": "Ontario",
+    "note": "East Durham Regional Municipality (Orono)"
+   }
+  ],
+  "L0C": [
+   {
+    "admin1": "Ontario",
+    "note": "West Durham Regional Municipality (Sunderland)"
+   }
+  ],
+  "L0E": [
+   {
+    "admin1": "Ontario",
+    "note": "Lake Simcoe Southeast Shore (Sutton West)"
+   }
+  ],
+  "L0G": [
+   {
+    "admin1": "Ontario",
+    "note": "Ontario Centre (Queensville)"
+   }
+  ],
+  "L0H": [
+   {
+    "admin1": "Ontario",
+    "note": "Whitby Region (Gormley)"
+   }
+  ],
+  "L0J": [
+   {
+    "admin1": "Ontario",
+    "note": "North Peel Regional Municipality (Kleinburg)"
+   }
+  ],
+  "L0K": [
+   {
+    "admin1": "Ontario",
+    "note": "Lake Simcoe North Shore (Coldwater)"
+   }
+  ],
+  "L0L": [
+   {
+    "admin1": "Ontario",
+    "note": "Lake Simcoe West Shore (Oro)"
+   }
+  ],
+  "L0M": [
+   {
+    "admin1": "Ontario",
+    "note": "Georgian Bay South Shore (Angus)"
+   }
+  ],
+  "L0N": [
+   {
+    "admin1": "Ontario",
+    "note": "Dufferin County (Shelburne)"
+   }
+  ],
+  "L0P": [
+   {
+    "admin1": "Ontario",
+    "note": "Halton Regional Municipality (Campbellville)"
+   }
+  ],
+  "L0R": [
+   {
+    "admin1": "Ontario",
+    "note": "East Haldimand County (Waterdown)"
+   }
+  ],
+  "L0S": [
+   {
+    "admin1": "Ontario",
+    "note": "Niagara Regional Municipality (Fonthill)"
+   }
+  ],
+  "L1A": [
+   {
+    "admin1": "Ontario",
+    "note": "Port Hope"
+   }
+  ],
+  "L1B": [
+   {
+    "admin1": "Ontario",
+    "note": "Bowmanville East"
+   }
+  ],
+  "L1C": [
+   {
+    "admin1": "Ontario",
+    "note": "Bowmanville West"
+   }
+  ],
+  "L1E": [
+   {
+    "admin1": "Ontario",
+    "note": "Courtice"
+   }
+  ],
+  "L1G": [
+   {
+    "admin1": "Ontario",
+    "note": "Oshawa Central"
+   }
+  ],
+  "L1H": [
+   {
+    "admin1": "Ontario",
+    "note": "Oshawa Southeast"
+   }
+  ],
+  "L1J": [
+   {
+    "admin1": "Ontario",
+    "note": "Oshawa Southwest"
+   }
+  ],
+  "L1K": [
+   {
+    "admin1": "Ontario",
+    "note": "Oshawa East"
+   }
+  ],
+  "L1L": [
+   {
+    "admin1": "Ontario",
+    "note": "Oshawa North"
+   }
+  ],
+  "L1M": [
+   {
+    "admin1": "Ontario",
+    "note": "Whitby North"
+   }
+  ],
+  "L1N": [
+   {
+    "admin1": "Ontario",
+    "note": "Whitby Southeast"
+   }
+  ],
+  "L1P": [
+   {
+    "admin1": "Ontario",
+    "note": "Whitby Southwest"
+   }
+  ],
+  "L1R": [
+   {
+    "admin1": "Ontario",
+    "note": "Whitby Central"
+   }
+  ],
+  "L1S": [
+   {
+    "admin1": "Ontario",
+    "note": "Ajax Southwest"
+   }
+  ],
+  "L1T": [
+   {
+    "admin1": "Ontario",
+    "note": "Ajax Northwest"
+   }
+  ],
+  "L1V": [
+   {
+    "admin1": "Ontario",
+    "note": "Pickering Southwest"
+   }
+  ],
+  "L1W": [
+   {
+    "admin1": "Ontario",
+    "note": "Pickering South"
+   }
+  ],
+  "L1X": [
+   {
+    "admin1": "Ontario",
+    "note": "Pickering Central"
+   }
+  ],
+  "L1Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Pickering North"
+   }
+  ],
+  "L1Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Ajax East"
+   }
+  ],
+  "L2A": [
+   {
+    "admin1": "Ontario",
+    "note": "Fort Erie"
+   }
+  ],
+  "L2E": [
+   {
+    "admin1": "Ontario",
+    "note": "Niagara Falls Central"
+   }
+  ],
+  "L2G": [
+   {
+    "admin1": "Ontario",
+    "note": "Niagara Falls Southeast"
+   }
+  ],
+  "L2H": [
+   {
+    "admin1": "Ontario",
+    "note": "Niagara Falls West"
+   }
+  ],
+  "L2J": [
+   {
+    "admin1": "Ontario",
+    "note": "Niagara Falls North"
+   }
+  ],
+  "L2M": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines Northeast"
+   }
+  ],
+  "L2N": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines Northwest"
+   }
+  ],
+  "L2P": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines East"
+   }
+  ],
+  "L2R": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines Central"
+   }
+  ],
+  "L2S": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines Southwest"
+   }
+  ],
+  "L2T": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines South"
+   }
+  ],
+  "L2V": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines Southeast"
+   }
+  ],
+  "L2W": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Catharines West"
+   }
+  ],
+  "L3B": [
+   {
+    "admin1": "Ontario",
+    "note": "Welland East"
+   }
+  ],
+  "L3C": [
+   {
+    "admin1": "Ontario",
+    "note": "Welland West"
+   }
+  ],
+  "L3K": [
+   {
+    "admin1": "Ontario",
+    "note": "Port Colborne"
+   }
+  ],
+  "L3M": [
+   {
+    "admin1": "Ontario",
+    "note": "Grimsby"
+   }
+  ],
+  "L3P": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham Central"
+   }
+  ],
+  "L3R": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham Outer Southwest"
+   }
+  ],
+  "L3S": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham Southeast"
+   }
+  ],
+  "L3T": [
+   {
+    "admin1": "Ontario",
+    "note": "Thornhill East"
+   }
+  ],
+  "L3V": [
+   {
+    "admin1": "Ontario",
+    "note": "Orillia"
+   }
+  ],
+  "L3X": [
+   {
+    "admin1": "Ontario",
+    "note": "Newmarket Southwest"
+   }
+  ],
+  "L3Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Newmarket Northeast"
+   }
+  ],
+  "L3Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Bradford"
+   }
+  ],
+  "L4A": [
+   {
+    "admin1": "Ontario",
+    "note": "Stouffville"
+   }
+  ],
+  "L4B": [
+   {
+    "admin1": "Ontario",
+    "note": "Richmond Hill Southeast"
+   }
+  ],
+  "L4C": [
+   {
+    "admin1": "Ontario",
+    "note": "Richmond Hill Southwest"
+   }
+  ],
+  "L4E": [
+   {
+    "admin1": "Ontario",
+    "note": "Richmond Hill North"
+   }
+  ],
+  "L4G": [
+   {
+    "admin1": "Ontario",
+    "note": "Aurora"
+   }
+  ],
+  "L4H": [
+   {
+    "admin1": "Ontario",
+    "note": "Woodbridge North"
+   }
+  ],
+  "L4J": [
+   {
+    "admin1": "Ontario",
+    "note": "Thornhill West"
+   }
+  ],
+  "L4K": [
+   {
+    "admin1": "Ontario",
+    "note": "Concord"
+   }
+  ],
+  "L4L": [
+   {
+    "admin1": "Ontario",
+    "note": "Woodbridge South"
+   }
+  ],
+  "L4M": [
+   {
+    "admin1": "Ontario",
+    "note": "Barrie North"
+   }
+  ],
+  "L4N": [
+   {
+    "admin1": "Ontario",
+    "note": "Barrie South"
+   }
+  ],
+  "L4P": [
+   {
+    "admin1": "Ontario",
+    "note": "Keswick"
+   }
+  ],
+  "L4R": [
+   {
+    "admin1": "Ontario",
+    "note": "Midland"
+   }
+  ],
+  "L4S": [
+   {
+    "admin1": "Ontario",
+    "note": "Richmond Hill Central"
+   }
+  ],
+  "L4T": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Malton)"
+   }
+  ],
+  "L4V": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Wildwood)"
+   }
+  ],
+  "L4W": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Matheson / East Rathwood)"
+   }
+  ],
+  "L4X": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (East Applewood / East Dixie / NE Lakeview)"
+   }
+  ],
+  "L4Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Applewood / West Dixie / NW Lakeview)"
+   }
+  ],
+  "L4Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Rathwood / East Hurontario / SE Gateway)"
+   }
+  ],
+  "L5A": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Mississauga Valleys / East Cooksville)"
+   }
+  ],
+  "L5B": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Cooksville / Fairview / City Centre / East Creditview)"
+   }
+  ],
+  "L5C": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Creditview / Mavis / Erindale)"
+   }
+  ],
+  "L5E": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Central Lakeview)"
+   }
+  ],
+  "L5G": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (SW Lakeview / Mineola / East Port Credit)"
+   }
+  ],
+  "L5H": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Port Credit / Lorne Park / East Sheridan)"
+   }
+  ],
+  "L5J": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Clarkson / Southdown)"
+   }
+  ],
+  "L5K": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Sheridan)"
+   }
+  ],
+  "L5L": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Erin Mills / Western Business Park)"
+   }
+  ],
+  "L5M": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Churchill Meadows / Central Erin Mills / South Streetsville)"
+   }
+  ],
+  "L5N": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Lisgar / Meadowvale)"
+   }
+  ],
+  "L5P": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (YYZ)"
+   }
+  ],
+  "L5R": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (West Hurontario / SW Gateway)"
+   }
+  ],
+  "L5S": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Cardiff / NE Gateway)"
+   }
+  ],
+  "L5T": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Courtney Park / East Gateway)"
+   }
+  ],
+  "L5V": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (East Credit)"
+   }
+  ],
+  "L5W": [
+   {
+    "admin1": "Ontario",
+    "note": "Mississauga (Meadowvale Village / West Gateway)"
+   }
+  ],
+  "L6A": [
+   {
+    "admin1": "Ontario",
+    "note": "Maple"
+   }
+  ],
+  "L6B": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham East"
+   }
+  ],
+  "L6C": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham Northwest"
+   }
+  ],
+  "L6E": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham Northeast"
+   }
+  ],
+  "L6G": [
+   {
+    "admin1": "Ontario",
+    "note": "Markham Inner Southwest"
+   }
+  ],
+  "L6H": [
+   {
+    "admin1": "Ontario",
+    "note": "Oakville North"
+   }
+  ],
+  "L6J": [
+   {
+    "admin1": "Ontario",
+    "note": "Oakville Northeast"
+   }
+  ],
+  "L6K": [
+   {
+    "admin1": "Ontario",
+    "note": "Oakville East"
+   }
+  ],
+  "L6L": [
+   {
+    "admin1": "Ontario",
+    "note": "Oakville South"
+   }
+  ],
+  "L6M": [
+   {
+    "admin1": "Ontario",
+    "note": "Oakville West"
+   }
+  ],
+  "L6P": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton North"
+   }
+  ],
+  "L6R": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton Northwest"
+   }
+  ],
+  "L6S": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton North Central"
+   }
+  ],
+  "L6T": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton East"
+   }
+  ],
+  "L6V": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton Central"
+   }
+  ],
+  "L6W": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton Southeast"
+   }
+  ],
+  "L6X": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton Southwest"
+   }
+  ],
+  "L6Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton South"
+   }
+  ],
+  "L6Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton West Central"
+   }
+  ],
+  "L7A": [
+   {
+    "admin1": "Ontario",
+    "note": "Brampton West"
+   }
+  ],
+  "L7B": [
+   {
+    "admin1": "Ontario",
+    "note": "King City"
+   }
+  ],
+  "L7C": [
+   {
+    "admin1": "Ontario",
+    "note": "Caledon"
+   }
+  ],
+  "L7E": [
+   {
+    "admin1": "Ontario",
+    "note": "Bolton"
+   }
+  ],
+  "L7G": [
+   {
+    "admin1": "Ontario",
+    "note": "Georgetown"
+   }
+  ],
+  "L7J": [
+   {
+    "admin1": "Ontario",
+    "note": "Acton"
+   }
+  ],
+  "L7K": [
+   {
+    "admin1": "Ontario",
+    "note": "Caledon Village"
+   }
+  ],
+  "L7L": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington Northeast"
+   }
+  ],
+  "L7M": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington North"
+   }
+  ],
+  "L7N": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington East"
+   }
+  ],
+  "L7P": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington West"
+   }
+  ],
+  "L7R": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington Southeast"
+   }
+  ],
+  "L7S": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington South"
+   }
+  ],
+  "L7T": [
+   {
+    "admin1": "Ontario",
+    "note": "Burlington Southwest"
+   }
+  ],
+  "L8B": [
+   {
+    "admin1": "Ontario",
+    "note": "Waterdown"
+   }
+  ],
+  "L8E": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Confederation Park / Nashdale / East Kentley / Riverdale / Lakely / Grayside / North Stoney Creek)"
+   }
+  ],
+  "L8G": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Greenford / North Gershome / West Stoney Creek)"
+   }
+  ],
+  "L8H": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (West Kentley / McQuesten / Parkview / Hamilton Beach / East Industrial Sector / Normanhurst / Homeside / East Crown Point)"
+   }
+  ],
+  "L8J": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (East Albion Falls / South Stoney Creek)"
+   }
+  ],
+  "L8K": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (East Delta / Bartonville / Glenview / Rosedale / Lower King's Forest / Red Hill / Corman / Vincent / South Gershome)"
+   }
+  ],
+  "L8L": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (West Industrial Sector / West Crown Point / North Stipley / North Gibson / Landsdale / Keith / North End / Beasley)"
+   }
+  ],
+  "L8M": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (West Delta / Blakeley / South Stipley / South Gibson / St. Clair)"
+   }
+  ],
+  "L8N": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Stinson / Corktown)"
+   }
+  ],
+  "L8P": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Durand / Kirkendall / Chedoke Park)"
+   }
+  ],
+  "L8R": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Central / Strathcona / South Dundurn)"
+   }
+  ],
+  "L8S": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Westdale / Cootes Paradise / Ainslie Wood)"
+   }
+  ],
+  "L8T": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Sherwood / Huntington / Upper King's Forest / Lisgar / Berrisfield / Hampton Heights / Sunninghill)"
+   }
+  ],
+  "L8V": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Raleigh / Macassa / Lawfield / Thorner / Burkholme / Eastmount)"
+   }
+  ],
+  "L8W": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (West Albion Falls / Hannon / Rymal / Trenholme / Quinndale / Templemead / Broughton / Eleanor / Randall / Rushdale / Butler / East Chappel)"
+   }
+  ],
+  "L9A": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Crerar / Bruleville / Hill Park / Inch Park / Centremount / Balfour / Greeningdon / Jerome)"
+   }
+  ],
+  "L9B": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Barnstown / West Chappel / Allison / Ryckmans / Mewburn / Sheldon / Falkirk / Carpenter / Kennedy / Southwest Outskirts)"
+   }
+  ],
+  "L9C": [
+   {
+    "admin1": "Ontario",
+    "note": "Hamilton (Southam / Bonnington / Yeoville / Kernighan / Gourley / Rolston / Buchanan / Mohawk / Westcliffe / Gilbert / Gilkson / Gurnett / Fessenden / Mountview)"
+   }
+  ],
+  "L9E": [
+   {
+    "admin1": "Ontario",
+    "note": "Milton"
+   }
+  ],
+  "L9G": [
+   {
+    "admin1": "Ontario",
+    "note": "Ancaster West"
+   }
+  ],
+  "L9H": [
+   {
+    "admin1": "Ontario",
+    "note": "Dundas"
+   }
+  ],
+  "L9J": [
+   {
+    "admin1": "Ontario",
+    "note": "Barrie"
+   }
+  ],
+  "L9K": [
+   {
+    "admin1": "Ontario",
+    "note": "Ancaster East"
+   }
+  ],
+  "L9L": [
+   {
+    "admin1": "Ontario",
+    "note": "Port Perry"
+   }
+  ],
+  "L9M": [
+   {
+    "admin1": "Ontario",
+    "note": "Penetanguishene"
+   }
+  ],
+  "L9N": [
+   {
+    "admin1": "Ontario",
+    "note": "Holland Landing"
+   }
+  ],
+  "L9P": [
+   {
+    "admin1": "Ontario",
+    "note": "Uxbridge"
+   }
+  ],
+  "L9R": [
+   {
+    "admin1": "Ontario",
+    "note": "Alliston"
+   }
+  ],
+  "L9S": [
+   {
+    "admin1": "Ontario",
+    "note": "Innisfil"
+   }
+  ],
+  "L9T": [
+   {
+    "admin1": "Ontario",
+    "note": "Milton"
+   }
+  ],
+  "L9V": [
+   {
+    "admin1": "Ontario",
+    "note": "Orangeville North"
+   }
+  ],
+  "L9W": [
+   {
+    "admin1": "Ontario",
+    "note": "Orangeville South"
+   }
+  ],
+  "L9X": [
+   {
+    "admin1": "Ontario",
+    "note": "Minesing"
+   }
+  ],
+  "L9Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Collingwood"
+   }
+  ],
+  "L9Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Wasaga Beach"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "Ontario",
+    "note": "Toronto: every M FSA is in the City of Toronto"
+   }
+  ],
+  "M1B": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Malvern / Rouge River)"
+   }
+  ],
+  "M1C": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Rouge Hill / Port Union / Highland Creek)"
+   }
+  ],
+  "M1E": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Guildwood / Morningside / Ellesmere)"
+   }
+  ],
+  "M1G": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Woburn)"
+   }
+  ],
+  "M1H": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Cedarbrae)"
+   }
+  ],
+  "M1J": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Eglinton)"
+   }
+  ],
+  "M1K": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Kennedy Park / Ionview / East Birchmount Park)"
+   }
+  ],
+  "M1L": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (The Golden Mile / Clairlea / Oakridge / Birchmount Park East)"
+   }
+  ],
+  "M1M": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Cliffside / Cliffcrest / Scarborough Village West)"
+   }
+  ],
+  "M1N": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Birch Cliff / Cliffside West)"
+   }
+  ],
+  "M1P": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Dorset Park / Wexford Heights / Scarborough Town Centre)"
+   }
+  ],
+  "M1R": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Wexford / Maryvale)"
+   }
+  ],
+  "M1S": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Agincourt)"
+   }
+  ],
+  "M1T": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Clarks Corners / Tam O'Shanter / Sullivan)"
+   }
+  ],
+  "M1V": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Milliken / Agincourt North / Steeles East / L'Amoreaux East)"
+   }
+  ],
+  "M1W": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Steeles West / L'Amoreaux West)"
+   }
+  ],
+  "M1X": [
+   {
+    "admin1": "Ontario",
+    "note": "Scarborough (Upper Rouge)"
+   }
+  ],
+  "M2H": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Hillcrest Village)"
+   }
+  ],
+  "M2J": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Fairview / Henry Farm / Oriole)"
+   }
+  ],
+  "M2K": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Bayview Village)"
+   }
+  ],
+  "M2L": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (York Mills / Silver Hills)"
+   }
+  ],
+  "M2M": [
+   {
+    "admin1": "Ontario",
+    "note": "Willowdale East (Newtonbrook)"
+   }
+  ],
+  "M2N": [
+   {
+    "admin1": "Ontario",
+    "note": "Willowdale South"
+   }
+  ],
+  "M2P": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (York Mills West)"
+   }
+  ],
+  "M2R": [
+   {
+    "admin1": "Ontario",
+    "note": "Willowdale West"
+   }
+  ],
+  "M3A": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (York Heights / Victoria Village / Parkway East)"
+   }
+  ],
+  "M3B": [
+   {
+    "admin1": "Ontario",
+    "note": "Don Mills North"
+   }
+  ],
+  "M3C": [
+   {
+    "admin1": "Ontario",
+    "note": "Don Mills South (Flemingdon Park)"
+   }
+  ],
+  "M3H": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Armour Heights / Wilson Heights / Downsview North)"
+   }
+  ],
+  "M3J": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Northwood Park / York University)"
+   }
+  ],
+  "M3K": [
+   {
+    "admin1": "Ontario",
+    "note": "Downsview East (CFB Toronto)"
+   }
+  ],
+  "M3L": [
+   {
+    "admin1": "Ontario",
+    "note": "Downsview West"
+   }
+  ],
+  "M3M": [
+   {
+    "admin1": "Ontario",
+    "note": "Downsview Central"
+   }
+  ],
+  "M3N": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Jane and Finch)"
+   }
+  ],
+  "M4A": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Sweeney Park / Wigmore Park)"
+   }
+  ],
+  "M4B": [
+   {
+    "admin1": "Ontario",
+    "note": "East York (Parkview Hill / Woodbine Gardens)"
+   }
+  ],
+  "M4C": [
+   {
+    "admin1": "Ontario",
+    "note": "East York (Woodbine Heights)"
+   }
+  ],
+  "M4E": [
+   {
+    "admin1": "Ontario",
+    "note": "East Toronto (The Beaches)"
+   }
+  ],
+  "M4G": [
+   {
+    "admin1": "Ontario",
+    "note": "East York (Leaside)"
+   }
+  ],
+  "M4H": [
+   {
+    "admin1": "Ontario",
+    "note": "East York (Thorncliffe Park)"
+   }
+  ],
+  "M4J": [
+   {
+    "admin1": "Ontario",
+    "note": "East Toronto (The Danforth East)"
+   }
+  ],
+  "M4K": [
+   {
+    "admin1": "Ontario",
+    "note": "East Toronto (The Danforth West / Riverdale)"
+   }
+  ],
+  "M4L": [
+   {
+    "admin1": "Ontario",
+    "note": "East Toronto (India Bazaar / The Beaches West)"
+   }
+  ],
+  "M4M": [
+   {
+    "admin1": "Ontario",
+    "note": "East Toronto (Studio District)"
+   }
+  ],
+  "M4N": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Lawrence Park East)"
+   }
+  ],
+  "M4P": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Davisville North)"
+   }
+  ],
+  "M4R": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (North Toronto West)"
+   }
+  ],
+  "M4S": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Davisville)"
+   }
+  ],
+  "M4T": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Moore Park / Summerhill East)"
+   }
+  ],
+  "M4V": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Summerhill West / Rathnelly / South Hill / Forest Hill SE / Deer Park)"
+   }
+  ],
+  "M4W": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Rosedale)"
+   }
+  ],
+  "M4X": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (St. James Town / Cabbagetown)"
+   }
+  ],
+  "M4Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Church and Wellesley)"
+   }
+  ],
+  "M5A": [
+   {
+    "admin1": "Ontario",
+    "note": "Toronto"
+   }
+  ],
+  "M5B": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Ryerson)"
+   }
+  ],
+  "M5C": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (St. James Park)"
+   }
+  ],
+  "M5E": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Berczy Park)"
+   }
+  ],
+  "M5G": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Central Bay Street)"
+   }
+  ],
+  "M5H": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Richmond / Adelaide / King)"
+   }
+  ],
+  "M5J": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Harbourfront East / Union Station / Toronto Island)"
+   }
+  ],
+  "M5K": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Toronto Dominion Centre / Design Exchange)"
+   }
+  ],
+  "M5L": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Commerce Court / Victoria Hotel)"
+   }
+  ],
+  "M5M": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Bedford Park / Lawrence Park West / Lawrence Manor East)"
+   }
+  ],
+  "M5N": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Roselawn)"
+   }
+  ],
+  "M5P": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (Forest Hill North & West)"
+   }
+  ],
+  "M5R": [
+   {
+    "admin1": "Ontario",
+    "note": "Central Toronto (The Annex / North Midtown / Yorkville)"
+   }
+  ],
+  "M5S": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (University of Toronto / Harbord)"
+   }
+  ],
+  "M5T": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Kensington Market / Chinatown / Grange Park)"
+   }
+  ],
+  "M5V": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (CN Tower / King and Spadina / Railway Lands / Harbourfront West / Bathurst Quay / South Niagara / YTZ)"
+   }
+  ],
+  "M5W": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto Stn A PO Boxes 25 The Esplanade (Enclave of M5E)"
+   }
+  ],
+  "M5X": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Underground city)"
+   }
+  ],
+  "M6A": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Lawrence Manor / Lawrence Heights)"
+   }
+  ],
+  "M6B": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Glencairn)"
+   }
+  ],
+  "M6C": [
+   {
+    "admin1": "Ontario",
+    "note": "York (Cedarvale)"
+   }
+  ],
+  "M6E": [
+   {
+    "admin1": "Ontario",
+    "note": "York (Fairbank / Oakwood)"
+   }
+  ],
+  "M6G": [
+   {
+    "admin1": "Ontario",
+    "note": "Downtown Toronto (Christie)"
+   }
+  ],
+  "M6H": [
+   {
+    "admin1": "Ontario",
+    "note": "West Toronto (Dufferin / Dovercourt Village)"
+   }
+  ],
+  "M6J": [
+   {
+    "admin1": "Ontario",
+    "note": "West Toronto (Rua Aþores / Trinity)"
+   }
+  ],
+  "M6K": [
+   {
+    "admin1": "Ontario",
+    "note": "West Toronto (Brockton / Parkdale Village / Exhibition Place)"
+   }
+  ],
+  "M6L": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (North Park / Maple Leaf Park / Upwood Park)"
+   }
+  ],
+  "M6M": [
+   {
+    "admin1": "Ontario",
+    "note": "York (Del Ray / Keelsdale / Mount Dennis / Silverthorne)"
+   }
+  ],
+  "M6N": [
+   {
+    "admin1": "Ontario",
+    "note": "York (Runnymede / The Junction North)"
+   }
+  ],
+  "M6P": [
+   {
+    "admin1": "Ontario",
+    "note": "West Toronto (High Park / The Junction South)"
+   }
+  ],
+  "M6R": [
+   {
+    "admin1": "Ontario",
+    "note": "West Toronto (Parkdale / Roncesvalles Village)"
+   }
+  ],
+  "M6S": [
+   {
+    "admin1": "Ontario",
+    "note": "West Toronto (Bloor West Village / Swansea)"
+   }
+  ],
+  "M7A": [
+   {
+    "admin1": "Ontario",
+    "note": "Queen's Park Ontario Provincial Government"
+   }
+  ],
+  "M7Y": [
+   {
+    "admin1": "Ontario",
+    "note": "East Toronto Business Reply Mail Processing Centre 969 Eastern (Enclave of M4L)"
+   }
+  ],
+  "M8V": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (New Toronto / Mimico South / Humber Bay Shores)"
+   }
+  ],
+  "M8W": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Alderwood / Long Branch)"
+   }
+  ],
+  "M8X": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (The Kingsway / Montgomery Road / Old Mill North)"
+   }
+  ],
+  "M8Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Old Mill South / King's Mill Park / Sunnylea / Humber Bay / Mimico NE / The Queensway East / Royal York South East / Kingsway Park South East)"
+   }
+  ],
+  "M8Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Mimico NW / The Queensway West / South of Bloor / Kingsway Park South West / Royal York South West)"
+   }
+  ],
+  "M9A": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Islington Avenue)"
+   }
+  ],
+  "M9B": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (West Deane Park / Princess Gardens / Martin Grove / Islington / Cloverdale)"
+   }
+  ],
+  "M9C": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Eringate / Bloordale Gardens / Old Burnhamthorpe / Markland Woods)"
+   }
+  ],
+  "M9L": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Humber Summit)"
+   }
+  ],
+  "M9M": [
+   {
+    "admin1": "Ontario",
+    "note": "North York (Humberlea / Emery)"
+   }
+  ],
+  "M9N": [
+   {
+    "admin1": "Ontario",
+    "note": "Weston"
+   }
+  ],
+  "M9P": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Westmount)"
+   }
+  ],
+  "M9R": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (Kingsview Village / St. Phillips / Martin Grove Gardens / Richview Gardens)"
+   }
+  ],
+  "M9V": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke (South Steeles / Silverstone / Humbergate / Jamestown / Mount Olive / Beaumond Heights / Thistletown / Albion Gardens)"
+   }
+  ],
+  "M9W": [
+   {
+    "admin1": "Ontario",
+    "note": "Etobicoke Northwest (Clairville / Humberwood / Woodbine Downs / West Humber / Kipling Heights / Rexdale / Elms / Tandridge / Old Rexdale)"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "N0A": [
+   {
+    "admin1": "Ontario",
+    "note": "West Haldimand (Port Dover)"
+   }
+  ],
+  "N0B": [
+   {
+    "admin1": "Ontario",
+    "note": "Wellington (Elora)"
+   }
+  ],
+  "N0C": [
+   {
+    "admin1": "Ontario",
+    "note": "Georgian Bay Southwest Shore (Dundalk)"
+   }
+  ],
+  "N0E": [
+   {
+    "admin1": "Ontario",
+    "note": "Brant and Norfolk (Waterford)"
+   }
+  ],
+  "N0G": [
+   {
+    "admin1": "Ontario",
+    "note": "Huron (Wingham)"
+   }
+  ],
+  "N0H": [
+   {
+    "admin1": "Ontario",
+    "note": "Bruce Peninsula (Wiarton)"
+   }
+  ],
+  "N0J": [
+   {
+    "admin1": "Ontario",
+    "note": "Oxford (Norwich)"
+   }
+  ],
+  "N0K": [
+   {
+    "admin1": "Ontario",
+    "note": "Perth (Mitchell)"
+   }
+  ],
+  "N0L": [
+   {
+    "admin1": "Ontario",
+    "note": "Elgin (Dorchester)"
+   }
+  ],
+  "N0M": [
+   {
+    "admin1": "Ontario",
+    "note": "Middlesex (Clinton)"
+   }
+  ],
+  "N0N": [
+   {
+    "admin1": "Ontario",
+    "note": "Lambton (Forest)"
+   }
+  ],
+  "N0P": [
+   {
+    "admin1": "Ontario",
+    "note": "Kent (Blenheim)"
+   }
+  ],
+  "N0R": [
+   {
+    "admin1": "Ontario",
+    "note": "Essex (Belle River)"
+   }
+  ],
+  "N1A": [
+   {
+    "admin1": "Ontario",
+    "note": "Dunnville"
+   }
+  ],
+  "N1C": [
+   {
+    "admin1": "Ontario",
+    "note": "Guelph South"
+   }
+  ],
+  "N1E": [
+   {
+    "admin1": "Ontario",
+    "note": "Guelph North"
+   }
+  ],
+  "N1G": [
+   {
+    "admin1": "Ontario",
+    "note": "Guelph Central"
+   }
+  ],
+  "N1H": [
+   {
+    "admin1": "Ontario",
+    "note": "Guelph Northwest"
+   }
+  ],
+  "N1K": [
+   {
+    "admin1": "Ontario",
+    "note": "Guelph West"
+   }
+  ],
+  "N1L": [
+   {
+    "admin1": "Ontario",
+    "note": "Guelph East"
+   }
+  ],
+  "N1M": [
+   {
+    "admin1": "Ontario",
+    "note": "Fergus"
+   }
+  ],
+  "N1P": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge South"
+   }
+  ],
+  "N1R": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge Central"
+   }
+  ],
+  "N1S": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge Southwest"
+   }
+  ],
+  "N1T": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge East"
+   }
+  ],
+  "N2A": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener East"
+   }
+  ],
+  "N2B": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener Northeast"
+   }
+  ],
+  "N2C": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener South Central"
+   }
+  ],
+  "N2E": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener Southwest"
+   }
+  ],
+  "N2G": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener Central"
+   }
+  ],
+  "N2H": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener North Central"
+   }
+  ],
+  "N2J": [
+   {
+    "admin1": "Ontario",
+    "note": "Waterloo Southeast"
+   }
+  ],
+  "N2K": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener North"
+   }
+  ],
+  "N2L": [
+   {
+    "admin1": "Ontario",
+    "note": "Waterloo South"
+   }
+  ],
+  "N2M": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener Northwest"
+   }
+  ],
+  "N2N": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener West"
+   }
+  ],
+  "N2P": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener Southeast"
+   }
+  ],
+  "N2R": [
+   {
+    "admin1": "Ontario",
+    "note": "Kitchener South"
+   }
+  ],
+  "N2T": [
+   {
+    "admin1": "Ontario",
+    "note": "Waterloo Southwest"
+   }
+  ],
+  "N2V": [
+   {
+    "admin1": "Ontario",
+    "note": "Waterloo Northwest"
+   }
+  ],
+  "N2Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Kincardine"
+   }
+  ],
+  "N3A": [
+   {
+    "admin1": "Ontario",
+    "note": "Baden"
+   }
+  ],
+  "N3B": [
+   {
+    "admin1": "Ontario",
+    "note": "Elmira"
+   }
+  ],
+  "N3C": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge Northeast"
+   }
+  ],
+  "N3E": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge Northwest"
+   }
+  ],
+  "N3H": [
+   {
+    "admin1": "Ontario",
+    "note": "Cambridge West"
+   }
+  ],
+  "N3L": [
+   {
+    "admin1": "Ontario",
+    "note": "Paris"
+   }
+  ],
+  "N3P": [
+   {
+    "admin1": "Ontario",
+    "note": "Brantford Northeast"
+   }
+  ],
+  "N3R": [
+   {
+    "admin1": "Ontario",
+    "note": "Brantford Central"
+   }
+  ],
+  "N3S": [
+   {
+    "admin1": "Ontario",
+    "note": "Brantford Southeast"
+   }
+  ],
+  "N3T": [
+   {
+    "admin1": "Ontario",
+    "note": "Brantford Southwest"
+   }
+  ],
+  "N3V": [
+   {
+    "admin1": "Ontario",
+    "note": "Brantford Northwest"
+   }
+  ],
+  "N3W": [
+   {
+    "admin1": "Ontario",
+    "note": "Caledonia"
+   }
+  ],
+  "N3Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Simcoe"
+   }
+  ],
+  "N4B": [
+   {
+    "admin1": "Ontario",
+    "note": "Delhi"
+   }
+  ],
+  "N4G": [
+   {
+    "admin1": "Ontario",
+    "note": "Tillsonburg"
+   }
+  ],
+  "N4K": [
+   {
+    "admin1": "Ontario",
+    "note": "Owen Sound"
+   }
+  ],
+  "N4L": [
+   {
+    "admin1": "Ontario",
+    "note": "Meaford"
+   }
+  ],
+  "N4N": [
+   {
+    "admin1": "Ontario",
+    "note": "Hanover"
+   }
+  ],
+  "N4S": [
+   {
+    "admin1": "Ontario",
+    "note": "Woodstock Central"
+   }
+  ],
+  "N4T": [
+   {
+    "admin1": "Ontario",
+    "note": "Woodstock North"
+   }
+  ],
+  "N4V": [
+   {
+    "admin1": "Ontario",
+    "note": "Woodstock South"
+   }
+  ],
+  "N4W": [
+   {
+    "admin1": "Ontario",
+    "note": "Listowel"
+   }
+  ],
+  "N4X": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Mary's"
+   }
+  ],
+  "N4Z": [
+   {
+    "admin1": "Ontario",
+    "note": "Stratford South"
+   }
+  ],
+  "N5A": [
+   {
+    "admin1": "Ontario",
+    "note": "Stratford North"
+   }
+  ],
+  "N5C": [
+   {
+    "admin1": "Ontario",
+    "note": "Ingersoll"
+   }
+  ],
+  "N5H": [
+   {
+    "admin1": "Ontario",
+    "note": "Aylmer"
+   }
+  ],
+  "N5L": [
+   {
+    "admin1": "Ontario",
+    "note": "Port Stanley"
+   }
+  ],
+  "N5P": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Thomas North"
+   }
+  ],
+  "N5R": [
+   {
+    "admin1": "Ontario",
+    "note": "St. Thomas South"
+   }
+  ],
+  "N5V": [
+   {
+    "admin1": "Ontario",
+    "note": "London (YXU / North and East Argyle / East Huron Heights)"
+   }
+  ],
+  "N5W": [
+   {
+    "admin1": "Ontario",
+    "note": "London East (SW Argyle / Hamilton Road)"
+   }
+  ],
+  "N5X": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Fanshawe / Stoneybrook / Stoney Creek / Uplands / East Masonville)"
+   }
+  ],
+  "N5Y": [
+   {
+    "admin1": "Ontario",
+    "note": "London (West Huron Heights / Carling)"
+   }
+  ],
+  "N5Z": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Glen Cairn)"
+   }
+  ],
+  "N6A": [
+   {
+    "admin1": "Ontario",
+    "note": "London North (UWO)"
+   }
+  ],
+  "N6B": [
+   {
+    "admin1": "Ontario",
+    "note": "London Central"
+   }
+  ],
+  "N6C": [
+   {
+    "admin1": "Ontario",
+    "note": "London South (East Highland / North White Oaks / North Westminster)"
+   }
+  ],
+  "N6E": [
+   {
+    "admin1": "Ontario",
+    "note": "London (South White Oaks / Central Westminster / East Longwoods / West Brockley)"
+   }
+  ],
+  "N6G": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Sunningdale / West Masonville / Medway / NE Hyde Park / East Fox Hollow)"
+   }
+  ],
+  "N6H": [
+   {
+    "admin1": "Ontario",
+    "note": "London West (Central Hyde Park / Oakridge)"
+   }
+  ],
+  "N6J": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Southcrest / East Westmount / West Highland)"
+   }
+  ],
+  "N6K": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Riverbend / Woodhull / North Sharon Creek / Byron / West Westmount)"
+   }
+  ],
+  "N6L": [
+   {
+    "admin1": "Ontario",
+    "note": "London (East Tempo)"
+   }
+  ],
+  "N6M": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Jackson / Old Victoria / Bradley / North Highbury)"
+   }
+  ],
+  "N6N": [
+   {
+    "admin1": "Ontario",
+    "note": "London (South Highbury / Glanworth / East Brockley / SE Westminster)"
+   }
+  ],
+  "N6P": [
+   {
+    "admin1": "Ontario",
+    "note": "London (Talbot / Lambeth / West Tempo / South Sharon Creek)"
+   }
+  ],
+  "N7A": [
+   {
+    "admin1": "Ontario",
+    "note": "Goderich"
+   }
+  ],
+  "N7G": [
+   {
+    "admin1": "Ontario",
+    "note": "Strathroy"
+   }
+  ],
+  "N7L": [
+   {
+    "admin1": "Ontario",
+    "note": "Chatham Northwest"
+   }
+  ],
+  "N7M": [
+   {
+    "admin1": "Ontario",
+    "note": "Chatham Southeast"
+   }
+  ],
+  "N7S": [
+   {
+    "admin1": "Ontario",
+    "note": "Sarnia Central"
+   }
+  ],
+  "N7T": [
+   {
+    "admin1": "Ontario",
+    "note": "Sarnia Southwest"
+   }
+  ],
+  "N7V": [
+   {
+    "admin1": "Ontario",
+    "note": "Sarnia Northwest"
+   }
+  ],
+  "N7W": [
+   {
+    "admin1": "Ontario",
+    "note": "Sarnia Southeast"
+   }
+  ],
+  "N7X": [
+   {
+    "admin1": "Ontario",
+    "note": "Sarnia Northeast"
+   }
+  ],
+  "N8A": [
+   {
+    "admin1": "Ontario",
+    "note": "Wallaceburg"
+   }
+  ],
+  "N8H": [
+   {
+    "admin1": "Ontario",
+    "note": "Leamington"
+   }
+  ],
+  "N8M": [
+   {
+    "admin1": "Ontario",
+    "note": "Essex"
+   }
+  ],
+  "N8N": [
+   {
+    "admin1": "Ontario",
+    "note": "Tecumseh Outskirts"
+   }
+  ],
+  "N8P": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (East Riverside)"
+   }
+  ],
+  "N8R": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (East Forest Glade)"
+   }
+  ],
+  "N8S": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (Riverside)"
+   }
+  ],
+  "N8T": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (West Forest Glade / East Fontainbleu)"
+   }
+  ],
+  "N8V": [
+   {
+    "admin1": "Ontario",
+    "note": "Tecumseh (YQG)"
+   }
+  ],
+  "N8W": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (South Walkerville / West Fontainbleu / Walker Farm / Devonshire)"
+   }
+  ],
+  "N8X": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor South Central (West Walkerville / Remington Park)"
+   }
+  ],
+  "N8Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor East (East Walkerville)"
+   }
+  ],
+  "N9A": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (City Centre / NW Walkerville)"
+   }
+  ],
+  "N9B": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (University / South Cameron)"
+   }
+  ],
+  "N9C": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (Sandwich / Ojibway / West Malden)"
+   }
+  ],
+  "N9E": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor South (East Malden)"
+   }
+  ],
+  "N9G": [
+   {
+    "admin1": "Ontario",
+    "note": "Windsor (Roseland)"
+   }
+  ],
+  "N9H": [
+   {
+    "admin1": "Ontario",
+    "note": "La Salle East"
+   }
+  ],
+  "N9J": [
+   {
+    "admin1": "Ontario",
+    "note": "La Salle West"
+   }
+  ],
+  "N9K": [
+   {
+    "admin1": "Ontario",
+    "note": "Tecumseh Central"
+   }
+  ],
+  "N9V": [
+   {
+    "admin1": "Ontario",
+    "note": "Amherstburg"
+   }
+  ],
+  "N9Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Kingsville"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "P0A": [
+   {
+    "admin1": "Ontario",
+    "note": "Nipissing Central (Burk's Falls)"
+   }
+  ],
+  "P0B": [
+   {
+    "admin1": "Ontario",
+    "note": "Nipissing South (Utterson)"
+   }
+  ],
+  "P0C": [
+   {
+    "admin1": "Ontario",
+    "note": "Parry Sound Mid-Shore (Bala)"
+   }
+  ],
+  "P0E": [
+   {
+    "admin1": "Ontario",
+    "note": "Parry Sound South Shore (Kilworthy)"
+   }
+  ],
+  "P0G": [
+   {
+    "admin1": "Ontario",
+    "note": "Parry Sound North Shore (Nobel)"
+   }
+  ],
+  "P0H": [
+   {
+    "admin1": "Ontario",
+    "note": "Nipissing North (Callander)"
+   }
+  ],
+  "P0J": [
+   {
+    "admin1": "Ontario",
+    "note": "Timiskaming South (Temiskaming Shores)"
+   }
+  ],
+  "P0K": [
+   {
+    "admin1": "Ontario",
+    "note": "Timiskaming North (Iroquois Falls A)"
+   }
+  ],
+  "P0L": [
+   {
+    "admin1": "Ontario",
+    "note": "Cochrane Region (Hearst)"
+   }
+  ],
+  "P0M": [
+   {
+    "admin1": "Ontario",
+    "note": "Algoma, Sudbury District and Greater Sudbury (Chelmsford)"
+   }
+  ],
+  "P0N": [
+   {
+    "admin1": "Ontario",
+    "note": "Timmins Region (South Porcupine)"
+   }
+  ],
+  "P0P": [
+   {
+    "admin1": "Ontario",
+    "note": "Manitoulin (Little Current)"
+   }
+  ],
+  "P0R": [
+   {
+    "admin1": "Ontario",
+    "note": "Algoma Southwest (Blind River)"
+   }
+  ],
+  "P0S": [
+   {
+    "admin1": "Ontario",
+    "note": "Lake Superior East Shore (Wawa)"
+   }
+  ],
+  "P0T": [
+   {
+    "admin1": "Ontario",
+    "note": "Lake Superior North Shore (Marathon)"
+   }
+  ],
+  "P0V": [
+   {
+    "admin1": "Ontario",
+    "note": "Northwestern Ontario (Red Lake)"
+   }
+  ],
+  "P0W": [
+   {
+    "admin1": "Ontario",
+    "note": "Rainy River Region (Emo)"
+   }
+  ],
+  "P0X": [
+   {
+    "admin1": "Ontario",
+    "note": "Kenora Region (Keewatin)"
+   }
+  ],
+  "P0Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Lake of the Woods East Shore (Ingolf)"
+   }
+  ],
+  "P1A": [
+   {
+    "admin1": "Ontario",
+    "note": "North Bay South"
+   }
+  ],
+  "P1B": [
+   {
+    "admin1": "Ontario",
+    "note": "North Bay Central"
+   }
+  ],
+  "P1C": [
+   {
+    "admin1": "Ontario",
+    "note": "North Bay North"
+   }
+  ],
+  "P1H": [
+   {
+    "admin1": "Ontario",
+    "note": "Huntsville"
+   }
+  ],
+  "P1L": [
+   {
+    "admin1": "Ontario",
+    "note": "Bracebridge"
+   }
+  ],
+  "P1P": [
+   {
+    "admin1": "Ontario",
+    "note": "Gravenhurst"
+   }
+  ],
+  "P2A": [
+   {
+    "admin1": "Ontario",
+    "note": "Parry Sound"
+   }
+  ],
+  "P2B": [
+   {
+    "admin1": "Ontario",
+    "note": "Sturgeon Falls"
+   }
+  ],
+  "P2N": [
+   {
+    "admin1": "Ontario",
+    "note": "Kirkland Lake"
+   }
+  ],
+  "P3A": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (New Sudbury)"
+   }
+  ],
+  "P3B": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Downtown / Minnow Lake)"
+   }
+  ],
+  "P3C": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Gatchell / West End / Little Britain)"
+   }
+  ],
+  "P3E": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Robinson / Lockerby)"
+   }
+  ],
+  "P3G": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Lo-Ellen / McFarlane Lake)"
+   }
+  ],
+  "P3L": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Garson)"
+   }
+  ],
+  "P3N": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Val Caron)"
+   }
+  ],
+  "P3P": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Hanmer)"
+   }
+  ],
+  "P3Y": [
+   {
+    "admin1": "Ontario",
+    "note": "Greater Sudbury (Lively)"
+   }
+  ],
+  "P4N": [
+   {
+    "admin1": "Ontario",
+    "note": "Timmins Southeast"
+   }
+  ],
+  "P4P": [
+   {
+    "admin1": "Ontario",
+    "note": "Timmins North"
+   }
+  ],
+  "P4R": [
+   {
+    "admin1": "Ontario",
+    "note": "Timmins West"
+   }
+  ],
+  "P5A": [
+   {
+    "admin1": "Ontario",
+    "note": "Elliot Lake"
+   }
+  ],
+  "P5E": [
+   {
+    "admin1": "Ontario",
+    "note": "Espanola"
+   }
+  ],
+  "P5N": [
+   {
+    "admin1": "Ontario",
+    "note": "Kapuskasing"
+   }
+  ],
+  "P6A": [
+   {
+    "admin1": "Ontario",
+    "note": "Sault Ste. Marie East"
+   }
+  ],
+  "P6B": [
+   {
+    "admin1": "Ontario",
+    "note": "Sault Ste. Marie Central"
+   }
+  ],
+  "P6C": [
+   {
+    "admin1": "Ontario",
+    "note": "Sault Ste. Marie North"
+   }
+  ],
+  "P7A": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay Northeast"
+   }
+  ],
+  "P7B": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay North Central"
+   }
+  ],
+  "P7C": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay Central"
+   }
+  ],
+  "P7E": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay South Central"
+   }
+  ],
+  "P7G": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay North"
+   }
+  ],
+  "P7J": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay South"
+   }
+  ],
+  "P7K": [
+   {
+    "admin1": "Ontario",
+    "note": "Thunder Bay West"
+   }
+  ],
+  "P7L": [
+   {
+    "admin1": "Ontario",
+    "note": "Neebing"
+   }
+  ],
+  "P8N": [
+   {
+    "admin1": "Ontario",
+    "note": "Dryden"
+   }
+  ],
+  "P8T": [
+   {
+    "admin1": "Ontario",
+    "note": "Sioux Lookout"
+   }
+  ],
+  "P9A": [
+   {
+    "admin1": "Ontario",
+    "note": "Fort Frances"
+   }
+  ],
+  "P9N": [
+   {
+    "admin1": "Ontario",
+    "note": "Kenora"
+   }
+  ],
+  "R": [
+   {
+    "admin1": "Manitoba"
+   }
+  ],
+  "R0A": [
+   {
+    "admin1": "Manitoba",
+    "note": "Southeastern Manitoba (Lorette)"
+   }
+  ],
+  "R0B": [
+   {
+    "admin1": "Manitoba",
+    "note": "Northern Manitoba (Norway House)"
+   }
+  ],
+  "R0C": [
+   {
+    "admin1": "Manitoba",
+    "note": "North Interlake (Stonewall)"
+   }
+  ],
+  "R0E": [
+   {
+    "admin1": "Manitoba",
+    "note": "Eastern Manitoba (Beausejour)"
+   }
+  ],
+  "R0G": [
+   {
+    "admin1": "Manitoba",
+    "note": "South Central Manitoba (Altona)"
+   }
+  ],
+  "R0H": [
+   {
+    "admin1": "Manitoba",
+    "note": "South Interlake (MacGregor)"
+   }
+  ],
+  "R0J": [
+   {
+    "admin1": "Manitoba",
+    "note": "Riding Mountain (Neepawa)"
+   }
+  ],
+  "R0K": [
+   {
+    "admin1": "Manitoba",
+    "note": "Brandon Region (Killarney)"
+   }
+  ],
+  "R0L": [
+   {
+    "admin1": "Manitoba",
+    "note": "Western Manitoba (Swan River)"
+   }
+  ],
+  "R0M": [
+   {
+    "admin1": "Manitoba",
+    "note": "Southwestern Manitoba (Virden)"
+   }
+  ],
+  "R1A": [
+   {
+    "admin1": "Manitoba",
+    "note": "Selkirk"
+   }
+  ],
+  "R1B": [
+   {
+    "admin1": "Manitoba",
+    "note": "Lockport"
+   }
+  ],
+  "R1C": [
+   {
+    "admin1": "Manitoba",
+    "note": "Narol"
+   }
+  ],
+  "R1N": [
+   {
+    "admin1": "Manitoba",
+    "note": "Portage la Prairie"
+   }
+  ],
+  "R2C": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Transcona)"
+   }
+  ],
+  "R2E": [
+   {
+    "admin1": "Manitoba",
+    "note": "East St. Paul"
+   }
+  ],
+  "R2G": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (River East North)"
+   }
+  ],
+  "R2H": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. Boniface NW)"
+   }
+  ],
+  "R2J": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. Boniface NE)"
+   }
+  ],
+  "R2K": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (River East Central)"
+   }
+  ],
+  "R2L": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (River East South)"
+   }
+  ],
+  "R2M": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. Vital North)"
+   }
+  ],
+  "R2N": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. Vital SW)"
+   }
+  ],
+  "R2P": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Seven Oaks West)"
+   }
+  ],
+  "R2R": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Inkster West)"
+   }
+  ],
+  "R2V": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Seven Oaks East)"
+   }
+  ],
+  "R2W": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Point Douglas East)"
+   }
+  ],
+  "R2X": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Point Douglas West / Inkster East)"
+   }
+  ],
+  "R2Y": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. James-Assiniboia NW)"
+   }
+  ],
+  "R3A": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Centennial)"
+   }
+  ],
+  "R3B": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Chinatown / Civic Centre / Exchange District)"
+   }
+  ],
+  "R3C": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Broadway / The Forks / Portage and Main) Manitoba Provincial Government"
+   }
+  ],
+  "R3E": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Sargent Park / Daniel McIntyre / Inkster SE)"
+   }
+  ],
+  "R3G": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Minto / St. Mathews / Wolseley)"
+   }
+  ],
+  "R3H": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. James-Assiniboia NE / YWG)"
+   }
+  ],
+  "R3J": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. James-Assiniboia SE)"
+   }
+  ],
+  "R3K": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. James-Assiniboia SW)"
+   }
+  ],
+  "R3L": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (River Heights East)"
+   }
+  ],
+  "R3M": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (River Heights Central)"
+   }
+  ],
+  "R3N": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (River Heights West)"
+   }
+  ],
+  "R3P": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Fort Garry NW / Tuxedo)"
+   }
+  ],
+  "R3R": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Assiniboine South / Betsworth)"
+   }
+  ],
+  "R3S": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Wilkes South)"
+   }
+  ],
+  "R3T": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Fort Garry NE / University of Manitoba)"
+   }
+  ],
+  "R3V": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Fort Garry South)"
+   }
+  ],
+  "R3W": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Grassie / Pequis)"
+   }
+  ],
+  "R3X": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (St. Boniface South / St. Vital SE)"
+   }
+  ],
+  "R3Y": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winnipeg (Fort Garry West)"
+   }
+  ],
+  "R4A": [
+   {
+    "admin1": "Manitoba",
+    "note": "West St. Paul"
+   }
+  ],
+  "R4G": [
+   {
+    "admin1": "Manitoba",
+    "note": "Oak Bluff"
+   }
+  ],
+  "R4H": [
+   {
+    "admin1": "Manitoba",
+    "note": "Headingley East"
+   }
+  ],
+  "R4J": [
+   {
+    "admin1": "Manitoba",
+    "note": "Headingley West"
+   }
+  ],
+  "R4K": [
+   {
+    "admin1": "Manitoba",
+    "note": "Cartier"
+   }
+  ],
+  "R4L": [
+   {
+    "admin1": "Manitoba",
+    "note": "St. Francois Xavier"
+   }
+  ],
+  "R5A": [
+   {
+    "admin1": "Manitoba",
+    "note": "St. Adolphe"
+   }
+  ],
+  "R5G": [
+   {
+    "admin1": "Manitoba",
+    "note": "Steinbach"
+   }
+  ],
+  "R5H": [
+   {
+    "admin1": "Manitoba",
+    "note": "Ste. Anne"
+   }
+  ],
+  "R5K": [
+   {
+    "admin1": "Manitoba",
+    "note": "Lorette"
+   }
+  ],
+  "R6M": [
+   {
+    "admin1": "Manitoba",
+    "note": "Morden"
+   }
+  ],
+  "R6W": [
+   {
+    "admin1": "Manitoba",
+    "note": "Winkler"
+   }
+  ],
+  "R7A": [
+   {
+    "admin1": "Manitoba",
+    "note": "Brandon Southeast"
+   }
+  ],
+  "R7B": [
+   {
+    "admin1": "Manitoba",
+    "note": "Brandon Southwest"
+   }
+  ],
+  "R7C": [
+   {
+    "admin1": "Manitoba",
+    "note": "Brandon North"
+   }
+  ],
+  "R7N": [
+   {
+    "admin1": "Manitoba",
+    "note": "Dauphin"
+   }
+  ],
+  "R8A": [
+   {
+    "admin1": "Manitoba",
+    "note": "Flin Flon"
+   }
+  ],
+  "R8N": [
+   {
+    "admin1": "Manitoba",
+    "note": "Thompson"
+   }
+  ],
+  "R9A": [
+   {
+    "admin1": "Manitoba",
+    "note": "The Pas"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Saskatchewan"
+   }
+  ],
+  "S0A": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Yorkton Region (Melville)"
+   }
+  ],
+  "S0C": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Southeastern Saskatchewan (Carlyle)"
+   }
+  ],
+  "S0E": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Eastern Saskatchewan (Melfort)"
+   }
+  ],
+  "S0G": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "South Central Saskatchewan (Fort Qu'Appelle)"
+   }
+  ],
+  "S0H": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Southern Saskatchewan (Assiniboia)"
+   }
+  ],
+  "S0J": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Northern Saskatchewan (La Ronge)"
+   }
+  ],
+  "S0K": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Central Saskatchewan (Humboldt)"
+   }
+  ],
+  "S0L": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Western Saskatchewan (Kindersley)"
+   }
+  ],
+  "S0M": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Northwestern Saskatchewan (Battleford)"
+   }
+  ],
+  "S0N": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Southwestern Saskatchewan (Maple Creek)"
+   }
+  ],
+  "S0P": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Northeastern Saskatchewan (Creighton)"
+   }
+  ],
+  "S2V": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Buena Vista"
+   }
+  ],
+  "S3N": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Yorkton"
+   }
+  ],
+  "S4A": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Estevan"
+   }
+  ],
+  "S4H": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Weyburn"
+   }
+  ],
+  "S4K": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Rm Of Sherwood"
+   }
+  ],
+  "S4L": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina East"
+   }
+  ],
+  "S4M": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina"
+   }
+  ],
+  "S4N": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Northeast and East Central"
+   }
+  ],
+  "S4P": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Central"
+   }
+  ],
+  "S4R": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina North Central"
+   }
+  ],
+  "S4S": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina South Saskatchewan Provincial Government"
+   }
+  ],
+  "S4T": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina West"
+   }
+  ],
+  "S4V": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Southeast"
+   }
+  ],
+  "S4W": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Southwest"
+   }
+  ],
+  "S4X": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Northwest"
+   }
+  ],
+  "S4Y": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Outer Northwest"
+   }
+  ],
+  "S4Z": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Regina Northeast"
+   }
+  ],
+  "S6H": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Moose Jaw Southeast"
+   }
+  ],
+  "S6J": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Moose Jaw Northeast"
+   }
+  ],
+  "S6K": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Moose Jaw West"
+   }
+  ],
+  "S6V": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Prince Albert Central"
+   }
+  ],
+  "S6W": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Prince Albert Southwest"
+   }
+  ],
+  "S6X": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Prince Albert East"
+   }
+  ],
+  "S7H": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon East Central"
+   }
+  ],
+  "S7J": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon South Central"
+   }
+  ],
+  "S7K": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon North Central"
+   }
+  ],
+  "S7L": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon West"
+   }
+  ],
+  "S7M": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon Southwest"
+   }
+  ],
+  "S7N": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon Northeast Central"
+   }
+  ],
+  "S7P": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon North"
+   }
+  ],
+  "S7R": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon Northwest"
+   }
+  ],
+  "S7S": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon Northeast"
+   }
+  ],
+  "S7T": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon South"
+   }
+  ],
+  "S7V": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon Southeast"
+   }
+  ],
+  "S7W": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Saskatoon"
+   }
+  ],
+  "S9A": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "North Battleford"
+   }
+  ],
+  "S9H": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Swift Current"
+   }
+  ],
+  "S9V": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Lloydminster"
+   }
+  ],
+  "S9X": [
+   {
+    "admin1": "Saskatchewan",
+    "note": "Meadow Lake"
+   }
+  ],
+  "T": [
+   {
+    "admin1": "Alberta"
+   }
+  ],
+  "T0A": [
+   {
+    "admin1": "Alberta",
+    "note": "Eastern Alberta (St. Paul)"
+   }
+  ],
+  "T0B": [
+   {
+    "admin1": "Alberta",
+    "note": "Wainwright Region (Tofield)"
+   }
+  ],
+  "T0C": [
+   {
+    "admin1": "Alberta",
+    "note": "Central Alberta (Stettler)"
+   }
+  ],
+  "T0E": [
+   {
+    "admin1": "Alberta",
+    "note": "Western Alberta (Jasper)"
+   }
+  ],
+  "T0G": [
+   {
+    "admin1": "Alberta",
+    "note": "North Central Alberta (Slave Lake)"
+   }
+  ],
+  "T0H": [
+   {
+    "admin1": "Alberta",
+    "note": "Northwestern Alberta (High Level)"
+   }
+  ],
+  "T0J": [
+   {
+    "admin1": "Alberta",
+    "note": "Southeastern Alberta (Drumheller)"
+   }
+  ],
+  "T0K": [
+   {
+    "admin1": "Alberta",
+    "note": "International Border Region (Cardston)"
+   }
+  ],
+  "T0L": [
+   {
+    "admin1": "Alberta",
+    "note": "Kananaskis Country (Claresholm)"
+   }
+  ],
+  "T0M": [
+   {
+    "admin1": "Alberta",
+    "note": "Central Foothills (Sundre)"
+   }
+  ],
+  "T0P": [
+   {
+    "admin1": "Alberta",
+    "note": "Northeastern Alberta (Fort Chipewyan)"
+   }
+  ],
+  "T0V": [
+   {
+    "admin1": "Alberta",
+    "note": "Remote Northeast (Fitzgerald)"
+   }
+  ],
+  "T1A": [
+   {
+    "admin1": "Alberta",
+    "note": "Medicine Hat Central"
+   }
+  ],
+  "T1B": [
+   {
+    "admin1": "Alberta",
+    "note": "Medicine Hat South"
+   }
+  ],
+  "T1C": [
+   {
+    "admin1": "Alberta",
+    "note": "Medicine Hat North"
+   }
+  ],
+  "T1G": [
+   {
+    "admin1": "Alberta",
+    "note": "Taber"
+   }
+  ],
+  "T1H": [
+   {
+    "admin1": "Alberta",
+    "note": "Lethbridge North"
+   }
+  ],
+  "T1J": [
+   {
+    "admin1": "Alberta",
+    "note": "Lethbridge West and Central"
+   }
+  ],
+  "T1K": [
+   {
+    "admin1": "Alberta",
+    "note": "Lethbridge Southeast"
+   }
+  ],
+  "T1L": [
+   {
+    "admin1": "Alberta",
+    "note": "Banff"
+   }
+  ],
+  "T1M": [
+   {
+    "admin1": "Alberta",
+    "note": "Coaldale"
+   }
+  ],
+  "T1P": [
+   {
+    "admin1": "Alberta",
+    "note": "Strathmore"
+   }
+  ],
+  "T1R": [
+   {
+    "admin1": "Alberta",
+    "note": "Brooks"
+   }
+  ],
+  "T1S": [
+   {
+    "admin1": "Alberta",
+    "note": "Okotoks"
+   }
+  ],
+  "T1V": [
+   {
+    "admin1": "Alberta",
+    "note": "High River"
+   }
+  ],
+  "T1W": [
+   {
+    "admin1": "Alberta",
+    "note": "Canmore"
+   }
+  ],
+  "T1X": [
+   {
+    "admin1": "Alberta",
+    "note": "Chestermere"
+   }
+  ],
+  "T1Y": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Rundle / Whitehorn / Monterey Park)"
+   }
+  ],
+  "T1Z": [
+   {
+    "admin1": "Alberta",
+    "note": "Rocky View"
+   }
+  ],
+  "T2A": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Penbrooke Meadows / Marlborough)"
+   }
+  ],
+  "T2B": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Forest Lawn / Dover / Erin Woods)"
+   }
+  ],
+  "T2C": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Lynnwood Ridge / Ogden / Foothills Industrial / Great Plains)"
+   }
+  ],
+  "T2E": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Bridgeland / Greenview / Zoo / YYC)"
+   }
+  ],
+  "T2G": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Inglewood / Burnsland / Chinatown / East Victoria Park / Saddledome)"
+   }
+  ],
+  "T2H": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Highfield / Burns Industrial)"
+   }
+  ],
+  "T2J": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Queensland Downs / Lake Bonavista / Willow Park / Acadia)"
+   }
+  ],
+  "T2K": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Thornecliffe / Tuxedo)"
+   }
+  ],
+  "T2L": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Brentwood / Collingwood / Nose Hill)"
+   }
+  ],
+  "T2M": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Mount Pleasant / Capitol Hill / Banff Trail)"
+   }
+  ],
+  "T2N": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Kensington / Westmont / Parkdale / University)"
+   }
+  ],
+  "T2P": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (City Centre / Calgary Tower)"
+   }
+  ],
+  "T2R": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Connaught / West Victoria Park)"
+   }
+  ],
+  "T2S": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Elbow Park / Britannia / Parkhill / Mission)"
+   }
+  ],
+  "T2T": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary South (Altadore / Bankview / Richmond)"
+   }
+  ],
+  "T2V": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Oak Ridge / Haysboro / Kingsland / Windsor Park)"
+   }
+  ],
+  "T2W": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Braeside / Woodbine)"
+   }
+  ],
+  "T2X": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Midnapore / Sundance)"
+   }
+  ],
+  "T2Y": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Millrise / Somerset / Bridlewood / Evergreen)"
+   }
+  ],
+  "T2Z": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Douglas Glen / McKenzie Lake / Copperfield / East Shepard)"
+   }
+  ],
+  "T3A": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Dalhousie / Edgemont / Hamptons / Hidden Valley)"
+   }
+  ],
+  "T3B": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Montgomery / Bowness / Silver Springs / Greenwood)"
+   }
+  ],
+  "T3C": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Rosscarrock / Wildwood / Shaganappi / Sunalta)"
+   }
+  ],
+  "T3E": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Lakeview / Glendale / Killarney / Glamorgan)"
+   }
+  ],
+  "T3G": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Hawkwood / Arbour Lake / Royal Oak / Rocky Ridge)"
+   }
+  ],
+  "T3H": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Discovery Ridge / Signal Hill / Aspen Woods / Patterson / Cougar Ridge)"
+   }
+  ],
+  "T3J": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Martindale / Taradale / Falconridge / Saddle Ridge)"
+   }
+  ],
+  "T3K": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Sandstone / Harvest Hills / Coventry Hills / Panorama Hills / Beddington)"
+   }
+  ],
+  "T3L": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Tuscany / Scenic Acres)"
+   }
+  ],
+  "T3M": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Cranston)"
+   }
+  ],
+  "T3N": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary Northeast"
+   }
+  ],
+  "T3P": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary (Symons Valley)"
+   }
+  ],
+  "T3R": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary Northwest"
+   }
+  ],
+  "T3S": [
+   {
+    "admin1": "Alberta",
+    "note": "Calgary"
+   }
+  ],
+  "T3Z": [
+   {
+    "admin1": "Alberta",
+    "note": "Redwood Meadows"
+   }
+  ],
+  "T4A": [
+   {
+    "admin1": "Alberta",
+    "note": "Airdrie East"
+   }
+  ],
+  "T4B": [
+   {
+    "admin1": "Alberta",
+    "note": "Airdrie West"
+   }
+  ],
+  "T4C": [
+   {
+    "admin1": "Alberta",
+    "note": "Cochrane"
+   }
+  ],
+  "T4E": [
+   {
+    "admin1": "Alberta",
+    "note": "Red Deer County"
+   }
+  ],
+  "T4G": [
+   {
+    "admin1": "Alberta",
+    "note": "Innisfail"
+   }
+  ],
+  "T4H": [
+   {
+    "admin1": "Alberta",
+    "note": "Olds"
+   }
+  ],
+  "T4J": [
+   {
+    "admin1": "Alberta",
+    "note": "Ponoka"
+   }
+  ],
+  "T4L": [
+   {
+    "admin1": "Alberta",
+    "note": "Lacombe"
+   }
+  ],
+  "T4M": [
+   {
+    "admin1": "Alberta",
+    "note": "Blackfalds"
+   }
+  ],
+  "T4N": [
+   {
+    "admin1": "Alberta",
+    "note": "Red Deer Central"
+   }
+  ],
+  "T4P": [
+   {
+    "admin1": "Alberta",
+    "note": "Red Deer North"
+   }
+  ],
+  "T4R": [
+   {
+    "admin1": "Alberta",
+    "note": "Red Deer South"
+   }
+  ],
+  "T4S": [
+   {
+    "admin1": "Alberta",
+    "note": "Sylvan Lake"
+   }
+  ],
+  "T4T": [
+   {
+    "admin1": "Alberta",
+    "note": "Rocky Mountain House"
+   }
+  ],
+  "T4V": [
+   {
+    "admin1": "Alberta",
+    "note": "Camrose"
+   }
+  ],
+  "T4X": [
+   {
+    "admin1": "Alberta",
+    "note": "Beaumont"
+   }
+  ],
+  "T5A": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West Clareview / East Londonderry)"
+   }
+  ],
+  "T5B": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (East North Central / West Beverly)"
+   }
+  ],
+  "T5C": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Central Londonderry)"
+   }
+  ],
+  "T5E": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West Londonderry / East Calder)"
+   }
+  ],
+  "T5G": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North Central / Queen Mary Park / YXD)"
+   }
+  ],
+  "T5H": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North and East Downtown Fringe)"
+   }
+  ],
+  "T5J": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North Downtown)"
+   }
+  ],
+  "T5K": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (South Downtown / South Downtown Fringe)"
+   }
+  ],
+  "T5L": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North Westmount / West Calder / East Mistatim)"
+   }
+  ],
+  "T5M": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (South Westmount / Groat Estate / East Northwest Industrial)"
+   }
+  ],
+  "T5N": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Glenora / SW Downtown Fringe)"
+   }
+  ],
+  "T5P": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North Jasper Place)"
+   }
+  ],
+  "T5R": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Central Jasper Place / Buena Vista)"
+   }
+  ],
+  "T5S": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West Northwest Industrial / Winterburn)"
+   }
+  ],
+  "T5T": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton West (West Jasper Place / West Edmonton Mall)"
+   }
+  ],
+  "T5V": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Central Mistatim)"
+   }
+  ],
+  "T5W": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Central Beverly)"
+   }
+  ],
+  "T5X": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (East Castledowns)"
+   }
+  ],
+  "T5Y": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Landbank / Oliver / East Lake District)"
+   }
+  ],
+  "T5Z": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West Lake District)"
+   }
+  ],
+  "T6A": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North Capilano)"
+   }
+  ],
+  "T6B": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (SE Capilano / West Southeast Industrial / East Bonnie Doon)"
+   }
+  ],
+  "T6C": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Central Bonnie Doon)"
+   }
+  ],
+  "T6E": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (South Bonnie Doon / East University)"
+   }
+  ],
+  "T6G": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West University / Strathcona Place)"
+   }
+  ],
+  "T6H": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Southgate / North Riverbend)"
+   }
+  ],
+  "T6J": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Kaskitayo)"
+   }
+  ],
+  "T6K": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West Mill Woods)"
+   }
+  ],
+  "T6L": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (East Mill Woods)"
+   }
+  ],
+  "T6M": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton Southwest"
+   }
+  ],
+  "T6N": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (South Industrial)"
+   }
+  ],
+  "T6P": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (East Southeast Industrial / South Clover Bar)"
+   }
+  ],
+  "T6R": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Riverbend)"
+   }
+  ],
+  "T6S": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (North Clover Bar)"
+   }
+  ],
+  "T6T": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Meadows)"
+   }
+  ],
+  "T6V": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (West Castledowns)"
+   }
+  ],
+  "T6W": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Heritage Valley)"
+   }
+  ],
+  "T6X": [
+   {
+    "admin1": "Alberta",
+    "note": "Edmonton (Ellerslie)"
+   }
+  ],
+  "T7A": [
+   {
+    "admin1": "Alberta",
+    "note": "Drayton Valley"
+   }
+  ],
+  "T7E": [
+   {
+    "admin1": "Alberta",
+    "note": "Edson"
+   }
+  ],
+  "T7N": [
+   {
+    "admin1": "Alberta",
+    "note": "Barrhead"
+   }
+  ],
+  "T7P": [
+   {
+    "admin1": "Alberta",
+    "note": "Westlock"
+   }
+  ],
+  "T7S": [
+   {
+    "admin1": "Alberta",
+    "note": "Whitecourt"
+   }
+  ],
+  "T7V": [
+   {
+    "admin1": "Alberta",
+    "note": "Hinton"
+   }
+  ],
+  "T7X": [
+   {
+    "admin1": "Alberta",
+    "note": "Spruce Grove North"
+   }
+  ],
+  "T7Y": [
+   {
+    "admin1": "Alberta",
+    "note": "Spruce Grove South"
+   }
+  ],
+  "T7Z": [
+   {
+    "admin1": "Alberta",
+    "note": "Stony Plain"
+   }
+  ],
+  "T8A": [
+   {
+    "admin1": "Alberta",
+    "note": "Sherwood Park West"
+   }
+  ],
+  "T8B": [
+   {
+    "admin1": "Alberta",
+    "note": "Sherwood Park Outer Southwest"
+   }
+  ],
+  "T8C": [
+   {
+    "admin1": "Alberta",
+    "note": "Sherwood Park Inner Southwest"
+   }
+  ],
+  "T8E": [
+   {
+    "admin1": "Alberta",
+    "note": "Sherwood Park Central"
+   }
+  ],
+  "T8G": [
+   {
+    "admin1": "Alberta",
+    "note": "Sherwood Park East"
+   }
+  ],
+  "T8H": [
+   {
+    "admin1": "Alberta",
+    "note": "Sherwood Park Northwest"
+   }
+  ],
+  "T8L": [
+   {
+    "admin1": "Alberta",
+    "note": "Fort Saskatchewan"
+   }
+  ],
+  "T8N": [
+   {
+    "admin1": "Alberta",
+    "note": "St. Albert"
+   }
+  ],
+  "T8R": [
+   {
+    "admin1": "Alberta",
+    "note": "Morinville"
+   }
+  ],
+  "T8S": [
+   {
+    "admin1": "Alberta",
+    "note": "Peace River"
+   }
+  ],
+  "T8T": [
+   {
+    "admin1": "Alberta",
+    "note": "St. Albert"
+   }
+  ],
+  "T8V": [
+   {
+    "admin1": "Alberta",
+    "note": "Grande Prairie Central"
+   }
+  ],
+  "T8W": [
+   {
+    "admin1": "Alberta",
+    "note": "Grande Prairie South"
+   }
+  ],
+  "T8X": [
+   {
+    "admin1": "Alberta",
+    "note": "Grande Prairie East"
+   }
+  ],
+  "T9A": [
+   {
+    "admin1": "Alberta",
+    "note": "Wetaskiwin"
+   }
+  ],
+  "T9C": [
+   {
+    "admin1": "Alberta",
+    "note": "Vegreville"
+   }
+  ],
+  "T9E": [
+   {
+    "admin1": "Alberta",
+    "note": "Leduc"
+   }
+  ],
+  "T9G": [
+   {
+    "admin1": "Alberta",
+    "note": "Devon"
+   }
+  ],
+  "T9H": [
+   {
+    "admin1": "Alberta",
+    "note": "Fort McMurray Outer Central"
+   }
+  ],
+  "T9J": [
+   {
+    "admin1": "Alberta",
+    "note": "Fort McMurray Inner Central"
+   }
+  ],
+  "T9K": [
+   {
+    "admin1": "Alberta",
+    "note": "Fort McMurray Northwest"
+   }
+  ],
+  "T9M": [
+   {
+    "admin1": "Alberta",
+    "note": "Cold Lake"
+   }
+  ],
+  "T9N": [
+   {
+    "admin1": "Alberta",
+    "note": "Bonnyville"
+   }
+  ],
+  "T9S": [
+   {
+    "admin1": "Alberta",
+    "note": "Athabasca"
+   }
+  ],
+  "T9V": [
+   {
+    "admin1": "Alberta",
+    "note": "Lloydminster"
+   }
+  ],
+  "T9W": [
+   {
+    "admin1": "Alberta",
+    "note": "Wainwright"
+   }
+  ],
+  "T9X": [
+   {
+    "admin1": "Alberta",
+    "note": "Vermilion"
+   }
+  ],
+  "V": [
+   {
+    "admin1": "British Columbia"
+   }
+  ],
+  "V0A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Upper Columbia Region (Golden)"
+   }
+  ],
+  "V0B": [
+   {
+    "admin1": "British Columbia",
+    "note": "East Kootenays (Fernie)"
+   }
+  ],
+  "V0C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Northern British Columbia (Fort Nelson)"
+   }
+  ],
+  "V0E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Central Okanagan and High Country (Revelstoke)"
+   }
+  ],
+  "V0G": [
+   {
+    "admin1": "British Columbia",
+    "note": "West Kootenays (Rossland)"
+   }
+  ],
+  "V0H": [
+   {
+    "admin1": "British Columbia",
+    "note": "South Okanagan (Summerland)"
+   }
+  ],
+  "V0J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Omineca and Yellowhead (Smithers)"
+   }
+  ],
+  "V0K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Cariboo and West Okanagan (100 Mile House)"
+   }
+  ],
+  "V0L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Chilcotin (Alexis Creek)"
+   }
+  ],
+  "V0M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Harrison Lake Region (Agassiz)"
+   }
+  ],
+  "V0N": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Island, Sunshine Coast, and Southern Gulf Islands (Whistler)"
+   }
+  ],
+  "V0P": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Central Island and Bute Inlet Region (Gold River)"
+   }
+  ],
+  "V0R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Central Island (Chemainus)"
+   }
+  ],
+  "V0S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Juan de Fuca Shore (Sooke)"
+   }
+  ],
+  "V0T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Inside Passage and the Queen Charlottes (Queen Charlotte City)"
+   }
+  ],
+  "V0V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Lower Skeena (Port Edward)"
+   }
+  ],
+  "V0W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Atlin Region (Atlin)"
+   }
+  ],
+  "V0X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Similkameen (Hope)"
+   }
+  ],
+  "V1A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kimberley"
+   }
+  ],
+  "V1B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vernon East"
+   }
+  ],
+  "V1C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Cranbrook"
+   }
+  ],
+  "V1E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Salmon Arm"
+   }
+  ],
+  "V1G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Dawson Creek"
+   }
+  ],
+  "V1H": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vernon West"
+   }
+  ],
+  "V1J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Fort St. John"
+   }
+  ],
+  "V1K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Merritt"
+   }
+  ],
+  "V1L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Nelson"
+   }
+  ],
+  "V1M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Langley Township North"
+   }
+  ],
+  "V1N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Castlegar"
+   }
+  ],
+  "V1P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kelowna East"
+   }
+  ],
+  "V1R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Trail"
+   }
+  ],
+  "V1S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kamloops Southwest"
+   }
+  ],
+  "V1T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vernon Central"
+   }
+  ],
+  "V1V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kelowna North"
+   }
+  ],
+  "V1W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kelowna Southwest"
+   }
+  ],
+  "V1X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kelowna East Central"
+   }
+  ],
+  "V1Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kelowna Central"
+   }
+  ],
+  "V1Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kelowna West"
+   }
+  ],
+  "V2A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Penticton"
+   }
+  ],
+  "V2B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kamloops Northwest"
+   }
+  ],
+  "V2C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kamloops Central and Southeast"
+   }
+  ],
+  "V2E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kamloops South and West"
+   }
+  ],
+  "V2G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Williams Lake"
+   }
+  ],
+  "V2H": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kamloops North"
+   }
+  ],
+  "V2J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Quesnel"
+   }
+  ],
+  "V2K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Prince George North"
+   }
+  ],
+  "V2L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Prince George East Central"
+   }
+  ],
+  "V2M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Prince George West Central"
+   }
+  ],
+  "V2N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Prince George South"
+   }
+  ],
+  "V2P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Chilliwack Central"
+   }
+  ],
+  "V2R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Chilliwack West"
+   }
+  ],
+  "V2S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Abbotsford Southeast"
+   }
+  ],
+  "V2T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Abbotsford Southwest"
+   }
+  ],
+  "V2V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Mission East"
+   }
+  ],
+  "V2W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Maple Ridge East"
+   }
+  ],
+  "V2X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Maple Ridge West"
+   }
+  ],
+  "V2Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Langley Township Northwest"
+   }
+  ],
+  "V2Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Langley Township Southwest"
+   }
+  ],
+  "V3A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Langley City"
+   }
+  ],
+  "V3B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Port Coquitlam Central"
+   }
+  ],
+  "V3C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Port Coquitlam South"
+   }
+  ],
+  "V3E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Port Coquitlam North"
+   }
+  ],
+  "V3G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Abbotsford East"
+   }
+  ],
+  "V3H": [
+   {
+    "admin1": "British Columbia",
+    "note": "Port Moody"
+   }
+  ],
+  "V3J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Coquitlam North"
+   }
+  ],
+  "V3K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Coquitlam South"
+   }
+  ],
+  "V3L": [
+   {
+    "admin1": "British Columbia",
+    "note": "New Westminster Northeast"
+   }
+  ],
+  "V3M": [
+   {
+    "admin1": "British Columbia",
+    "note": "New Westminster Southwest (Includes Annacis Island)"
+   }
+  ],
+  "V3N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (East Big Bend / Stride Avenue / Edmonds / Cariboo-Armstrong)"
+   }
+  ],
+  "V3R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey North"
+   }
+  ],
+  "V3S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey East"
+   }
+  ],
+  "V3T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey Inner Northwest"
+   }
+  ],
+  "V3V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey Outer Northwest"
+   }
+  ],
+  "V3W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey Upper West"
+   }
+  ],
+  "V3X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey Lower West"
+   }
+  ],
+  "V3Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Pitt Meadows"
+   }
+  ],
+  "V3Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey"
+   }
+  ],
+  "V4A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey Southwest"
+   }
+  ],
+  "V4B": [
+   {
+    "admin1": "British Columbia",
+    "note": "White Rock"
+   }
+  ],
+  "V4C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Delta Northeast"
+   }
+  ],
+  "V4E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Delta East"
+   }
+  ],
+  "V4G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Delta East Central"
+   }
+  ],
+  "V4K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Delta Central"
+   }
+  ],
+  "V4L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Delta Southeast"
+   }
+  ],
+  "V4M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Delta Southwest"
+   }
+  ],
+  "V4N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey Northeast"
+   }
+  ],
+  "V4P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Surrey South"
+   }
+  ],
+  "V4R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Maple Ridge Northwest"
+   }
+  ],
+  "V4S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Mission West"
+   }
+  ],
+  "V4T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Westbank"
+   }
+  ],
+  "V4V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Winfield"
+   }
+  ],
+  "V4W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Langley Township East"
+   }
+  ],
+  "V4X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Abbotsford West"
+   }
+  ],
+  "V4Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Chilliwack East"
+   }
+  ],
+  "V5A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Government Road / Lake City / SFU / Burnaby Mountain)"
+   }
+  ],
+  "V5B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Parkcrest-Aubrey / Ardingley-Sprott)"
+   }
+  ],
+  "V5C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Burnaby Heights / Willingdon Heights / West Central Valley)"
+   }
+  ],
+  "V5E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Lakeview-Mayfield / Richmond Park / Kingsway-Beresford)"
+   }
+  ],
+  "V5G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Cascade-Schou / Douglas-Gilpin)"
+   }
+  ],
+  "V5H": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Maywood / Marlborough / Oakalla / Windsor)"
+   }
+  ],
+  "V5J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Burnaby (Suncrest / Sussex-Nelson / Clinton-Glenwood / West Big Bend)"
+   }
+  ],
+  "V5K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (North Hastings-Sunrise)"
+   }
+  ],
+  "V5L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (North Grandview-Woodlands)"
+   }
+  ],
+  "V5M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (South Hastings-Sunrise / North Renfrew-Collingwood)"
+   }
+  ],
+  "V5N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (South Grandview-Woodlands / NE Kensington)"
+   }
+  ],
+  "V5P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (SE Kensington / Victoria-Fraserview)"
+   }
+  ],
+  "V5R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (South Renfrew-Collingwood)"
+   }
+  ],
+  "V5S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Killarney)"
+   }
+  ],
+  "V5T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (East Mount Pleasant)"
+   }
+  ],
+  "V5V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (West Kensington / NE Riley Park-Little Mountain)"
+   }
+  ],
+  "V5W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (SE Riley Park-Little Mountain / SW Kensington / NE Oakridge / North Sunset)"
+   }
+  ],
+  "V5X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (SE Oakridge / East Marpole / South Sunset)"
+   }
+  ],
+  "V5Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (West Mount Pleasant / West Riley Park-Little Mountain)"
+   }
+  ],
+  "V5Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (East Fairview / South Cambie)"
+   }
+  ],
+  "V6A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Strathcona / Chinatown / Downtown Eastside)"
+   }
+  ],
+  "V6B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (NE Downtown / Harbour Centre / Gastown / Yaletown)"
+   }
+  ],
+  "V6C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Waterfront / Coal Harbour / Canada Place)"
+   }
+  ],
+  "V6E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (South West End)"
+   }
+  ],
+  "V6G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (North West End / Stanley Park)"
+   }
+  ],
+  "V6H": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (West Fairview / Granville Island / NE Shaughnessy)"
+   }
+  ],
+  "V6J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (NW Shaughnessy / East Kitsilano / Quilchena)"
+   }
+  ],
+  "V6K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Central Kitsilano)"
+   }
+  ],
+  "V6L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (NW Arbutus Ridge)"
+   }
+  ],
+  "V6M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (South Shaughnessy / NW Oakridge / NE Kerrisdale / SE Arbutus Ridge)"
+   }
+  ],
+  "V6N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Dunbar-Southlands / Musqueam)"
+   }
+  ],
+  "V6P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (SE Kerrisdale / SW Oakridge / West Marpole)"
+   }
+  ],
+  "V6R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (West Kitsilano / Jericho)"
+   }
+  ],
+  "V6S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Chaldecutt / South University Endowment Lands)"
+   }
+  ],
+  "V6T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (UBC)"
+   }
+  ],
+  "V6V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond Northeast"
+   }
+  ],
+  "V6W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond Southeast"
+   }
+  ],
+  "V6X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond North"
+   }
+  ],
+  "V6Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond Central"
+   }
+  ],
+  "V6Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (SW Downtown)"
+   }
+  ],
+  "V7A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond South"
+   }
+  ],
+  "V7B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond (Sea Island / YVR)"
+   }
+  ],
+  "V7C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond West"
+   }
+  ],
+  "V7E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Richmond Southwest"
+   }
+  ],
+  "V7G": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver Outer East"
+   }
+  ],
+  "V7H": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver Inner East"
+   }
+  ],
+  "V7J": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver East Central"
+   }
+  ],
+  "V7K": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver North Central"
+   }
+  ],
+  "V7L": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver South Central"
+   }
+  ],
+  "V7M": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver Southwest Central"
+   }
+  ],
+  "V7N": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver Northwest Central"
+   }
+  ],
+  "V7P": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver Southwest"
+   }
+  ],
+  "V7R": [
+   {
+    "admin1": "British Columbia",
+    "note": "North Vancouver Northwest"
+   }
+  ],
+  "V7S": [
+   {
+    "admin1": "British Columbia",
+    "note": "West Vancouver North"
+   }
+  ],
+  "V7T": [
+   {
+    "admin1": "British Columbia",
+    "note": "West Vancouver Southeast"
+   }
+  ],
+  "V7V": [
+   {
+    "admin1": "British Columbia",
+    "note": "West Vancouver South"
+   }
+  ],
+  "V7W": [
+   {
+    "admin1": "British Columbia",
+    "note": "West Vancouver West"
+   }
+  ],
+  "V7X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Bentall Centre)"
+   }
+  ],
+  "V7Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Vancouver (Pacific Centre)"
+   }
+  ],
+  "V8A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Powell River"
+   }
+  ],
+  "V8B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Squamish"
+   }
+  ],
+  "V8C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Kitimat"
+   }
+  ],
+  "V8E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Whistler"
+   }
+  ],
+  "V8G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Terrace"
+   }
+  ],
+  "V8J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Prince Rupert"
+   }
+  ],
+  "V8K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saltspring Island"
+   }
+  ],
+  "V8L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Sidney"
+   }
+  ],
+  "V8M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Central Saanich"
+   }
+  ],
+  "V8N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saanich East"
+   }
+  ],
+  "V8P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saanich Southeast"
+   }
+  ],
+  "V8R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Oak Bay North"
+   }
+  ],
+  "V8S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Oak Bay South"
+   }
+  ],
+  "V8T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Victoria North"
+   }
+  ],
+  "V8V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Victoria South"
+   }
+  ],
+  "V8W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Victoria Central British Columbia Provincial Government"
+   }
+  ],
+  "V8X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saanich South"
+   }
+  ],
+  "V8Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saanich North"
+   }
+  ],
+  "V8Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saanich Central"
+   }
+  ],
+  "V9A": [
+   {
+    "admin1": "British Columbia",
+    "note": "Esquimalt"
+   }
+  ],
+  "V9B": [
+   {
+    "admin1": "British Columbia",
+    "note": "Highlands"
+   }
+  ],
+  "V9C": [
+   {
+    "admin1": "British Columbia",
+    "note": "Metchosin"
+   }
+  ],
+  "V9E": [
+   {
+    "admin1": "British Columbia",
+    "note": "Saanich West"
+   }
+  ],
+  "V9G": [
+   {
+    "admin1": "British Columbia",
+    "note": "Ladysmith"
+   }
+  ],
+  "V9H": [
+   {
+    "admin1": "British Columbia",
+    "note": "Campbell River Outskirts"
+   }
+  ],
+  "V9J": [
+   {
+    "admin1": "British Columbia",
+    "note": "Courtenay Northern Outskirts"
+   }
+  ],
+  "V9K": [
+   {
+    "admin1": "British Columbia",
+    "note": "Qualicum Beach"
+   }
+  ],
+  "V9L": [
+   {
+    "admin1": "British Columbia",
+    "note": "Duncan"
+   }
+  ],
+  "V9M": [
+   {
+    "admin1": "British Columbia",
+    "note": "Comox"
+   }
+  ],
+  "V9N": [
+   {
+    "admin1": "British Columbia",
+    "note": "Courtenay Central"
+   }
+  ],
+  "V9P": [
+   {
+    "admin1": "British Columbia",
+    "note": "Parksville"
+   }
+  ],
+  "V9R": [
+   {
+    "admin1": "British Columbia",
+    "note": "Nanaimo South"
+   }
+  ],
+  "V9S": [
+   {
+    "admin1": "British Columbia",
+    "note": "Nanaimo Central"
+   }
+  ],
+  "V9T": [
+   {
+    "admin1": "British Columbia",
+    "note": "Nanaimo North"
+   }
+  ],
+  "V9V": [
+   {
+    "admin1": "British Columbia",
+    "note": "Nanaimo Northwest"
+   }
+  ],
+  "V9W": [
+   {
+    "admin1": "British Columbia",
+    "note": "Campbell River Central"
+   }
+  ],
+  "V9X": [
+   {
+    "admin1": "British Columbia",
+    "note": "Cedar"
+   }
+  ],
+  "V9Y": [
+   {
+    "admin1": "British Columbia",
+    "note": "Port Alberni"
+   }
+  ],
+  "V9Z": [
+   {
+    "admin1": "British Columbia",
+    "note": "Sooke"
+   }
+  ],
+  "X": [
+   {
+    "admin1": "Northwest Territories",
+    "note": "X0A, X0B, X0C are Nunavut; X0E, X0G, X1A are Northwest Territories: the full FSA decides"
+   },
+   {
+    "admin1": "Nunavut",
+    "note": "the letter X is shared by both territories"
+   }
+  ],
+  "X0A": [
+   {
+    "admin1": "Nunavut",
+    "note": "Outer Nunavut (Iqaluit)"
+   }
+  ],
+  "X0B": [
+   {
+    "admin1": "Nunavut",
+    "note": "Central Nunavut (Cambridge Bay)"
+   }
+  ],
+  "X0C": [
+   {
+    "admin1": "Nunavut",
+    "note": "Inner Nunavut (Rankin Inlet)"
+   }
+  ],
+  "X0E": [
+   {
+    "admin1": "Northwest Territories",
+    "note": "Central Northwest Territories (Inuvik)"
+   }
+  ],
+  "X0G": [
+   {
+    "admin1": "Northwest Territories",
+    "note": "Southwestern Northwest Territories (Fort Liard)"
+   }
+  ],
+  "X1A": [
+   {
+    "admin1": "Northwest Territories",
+    "note": "Yellowknife"
+   }
+  ],
+  "Y": [
+   {
+    "admin1": "Yukon"
+   }
+  ],
+  "Y0A": [
+   {
+    "admin1": "Yukon",
+    "note": "Southeastern Yukon (Watson Lake)"
+   }
+  ],
+  "Y0B": [
+   {
+    "admin1": "Yukon",
+    "note": "Central Yukon (Dawson City)"
+   }
+  ],
+  "Y1A": [
+   {
+    "admin1": "Yukon",
+    "note": "Whitehorse"
+   }
+  ]
+ }
+}

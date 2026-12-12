@@ -1,0 +1,657 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " ",
+   "drop_prefix": [
+    "FR-",
+    "F-",
+    "FR",
+    "F"
+   ]
+  },
+  "key_pattern": "^(?=(?:\\d{2,3}|\\d{5})$)(?:200|201|202|206|971|972|973|974|976|01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95)",
+  "usage": "a 5-digit code (75008, F-69003, 97110) or its first two digits (75); Corsica needs three (200–201 Corse-du-Sud, 202 and 206 Haute-Corse), overseas départements three (971, 972, 973, 974, 976)",
+  "note": "The first two digits are the département of the delivery post office (3 digits overseas); Paris, Lyon and Marseille use the arrondissement as the last two digits (75008, 69003, 13001). The département numbers were assigned alphabetically by name and later renamings, splits and the 1968 Paris-region changes broke the order. Corsica kept the old 20 after the 1976 split. About 23 communes (2022) have the code of a neighbouring département because their mail is routed from there (Laveyrune, Ardèche: 48250 Lozère; Le Fresne-sur-Loire, Loire-Atlantique: 49123 Maine-et-Loire). Monaco is 980xx (not in France), overseas collectivities are 975, 977, 978, 984, 986, 987, 988 (not in the table), 00 is military addresses.",
+  "miss_note": "not a French département number: 00 (military), 96, 98x (Monaco 980xx, Wallis-et-Futuna 986, French Polynesia 987, New Caledonia 988), 975/977/978 (collectivities) or a foreign code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_codes_in_France (structure, Corsica, overseas 3-digit codes, Monaco, CEDEX, exceptions)",
+   "https://fr.wikipedia.org/wiki/Code_postal_en_France (Corse 201xx and 202xx, Ajaccio 20000, Furiani 20600, exceptions: 23 communes in 2022)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 104,
+  "prefix_keys": true
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Ain"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Hauts-de-France",
+    "admin2": "Aisne"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Allier"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "admin2": "Alpes-de-Haute-Provence"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "admin2": "Hautes-Alpes"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "admin2": "Alpes-Maritimes"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Ardèche"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Ardennes"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Ariège"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Aube"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Aude"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Aveyron"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "admin2": "Bouches-du-Rhône"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Normandie",
+    "admin2": "Calvados"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Cantal"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Charente"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Charente-Maritime"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "Centre-Val de Loire",
+    "admin2": "Cher"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Corrèze"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Côte-d'Or"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Bretagne",
+    "admin2": "Côtes-d'Armor"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Creuse"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Dordogne"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Doubs"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Drôme"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Normandie",
+    "admin2": "Eure"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Centre-Val de Loire",
+    "admin2": "Eure-et-Loir"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "Bretagne",
+    "admin2": "Finistère"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Gard"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Haute-Garonne"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Gers"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Gironde"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Hérault"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Bretagne",
+    "admin2": "Ille-et-Vilaine"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Centre-Val de Loire",
+    "admin2": "Indre"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Centre-Val de Loire",
+    "admin2": "Indre-et-Loire"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Isère"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Jura"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Landes"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Centre-Val de Loire",
+    "admin2": "Loir-et-Cher"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Loire"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Haute-Loire"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Pays de la Loire",
+    "admin2": "Loire-Atlantique"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Centre-Val de Loire",
+    "admin2": "Loiret"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Lot"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Lot-et-Garonne"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Lozère"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Pays de la Loire",
+    "admin2": "Maine-et-Loire"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Normandie",
+    "admin2": "Manche"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Marne"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Haute-Marne"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Pays de la Loire",
+    "admin2": "Mayenne"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Meurthe-et-Moselle"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Meuse"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Bretagne",
+    "admin2": "Morbihan"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Moselle"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Nièvre"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "Hauts-de-France",
+    "admin2": "Nord"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "Hauts-de-France",
+    "admin2": "Oise"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Normandie",
+    "admin2": "Orne"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Hauts-de-France",
+    "admin2": "Pas-de-Calais"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Puy-de-Dôme"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Pyrénées-Atlantiques"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Hautes-Pyrénées"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Pyrénées-Orientales"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Bas-Rhin"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Haut-Rhin"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Rhône"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Haute-Saône"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Saône-et-Loire"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "Pays de la Loire",
+    "admin2": "Sarthe"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Savoie"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "admin2": "Haute-Savoie"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Paris"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "Normandie",
+    "admin2": "Seine-Maritime"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Seine-et-Marne"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Yvelines"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Deux-Sèvres"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "Hauts-de-France",
+    "admin2": "Somme"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Tarn"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Occitanie",
+    "admin2": "Tarn-et-Garonne"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "admin2": "Var"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "admin2": "Vaucluse"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Pays de la Loire",
+    "admin2": "Vendée"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Vienne"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "admin2": "Haute-Vienne"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "Grand Est",
+    "admin2": "Vosges"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Yonne"
+   }
+  ],
+  "90": [
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "admin2": "Territoire-de-Belfort"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Essonne"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Hauts-de-Seine"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Seine-Saint-Denis"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Val-de-Marne"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "Île-de-France",
+    "admin2": "Val-d'Oise"
+   }
+  ],
+  "971": [
+   {
+    "admin1": "Guadeloupe"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "Martinique"
+   }
+  ],
+  "973": [
+   {
+    "admin1": "Guyane"
+   }
+  ],
+  "974": [
+   {
+    "admin1": "La Réunion"
+   }
+  ],
+  "976": [
+   {
+    "admin1": "Mayotte"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "Corse",
+    "admin2": "Corse-du-Sud",
+    "note": "all of Corsica shares the old code 20; see the 3-digit keys 200, 201, 202, 206"
+   },
+   {
+    "admin1": "Corse",
+    "admin2": "Haute-Corse",
+    "note": "all of Corsica shares the old code 20; see the 3-digit keys 200, 201, 202, 206"
+   }
+  ],
+  "200": [
+   {
+    "admin1": "Corse",
+    "admin2": "Corse-du-Sud",
+    "note": "Ajaccio (20000) and the Corse-du-Sud block"
+   }
+  ],
+  "201": [
+   {
+    "admin1": "Corse",
+    "admin2": "Corse-du-Sud",
+    "note": "Corse-du-Sud: 201xx"
+   }
+  ],
+  "202": [
+   {
+    "admin1": "Corse",
+    "admin2": "Haute-Corse",
+    "note": "Haute-Corse: 202xx"
+   }
+  ],
+  "206": [
+   {
+    "admin1": "Corse",
+    "admin2": "Haute-Corse",
+    "note": "Haute-Corse: 206xx (Furiani 20600, Biguglia 20620)"
+   }
+  ]
+ }
+}

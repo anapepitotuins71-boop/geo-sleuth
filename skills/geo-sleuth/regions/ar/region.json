@@ -1,0 +1,54 @@
+{
+ "code": "AR",
+ "name": "Argentina",
+ "names": [
+  "Argentina",
+  "República Argentina",
+  "Argentine Republic",
+  "Argentinien",
+  "Argentine",
+  "AR"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "provincia / Ciudad Autónoma de Buenos Aires (province, OSM admin_level 4; level 5 = departamento / partido exists in OSM but is not tabulated in this pack)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  },
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "ar"
+  },
+  "street_view": "gsv.py",
+  "datum": "POSGAR (Argentina's national frame, tied to WGS84 within about a metre): report WGS84 only. Older Argentine maps and cadastres may use Campo Inchauspe (shifted by tens to a couple of hundred metres): never mix the two"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "the letter-prefixed CPA postal code (C1425ABC) names the province by its first letter; an old black plate with one letter and six digits (pre-1995) names the province of first registration; the area code (011, 0221, 0351 …) names the region → `clues.py lookup postal-code|plate|area-code <value> --country ar` + `board.py apply`; plates 1995–2016 (ABC 123) and Mercosur (AB 123 CD) carry no province",
+  "terrain": "Argentina is mostly flat in the east and centre (pampas, Chaco, Mesopotamia) and mountainous only along the Andes: a flat horizon with a wide sky excludes Cuyo and the north-west; `terrain.py view` per candidate before street-level checks",
+  "livery": "city buses → `revimg.py --query \"colectivo línea <ciudad>\" --text-engines bingintl`: in Buenos Aires each line has a number and its company's colours (colectivos), the metro lines are lettered A–H with colours; other cities' operators and liveries differ by municipality",
+  "municipal": "street-name signs (each municipality has its own design), bus-stop signs, the plaza at the heart of the colonial-style grid, kerbs and bollards → `gsv.py sheet --points` per candidate built-up area; one contact sheet per candidate",
+  "network": "national routes are RN nn (Ruta Nacional; radials 1–9 leave Buenos Aires, RN 3 runs along the Atlantic coast, RN 40 along the Andes), provincial routes carry the province's own prefix; kilometre posts count from Buenos Aires for the radials → `osm.py route --ref <ID>`; then compare rivers and bridges at zoom 13 with `tiles.py fetch`",
+  "phenology": "biome by region: humid pampas (Buenos Aires, Santa Fe, Córdoba east, Entre Ríos), Patagonian steppe (south), Andean Cuyo vineyards, Chaco forest (north), Yungas (north-west), Misiones jungle — see clues.md; vegetation with a month is weak evidence alone"
+ }
+}

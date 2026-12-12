@@ -216,14 +216,14 @@ def _render_items(items: list[dict], engine: str, proxy: str | None, cache: Path
         import gsv
         def one(it):
             try:
-                return gsv.render(it["id"], it["heading"], it.get("pitch", 0), it.get("fov", 90), 640, 480, proxy, cache / "gsv")
+                return gsv.render(it["id"], it["heading"], it.get("pitch", 0), it.get("fov", 90), 640, 480, proxy, cache / "gsv", strict=True)
             except Exception:  # noqa: BLE001
                 return None
     else:
         import baidu_pano as bp
         def one(it):
             try:
-                return bp.render(it["id"], it["heading"], it.get("pitch", 10), it.get("fov", 80), cache=cache / "pano", proxy=proxy)
+                return bp.render(it["id"], it["heading"], it.get("pitch", 10), it.get("fov", 80), cache=cache / "pano", proxy=proxy, strict=True)
             except Exception:  # noqa: BLE001
                 return None
     with ThreadPoolExecutor(12) as ex:
@@ -280,7 +280,10 @@ def _load_candidates(args) -> tuple[list[dict], list[Image.Image]]:
             how = "in list order"
         print(f"{len(items)} candidates, more than --max-candidates {args.max_candidates}; taking {args.max_candidates} {how} (narrow first with --within/--spread)", file=sys.stderr)
         items = items[: args.max_candidates]
-    engine = args.render or ("gsv" if items and str(items[0].get("id", "")).startswith(("CAoS", "CIHM")) or len(str(items[0].get("id", ""))) == 22 else "baidu")
+    if not items:
+        sys.exit("no candidates: the --items / --panos source is empty (or --within / --spread removed every point)")
+    first_id = str(items[0].get("id", ""))
+    engine = args.render or ("gsv" if first_id.startswith(("CAoS", "CIHM")) or len(first_id) == 22 else "baidu")
     ims = _render_items(items, engine, args.proxy, cache)
     ok_items, ok_ims = [], []
     for it, im in zip(items, ims):

@@ -1,0 +1,178 @@
+[
+ {
+  "kind": "area-code",
+  "value": "212",
+  "expect": [
+   {
+    "admin1": "New York",
+    "city": "New York"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+1 212 555 0100",
+  "expect": [
+   {
+    "admin1": "New York",
+    "city": "New York"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(310) 555-0100",
+  "expect": [
+   {
+    "admin1": "California"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "1-415-555-0100",
+  "expect": [
+   {
+    "admin1": "California"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "001 202 555 0100",
+  "expect": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+1 787 555 0100",
+  "expect": [
+   {
+    "admin1": "Puerto Rico"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "357",
+  "expect": [
+   {
+    "admin1": "California"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "416",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "+1 800 555 0100",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "900 555 0100",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "555 0100",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "90210",
+  "expect": [
+   {
+    "admin1": "California"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "90210-1234",
+  "expect": [
+   {
+    "admin1": "California"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "100",
+  "expect": [
+   {
+    "admin1": "New York"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "06390",
+  "expect": [
+   {
+    "admin1": "Connecticut"
+   },
+   {
+    "admin1": "New York"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "83414",
+  "expect": [
+   {
+    "admin1": "Idaho"
+   },
+   {
+    "admin1": "Wyoming"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "96799",
+  "expect": [
+   {
+    "admin1": "Hawaii"
+   },
+   {
+    "admin1": "American Samoa"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "00601",
+  "expect": [
+   {
+    "admin1": "Puerto Rico"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "09012",
+  "expect": [
+   {
+    "admin1": "Armed Forces Europe"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "K1A 0B1",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "213",
+  "expect": []
+ }
+]

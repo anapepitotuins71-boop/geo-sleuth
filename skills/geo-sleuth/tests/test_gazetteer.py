@@ -293,5 +293,16 @@ class ChildMembership(unittest.TestCase):
         self.assertEqual([r['name'] for r in rows], ['呼和浩特市'])
 
 
+class SameNameChildren(unittest.TestCase):
+    def test_two_relations_with_one_name_are_both_listed(self):
+        # US townships, Spanish municipalities...: the second used to overwrite the first in the --out file
+        rows = gazetteer._rel_rows({"elements": [rel(1, 6, name="Washington Township"), rel(2, 6, name="Washington Township"), rel(3, 6, name="Adams")]})
+        out = gazetteer._rows_by_name(rows)
+        self.assertEqual(len(out), 3)
+        self.assertEqual({v["osm_id"] for v in out.values()}, {1, 2, 3})
+        self.assertIn("Washington Township", out)
+        self.assertIn("Washington Township#2", out)
+
+
 if __name__ == "__main__":
     unittest.main()

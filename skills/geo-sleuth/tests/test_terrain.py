@@ -268,5 +268,42 @@ class RidgeTests(unittest.TestCase):
             self.assertEqual(r["near_clear"], [[250, 390, 170.0]])
 
 
+class DemGeometryTests(unittest.TestCase):
+    @staticmethod
+    def _ramp_dem(z: int = 12, lat: float = 35.0, lon: float = 138.0):
+        """A DEM whose cell (row, col) holds col + 1000·row, laid over the tiles around lat, lon without downloading anything."""
+        dem = terrain.DEM.__new__(terrain.DEM)
+        dem.z = z
+        cx, cy = terrain.geo.ll2px(z, lat, lon)
+        dem.tx0, dem.ty0 = int(cx // 256) - 1, int(cy // 256) - 1
+        rows, cols = np.mgrid[0:768, 0:768]
+        dem.h = (cols + 1000.0 * rows).astype(np.float32)
+        return dem
+
+    def test_sample_at_a_cell_centre_returns_that_cell(self):
+        # Terrarium tiles are pixel-is-area like _Mosaic.sample assumes: cell (r, c) covers [c, c+1) x [r, r+1) and its value
+        # belongs at the centre (c+0.5, r+0.5). Interpolating as if values sat on cell corners shifted the whole DEM half a cell.
+        dem = self._ramp_dem()
+        for r, c in ((300, 300), (401, 517)):
+            x, y = dem.tx0 * 256 + c + 0.5, dem.ty0 * 256 + r + 0.5
+            lat, lon = terrain.geo.px2ll(dem.z, x, y)
+            got = float(dem.sample(np.array([lat]), np.array([lon]))[0])
+            self.assertAlmostEqual(got, c + 1000.0 * r, delta=1e-2)
+
+    def test_cast_uses_curvature_and_refraction(self):
+        class Flat:
+            def sample(self, lat, lon):
+                return np.zeros(np.shape(lat))
+        ang, dist = terrain.cast(Flat(), (35.0, 138.0), 0.0, np.array([0.0]), 20000, near=1000, n=2)
+        drop = 20000 ** 2 / (2 * terrain.R_EARTH) * (1 - terrain.K_REFRACTION)          # ~27 m at 20 km
+        self.assertAlmostEqual(float(ang[0, -1]), math.degrees(math.atan2(-drop, 20000)), places=6)
+
+    def test_dest_np_matches_geo_dest(self):
+        la, lo = terrain._dest_np(-33.9, 151.2, np.array([237.0]), np.array([25000.0]))
+        ref = terrain.geo.dest((-33.9, 151.2), 237.0, 25000)
+        self.assertAlmostEqual(float(la[0, 0]), ref[0], places=9)
+        self.assertAlmostEqual(float(lo[0, 0]), ref[1], places=9)
+
+
 if __name__ == "__main__":
     unittest.main()

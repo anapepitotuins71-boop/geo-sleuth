@@ -1,0 +1,291 @@
+{
+ "_meta": {
+  "source": [
+   "https://www.openstreetmap.org (boundary=administrative, admin_level=4; `name` tags checked with Nominatim 2026-12-12)",
+   "https://en.wikipedia.org/wiki/Oblasts_of_Ukraine (list; hand-compiled)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ODbL (OpenStreetMap names) / CC BY-SA 4.0 (Wikipedia)",
+  "count": 27,
+  "note": "24 oblasts, the Autonomous Republic of Crimea and the cities of Kyiv and Sevastopol (admin_level 4 in OSM). `code` is the numeric code of the 1995-series non-regular plates (01-27). Crimea, Sevastopol and parts of Donetsk, Luhansk, Kherson and Zaporizhzhia oblasts are occupied by Russia."
+ },
+ "items": [
+  {
+   "name": "Вінницька область",
+   "code": "UA-02",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Vinnytsia Oblast",
+    "Vinnytsia"
+   ]
+  },
+  {
+   "name": "Волинська область",
+   "code": "UA-03",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Volyn Oblast",
+    "Volyn"
+   ]
+  },
+  {
+   "name": "Дніпропетровська область",
+   "code": "UA-04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Dnipropetrovsk Oblast",
+    "Dnipropetrovsk"
+   ]
+  },
+  {
+   "name": "Донецька область",
+   "code": "UA-05",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Donetsk Oblast",
+    "Donetsk"
+   ]
+  },
+  {
+   "name": "Житомирська область",
+   "code": "UA-06",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Zhytomyr Oblast",
+    "Zhytomyr"
+   ]
+  },
+  {
+   "name": "Закарпатська область",
+   "code": "UA-07",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Zakarpattia Oblast",
+    "Zakarpattia"
+   ]
+  },
+  {
+   "name": "Запорізька область",
+   "code": "UA-08",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Zaporizhzhia Oblast",
+    "Zaporizhzhia"
+   ]
+  },
+  {
+   "name": "Івано-Франківська область",
+   "code": "UA-09",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ivano-Frankivsk Oblast",
+    "Ivano-Frankivsk"
+   ]
+  },
+  {
+   "name": "Київська область",
+   "code": "UA-10",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kyiv Oblast",
+    "Kyiv"
+   ]
+  },
+  {
+   "name": "Київ",
+   "code": "UA-11",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kiev",
+    "Kyiv city",
+    "м. Київ",
+    "Киев",
+    "Kyiv"
+   ]
+  },
+  {
+   "name": "Кіровоградська область",
+   "code": "UA-12",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kirovohrad Oblast",
+    "Kirovohrad"
+   ]
+  },
+  {
+   "name": "Луганська область",
+   "code": "UA-13",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Luhansk Oblast",
+    "Luhansk"
+   ]
+  },
+  {
+   "name": "Львівська область",
+   "code": "UA-14",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Lviv Oblast",
+    "Lviv"
+   ]
+  },
+  {
+   "name": "Миколаївська область",
+   "code": "UA-15",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Mykolaiv Oblast",
+    "Mykolaiv"
+   ]
+  },
+  {
+   "name": "Одеська область",
+   "code": "UA-16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Odesa Oblast",
+    "Odesa"
+   ]
+  },
+  {
+   "name": "Полтавська область",
+   "code": "UA-17",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Poltava Oblast",
+    "Poltava"
+   ]
+  },
+  {
+   "name": "Рівненська область",
+   "code": "UA-18",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Rivne Oblast",
+    "Rivne"
+   ]
+  },
+  {
+   "name": "Сумська область",
+   "code": "UA-19",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sumy Oblast",
+    "Sumy"
+   ]
+  },
+  {
+   "name": "Тернопільська область",
+   "code": "UA-20",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ternopil Oblast",
+    "Ternopil"
+   ]
+  },
+  {
+   "name": "Харківська область",
+   "code": "UA-21",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kharkiv Oblast",
+    "Kharkiv"
+   ]
+  },
+  {
+   "name": "Херсонська область",
+   "code": "UA-22",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kherson Oblast",
+    "Kherson"
+   ]
+  },
+  {
+   "name": "Хмельницька область",
+   "code": "UA-23",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Khmelnytskyi Oblast",
+    "Khmelnytskyi"
+   ]
+  },
+  {
+   "name": "Черкаська область",
+   "code": "UA-24",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Cherkasy Oblast",
+    "Cherkasy"
+   ]
+  },
+  {
+   "name": "Чернігівська область",
+   "code": "UA-25",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Chernihiv Oblast",
+    "Chernihiv"
+   ]
+  },
+  {
+   "name": "Чернівецька область",
+   "code": "UA-26",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Chernivtsi Oblast",
+    "Chernivtsi"
+   ]
+  },
+  {
+   "name": "Автономна Республіка Крим",
+   "code": "UA-01",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Крим",
+    "Crimea",
+    "Республика Крым",
+    "Krym",
+    "Autonomous Republic of Crimea"
+   ]
+  },
+  {
+   "name": "Севастополь",
+   "code": "UA-27",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sevastopol city",
+    "м. Севастополь",
+    "Sevastopol"
+   ]
+  }
+ ]
+}

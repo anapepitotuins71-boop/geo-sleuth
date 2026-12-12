@@ -1,0 +1,341 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Provinces_of_Indonesia (38 provinces; Papua split into four in 2022, plus Southwest Papua; codes are BPS/Kemendagri region codes)",
+   "https://www.openstreetmap.org (boundary=administrative, admin_level=4; local names as OSM's name tag)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 38
+ },
+ "items": [
+  {
+   "name": "Aceh",
+   "code": "11",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Nanggroe Aceh Darussalam",
+    "Daerah Istimewa Aceh"
+   ]
+  },
+  {
+   "name": "Sumatera Utara",
+   "code": "12",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "North Sumatra"
+   ]
+  },
+  {
+   "name": "Sumatera Barat",
+   "code": "13",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "West Sumatra"
+   ]
+  },
+  {
+   "name": "Riau",
+   "code": "14",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Kepulauan Riau",
+   "code": "21",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Riau Islands"
+   ]
+  },
+  {
+   "name": "Jambi",
+   "code": "15",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Sumatera Selatan",
+   "code": "16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "South Sumatra"
+   ]
+  },
+  {
+   "name": "Kepulauan Bangka Belitung",
+   "code": "19",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Bangka Belitung Islands",
+    "Bangka-Belitung"
+   ]
+  },
+  {
+   "name": "Bengkulu",
+   "code": "17",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Lampung",
+   "code": "18",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Daerah Khusus Ibukota Jakarta",
+   "code": "31",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Jakarta",
+    "DKI Jakarta",
+    "Daerah Khusus Jakarta",
+    "Special Capital Region of Jakarta"
+   ]
+  },
+  {
+   "name": "Banten",
+   "code": "36",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Jawa Barat",
+   "code": "32",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "West Java"
+   ]
+  },
+  {
+   "name": "Jawa Tengah",
+   "code": "33",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Central Java"
+   ]
+  },
+  {
+   "name": "Daerah Istimewa Yogyakarta",
+   "code": "34",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Yogyakarta",
+    "DI Yogyakarta",
+    "Special Region of Yogyakarta",
+    "DIY"
+   ]
+  },
+  {
+   "name": "Jawa Timur",
+   "code": "35",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "East Java"
+   ]
+  },
+  {
+   "name": "Bali",
+   "code": "51",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Nusa Tenggara Barat",
+   "code": "52",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "West Nusa Tenggara",
+    "NTB"
+   ]
+  },
+  {
+   "name": "Nusa Tenggara Timur",
+   "code": "53",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "East Nusa Tenggara",
+    "NTT"
+   ]
+  },
+  {
+   "name": "Kalimantan Barat",
+   "code": "61",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "West Kalimantan"
+   ]
+  },
+  {
+   "name": "Kalimantan Tengah",
+   "code": "62",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Central Kalimantan"
+   ]
+  },
+  {
+   "name": "Kalimantan Selatan",
+   "code": "63",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "South Kalimantan"
+   ]
+  },
+  {
+   "name": "Kalimantan Timur",
+   "code": "64",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "East Kalimantan"
+   ]
+  },
+  {
+   "name": "Kalimantan Utara",
+   "code": "65",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "North Kalimantan"
+   ]
+  },
+  {
+   "name": "Sulawesi Utara",
+   "code": "71",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "North Sulawesi"
+   ]
+  },
+  {
+   "name": "Gorontalo",
+   "code": "75",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Sulawesi Tengah",
+   "code": "72",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Central Sulawesi"
+   ]
+  },
+  {
+   "name": "Sulawesi Barat",
+   "code": "76",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "West Sulawesi"
+   ]
+  },
+  {
+   "name": "Sulawesi Selatan",
+   "code": "73",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "South Sulawesi"
+   ]
+  },
+  {
+   "name": "Sulawesi Tenggara",
+   "code": "74",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Southeast Sulawesi",
+    "South East Sulawesi"
+   ]
+  },
+  {
+   "name": "Maluku",
+   "code": "81",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Maluku Utara",
+   "code": "82",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "North Maluku"
+   ]
+  },
+  {
+   "name": "Papua",
+   "code": "91",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Papua Barat",
+   "code": "92",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "West Papua"
+   ]
+  },
+  {
+   "name": "Papua Barat Daya",
+   "code": "96",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Southwest Papua",
+    "South West Papua"
+   ]
+  },
+  {
+   "name": "Papua Selatan",
+   "code": "93",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "South Papua"
+   ]
+  },
+  {
+   "name": "Papua Tengah",
+   "code": "94",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Central Papua"
+   ]
+  },
+  {
+   "name": "Papua Pegunungan",
+   "code": "95",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Highland Papua",
+    "Papua Highlands"
+   ]
+  }
+ ]
+}
