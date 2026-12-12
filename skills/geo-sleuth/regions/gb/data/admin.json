@@ -1,0 +1,54 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Countries_of_the_United_Kingdom",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:GB (ENG, SCT, WLS, NIR)",
+   "OpenStreetMap boundary=administrative admin_level=4 (constituent countries; OSM may spell Wales and Northern Ireland bilingually, kept as aliases; not re-checked online)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 4
+ },
+ "items": [
+  {
+   "name": "England",
+   "code": "ENG",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Lloegr"
+   ]
+  },
+  {
+   "name": "Scotland",
+   "code": "SCT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Alba",
+    "Alba / Scotland"
+   ]
+  },
+  {
+   "name": "Wales",
+   "code": "WLS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Cymru",
+    "Cymru / Wales"
+   ]
+  },
+  {
+   "name": "Northern Ireland",
+   "code": "NIR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tuaisceart Éireann",
+    "Northern Ireland / Tuaisceart Éireann",
+    "Norlin Airlann"
+   ]
+  }
+ ]
+}

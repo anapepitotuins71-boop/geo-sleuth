@@ -1,0 +1,3426 @@
+{
+ "_meta": {
+  "source": [
+   "Hand-compiled list of the 400 Kreise and kreisfreie Städte (state 2026; Eisenach merged into Wartburgkreis in 2021) with the 16 Länder, each name then checked against OpenStreetMap through https://nominatim.openstreetmap.org (boundary=administrative, place_rank 12, `name` tag spelling, 2026-12-12)",
+   "https://github.com/zauberware/postal-codes-json-xml-csv (GeoNames Kreisschlüssel used as `code`; empty where no unique match)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ODbL (OpenStreetMap names) / CC BY 4.0 (GeoNames codes)",
+  "count": 414
+ },
+ "items": [
+  {
+   "name": "Baden-Württemberg",
+   "code": "08",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Baden-Wurttemberg"
+   ]
+  },
+  {
+   "name": "Bayern",
+   "code": "09",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Bavaria"
+   ]
+  },
+  {
+   "name": "Berlin",
+   "code": "11",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Brandenburg",
+   "code": "12",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Bremen",
+   "code": "04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Free Hanseatic City of Bremen"
+   ]
+  },
+  {
+   "name": "Hamburg",
+   "code": "02",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Hamburg"
+   ]
+  },
+  {
+   "name": "Hessen",
+   "code": "06",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Hesse"
+   ]
+  },
+  {
+   "name": "Mecklenburg-Vorpommern",
+   "code": "13",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Mecklenburg-Western Pomerania"
+   ]
+  },
+  {
+   "name": "Niedersachsen",
+   "code": "03",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Lower Saxony"
+   ]
+  },
+  {
+   "name": "Nordrhein-Westfalen",
+   "code": "05",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "North Rhine-Westphalia",
+    "NRW"
+   ]
+  },
+  {
+   "name": "Rheinland-Pfalz",
+   "code": "07",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Rhineland-Palatinate"
+   ]
+  },
+  {
+   "name": "Saarland",
+   "code": "10",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Sachsen",
+   "code": "14",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Saxony"
+   ]
+  },
+  {
+   "name": "Sachsen-Anhalt",
+   "code": "15",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Saxony-Anhalt"
+   ]
+  },
+  {
+   "name": "Schleswig-Holstein",
+   "code": "01",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Thüringen",
+   "code": "16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Thuringia",
+    "Thueringen"
+   ]
+  },
+  {
+   "name": "Baden-Baden",
+   "code": "08211",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Baden-Baden"
+   ]
+  },
+  {
+   "name": "Freiburg im Breisgau",
+   "code": "08311",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Freiburg",
+    "Stadt Freiburg im Breisgau"
+   ]
+  },
+  {
+   "name": "Heidelberg",
+   "code": "08221",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Heidelberg"
+   ]
+  },
+  {
+   "name": "Heilbronn",
+   "code": "08121",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Heilbronn"
+   ]
+  },
+  {
+   "name": "Karlsruhe",
+   "code": "08212",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Karlsruhe"
+   ]
+  },
+  {
+   "name": "Mannheim",
+   "code": "08222",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Mannheim"
+   ]
+  },
+  {
+   "name": "Pforzheim",
+   "code": "08231",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Pforzheim"
+   ]
+  },
+  {
+   "name": "Stuttgart",
+   "code": "08111",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Stuttgart"
+   ]
+  },
+  {
+   "name": "Ulm",
+   "code": "08421",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Stadt Ulm"
+   ]
+  },
+  {
+   "name": "Alb-Donau-Kreis",
+   "code": "08425",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Biberach",
+   "code": "08426",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Biberach"
+   ]
+  },
+  {
+   "name": "Bodenseekreis",
+   "code": "08435",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Böblingen",
+   "code": "08115",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Böblingen"
+   ]
+  },
+  {
+   "name": "Landkreis Breisgau-Hochschwarzwald",
+   "code": "08315",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Breisgau-Hochschwarzwald"
+   ]
+  },
+  {
+   "name": "Landkreis Calw",
+   "code": "08235",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Calw"
+   ]
+  },
+  {
+   "name": "Landkreis Emmendingen",
+   "code": "08316",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Emmendingen"
+   ]
+  },
+  {
+   "name": "Enzkreis",
+   "code": "08236",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Esslingen",
+   "code": "08116",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Esslingen"
+   ]
+  },
+  {
+   "name": "Landkreis Freudenstadt",
+   "code": "08237",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Freudenstadt"
+   ]
+  },
+  {
+   "name": "Landkreis Göppingen",
+   "code": "08117",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Göppingen"
+   ]
+  },
+  {
+   "name": "Landkreis Heidenheim",
+   "code": "08135",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Heidenheim"
+   ]
+  },
+  {
+   "name": "Landkreis Heilbronn",
+   "code": "08125",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Hohenlohekreis",
+   "code": "08126",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Karlsruhe",
+   "code": "08215",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Konstanz",
+   "code": "08335",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Konstanz"
+   ]
+  },
+  {
+   "name": "Landkreis Lörrach",
+   "code": "08336",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Lörrach"
+   ]
+  },
+  {
+   "name": "Landkreis Ludwigsburg",
+   "code": "08118",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Ludwigsburg"
+   ]
+  },
+  {
+   "name": "Main-Tauber-Kreis",
+   "code": "08128",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Neckar-Odenwald-Kreis",
+   "code": "08225",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Ortenaukreis",
+   "code": "08317",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Ostalbkreis",
+   "code": "08136",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Rastatt",
+   "code": "08216",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Rastatt"
+   ]
+  },
+  {
+   "name": "Landkreis Ravensburg",
+   "code": "08436",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Ravensburg"
+   ]
+  },
+  {
+   "name": "Rems-Murr-Kreis",
+   "code": "08119",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Reutlingen",
+   "code": "08415",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Reutlingen"
+   ]
+  },
+  {
+   "name": "Rhein-Neckar-Kreis",
+   "code": "08226",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Rottweil",
+   "code": "08325",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Rottweil"
+   ]
+  },
+  {
+   "name": "Landkreis Schwäbisch Hall",
+   "code": "08127",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Schwäbisch Hall"
+   ]
+  },
+  {
+   "name": "Schwarzwald-Baar-Kreis",
+   "code": "08326",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Landkreis Sigmaringen",
+   "code": "08437",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Sigmaringen"
+   ]
+  },
+  {
+   "name": "Landkreis Tübingen",
+   "code": "08416",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Tübingen"
+   ]
+  },
+  {
+   "name": "Landkreis Tuttlingen",
+   "code": "08327",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Tuttlingen"
+   ]
+  },
+  {
+   "name": "Landkreis Waldshut",
+   "code": "08337",
+   "level": 6,
+   "parent": "Baden-Württemberg",
+   "aliases": [
+    "Waldshut"
+   ]
+  },
+  {
+   "name": "Zollernalbkreis",
+   "code": "08417",
+   "level": 6,
+   "parent": "Baden-Württemberg"
+  },
+  {
+   "name": "Amberg",
+   "code": "09361",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Amberg"
+   ]
+  },
+  {
+   "name": "Ansbach",
+   "code": "09561",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Ansbach"
+   ]
+  },
+  {
+   "name": "Aschaffenburg",
+   "code": "09661",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Aschaffenburg"
+   ]
+  },
+  {
+   "name": "Augsburg",
+   "code": "09761",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Augsburg"
+   ]
+  },
+  {
+   "name": "Bamberg",
+   "code": "09461",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Bamberg"
+   ]
+  },
+  {
+   "name": "Bayreuth",
+   "code": "09462",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Bayreuth"
+   ]
+  },
+  {
+   "name": "Coburg",
+   "code": "09463",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Coburg"
+   ]
+  },
+  {
+   "name": "Erlangen",
+   "code": "09562",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Erlangen"
+   ]
+  },
+  {
+   "name": "Fürth",
+   "code": "09563",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Fürth"
+   ]
+  },
+  {
+   "name": "Hof",
+   "code": "09464",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Hof"
+   ]
+  },
+  {
+   "name": "Ingolstadt",
+   "code": "09161",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Ingolstadt"
+   ]
+  },
+  {
+   "name": "Kaufbeuren",
+   "code": "09762",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Kaufbeuren"
+   ]
+  },
+  {
+   "name": "Kempten (Allgäu)",
+   "code": "09763",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Kempten",
+    "Stadt Kempten (Allgäu)"
+   ]
+  },
+  {
+   "name": "Landshut",
+   "code": "09261",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Landshut"
+   ]
+  },
+  {
+   "name": "Memmingen",
+   "code": "09764",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Memmingen"
+   ]
+  },
+  {
+   "name": "München",
+   "code": "09162",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Munich",
+    "Stadt München"
+   ]
+  },
+  {
+   "name": "Nürnberg",
+   "code": "09564",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Nuremberg",
+    "Stadt Nürnberg"
+   ]
+  },
+  {
+   "name": "Passau",
+   "code": "09262",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Passau"
+   ]
+  },
+  {
+   "name": "Regensburg",
+   "code": "09362",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Regensburg"
+   ]
+  },
+  {
+   "name": "Rosenheim",
+   "code": "09163",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Rosenheim"
+   ]
+  },
+  {
+   "name": "Schwabach",
+   "code": "09565",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Schwabach"
+   ]
+  },
+  {
+   "name": "Schweinfurt",
+   "code": "09662",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Schweinfurt"
+   ]
+  },
+  {
+   "name": "Straubing",
+   "code": "09263",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Straubing"
+   ]
+  },
+  {
+   "name": "Weiden in der Oberpfalz",
+   "code": "09363",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Weiden",
+    "Stadt Weiden in der Oberpfalz"
+   ]
+  },
+  {
+   "name": "Würzburg",
+   "code": "09663",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Stadt Würzburg"
+   ]
+  },
+  {
+   "name": "Landkreis Aichach-Friedberg",
+   "code": "09771",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Aichach-Friedberg"
+   ]
+  },
+  {
+   "name": "Landkreis Altötting",
+   "code": "09171",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Altötting"
+   ]
+  },
+  {
+   "name": "Landkreis Amberg-Sulzbach",
+   "code": "09371",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Amberg-Sulzbach"
+   ]
+  },
+  {
+   "name": "Landkreis Ansbach",
+   "code": "09571",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Aschaffenburg",
+   "code": "09671",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Augsburg",
+   "code": "09772",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Bad Kissingen",
+   "code": "09672",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Bad Kissingen"
+   ]
+  },
+  {
+   "name": "Landkreis Bad Tölz-Wolfratshausen",
+   "code": "09173",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Bad Tölz-Wolfratshausen"
+   ]
+  },
+  {
+   "name": "Landkreis Bamberg",
+   "code": "09471",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Bayreuth",
+   "code": "09472",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Berchtesgadener Land",
+   "code": "09172",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Berchtesgadener Land"
+   ]
+  },
+  {
+   "name": "Landkreis Cham",
+   "code": "09372",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Cham"
+   ]
+  },
+  {
+   "name": "Landkreis Coburg",
+   "code": "09473",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Dachau",
+   "code": "09174",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Dachau"
+   ]
+  },
+  {
+   "name": "Landkreis Deggendorf",
+   "code": "09271",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Deggendorf"
+   ]
+  },
+  {
+   "name": "Landkreis Dillingen an der Donau",
+   "code": "09773",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Dillingen an der Donau"
+   ]
+  },
+  {
+   "name": "Landkreis Dingolfing-Landau",
+   "code": "09279",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Dingolfing-Landau"
+   ]
+  },
+  {
+   "name": "Landkreis Donau-Ries",
+   "code": "09779",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Donau-Ries"
+   ]
+  },
+  {
+   "name": "Landkreis Ebersberg",
+   "code": "09175",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Ebersberg"
+   ]
+  },
+  {
+   "name": "Landkreis Eichstätt",
+   "code": "09176",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Eichstätt"
+   ]
+  },
+  {
+   "name": "Landkreis Erding",
+   "code": "09177",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Erding"
+   ]
+  },
+  {
+   "name": "Landkreis Erlangen-Höchstadt",
+   "code": "09572",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Erlangen-Höchstadt"
+   ]
+  },
+  {
+   "name": "Landkreis Forchheim",
+   "code": "09474",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Forchheim"
+   ]
+  },
+  {
+   "name": "Landkreis Freising",
+   "code": "09178",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Freising"
+   ]
+  },
+  {
+   "name": "Landkreis Freyung-Grafenau",
+   "code": "09272",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Freyung-Grafenau"
+   ]
+  },
+  {
+   "name": "Landkreis Fürstenfeldbruck",
+   "code": "09179",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Fürstenfeldbruck"
+   ]
+  },
+  {
+   "name": "Landkreis Fürth",
+   "code": "09573",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Garmisch-Partenkirchen",
+   "code": "09180",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Garmisch-Partenkirchen"
+   ]
+  },
+  {
+   "name": "Landkreis Günzburg",
+   "code": "09774",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Günzburg"
+   ]
+  },
+  {
+   "name": "Landkreis Haßberge",
+   "code": "09674",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Haßberge"
+   ]
+  },
+  {
+   "name": "Landkreis Hof",
+   "code": "09475",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Kelheim",
+   "code": "09273",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Kelheim"
+   ]
+  },
+  {
+   "name": "Landkreis Kitzingen",
+   "code": "09675",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Kitzingen"
+   ]
+  },
+  {
+   "name": "Landkreis Kronach",
+   "code": "09476",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Kronach"
+   ]
+  },
+  {
+   "name": "Landkreis Kulmbach",
+   "code": "09477",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Kulmbach"
+   ]
+  },
+  {
+   "name": "Landkreis Landsberg am Lech",
+   "code": "09181",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Landsberg am Lech"
+   ]
+  },
+  {
+   "name": "Landkreis Landshut",
+   "code": "09274",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Lichtenfels",
+   "code": "09478",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Lichtenfels"
+   ]
+  },
+  {
+   "name": "Landkreis Lindau",
+   "code": "09776",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Lindau (Bodensee)"
+   ]
+  },
+  {
+   "name": "Landkreis Main-Spessart",
+   "code": "09677",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Main-Spessart"
+   ]
+  },
+  {
+   "name": "Landkreis Miesbach",
+   "code": "09182",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Miesbach"
+   ]
+  },
+  {
+   "name": "Landkreis Miltenberg",
+   "code": "09676",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Miltenberg"
+   ]
+  },
+  {
+   "name": "Landkreis Mühldorf am Inn",
+   "code": "09183",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Mühldorf am Inn"
+   ]
+  },
+  {
+   "name": "Landkreis München",
+   "code": "09184",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Munich"
+   ]
+  },
+  {
+   "name": "Landkreis Neuburg-Schrobenhausen",
+   "code": "09185",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Neuburg-Schrobenhausen"
+   ]
+  },
+  {
+   "name": "Landkreis Neumarkt in der Oberpfalz",
+   "code": "09373",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Neumarkt in der Oberpfalz"
+   ]
+  },
+  {
+   "name": "Landkreis Neustadt an der Aisch-Bad Windsheim",
+   "code": "09575",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Neustadt an der Aisch-Bad Windsheim"
+   ]
+  },
+  {
+   "name": "Landkreis Neustadt an der Waldnaab",
+   "code": "09374",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Neustadt an der Waldnaab"
+   ]
+  },
+  {
+   "name": "Landkreis Neu-Ulm",
+   "code": "09775",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Neu-Ulm"
+   ]
+  },
+  {
+   "name": "Landkreis Nürnberger Land",
+   "code": "09574",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Nürnberger Land"
+   ]
+  },
+  {
+   "name": "Landkreis Oberallgäu",
+   "code": "09780",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Oberallgäu"
+   ]
+  },
+  {
+   "name": "Landkreis Ostallgäu",
+   "code": "09777",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Ostallgäu"
+   ]
+  },
+  {
+   "name": "Landkreis Passau",
+   "code": "09275",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Pfaffenhofen an der Ilm",
+   "code": "09186",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Pfaffenhofen an der Ilm"
+   ]
+  },
+  {
+   "name": "Landkreis Regen",
+   "code": "09276",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Regen"
+   ]
+  },
+  {
+   "name": "Landkreis Regensburg",
+   "code": "09375",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Rhön-Grabfeld",
+   "code": "09673",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Rhön-Grabfeld"
+   ]
+  },
+  {
+   "name": "Landkreis Rosenheim",
+   "code": "09187",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Roth",
+   "code": "09576",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Roth"
+   ]
+  },
+  {
+   "name": "Landkreis Rottal-Inn",
+   "code": "09277",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Rottal-Inn"
+   ]
+  },
+  {
+   "name": "Landkreis Schwandorf",
+   "code": "09376",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Schwandorf"
+   ]
+  },
+  {
+   "name": "Landkreis Schweinfurt",
+   "code": "09678",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Landkreis Starnberg",
+   "code": "09188",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Starnberg"
+   ]
+  },
+  {
+   "name": "Landkreis Straubing-Bogen",
+   "code": "09278",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Straubing-Bogen"
+   ]
+  },
+  {
+   "name": "Landkreis Tirschenreuth",
+   "code": "09377",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Tirschenreuth"
+   ]
+  },
+  {
+   "name": "Landkreis Traunstein",
+   "code": "09189",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Traunstein"
+   ]
+  },
+  {
+   "name": "Landkreis Unterallgäu",
+   "code": "09778",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Unterallgäu"
+   ]
+  },
+  {
+   "name": "Landkreis Weilheim-Schongau",
+   "code": "09190",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Weilheim-Schongau"
+   ]
+  },
+  {
+   "name": "Landkreis Weißenburg-Gunzenhausen",
+   "code": "09577",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Weißenburg-Gunzenhausen"
+   ]
+  },
+  {
+   "name": "Landkreis Wunsiedel im Fichtelgebirge",
+   "code": "09479",
+   "level": 6,
+   "parent": "Bayern",
+   "aliases": [
+    "Wunsiedel im Fichtelgebirge"
+   ]
+  },
+  {
+   "name": "Landkreis Würzburg",
+   "code": "09679",
+   "level": 6,
+   "parent": "Bayern"
+  },
+  {
+   "name": "Brandenburg an der Havel",
+   "code": "12051",
+   "level": 6,
+   "parent": "Brandenburg",
+   "aliases": [
+    "Brandenburg",
+    "Stadt Brandenburg an der Havel"
+   ]
+  },
+  {
+   "name": "Cottbus",
+   "code": "12052",
+   "level": 6,
+   "parent": "Brandenburg",
+   "aliases": [
+    "Stadt Cottbus"
+   ]
+  },
+  {
+   "name": "Frankfurt (Oder)",
+   "code": "12053",
+   "level": 6,
+   "parent": "Brandenburg",
+   "aliases": [
+    "Frankfurt/Oder",
+    "Stadt Frankfurt (Oder)"
+   ]
+  },
+  {
+   "name": "Potsdam",
+   "code": "12054",
+   "level": 6,
+   "parent": "Brandenburg",
+   "aliases": [
+    "Stadt Potsdam"
+   ]
+  },
+  {
+   "name": "Barnim",
+   "code": "12060",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Dahme-Spreewald",
+   "code": "12061",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Elbe-Elster",
+   "code": "12062",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Havelland",
+   "code": "12063",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Märkisch-Oderland",
+   "code": "12064",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Oberhavel",
+   "code": "12065",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Oberspreewald-Lausitz",
+   "code": "12066",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Oder-Spree",
+   "code": "12067",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Ostprignitz-Ruppin",
+   "code": "12068",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Potsdam-Mittelmark",
+   "code": "12069",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Prignitz",
+   "code": "12070",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Spree-Neiße",
+   "code": "12071",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Teltow-Fläming",
+   "code": "12072",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Uckermark",
+   "code": "12073",
+   "level": 6,
+   "parent": "Brandenburg"
+  },
+  {
+   "name": "Darmstadt",
+   "code": "06411",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Stadt Darmstadt"
+   ]
+  },
+  {
+   "name": "Frankfurt am Main",
+   "code": "06412",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Frankfurt",
+    "Frankfurt/Main",
+    "Frankfurt a. M.",
+    "Stadt Frankfurt am Main"
+   ]
+  },
+  {
+   "name": "Kassel",
+   "code": "06611",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Stadt Kassel"
+   ]
+  },
+  {
+   "name": "Offenbach am Main",
+   "code": "06413",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Offenbach",
+    "Stadt Offenbach am Main"
+   ]
+  },
+  {
+   "name": "Wiesbaden",
+   "code": "06414",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Stadt Wiesbaden"
+   ]
+  },
+  {
+   "name": "Kreis Bergstraße",
+   "code": "06431",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Bergstraße"
+   ]
+  },
+  {
+   "name": "Landkreis Darmstadt-Dieburg",
+   "code": "06432",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Darmstadt-Dieburg"
+   ]
+  },
+  {
+   "name": "Landkreis Fulda",
+   "code": "06631",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Fulda"
+   ]
+  },
+  {
+   "name": "Landkreis Gießen",
+   "code": "06531",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Gießen"
+   ]
+  },
+  {
+   "name": "Kreis Groß-Gerau",
+   "code": "06433",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Groß-Gerau"
+   ]
+  },
+  {
+   "name": "Landkreis Hersfeld-Rotenburg",
+   "code": "06632",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Hersfeld-Rotenburg"
+   ]
+  },
+  {
+   "name": "Hochtaunuskreis",
+   "code": "06434",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Landkreis Kassel",
+   "code": "06633",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Lahn-Dill-Kreis",
+   "code": "06532",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Landkreis Limburg-Weilburg",
+   "code": "06533",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Limburg-Weilburg"
+   ]
+  },
+  {
+   "name": "Main-Kinzig-Kreis",
+   "code": "06435",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Main-Taunus-Kreis",
+   "code": "06436",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Landkreis Marburg-Biedenkopf",
+   "code": "06534",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Marburg-Biedenkopf"
+   ]
+  },
+  {
+   "name": "Odenwaldkreis",
+   "code": "06437",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Landkreis Offenbach",
+   "code": "06438",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Offenbach"
+   ]
+  },
+  {
+   "name": "Rheingau-Taunus-Kreis",
+   "code": "06439",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Schwalm-Eder-Kreis",
+   "code": "06634",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Vogelsbergkreis",
+   "code": "06535",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Landkreis Waldeck-Frankenberg",
+   "code": "06635",
+   "level": 6,
+   "parent": "Hessen",
+   "aliases": [
+    "Waldeck-Frankenberg"
+   ]
+  },
+  {
+   "name": "Werra-Meißner-Kreis",
+   "code": "06636",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Wetteraukreis",
+   "code": "06440",
+   "level": 6,
+   "parent": "Hessen"
+  },
+  {
+   "name": "Rostock",
+   "code": "13003",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern",
+   "aliases": [
+    "Stadt Rostock"
+   ]
+  },
+  {
+   "name": "Schwerin",
+   "code": "13004",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern",
+   "aliases": [
+    "Stadt Schwerin"
+   ]
+  },
+  {
+   "name": "Landkreis Rostock",
+   "code": "13072",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern"
+  },
+  {
+   "name": "Ludwigslust-Parchim",
+   "code": "13076",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern"
+  },
+  {
+   "name": "Mecklenburgische Seenplatte",
+   "code": "13071",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern"
+  },
+  {
+   "name": "Nordwestmecklenburg",
+   "code": "13074",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern"
+  },
+  {
+   "name": "Vorpommern-Greifswald",
+   "code": "13075",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern"
+  },
+  {
+   "name": "Vorpommern-Rügen",
+   "code": "13073",
+   "level": 6,
+   "parent": "Mecklenburg-Vorpommern"
+  },
+  {
+   "name": "Braunschweig",
+   "code": "03101",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Braunschweig"
+   ]
+  },
+  {
+   "name": "Delmenhorst",
+   "code": "03401",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Delmenhorst"
+   ]
+  },
+  {
+   "name": "Emden",
+   "code": "03402",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Emden"
+   ]
+  },
+  {
+   "name": "Oldenburg",
+   "code": "03403",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Oldenburg (Oldenburg)"
+   ]
+  },
+  {
+   "name": "Osnabrück",
+   "code": "03404",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Osnabrück"
+   ]
+  },
+  {
+   "name": "Salzgitter",
+   "code": "03102",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Salzgitter"
+   ]
+  },
+  {
+   "name": "Wilhelmshaven",
+   "code": "03405",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Wilhelmshaven"
+   ]
+  },
+  {
+   "name": "Wolfsburg",
+   "code": "03103",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stadt Wolfsburg"
+   ]
+  },
+  {
+   "name": "Landkreis Ammerland",
+   "code": "03451",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Ammerland"
+   ]
+  },
+  {
+   "name": "Landkreis Aurich",
+   "code": "03452",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Aurich"
+   ]
+  },
+  {
+   "name": "Landkreis Celle",
+   "code": "03351",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Celle"
+   ]
+  },
+  {
+   "name": "Landkreis Cloppenburg",
+   "code": "03453",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Cloppenburg"
+   ]
+  },
+  {
+   "name": "Landkreis Cuxhaven",
+   "code": "03352",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Cuxhaven"
+   ]
+  },
+  {
+   "name": "Landkreis Diepholz",
+   "code": "03251",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Diepholz"
+   ]
+  },
+  {
+   "name": "Landkreis Emsland",
+   "code": "03454",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Emsland"
+   ]
+  },
+  {
+   "name": "Landkreis Friesland",
+   "code": "03455",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Friesland"
+   ]
+  },
+  {
+   "name": "Landkreis Gifhorn",
+   "code": "03151",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Gifhorn"
+   ]
+  },
+  {
+   "name": "Landkreis Goslar",
+   "code": "03153",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Goslar"
+   ]
+  },
+  {
+   "name": "Landkreis Göttingen",
+   "code": "03159",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Göttingen"
+   ]
+  },
+  {
+   "name": "Landkreis Grafschaft Bentheim",
+   "code": "03456",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Grafschaft Bentheim"
+   ]
+  },
+  {
+   "name": "Landkreis Hameln-Pyrmont",
+   "code": "03252",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Hameln-Pyrmont"
+   ]
+  },
+  {
+   "name": "Landkreis Harburg",
+   "code": "03353",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Harburg"
+   ]
+  },
+  {
+   "name": "Heidekreis",
+   "code": "03358",
+   "level": 6,
+   "parent": "Niedersachsen"
+  },
+  {
+   "name": "Landkreis Helmstedt",
+   "code": "03154",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Helmstedt"
+   ]
+  },
+  {
+   "name": "Landkreis Hildesheim",
+   "code": "03254",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Hildesheim"
+   ]
+  },
+  {
+   "name": "Landkreis Holzminden",
+   "code": "03255",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Holzminden"
+   ]
+  },
+  {
+   "name": "Landkreis Leer",
+   "code": "03457",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Leer"
+   ]
+  },
+  {
+   "name": "Landkreis Lüchow-Dannenberg",
+   "code": "03354",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Lüchow-Dannenberg"
+   ]
+  },
+  {
+   "name": "Landkreis Lüneburg",
+   "code": "03355",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Lüneburg"
+   ]
+  },
+  {
+   "name": "Landkreis Nienburg (Weser)",
+   "code": "03256",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Nienburg (Weser)",
+    "Landkreis Nienburg/Weser"
+   ]
+  },
+  {
+   "name": "Landkreis Northeim",
+   "code": "03155",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Northeim"
+   ]
+  },
+  {
+   "name": "Landkreis Oldenburg",
+   "code": "03458",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Oldenburg"
+   ]
+  },
+  {
+   "name": "Landkreis Osnabrück",
+   "code": "03459",
+   "level": 6,
+   "parent": "Niedersachsen"
+  },
+  {
+   "name": "Landkreis Osterholz",
+   "code": "03356",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Osterholz"
+   ]
+  },
+  {
+   "name": "Landkreis Peine",
+   "code": "03157",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Peine"
+   ]
+  },
+  {
+   "name": "Landkreis Rotenburg (Wümme)",
+   "code": "03357",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Rotenburg (Wümme)"
+   ]
+  },
+  {
+   "name": "Landkreis Schaumburg",
+   "code": "03257",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Schaumburg"
+   ]
+  },
+  {
+   "name": "Landkreis Stade",
+   "code": "03359",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Stade"
+   ]
+  },
+  {
+   "name": "Landkreis Uelzen",
+   "code": "03360",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Uelzen"
+   ]
+  },
+  {
+   "name": "Landkreis Vechta",
+   "code": "03460",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Vechta"
+   ]
+  },
+  {
+   "name": "Landkreis Verden",
+   "code": "03361",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Verden"
+   ]
+  },
+  {
+   "name": "Landkreis Wesermarsch",
+   "code": "03461",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Wesermarsch"
+   ]
+  },
+  {
+   "name": "Landkreis Wittmund",
+   "code": "03462",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Wittmund"
+   ]
+  },
+  {
+   "name": "Landkreis Wolfenbüttel",
+   "code": "03158",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Wolfenbüttel"
+   ]
+  },
+  {
+   "name": "Region Hannover",
+   "code": "03241",
+   "level": 6,
+   "parent": "Niedersachsen",
+   "aliases": [
+    "Hannover",
+    "Hanover"
+   ]
+  },
+  {
+   "name": "Bielefeld",
+   "code": "05711",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Bielefeld"
+   ]
+  },
+  {
+   "name": "Bochum",
+   "code": "05911",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Bochum"
+   ]
+  },
+  {
+   "name": "Bonn",
+   "code": "05314",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Bonn"
+   ]
+  },
+  {
+   "name": "Bottrop",
+   "code": "05512",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Bottrop"
+   ]
+  },
+  {
+   "name": "Dortmund",
+   "code": "05913",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Dortmund"
+   ]
+  },
+  {
+   "name": "Duisburg",
+   "code": "05112",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Duisburg"
+   ]
+  },
+  {
+   "name": "Düsseldorf",
+   "code": "05111",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Duesseldorf",
+    "Stadt Düsseldorf"
+   ]
+  },
+  {
+   "name": "Essen",
+   "code": "05113",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Essen"
+   ]
+  },
+  {
+   "name": "Gelsenkirchen",
+   "code": "05513",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Gelsenkirchen"
+   ]
+  },
+  {
+   "name": "Hagen",
+   "code": "05914",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Hagen"
+   ]
+  },
+  {
+   "name": "Hamm",
+   "code": "05915",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Hamm"
+   ]
+  },
+  {
+   "name": "Herne",
+   "code": "05916",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Herne"
+   ]
+  },
+  {
+   "name": "Köln",
+   "code": "05315",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Cologne",
+    "Stadt Köln"
+   ]
+  },
+  {
+   "name": "Krefeld",
+   "code": "05114",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Krefeld"
+   ]
+  },
+  {
+   "name": "Leverkusen",
+   "code": "05316",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Leverkusen"
+   ]
+  },
+  {
+   "name": "Mönchengladbach",
+   "code": "05116",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Mönchengladbach"
+   ]
+  },
+  {
+   "name": "Mülheim an der Ruhr",
+   "code": "05117",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Mülheim",
+    "Stadt Mülheim an der Ruhr"
+   ]
+  },
+  {
+   "name": "Münster",
+   "code": "05515",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Münster"
+   ]
+  },
+  {
+   "name": "Oberhausen",
+   "code": "05119",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Oberhausen"
+   ]
+  },
+  {
+   "name": "Remscheid",
+   "code": "05120",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Remscheid"
+   ]
+  },
+  {
+   "name": "Solingen",
+   "code": "05122",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Solingen"
+   ]
+  },
+  {
+   "name": "Wuppertal",
+   "code": "05124",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Stadt Wuppertal"
+   ]
+  },
+  {
+   "name": "Kreis Borken",
+   "code": "05554",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Borken"
+   ]
+  },
+  {
+   "name": "Kreis Coesfeld",
+   "code": "05558",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Coesfeld"
+   ]
+  },
+  {
+   "name": "Kreis Düren",
+   "code": "05358",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Düren"
+   ]
+  },
+  {
+   "name": "Ennepe-Ruhr-Kreis",
+   "code": "05954",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Kreis Euskirchen",
+   "code": "05366",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Euskirchen"
+   ]
+  },
+  {
+   "name": "Kreis Gütersloh",
+   "code": "05754",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Gütersloh"
+   ]
+  },
+  {
+   "name": "Kreis Heinsberg",
+   "code": "05370",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Heinsberg"
+   ]
+  },
+  {
+   "name": "Kreis Herford",
+   "code": "05758",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Herford"
+   ]
+  },
+  {
+   "name": "Hochsauerlandkreis",
+   "code": "05958",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Kreis Höxter",
+   "code": "05762",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Höxter"
+   ]
+  },
+  {
+   "name": "Kreis Kleve",
+   "code": "05154",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Kleve"
+   ]
+  },
+  {
+   "name": "Kreis Lippe",
+   "code": "05766",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Lippe"
+   ]
+  },
+  {
+   "name": "Märkischer Kreis",
+   "code": "05962",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Kreis Mettmann",
+   "code": "05158",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Mettmann"
+   ]
+  },
+  {
+   "name": "Kreis Minden-Lübbecke",
+   "code": "05770",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Minden-Lübbecke"
+   ]
+  },
+  {
+   "name": "Oberbergischer Kreis",
+   "code": "05374",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Kreis Olpe",
+   "code": "05966",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Olpe"
+   ]
+  },
+  {
+   "name": "Kreis Paderborn",
+   "code": "05774",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Paderborn"
+   ]
+  },
+  {
+   "name": "Kreis Recklinghausen",
+   "code": "05562",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Recklinghausen"
+   ]
+  },
+  {
+   "name": "Rhein-Erft-Kreis",
+   "code": "05362",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Rhein-Kreis Neuss",
+   "code": "05162",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Rhein-Sieg-Kreis",
+   "code": "05382",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Rheinisch-Bergischer Kreis",
+   "code": "05378",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Kreis Siegen-Wittgenstein",
+   "code": "05970",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Siegen-Wittgenstein"
+   ]
+  },
+  {
+   "name": "Kreis Soest",
+   "code": "05974",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Soest"
+   ]
+  },
+  {
+   "name": "Kreis Steinfurt",
+   "code": "05566",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Steinfurt"
+   ]
+  },
+  {
+   "name": "Kreis Unna",
+   "code": "05978",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Unna"
+   ]
+  },
+  {
+   "name": "Kreis Viersen",
+   "code": "05166",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Viersen"
+   ]
+  },
+  {
+   "name": "Kreis Warendorf",
+   "code": "05570",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Warendorf"
+   ]
+  },
+  {
+   "name": "Kreis Wesel",
+   "code": "05170",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen",
+   "aliases": [
+    "Wesel"
+   ]
+  },
+  {
+   "name": "Städteregion Aachen",
+   "code": "05334",
+   "level": 6,
+   "parent": "Nordrhein-Westfalen"
+  },
+  {
+   "name": "Frankenthal (Pfalz)",
+   "code": "07311",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Frankenthal",
+    "Stadt Frankenthal (Pfalz)"
+   ]
+  },
+  {
+   "name": "Kaiserslautern",
+   "code": "07312",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Kaiserslautern"
+   ]
+  },
+  {
+   "name": "Koblenz",
+   "code": "07111",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Koblenz"
+   ]
+  },
+  {
+   "name": "Landau in der Pfalz",
+   "code": "07313",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Landau",
+    "Stadt Landau in der Pfalz"
+   ]
+  },
+  {
+   "name": "Ludwigshafen am Rhein",
+   "code": "07314",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Ludwigshafen",
+    "Stadt Ludwigshafen am Rhein"
+   ]
+  },
+  {
+   "name": "Mainz",
+   "code": "07315",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Mainz"
+   ]
+  },
+  {
+   "name": "Neustadt an der Weinstraße",
+   "code": "07316",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Neustadt",
+    "Stadt Neustadt an der Weinstraße"
+   ]
+  },
+  {
+   "name": "Pirmasens",
+   "code": "07317",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Pirmasens"
+   ]
+  },
+  {
+   "name": "Speyer",
+   "code": "07318",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Speyer"
+   ]
+  },
+  {
+   "name": "Trier",
+   "code": "07211",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Trier"
+   ]
+  },
+  {
+   "name": "Worms",
+   "code": "07319",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Worms"
+   ]
+  },
+  {
+   "name": "Zweibrücken",
+   "code": "07320",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Stadt Zweibrücken"
+   ]
+  },
+  {
+   "name": "Landkreis Ahrweiler",
+   "code": "07131",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Ahrweiler"
+   ]
+  },
+  {
+   "name": "Landkreis Altenkirchen (Westerwald)",
+   "code": "07132",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Altenkirchen (Westerwald)"
+   ]
+  },
+  {
+   "name": "Landkreis Alzey-Worms",
+   "code": "07331",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Alzey-Worms"
+   ]
+  },
+  {
+   "name": "Landkreis Bad Dürkheim",
+   "code": "07332",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Bad Dürkheim"
+   ]
+  },
+  {
+   "name": "Landkreis Bad Kreuznach",
+   "code": "07133",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Bad Kreuznach"
+   ]
+  },
+  {
+   "name": "Landkreis Bernkastel-Wittlich",
+   "code": "07231",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Bernkastel-Wittlich"
+   ]
+  },
+  {
+   "name": "Landkreis Birkenfeld",
+   "code": "07134",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Birkenfeld"
+   ]
+  },
+  {
+   "name": "Landkreis Cochem-Zell",
+   "code": "07135",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Cochem-Zell"
+   ]
+  },
+  {
+   "name": "Donnersbergkreis",
+   "code": "07333",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Eifelkreis Bitburg-Prüm",
+   "code": "07232",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Landkreis Germersheim",
+   "code": "07334",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Germersheim"
+   ]
+  },
+  {
+   "name": "Landkreis Kaiserslautern",
+   "code": "07335",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Landkreis Kusel",
+   "code": "07336",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Kusel"
+   ]
+  },
+  {
+   "name": "Landkreis Mainz-Bingen",
+   "code": "07339",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Mainz-Bingen"
+   ]
+  },
+  {
+   "name": "Landkreis Mayen-Koblenz",
+   "code": "07137",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Mayen-Koblenz"
+   ]
+  },
+  {
+   "name": "Landkreis Neuwied",
+   "code": "07138",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Neuwied"
+   ]
+  },
+  {
+   "name": "Rhein-Hunsrück-Kreis",
+   "code": "07140",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Rhein-Lahn-Kreis",
+   "code": "07141",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Rhein-Pfalz-Kreis",
+   "code": "07338",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Landkreis Südliche Weinstraße",
+   "code": "07337",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Südliche Weinstraße"
+   ]
+  },
+  {
+   "name": "Südwestpfalz",
+   "code": "07340",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Landkreis Trier-Saarburg",
+   "code": "07235",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Trier-Saarburg"
+   ]
+  },
+  {
+   "name": "Landkreis Vulkaneifel",
+   "code": "07233",
+   "level": 6,
+   "parent": "Rheinland-Pfalz",
+   "aliases": [
+    "Vulkaneifel"
+   ]
+  },
+  {
+   "name": "Westerwaldkreis",
+   "code": "07143",
+   "level": 6,
+   "parent": "Rheinland-Pfalz"
+  },
+  {
+   "name": "Landkreis Merzig-Wadern",
+   "code": "10042",
+   "level": 6,
+   "parent": "Saarland",
+   "aliases": [
+    "Merzig-Wadern"
+   ]
+  },
+  {
+   "name": "Landkreis Neunkirchen",
+   "code": "10043",
+   "level": 6,
+   "parent": "Saarland",
+   "aliases": [
+    "Neunkirchen"
+   ]
+  },
+  {
+   "name": "Landkreis Saarlouis",
+   "code": "10044",
+   "level": 6,
+   "parent": "Saarland",
+   "aliases": [
+    "Saarlouis"
+   ]
+  },
+  {
+   "name": "Saarpfalz-Kreis",
+   "code": "10045",
+   "level": 6,
+   "parent": "Saarland"
+  },
+  {
+   "name": "Landkreis St. Wendel",
+   "code": "10046",
+   "level": 6,
+   "parent": "Saarland",
+   "aliases": [
+    "St. Wendel"
+   ]
+  },
+  {
+   "name": "Regionalverband Saarbrücken",
+   "code": "10041",
+   "level": 6,
+   "parent": "Saarland"
+  },
+  {
+   "name": "Chemnitz",
+   "code": "14511",
+   "level": 6,
+   "parent": "Sachsen",
+   "aliases": [
+    "Stadt Chemnitz"
+   ]
+  },
+  {
+   "name": "Dresden",
+   "code": "14612",
+   "level": 6,
+   "parent": "Sachsen",
+   "aliases": [
+    "Stadt Dresden"
+   ]
+  },
+  {
+   "name": "Leipzig",
+   "code": "14713",
+   "level": 6,
+   "parent": "Sachsen",
+   "aliases": [
+    "Stadt Leipzig"
+   ]
+  },
+  {
+   "name": "Bautzen",
+   "code": "14625",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Erzgebirgskreis",
+   "code": "14521",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Görlitz",
+   "code": "14626",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Landkreis Leipzig",
+   "code": "14729",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Meißen",
+   "code": "14627",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Mittelsachsen",
+   "code": "14522",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Nordsachsen",
+   "code": "14730",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Sächsische Schweiz-Osterzgebirge",
+   "code": "14628",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Vogtlandkreis",
+   "code": "14523",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Zwickau",
+   "code": "14524",
+   "level": 6,
+   "parent": "Sachsen"
+  },
+  {
+   "name": "Dessau-Roßlau",
+   "code": "15001",
+   "level": 6,
+   "parent": "Sachsen-Anhalt",
+   "aliases": [
+    "Stadt Dessau-Roßlau"
+   ]
+  },
+  {
+   "name": "Halle (Saale)",
+   "code": "15002",
+   "level": 6,
+   "parent": "Sachsen-Anhalt",
+   "aliases": [
+    "Halle",
+    "Stadt Halle (Saale)"
+   ]
+  },
+  {
+   "name": "Magdeburg",
+   "code": "15003",
+   "level": 6,
+   "parent": "Sachsen-Anhalt",
+   "aliases": [
+    "Stadt Magdeburg"
+   ]
+  },
+  {
+   "name": "Altmarkkreis Salzwedel",
+   "code": "15081",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Anhalt-Bitterfeld",
+   "code": "15082",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Börde",
+   "code": "15083",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Burgenlandkreis",
+   "code": "15084",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Landkreis Harz",
+   "code": "15085",
+   "level": 6,
+   "parent": "Sachsen-Anhalt",
+   "aliases": [
+    "Harz"
+   ]
+  },
+  {
+   "name": "Jerichower Land",
+   "code": "15086",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Mansfeld-Südharz",
+   "code": "15087",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Saalekreis",
+   "code": "15088",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Salzlandkreis",
+   "code": "15089",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Stendal",
+   "code": "15090",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Wittenberg",
+   "code": "15091",
+   "level": 6,
+   "parent": "Sachsen-Anhalt"
+  },
+  {
+   "name": "Flensburg",
+   "code": "01001",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Stadt Flensburg"
+   ]
+  },
+  {
+   "name": "Kiel",
+   "code": "01002",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Stadt Kiel"
+   ]
+  },
+  {
+   "name": "Lübeck",
+   "code": "01003",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Stadt Lübeck"
+   ]
+  },
+  {
+   "name": "Neumünster",
+   "code": "01004",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Stadt Neumünster"
+   ]
+  },
+  {
+   "name": "Kreis Dithmarschen",
+   "code": "01051",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Dithmarschen"
+   ]
+  },
+  {
+   "name": "Kreis Herzogtum Lauenburg",
+   "code": "01053",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Herzogtum Lauenburg"
+   ]
+  },
+  {
+   "name": "Kreis Nordfriesland",
+   "code": "01054",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Nordfriesland"
+   ]
+  },
+  {
+   "name": "Kreis Ostholstein",
+   "code": "01055",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Ostholstein"
+   ]
+  },
+  {
+   "name": "Kreis Pinneberg",
+   "code": "01056",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Pinneberg"
+   ]
+  },
+  {
+   "name": "Kreis Plön",
+   "code": "01057",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Plön"
+   ]
+  },
+  {
+   "name": "Kreis Rendsburg-Eckernförde",
+   "code": "01058",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Rendsburg-Eckernförde"
+   ]
+  },
+  {
+   "name": "Kreis Schleswig-Flensburg",
+   "code": "01059",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Schleswig-Flensburg"
+   ]
+  },
+  {
+   "name": "Kreis Segeberg",
+   "code": "01060",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Segeberg"
+   ]
+  },
+  {
+   "name": "Kreis Steinburg",
+   "code": "01061",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Steinburg"
+   ]
+  },
+  {
+   "name": "Kreis Stormarn",
+   "code": "01062",
+   "level": 6,
+   "parent": "Schleswig-Holstein",
+   "aliases": [
+    "Stormarn"
+   ]
+  },
+  {
+   "name": "Erfurt",
+   "code": "16051",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Stadt Erfurt"
+   ]
+  },
+  {
+   "name": "Gera",
+   "code": "16052",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Stadt Gera"
+   ]
+  },
+  {
+   "name": "Jena",
+   "code": "16053",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Stadt Jena"
+   ]
+  },
+  {
+   "name": "Suhl",
+   "code": "16054",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Stadt Suhl"
+   ]
+  },
+  {
+   "name": "Weimar",
+   "code": "16055",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Stadt Weimar"
+   ]
+  },
+  {
+   "name": "Altenburger Land",
+   "code": "16077",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Landkreis Eichsfeld",
+   "code": "16061",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Eichsfeld"
+   ]
+  },
+  {
+   "name": "Landkreis Gotha",
+   "code": "16067",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Gotha"
+   ]
+  },
+  {
+   "name": "Greiz",
+   "code": "16076",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Landkreis Hildburghausen",
+   "code": "16069",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Hildburghausen"
+   ]
+  },
+  {
+   "name": "Ilm-Kreis",
+   "code": "16070",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Kyffhäuserkreis",
+   "code": "16065",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Landkreis Nordhausen",
+   "code": "16062",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Nordhausen"
+   ]
+  },
+  {
+   "name": "Saale-Holzland-Kreis",
+   "code": "16074",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Saale-Orla-Kreis",
+   "code": "16075",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Landkreis Saalfeld-Rudolstadt",
+   "code": "16073",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Saalfeld-Rudolstadt"
+   ]
+  },
+  {
+   "name": "Landkreis Schmalkalden-Meiningen",
+   "code": "16066",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Schmalkalden-Meiningen"
+   ]
+  },
+  {
+   "name": "Landkreis Sömmerda",
+   "code": "16068",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Sömmerda"
+   ]
+  },
+  {
+   "name": "Landkreis Sonneberg",
+   "code": "16072",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Sonneberg"
+   ]
+  },
+  {
+   "name": "Unstrut-Hainich-Kreis",
+   "code": "16064",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Wartburgkreis",
+   "code": "16063",
+   "level": 6,
+   "parent": "Thüringen"
+  },
+  {
+   "name": "Landkreis Weimarer Land",
+   "code": "16071",
+   "level": 6,
+   "parent": "Thüringen",
+   "aliases": [
+    "Weimarer Land"
+   ]
+  },
+  {
+   "name": "Bremen",
+   "code": "04011",
+   "level": 6,
+   "parent": "Bremen",
+   "aliases": [
+    "Stadt Bremen"
+   ]
+  },
+  {
+   "name": "Bremerhaven",
+   "code": "04012",
+   "level": 6,
+   "parent": "Bremen",
+   "aliases": [
+    "Stadt Bremerhaven"
+   ]
+  }
+ ]
+}

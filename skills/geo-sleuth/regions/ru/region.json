@@ -1,0 +1,30 @@
+{
+ "code": "RU",
+ "name": "Russia",
+ "names": ["Russia", "Russian Federation", "Россия", "Российская Федерация", "РФ", "RU", "RUS"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "docs": ["clues.md"],
+ "admin_levels": {"4": "admin1"},
+ "level_names": {"admin1": "субъект федерации (federal subject: republic, krai, oblast, city of federal significance, autonomous oblast/okrug)"},
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "services": {
+  "poi": {"sources": "osm", "country": "ru", "keyword_scripts": ["CYRILLIC"]},
+  "street_view": "gsv.py",
+  "datum": "GSK-2011 / SK-42 (Pulkovo 1942) for older Russian maps and military sheets; GSK-2011 is within about 1 m of WGS84 but SK-42 differs by tens to 150 m in places: report WGS84 only, never mix a Soviet or SK-42 coordinate with a WGS84 one. Yandex Maps, 2GIS and Google Maps in Russia may use different offsets from imagery, so check against a satellite tile"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "the 2-3 digits in the right box of a plate (77, 178, 797, 02) → `clues.py lookup plate <digits> --country ru`; landline ABC code after +7 / 8 (495, 812, 343) → `clues.py lookup area-code <code> --country ru`; a 6-digit postal index on an envelope or shop sign → `postal-code`. Remember plates name where a car was registered, area codes where the number was issued; 9xx numbers are mobile and say nothing",
+  "terrain": "European Russia is mostly a plain with river valleys; Urals, Caucasus, Altai and the Far East are the hill/mountain exceptions → `terrain.py view` or z13 satellite per candidate; permafrost and taiga vs steppe in the vegetation tells north/south at a glance",
+  "livery": "city buses and trams → `revimg.py --query \"городской автобус <город>\"` per candidate; taxi liveries (yellow checkers in Moscow) and the operator's logo on a bus (Мосгортранс, Пассажиравтотранс, ПАТП) are regional; read the route-number format and destination boards in Cyrillic",
+  "municipal": "street-name plates (улица, проспект, переулок), house-number plaques, bus-stop shelters, lamp posts → `gsv.py sheet --points` per candidate city centre; Soviet-era housing blocks (хрущёвки, панельки) look alike everywhere, so use signage and street furniture, not building type",
+  "network": "federal roads (М-, Р-, А-) and regional codes (like 36К-…) → `osm.py route --ref <ID>`; a kilometre post gives distance from a road's start point; then `tiles.py fetch --zoom 13` per candidate to compare rivers and railways",
+  "phenology": "birch/pine/spruce taiga vs steppe vs tundra vs broadleaf forest + month → weak evidence alone; combine with snow cover or crop stage"
+ }
+}

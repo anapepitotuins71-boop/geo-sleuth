@@ -1,0 +1,1884 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+62",
+    "0062"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[2-9]\\d{1,2}",
+  "usage": "a landline with its area code (021 1234 5678, +62 274 123456, (0361) 123456) or just the code (021, 0274, 0361); 2-digit codes (021, 022, 024, 031) are the big cities",
+  "note": "Area codes start with 02-09 after the trunk 0; 2 digits (21 Jakarta, 22 Bandung, 24 Semarang, 31 Surabaya) and 3 digits elsewhere. The code names the town or regency where the line is issued; where a code lists several places they are in the note. Jakarta's 021 also covers Tangerang, Bekasi, Depok and parts of Bogor Regency (those are in Banten and Jawa Barat), so 021 appears under three provinces.",
+  "miss_note": "mobile numbers (08xx xxxx xxxx) have no area code; 0800 toll-free, 0804, 0807 and 0809 are non-geographic; a code not in the table is a misread or a very recent split",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Indonesia"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 307,
+  "prefix_keys": true
+ },
+ "entries": {
+  "021": [
+   {
+    "admin1": "Daerah Khusus Ibukota Jakarta",
+    "note": "All areas"
+   },
+   {
+    "admin1": "Banten",
+    "note": "Tangerang, South Tangerang"
+   },
+   {
+    "admin1": "Jawa Barat",
+    "note": "Bekasi, Depok, parts of Bogor Regency"
+   }
+  ],
+  "022": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Bandung, Cimahi, parts of Sumedang (Jatinangor)"
+   }
+  ],
+  "0231": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Cirebon"
+   }
+  ],
+  "0232": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Kuningan"
+   }
+  ],
+  "0233": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Majalengka"
+   }
+  ],
+  "0234": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Indramayu"
+   }
+  ],
+  "024": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Semarang, parts of Semarang Regency"
+   }
+  ],
+  "0251": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Bogor City, parts of Depok (Sawangan), parts of Bogor Regency"
+   }
+  ],
+  "0252": [
+   {
+    "admin1": "Banten",
+    "note": "Lebak"
+   }
+  ],
+  "0253": [
+   {
+    "admin1": "Banten",
+    "note": "Pandeglang"
+   }
+  ],
+  "0254": [
+   {
+    "admin1": "Banten",
+    "note": "Cilegon, Serang"
+   }
+  ],
+  "0260": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Subang"
+   }
+  ],
+  "0261": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Sumedang"
+   }
+  ],
+  "0262": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Garut"
+   }
+  ],
+  "0263": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Cianjur"
+   }
+  ],
+  "0264": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Purwakarta"
+   }
+  ],
+  "0265": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Tasikmalaya, Ciamis, Banjar, Pangandaran Regency"
+   }
+  ],
+  "0266": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Sukabumi"
+   }
+  ],
+  "0267": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Karawang"
+   }
+  ],
+  "0271": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Surakarta, Sragen, Karanganyar, Sukoharjo, parts of Boyolali"
+   }
+  ],
+  "0272": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Klaten"
+   }
+  ],
+  "0273": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Wonogiri"
+   }
+  ],
+  "0274": [
+   {
+    "admin1": "Daerah Istimewa Yogyakarta",
+    "note": "All areas"
+   }
+  ],
+  "0275": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Purworejo"
+   }
+  ],
+  "0276": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Boyolali"
+   }
+  ],
+  "0280": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "parts of Cilacap"
+   }
+  ],
+  "0281": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Banyumas, Purbalingga"
+   }
+  ],
+  "0282": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Cilacap"
+   }
+  ],
+  "0283": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Tegal, Brebes"
+   }
+  ],
+  "0284": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Pemalang"
+   }
+  ],
+  "0285": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Pekalongan, Batang"
+   }
+  ],
+  "0286": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Banjarnegara, Wonosobo"
+   }
+  ],
+  "0287": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Kebumen"
+   }
+  ],
+  "0289": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Bumiayu"
+   }
+  ],
+  "0291": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Kudus, Jepara"
+   }
+  ],
+  "0292": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Grobogan"
+   }
+  ],
+  "0293": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Magelang, Temanggung"
+   }
+  ],
+  "0294": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Kendal, parts of Batang (Gringsing)"
+   }
+  ],
+  "0295": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Pati, Rembang"
+   }
+  ],
+  "0296": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Blora"
+   }
+  ],
+  "0297": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Karimun Jawa"
+   }
+  ],
+  "0298": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "Salatiga, parts of Semarang Regency, parts of Boyolali"
+   }
+  ],
+  "031": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Surabaya, Gresik, Sidoarjo, Bangkalan"
+   }
+  ],
+  "0321": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Mojokerto, Jombang"
+   }
+  ],
+  "0322": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Lamongan"
+   }
+  ],
+  "0323": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Sampang"
+   }
+  ],
+  "0324": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Pamekasan"
+   }
+  ],
+  "0325": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Bawean"
+   }
+  ],
+  "0326": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Masalembu Islands"
+   }
+  ],
+  "0327": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Kangean"
+   }
+  ],
+  "0328": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Sumenep"
+   }
+  ],
+  "0331": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Jember"
+   }
+  ],
+  "0332": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Bondowoso"
+   }
+  ],
+  "0333": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Banyuwangi"
+   }
+  ],
+  "0334": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Lumajang"
+   }
+  ],
+  "0335": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Probolinggo"
+   }
+  ],
+  "0336": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "parts of Jember"
+   }
+  ],
+  "0338": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Situbondo"
+   }
+  ],
+  "0341": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Malang, Batu"
+   }
+  ],
+  "0342": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Blitar"
+   }
+  ],
+  "0343": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Pasuruan"
+   }
+  ],
+  "0351": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Madiun, Magetan, Ngawi"
+   }
+  ],
+  "0352": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Ponorogo"
+   }
+  ],
+  "0353": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Bojonegoro"
+   }
+  ],
+  "0354": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Kediri"
+   }
+  ],
+  "0355": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Tulungagung, Trenggalek"
+   }
+  ],
+  "0356": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Tuban"
+   }
+  ],
+  "0357": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Pacitan"
+   }
+  ],
+  "0358": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Nganjuk"
+   }
+  ],
+  "0361": [
+   {
+    "admin1": "Bali",
+    "note": "Denpasar, Badung, Gianyar, parts of Tabanan"
+   }
+  ],
+  "0362": [
+   {
+    "admin1": "Bali",
+    "note": "Buleleng"
+   }
+  ],
+  "0363": [
+   {
+    "admin1": "Bali",
+    "note": "Karangasem"
+   }
+  ],
+  "0365": [
+   {
+    "admin1": "Bali",
+    "note": "Jembrana"
+   }
+  ],
+  "0366": [
+   {
+    "admin1": "Bali",
+    "note": "Klungkung, Bangli"
+   }
+  ],
+  "0368": [
+   {
+    "admin1": "Bali",
+    "note": "parts of Tabanan (Baturiti)"
+   }
+  ],
+  "0370": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "Mataram, West Lombok, Central Lombok"
+   }
+  ],
+  "0371": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "Sumbawa"
+   }
+  ],
+  "0372": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "West Sumbawa"
+   }
+  ],
+  "0373": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "Dompu"
+   }
+  ],
+  "0374": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "Bima"
+   }
+  ],
+  "0376": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "East Lombok"
+   }
+  ],
+  "0379": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Alor Islands"
+   }
+  ],
+  "0380": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Kupang"
+   }
+  ],
+  "0381": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Ende"
+   }
+  ],
+  "0382": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Sikka"
+   }
+  ],
+  "0383": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "East Flores"
+   }
+  ],
+  "0384": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Ngada"
+   }
+  ],
+  "0385": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Manggarai"
+   }
+  ],
+  "0386": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "West Manggarai"
+   }
+  ],
+  "0387": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Sumba"
+   }
+  ],
+  "0388": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "North Central Timor, South Central Timor"
+   }
+  ],
+  "0389": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Belu"
+   }
+  ],
+  "0401": [
+   {
+    "admin1": "Sulawesi Tenggara",
+    "note": "Kendari, parts of Konawe Regency"
+   }
+  ],
+  "0402": [
+   {
+    "admin1": "Sulawesi Tenggara",
+    "note": "Buton"
+   }
+  ],
+  "0403": [
+   {
+    "admin1": "Sulawesi Tenggara",
+    "note": "Muna"
+   }
+  ],
+  "0404": [
+   {
+    "admin1": "Sulawesi Tenggara",
+    "note": "Wakatobi"
+   }
+  ],
+  "0405": [
+   {
+    "admin1": "Sulawesi Tenggara",
+    "note": "Kolaka"
+   }
+  ],
+  "0408": [
+   {
+    "admin1": "Sulawesi Tenggara",
+    "note": "parts of Konawe Regency"
+   }
+  ],
+  "0409": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Morowali"
+   }
+  ],
+  "0410": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Pangkajene"
+   }
+  ],
+  "0411": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Makassar, Maros, Gowa"
+   }
+  ],
+  "0413": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Bantaeng, Bulukumba"
+   }
+  ],
+  "0414": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Selayar Islands"
+   }
+  ],
+  "0417": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Malino"
+   }
+  ],
+  "0418": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Takalar"
+   }
+  ],
+  "0419": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Jeneponto"
+   }
+  ],
+  "0420": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Enrekang"
+   }
+  ],
+  "0421": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Pare Pare, Pinrang, Sidenreng Rappang"
+   }
+  ],
+  "0422": [
+   {
+    "admin1": "Sulawesi Barat",
+    "note": "Majene"
+   }
+  ],
+  "0423": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Tana Toraja"
+   }
+  ],
+  "0426": [
+   {
+    "admin1": "Sulawesi Barat",
+    "note": "Mamuju"
+   }
+  ],
+  "0427": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Barru"
+   }
+  ],
+  "0428": [
+   {
+    "admin1": "Sulawesi Barat",
+    "note": "Polewali"
+   }
+  ],
+  "0429": [
+   {
+    "admin1": "Sulawesi Barat",
+    "note": "Central Mamuju"
+   }
+  ],
+  "0430": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "South Minahasa"
+   }
+  ],
+  "0431": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "Manado, Tomohon, Minahasa, North Minahasa"
+   }
+  ],
+  "0432": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "Sangihe Islands"
+   }
+  ],
+  "0433": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "Talaud Islands"
+   }
+  ],
+  "0434": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "Bolaang Mongondow (incl. Kotamobagu)"
+   }
+  ],
+  "0435": [
+   {
+    "admin1": "Gorontalo",
+    "note": "Gorontalo"
+   }
+  ],
+  "0438": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "Kema, Kauditan, Bitung"
+   }
+  ],
+  "0442": [
+   {
+    "admin1": "Gorontalo",
+    "note": "North Gorontalo"
+   }
+  ],
+  "0443": [
+   {
+    "admin1": "Gorontalo",
+    "note": "Pohuwato Regency"
+   }
+  ],
+  "0445": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Buol"
+   }
+  ],
+  "0450": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Parigi Moutong"
+   }
+  ],
+  "0451": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Palu, Sigi"
+   }
+  ],
+  "0452": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "parts of Poso Regency"
+   }
+  ],
+  "0453": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Toli-Toli"
+   }
+  ],
+  "0454": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "parts of Parigi Moutong Regency (Tinombo)"
+   }
+  ],
+  "0455": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "parts of Parigi Moutong Regency (Moutong)"
+   }
+  ],
+  "0457": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Donggala"
+   }
+  ],
+  "0458": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "parts of Poso Regency (Tentena)"
+   }
+  ],
+  "0461": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Banggai"
+   }
+  ],
+  "0462": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Banggai Island"
+   }
+  ],
+  "0463": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "parts of Banggai Regency (Bunta)"
+   }
+  ],
+  "0464": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "Tojo Una-Una"
+   }
+  ],
+  "0465": [
+   {
+    "admin1": "Sulawesi Tengah",
+    "note": "North Morowali"
+   }
+  ],
+  "0471": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Luwu"
+   }
+  ],
+  "0472": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "parts of Wajo Regency (Pitumpanua)"
+   }
+  ],
+  "0473": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "North Luwu"
+   }
+  ],
+  "0474": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "East Luwu"
+   }
+  ],
+  "0475": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "parts of East Luwu Regency (Sorowako)"
+   }
+  ],
+  "0481": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Bone"
+   }
+  ],
+  "0482": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Sinjai"
+   }
+  ],
+  "0484": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Soppeng"
+   }
+  ],
+  "0485": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "Wajo"
+   }
+  ],
+  "0511": [
+   {
+    "admin1": "Kalimantan Selatan",
+    "note": "Banjarmasin, Banjar, Banjarbaru, Barito Kuala"
+   }
+  ],
+  "0512": [
+   {
+    "admin1": "Kalimantan Selatan",
+    "note": "Tanah Laut"
+   }
+  ],
+  "0513": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "Kapuas, Pulang Pisau"
+   }
+  ],
+  "0517": [
+   {
+    "admin1": "Kalimantan Selatan",
+    "note": "Hulu Sungai Selatan, Hulu Sungai Tengah, Tapin"
+   }
+  ],
+  "0518": [
+   {
+    "admin1": "Kalimantan Selatan",
+    "note": "Tanah Kambatang Lima, Tanah Bumbu"
+   }
+  ],
+  "0519": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "North Barito"
+   }
+  ],
+  "0526": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "South Barito, East Barito"
+   },
+   {
+    "admin1": "Kalimantan Selatan",
+    "note": "Tabalong, Balangan"
+   }
+  ],
+  "0527": [
+   {
+    "admin1": "Kalimantan Selatan",
+    "note": "Hulu Sungai Utara"
+   }
+  ],
+  "0528": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "Murung Raya"
+   }
+  ],
+  "0531": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "East Kotawaringin"
+   }
+  ],
+  "0532": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "West Kotawaringin, Sukamara,"
+   }
+  ],
+  "0534": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Ketapang"
+   }
+  ],
+  "0535": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Kayong Utara"
+   }
+  ],
+  "0536": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "Palangka Raya, Katingan"
+   }
+  ],
+  "0537": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "Gunung Mas"
+   }
+  ],
+  "0538": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "Seruyan"
+   }
+  ],
+  "0539": [
+   {
+    "admin1": "Kalimantan Tengah",
+    "note": "Seruyan, parts of East Kotawaringin"
+   }
+  ],
+  "0541": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "Samarinda, Kutai Kartanegara"
+   }
+  ],
+  "0542": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "Balikpapan, Penajam North Paser"
+   }
+  ],
+  "0543": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "Paser"
+   }
+  ],
+  "0545": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "West Kutai"
+   }
+  ],
+  "0548": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "Bontang"
+   }
+  ],
+  "0549": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "East Kutai"
+   }
+  ],
+  "0551": [
+   {
+    "admin1": "Kalimantan Utara",
+    "note": "Tarakan, Bunyu Island"
+   }
+  ],
+  "0552": [
+   {
+    "admin1": "Kalimantan Utara",
+    "note": "Bulungan, Tana Tidung"
+   }
+  ],
+  "0553": [
+   {
+    "admin1": "Kalimantan Utara",
+    "note": "Malinau"
+   }
+  ],
+  "0554": [
+   {
+    "admin1": "Kalimantan Timur",
+    "note": "Berau"
+   }
+  ],
+  "0556": [
+   {
+    "admin1": "Kalimantan Utara",
+    "note": "Nunukan"
+   }
+  ],
+  "0561": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Pontianak"
+   }
+  ],
+  "0562": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Sambas, Bengkayang, Singkawang"
+   }
+  ],
+  "0563": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Landak"
+   }
+  ],
+  "0564": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Sanggau, Sekadau"
+   }
+  ],
+  "0565": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Sintang"
+   }
+  ],
+  "0567": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Kapuas Hulu"
+   }
+  ],
+  "0568": [
+   {
+    "admin1": "Kalimantan Barat",
+    "note": "Melawi"
+   }
+  ],
+  "061": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Medan, Binjai, parts of Deli Serdang, parts of Serdang Bedagai (Perbaungan, Pantai Cermin), parts of Langkat"
+   }
+  ],
+  "0620": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "parts of Langkat (Pangkalan Brandan)"
+   }
+  ],
+  "0621": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Tebing Tinggi, Serdang Bedagai"
+   }
+  ],
+  "0622": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Pematang Siantar, Simalungun, Batubara, parts of Serdang Bedagai"
+   }
+  ],
+  "0623": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Asahan, Tanjungbalai, parts of Labuhan Batu (Labuhan Ruku)"
+   }
+  ],
+  "0624": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Labuhan Batu"
+   }
+  ],
+  "0625": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Parapat, parts of Samosir"
+   }
+  ],
+  "0626": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Samosir"
+   }
+  ],
+  "0627": [
+   {
+    "admin1": "Aceh",
+    "note": "Subulussalam"
+   },
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Dairi, Pakpak Bharat"
+   }
+  ],
+  "0628": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Karo, parts of Deli Serdang (Bandar Baru, Sibolangit)"
+   }
+  ],
+  "0629": [
+   {
+    "admin1": "Aceh",
+    "note": "Southeast Aceh"
+   }
+  ],
+  "0630": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "South Nias"
+   }
+  ],
+  "0631": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Central Tapanuli, Sibolga"
+   }
+  ],
+  "0632": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Toba Samosir"
+   }
+  ],
+  "0633": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "North Tapanuli, Humbang Hasundutan"
+   }
+  ],
+  "0634": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "South Tapanuli, Padang Sidempuan"
+   }
+  ],
+  "0635": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "parts of South Tapanuli"
+   }
+  ],
+  "0636": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Mandailing Natal"
+   }
+  ],
+  "0638": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "parts of Central Tapanuli (Barus)"
+   }
+  ],
+  "0639": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "Nias"
+   }
+  ],
+  "0641": [
+   {
+    "admin1": "Aceh",
+    "note": "Langsa, East Aceh, Aceh Tamiang"
+   }
+  ],
+  "0642": [
+   {
+    "admin1": "Aceh",
+    "note": "Gayo Lues"
+   }
+  ],
+  "0643": [
+   {
+    "admin1": "Aceh",
+    "note": "Central Aceh, Bener Meriah"
+   }
+  ],
+  "0644": [
+   {
+    "admin1": "Aceh",
+    "note": "Bireuen"
+   }
+  ],
+  "0645": [
+   {
+    "admin1": "Aceh",
+    "note": "Lhokseumawe, North Aceh"
+   }
+  ],
+  "0646": [
+   {
+    "admin1": "Aceh",
+    "note": "parts of East Aceh"
+   }
+  ],
+  "0650": [
+   {
+    "admin1": "Aceh",
+    "note": "Simeulue"
+   }
+  ],
+  "0651": [
+   {
+    "admin1": "Aceh",
+    "note": "Banda Aceh, Aceh Besar, parts of Aceh Jaya (Lamno)"
+   }
+  ],
+  "0652": [
+   {
+    "admin1": "Aceh",
+    "note": "Sabang"
+   }
+  ],
+  "0653": [
+   {
+    "admin1": "Aceh",
+    "note": "Pidie, Pidie Jaya"
+   }
+  ],
+  "0654": [
+   {
+    "admin1": "Aceh",
+    "note": "Aceh Jaya"
+   }
+  ],
+  "0655": [
+   {
+    "admin1": "Aceh",
+    "note": "West Aceh, Nagan Raya"
+   }
+  ],
+  "0656": [
+   {
+    "admin1": "Aceh",
+    "note": "South Aceh"
+   }
+  ],
+  "0657": [
+   {
+    "admin1": "Aceh",
+    "note": "parts of South Aceh"
+   }
+  ],
+  "0658": [
+   {
+    "admin1": "Aceh",
+    "note": "Singkil"
+   }
+  ],
+  "0659": [
+   {
+    "admin1": "Aceh",
+    "note": "Southwest Aceh"
+   }
+  ],
+  "0702": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Empat Lawang"
+   }
+  ],
+  "0711": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Palembang, Ogan Ilir, Banyuasin"
+   }
+  ],
+  "0712": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Ogan Komering Ilir"
+   }
+  ],
+  "0713": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Prabumulih, parts of Muara Enim"
+   }
+  ],
+  "0714": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Musi Banyuasin"
+   }
+  ],
+  "0715": [
+   {
+    "admin1": "Kepulauan Bangka Belitung",
+    "note": "parts of Bangka (Belinyu)"
+   }
+  ],
+  "0716": [
+   {
+    "admin1": "Kepulauan Bangka Belitung",
+    "note": "West Bangka"
+   }
+  ],
+  "0717": [
+   {
+    "admin1": "Kepulauan Bangka Belitung",
+    "note": "Bangka, Pangkal Pinang"
+   }
+  ],
+  "0718": [
+   {
+    "admin1": "Kepulauan Bangka Belitung",
+    "note": "Central Bangka, South Bangka"
+   }
+  ],
+  "0719": [
+   {
+    "admin1": "Kepulauan Bangka Belitung",
+    "note": "Belitung"
+   }
+  ],
+  "0721": [
+   {
+    "admin1": "Lampung",
+    "note": "Bandar Lampung, parts of South Lampung"
+   }
+  ],
+  "0722": [
+   {
+    "admin1": "Lampung",
+    "note": "Tanggamus"
+   }
+  ],
+  "0723": [
+   {
+    "admin1": "Lampung",
+    "note": "Way Kanan"
+   }
+  ],
+  "0724": [
+   {
+    "admin1": "Lampung",
+    "note": "North Lampung"
+   }
+  ],
+  "0725": [
+   {
+    "admin1": "Lampung",
+    "note": "Metro, Central Lampung, East Lampung"
+   }
+  ],
+  "0726": [
+   {
+    "admin1": "Lampung",
+    "note": "Tulang Bawang"
+   }
+  ],
+  "0727": [
+   {
+    "admin1": "Lampung",
+    "note": "South Lampung"
+   }
+  ],
+  "0728": [
+   {
+    "admin1": "Lampung",
+    "note": "West Lampung"
+   }
+  ],
+  "0729": [
+   {
+    "admin1": "Lampung",
+    "note": "Pringsewu Regency"
+   }
+  ],
+  "0730": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Pagar Alam, parts of Lahat"
+   }
+  ],
+  "0731": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Lahat"
+   }
+  ],
+  "0732": [
+   {
+    "admin1": "Bengkulu",
+    "note": "Rejang Lebong, Kepahiang"
+   }
+  ],
+  "0733": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Lubuklinggau, Musi Rawas"
+   }
+  ],
+  "0734": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Muara Enim"
+   }
+  ],
+  "0735": [
+   {
+    "admin1": "Sumatera Selatan",
+    "note": "Ogan Komering Ulu"
+   }
+  ],
+  "0736": [
+   {
+    "admin1": "Bengkulu",
+    "note": "Bengkulu, Seluma"
+   }
+  ],
+  "0737": [
+   {
+    "admin1": "Bengkulu",
+    "note": "North Bengkulu, Muko-muko"
+   }
+  ],
+  "0739": [
+   {
+    "admin1": "Bengkulu",
+    "note": "South Bengkulu, Kaur"
+   }
+  ],
+  "0741": [
+   {
+    "admin1": "Jambi",
+    "note": "Jambi, Muaro Jambi"
+   }
+  ],
+  "0742": [
+   {
+    "admin1": "Jambi",
+    "note": "West Tanjung Jabung"
+   }
+  ],
+  "0743": [
+   {
+    "admin1": "Jambi",
+    "note": "Batanghari"
+   }
+  ],
+  "0744": [
+   {
+    "admin1": "Jambi",
+    "note": "Tebo"
+   }
+  ],
+  "0745": [
+   {
+    "admin1": "Jambi",
+    "note": "Sarolangun"
+   }
+  ],
+  "0746": [
+   {
+    "admin1": "Jambi",
+    "note": "Merangin"
+   }
+  ],
+  "0747": [
+   {
+    "admin1": "Jambi",
+    "note": "Bungo, parts of Tebo (Rimbo Bujang)"
+   }
+  ],
+  "0748": [
+   {
+    "admin1": "Jambi",
+    "note": "Kerinci"
+   }
+  ],
+  "0751": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "Padang, Padang Pariaman, Pariaman, parts of South Pesisir"
+   }
+  ],
+  "0752": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "Agam, Tanah Datar, Limapuluh Koto, Bukittinggi, Padang Panjang, Payakumbuh"
+   }
+  ],
+  "0753": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "Pasaman, West Pasaman"
+   }
+  ],
+  "0754": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "Sawahlunto, Sijunjung, Dharmasraya"
+   }
+  ],
+  "0755": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "Solok, South Solok"
+   }
+  ],
+  "0756": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "South Pesisir"
+   }
+  ],
+  "0757": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "parts of South Pesisir"
+   }
+  ],
+  "0759": [
+   {
+    "admin1": "Sumatera Barat",
+    "note": "Mentawai Islands"
+   }
+  ],
+  "0760": [
+   {
+    "admin1": "Riau",
+    "note": "Kuantan Singingi"
+   }
+  ],
+  "0761": [
+   {
+    "admin1": "Riau",
+    "note": "Pekanbaru, Pelalawan, parts of Siak, parts of Kampar"
+   }
+  ],
+  "0762": [
+   {
+    "admin1": "Riau",
+    "note": "Kampar, Rokan Hulu"
+   }
+  ],
+  "0763": [
+   {
+    "admin1": "Riau",
+    "note": "parts of Bengkalis"
+   }
+  ],
+  "0764": [
+   {
+    "admin1": "Riau",
+    "note": "Siak"
+   }
+  ],
+  "0765": [
+   {
+    "admin1": "Riau",
+    "note": "Dumai, parts of Bengkalis (Duri), parts of Rokan Hulu (Bagan Batu)"
+   }
+  ],
+  "0766": [
+   {
+    "admin1": "Riau",
+    "note": "Bengkalis"
+   }
+  ],
+  "0767": [
+   {
+    "admin1": "Riau",
+    "note": "Rokan Hulu"
+   }
+  ],
+  "0768": [
+   {
+    "admin1": "Riau",
+    "note": "Indragiri Hilir"
+   }
+  ],
+  "0769": [
+   {
+    "admin1": "Riau",
+    "note": "Indragiri Hulu"
+   }
+  ],
+  "0770": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Muka Kuning Batamindo"
+   }
+  ],
+  "0771": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Tanjungpinang, Bintan"
+   }
+  ],
+  "0772": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Anambas Islands"
+   }
+  ],
+  "0773": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Natuna Islands"
+   }
+  ],
+  "0776": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Lingga"
+   }
+  ],
+  "0777": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Great Karimun"
+   }
+  ],
+  "0778": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Batam"
+   }
+  ],
+  "0779": [
+   {
+    "admin1": "Kepulauan Riau",
+    "note": "Kundur"
+   }
+  ],
+  "084": [
+   {
+    "admin1": "Lampung",
+    "note": "part of Tanggamus"
+   }
+  ],
+  "0901": [
+   {
+    "admin1": "Papua Tengah",
+    "note": "Timika"
+   }
+  ],
+  "0902": [
+   {
+    "admin1": "Papua Selatan",
+    "note": "Agats"
+   }
+  ],
+  "0910": [
+   {
+    "admin1": "Maluku",
+    "note": "Banda Naira"
+   }
+  ],
+  "0911": [
+   {
+    "admin1": "Maluku",
+    "note": "Ambon"
+   }
+  ],
+  "0913": [
+   {
+    "admin1": "Maluku",
+    "note": "Namlea"
+   }
+  ],
+  "0914": [
+   {
+    "admin1": "Maluku",
+    "note": "Masohi"
+   }
+  ],
+  "0916": [
+   {
+    "admin1": "Maluku",
+    "note": "Tual"
+   }
+  ],
+  "0917": [
+   {
+    "admin1": "Maluku",
+    "note": "Dobo"
+   }
+  ],
+  "0918": [
+   {
+    "admin1": "Maluku",
+    "note": "Saumlaki"
+   }
+  ],
+  "0920": [
+   {
+    "admin1": "Maluku Utara",
+    "note": "Weda"
+   }
+  ],
+  "0921": [
+   {
+    "admin1": "Maluku Utara",
+    "note": "Ternate"
+   }
+  ],
+  "0924": [
+   {
+    "admin1": "Maluku Utara",
+    "note": "Tobelo"
+   }
+  ],
+  "0929": [
+   {
+    "admin1": "Maluku Utara",
+    "note": "Tidore"
+   }
+  ],
+  "0951": [
+   {
+    "admin1": "Papua Barat Daya",
+    "note": "Sorong"
+   }
+  ],
+  "0952": [
+   {
+    "admin1": "Papua Barat Daya",
+    "note": "South Sorong"
+   }
+  ],
+  "0956": [
+   {
+    "admin1": "Papua Barat",
+    "note": "Kaimana, Fak Fak"
+   }
+  ],
+  "0963": [
+   {
+    "admin1": "Papua",
+    "note": "Serui"
+   }
+  ],
+  "0966": [
+   {
+    "admin1": "Papua",
+    "note": "Sarmi"
+   }
+  ],
+  "0967": [
+   {
+    "admin1": "Papua",
+    "note": "Jayapura"
+   }
+  ],
+  "0969": [
+   {
+    "admin1": "Papua Pegunungan",
+    "note": "All areas"
+   }
+  ],
+  "0971": [
+   {
+    "admin1": "Papua Selatan",
+    "note": "Merauke"
+   }
+  ],
+  "0975": [
+   {
+    "admin1": "Papua Selatan",
+    "note": "Boven Digoel"
+   }
+  ],
+  "0979": [
+   {
+    "admin1": "Papua Tengah",
+    "note": "Tembagapura"
+   }
+  ],
+  "0981": [
+   {
+    "admin1": "Papua",
+    "note": "Biak"
+   }
+  ],
+  "0983": [
+   {
+    "admin1": "Papua",
+    "note": "Yapen"
+   }
+  ],
+  "0984": [
+   {
+    "admin1": "Papua",
+    "note": "Nabire"
+   }
+  ],
+  "0986": [
+   {
+    "admin1": "Papua Barat",
+    "note": "Manokwari"
+   }
+  ]
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -().",
+   "drop_prefix": [
+    "+380",
+    "00380",
+    "380",
+    "0"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(?:692|[3-6]\\d)(?=\\d*$)",
+  "usage": "a Ukrainian landline with or without the trunk 0 or +380: +380 44 123 45 67, 044 123-45-67, 032 2 45 67 89, or just the code (44, 32, 0692)",
+  "note": "The two digits after the trunk 0 name the oblast; later digits narrow it to a city. Sevastopol is keyed 692 (its own code, not part of 65). Kyiv city is 44 and Kyiv Oblast 45. Hand-derived from the per-oblast lists of city codes: every listed city code of an oblast begins with its two digits. Mobile prefixes (050, 063, 066, 067, 068, 073, 09x) are not geographic.",
+  "miss_note": "mobile or other non-geographic number (the 05x and 06x mobile prefixes such as 050, 063, 066, 067 and 068 do not name a place), or a misread digit. Russian codes used in occupied areas (+7 365, +7 8692, +7 856, +7 857) belong to the RU pack",
+  "source": [
+   "https://index.minfin.com.ua/ua/telecom/city-dialing-codes-for-ukraine/ (city codes per oblast)",
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Ukraine (Kyiv 44, trunk 0, country code 380, Russian codes in occupied areas)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Factual data hand-compiled from the minfin directory and Wikipedia (CC BY-SA 4.0)",
+  "count": 27,
+  "prefix_keys": true
+ },
+ "entries": {
+  "31": [
+   {
+    "admin1": "Закарпатська область"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Львівська область"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Волинська область"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Івано-Франківська область"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Тернопільська область"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Рівненська область"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Чернівецька область"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Хмельницька область"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Житомирська область"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Вінницька область"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Київ",
+    "note": "Kyiv city"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Київська область",
+    "note": "Kyiv Oblast; towns such as Bila Tserkva use 045"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Чернігівська область"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Черкаська область"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Одеська область"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Миколаївська область"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Кіровоградська область"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Полтавська область"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Сумська область"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Херсонська область"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Дніпропетровська область"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Харківська область"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Запорізька область"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Донецька область",
+    "note": "Ukrainian numbering plan; Russia assigned its own code (856) to occupied parts from 2022"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Луганська область",
+    "note": "Ukrainian numbering plan; Russia assigned its own code (857) to occupied parts from 2022"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "Ukrainian code 0652 (Simferopol); Russia uses 365 for Crimea since 2014"
+   }
+  ],
+  "692": [
+   {
+    "admin1": "Севастополь",
+    "note": "Ukrainian code 0692; Russia uses 8692 for Sevastopol since 2014"
+   }
+  ]
+ }
+}

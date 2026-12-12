@@ -1,0 +1,151 @@
+[
+ {
+  "kind": "plate",
+  "value": "B 1234 ABC",
+  "expect": [
+   {
+    "admin1": "Daerah Khusus Ibukota Jakarta"
+   },
+   {
+    "admin1": "Jawa Barat"
+   },
+   {
+    "admin1": "Banten"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "D 1234 XY",
+  "expect": [
+   {
+    "admin1": "Jawa Barat"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "L 5678 AB",
+  "expect": [
+   {
+    "admin1": "Jawa Timur"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "AB 1234 CD",
+  "expect": [
+   {
+    "admin1": "Daerah Istimewa Yogyakarta"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "DK-1234-ZA",
+  "expect": [
+   {
+    "admin1": "Bali"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "BK",
+  "expect": [
+   {
+    "admin1": "Sumatera Utara"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "PT 123 A",
+  "expect": [
+   {
+    "admin1": "Papua Tengah"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "CD 12 34",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "1234 ABC",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "021 5551234",
+  "expect": [
+   {
+    "admin1": "Daerah Khusus Ibukota Jakarta"
+   },
+   {
+    "admin1": "Banten"
+   },
+   {
+    "admin1": "Jawa Barat"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+62 361 123456",
+  "expect": [
+   {
+    "admin1": "Bali"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(0274) 512345",
+  "expect": [
+   {
+    "admin1": "Daerah Istimewa Yogyakarta"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0812 3456 7890",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "80361",
+  "expect": [
+   {
+    "admin1": "Bali"
+   },
+   {
+    "admin1": "Nusa Tenggara Barat"
+   },
+   {
+    "admin1": "Nusa Tenggara Timur"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "4",
+  "expect": [
+   {
+    "admin1": "Banten"
+   },
+   {
+    "admin1": "Jawa Barat"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "0123",
+  "expect": []
+ }
+]

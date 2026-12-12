@@ -1,0 +1,121 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/States_and_territories_of_Australia",
+   "https://en.wikipedia.org/wiki/Postcodes_in_Australia (external territories and Jervis Bay)",
+   "OpenStreetMap boundary=administrative admin_level=4 (states and territories; the external territories are listed because the lookup tables name them; their OSM level was not checked)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 12
+ },
+ "items": [
+  {
+   "name": "New South Wales",
+   "code": "NSW",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NSW"
+   ]
+  },
+  {
+   "name": "Victoria",
+   "code": "VIC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Vic"
+   ]
+  },
+  {
+   "name": "Queensland",
+   "code": "QLD",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Qld"
+   ]
+  },
+  {
+   "name": "South Australia",
+   "code": "SA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SA"
+   ]
+  },
+  {
+   "name": "Western Australia",
+   "code": "WA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "WA"
+   ]
+  },
+  {
+   "name": "Tasmania",
+   "code": "TAS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tas",
+    "lutruwita"
+   ]
+  },
+  {
+   "name": "Northern Territory",
+   "code": "NT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NT"
+   ]
+  },
+  {
+   "name": "Australian Capital Territory",
+   "code": "ACT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ACT",
+    "Canberra"
+   ]
+  },
+  {
+   "name": "Jervis Bay Territory",
+   "code": "JBT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Jervis Bay"
+   ]
+  },
+  {
+   "name": "Norfolk Island",
+   "code": "NF",
+   "level": 4,
+   "parent": "",
+   "aliases": []
+  },
+  {
+   "name": "Christmas Island",
+   "code": "CX",
+   "level": 4,
+   "parent": "",
+   "aliases": []
+  },
+  {
+   "name": "Cocos (Keeling) Islands",
+   "code": "CC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Cocos Islands",
+    "Keeling Islands"
+   ]
+  }
+ ]
+}

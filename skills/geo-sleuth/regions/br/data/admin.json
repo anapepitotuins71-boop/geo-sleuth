@@ -1,0 +1,378 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Federative_units_of_Brazil (26 states + 1 federal district)",
+   "https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative (OSM admin_level 4 = Unidades Federativas; level 8 = municipality is the usual Brazilian convention, not confirmed in the part of the page that was read)",
+   "https://nominatim.openstreetmap.org (Distrito Federal returned as boundary, admin_level 4)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 53,
+  "note": "Level 8 holds only the 26 state capitals (Brasília is part of the Distrito Federal, which has no municipalities); the other ~5,500 municipalities are left to OSM."
+ },
+ "items": [
+  {
+   "name": "Acre",
+   "code": "AC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Estado do Acre"
+   ]
+  },
+  {
+   "name": "Alagoas",
+   "code": "AL",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Amapá",
+   "code": "AP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Amapa"
+   ]
+  },
+  {
+   "name": "Amazonas",
+   "code": "AM",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Bahia",
+   "code": "BA",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Ceará",
+   "code": "CE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ceara"
+   ]
+  },
+  {
+   "name": "Distrito Federal",
+   "code": "DF",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Federal District",
+    "Brasília",
+    "Brasilia"
+   ]
+  },
+  {
+   "name": "Espírito Santo",
+   "code": "ES",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Espirito Santo"
+   ]
+  },
+  {
+   "name": "Goiás",
+   "code": "GO",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Goias"
+   ]
+  },
+  {
+   "name": "Maranhão",
+   "code": "MA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Maranhao"
+   ]
+  },
+  {
+   "name": "Mato Grosso",
+   "code": "MT",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Mato Grosso do Sul",
+   "code": "MS",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Minas Gerais",
+   "code": "MG",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Pará",
+   "code": "PA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Para"
+   ]
+  },
+  {
+   "name": "Paraíba",
+   "code": "PB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Paraiba"
+   ]
+  },
+  {
+   "name": "Paraná",
+   "code": "PR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Parana"
+   ]
+  },
+  {
+   "name": "Pernambuco",
+   "code": "PE",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Piauí",
+   "code": "PI",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Piaui"
+   ]
+  },
+  {
+   "name": "Rio de Janeiro",
+   "code": "RJ",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Rio de Janeiro (state)"
+   ]
+  },
+  {
+   "name": "Rio Grande do Norte",
+   "code": "RN",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Rio Grande do Sul",
+   "code": "RS",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Rondônia",
+   "code": "RO",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Rondonia"
+   ]
+  },
+  {
+   "name": "Roraima",
+   "code": "RR",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Santa Catarina",
+   "code": "SC",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "São Paulo",
+   "code": "SP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sao Paulo",
+    "São Paulo (state)"
+   ]
+  },
+  {
+   "name": "Sergipe",
+   "code": "SE",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Tocantins",
+   "code": "TO",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Rio Branco",
+   "code": "cap-AC",
+   "level": 8,
+   "parent": "Acre"
+  },
+  {
+   "name": "Maceió",
+   "code": "cap-AL",
+   "level": 8,
+   "parent": "Alagoas"
+  },
+  {
+   "name": "Macapá",
+   "code": "cap-AP",
+   "level": 8,
+   "parent": "Amapá"
+  },
+  {
+   "name": "Manaus",
+   "code": "cap-AM",
+   "level": 8,
+   "parent": "Amazonas"
+  },
+  {
+   "name": "Salvador",
+   "code": "cap-BA",
+   "level": 8,
+   "parent": "Bahia"
+  },
+  {
+   "name": "Fortaleza",
+   "code": "cap-CE",
+   "level": 8,
+   "parent": "Ceará"
+  },
+  {
+   "name": "Vitória",
+   "code": "cap-ES",
+   "level": 8,
+   "parent": "Espírito Santo"
+  },
+  {
+   "name": "Goiânia",
+   "code": "cap-GO",
+   "level": 8,
+   "parent": "Goiás"
+  },
+  {
+   "name": "São Luís",
+   "code": "cap-MA",
+   "level": 8,
+   "parent": "Maranhão"
+  },
+  {
+   "name": "Cuiabá",
+   "code": "cap-MT",
+   "level": 8,
+   "parent": "Mato Grosso"
+  },
+  {
+   "name": "Campo Grande",
+   "code": "cap-MS",
+   "level": 8,
+   "parent": "Mato Grosso do Sul"
+  },
+  {
+   "name": "Belo Horizonte",
+   "code": "cap-MG",
+   "level": 8,
+   "parent": "Minas Gerais"
+  },
+  {
+   "name": "Belém",
+   "code": "cap-PA",
+   "level": 8,
+   "parent": "Pará"
+  },
+  {
+   "name": "João Pessoa",
+   "code": "cap-PB",
+   "level": 8,
+   "parent": "Paraíba"
+  },
+  {
+   "name": "Curitiba",
+   "code": "cap-PR",
+   "level": 8,
+   "parent": "Paraná"
+  },
+  {
+   "name": "Recife",
+   "code": "cap-PE",
+   "level": 8,
+   "parent": "Pernambuco"
+  },
+  {
+   "name": "Teresina",
+   "code": "cap-PI",
+   "level": 8,
+   "parent": "Piauí"
+  },
+  {
+   "name": "Rio de Janeiro",
+   "code": "cap-RJ",
+   "level": 8,
+   "parent": "Rio de Janeiro"
+  },
+  {
+   "name": "Natal",
+   "code": "cap-RN",
+   "level": 8,
+   "parent": "Rio Grande do Norte"
+  },
+  {
+   "name": "Porto Alegre",
+   "code": "cap-RS",
+   "level": 8,
+   "parent": "Rio Grande do Sul"
+  },
+  {
+   "name": "Porto Velho",
+   "code": "cap-RO",
+   "level": 8,
+   "parent": "Rondônia"
+  },
+  {
+   "name": "Boa Vista",
+   "code": "cap-RR",
+   "level": 8,
+   "parent": "Roraima"
+  },
+  {
+   "name": "Florianópolis",
+   "code": "cap-SC",
+   "level": 8,
+   "parent": "Santa Catarina"
+  },
+  {
+   "name": "São Paulo",
+   "code": "cap-SP",
+   "level": 8,
+   "parent": "São Paulo"
+  },
+  {
+   "name": "Aracaju",
+   "code": "cap-SE",
+   "level": 8,
+   "parent": "Sergipe"
+  },
+  {
+   "name": "Palmas",
+   "code": "cap-TO",
+   "level": 8,
+   "parent": "Tocantins"
+  }
+ ]
+}

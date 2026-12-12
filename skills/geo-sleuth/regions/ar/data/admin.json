@@ -1,0 +1,242 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/ISO_3166-2:AR (23 provinces + Ciudad Autónoma de Buenos Aires; codes are the one-letter plate/CPA letters)",
+   "https://en.wikipedia.org/wiki/Provinces_of_Argentina (24 first-level divisions; Buenos Aires Province has 135 partidos, other provinces 378 departments, Buenos Aires City 15 communes)",
+   "https://nominatim.openstreetmap.org (OSM boundaries: Ciudad Autónoma de Buenos Aires admin_level 4, Partido de La Plata admin_level 5, Departamento Capital (Córdoba) admin_level 5, Entre Ríos 4)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 24,
+  "note": "Only the 24 first-level divisions are listed. Level 5 (partido / departamento) exists in OSM but is not tabulated here: no source for the ~513 names was read. OSM names the Tierra del Fuego province 'Tierra del Fuego' (longer official name kept as an alias)."
+ },
+ "items": [
+  {
+   "name": "Buenos Aires",
+   "code": "B",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Provincia de Buenos Aires",
+    "Buenos Aires Province",
+    "PBA"
+   ]
+  },
+  {
+   "name": "Catamarca",
+   "code": "K",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Catamarca Province"
+   ]
+  },
+  {
+   "name": "Chaco",
+   "code": "H",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Provincia del Chaco"
+   ]
+  },
+  {
+   "name": "Chubut",
+   "code": "U",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Chubut Province"
+   ]
+  },
+  {
+   "name": "Ciudad Autónoma de Buenos Aires",
+   "code": "C",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "CABA",
+    "Capital Federal",
+    "Ciudad de Buenos Aires",
+    "Autonomous City of Buenos Aires",
+    "Buenos Aires City",
+    "Federal Capital"
+   ]
+  },
+  {
+   "name": "Córdoba",
+   "code": "X",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Cordoba",
+    "Córdoba Province"
+   ]
+  },
+  {
+   "name": "Corrientes",
+   "code": "W",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Corrientes Province"
+   ]
+  },
+  {
+   "name": "Entre Ríos",
+   "code": "E",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Entre Rios"
+   ]
+  },
+  {
+   "name": "Formosa",
+   "code": "P",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Formosa Province"
+   ]
+  },
+  {
+   "name": "Jujuy",
+   "code": "Y",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Jujuy Province"
+   ]
+  },
+  {
+   "name": "La Pampa",
+   "code": "L",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "La Pampa Province"
+   ]
+  },
+  {
+   "name": "La Rioja",
+   "code": "F",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "La Rioja Province"
+   ]
+  },
+  {
+   "name": "Mendoza",
+   "code": "M",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Mendoza Province"
+   ]
+  },
+  {
+   "name": "Misiones",
+   "code": "N",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Misiones Province"
+   ]
+  },
+  {
+   "name": "Neuquén",
+   "code": "Q",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Neuquen"
+   ]
+  },
+  {
+   "name": "Río Negro",
+   "code": "R",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Rio Negro"
+   ]
+  },
+  {
+   "name": "Salta",
+   "code": "A",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Salta Province"
+   ]
+  },
+  {
+   "name": "San Juan",
+   "code": "J",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "San Juan Province"
+   ]
+  },
+  {
+   "name": "San Luis",
+   "code": "D",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "San Luis Province"
+   ]
+  },
+  {
+   "name": "Santa Cruz",
+   "code": "Z",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Santa Cruz Province"
+   ]
+  },
+  {
+   "name": "Santa Fe",
+   "code": "S",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Santa Fe Province"
+   ]
+  },
+  {
+   "name": "Santiago del Estero",
+   "code": "G",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Santiago del Estero Province"
+   ]
+  },
+  {
+   "name": "Tierra del Fuego",
+   "code": "V",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+    "Tierra del Fuego Province",
+    "Tierra del Fuego Antártida e Islas del Atlántico Sur"
+   ]
+  },
+  {
+   "name": "Tucumán",
+   "code": "T",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tucuman",
+    "Tucumán Province"
+   ]
+  }
+ ]
+}

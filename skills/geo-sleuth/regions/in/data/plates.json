@@ -1,0 +1,8016 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:AN|AP|AR|AS|BR|CG|CH|DD|DL|DN|GA|GJ|HP|HR|JH|JK|KA|KL|LA|LD|MH|ML|MN|MP|MZ|NL|OD|OR|PB|PY|RJ|SK|TG|TN|TR|TS|UA|UK|UP|WB)(?=\\d{1,2}(?:[A-Z]{0,3}\\d{0,4})?$|$)",
+  "usage": "a plate (MH 12 AB 1234, DL 1C AB 1234, KA-01-AB-1234) or just state code / state+RTO (MH, MH12); the RTO number is the two digits after the state code (Delhi 1-13 without a leading zero)",
+  "note": "State where the vehicle was registered, not where the photo was taken. Current four-part format (state, RTO, series, number) since 1 July 1989; before that 3-letter formats. Coverage of RTO keys: every state and UT has its state code, and RTO keys are included where the Wikipedia RTO list gives them (the source list is incomplete for some states; UP-01 to UP-10 are defunct codes of districts that went to Uttarakhand and are not keyed). A state code alone is the safest evidence; RTO notes name the office town, which can be a district or a part of a city. Several RTOs in one state can share a city (Mumbai MH01-03, MH47, MH43; Bengaluru KA01-05, KA41, KA50-53, KA57, KA59; Pune MH12/MH14); some numbers are reserved for categories or vehicle types (e.g. HR12 private and HR46 commercial in Rohtak).",
+  "miss_note": "BH (Bharat) series plates (e.g. 21 BH 1234 AA, since 2021) carry no state; military (arrow ↑ plates), diplomatic (CD/UN), temporary (T), VA vintage and trade plates carry no usable state code; a code not in the table is a misread or a foreign plate (Nepal, Bangladesh)",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+   "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 1340
+ },
+ "entries": {
+  "AN": [
+   {
+    "admin1": "Andaman and Nicobar Islands"
+   }
+  ],
+  "AP": [
+   {
+    "admin1": "Andhra Pradesh"
+   }
+  ],
+  "AP02": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Ananthapuramu District"
+   }
+  ],
+  "AP03": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Chittoor District"
+   }
+  ],
+  "AP04": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO YSR Kadapa District"
+   }
+  ],
+  "AP05": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO East Godavari District"
+   }
+  ],
+  "AP07": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Guntur district"
+   }
+  ],
+  "AP16": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Krishna District"
+   }
+  ],
+  "AP21": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Kurnool District"
+   }
+  ],
+  "AP26": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Nellore District"
+   }
+  ],
+  "AP27": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Prakasam District"
+   }
+  ],
+  "AP30": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Srikakulam District"
+   }
+  ],
+  "AP31": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Vishakhapatnam District"
+   }
+  ],
+  "AP35": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO Vizianagaram District"
+   }
+  ],
+  "AP37": [
+   {
+    "admin1": "Andhra Pradesh",
+    "note": "RTO West Godavari District"
+   }
+  ],
+  "AR": [
+   {
+    "admin1": "Arunachal Pradesh"
+   }
+  ],
+  "AR01": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Itanagar"
+   }
+  ],
+  "AR03": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Tawang"
+   }
+  ],
+  "AR04": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Bomdila"
+   }
+  ],
+  "AR05": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Seppa"
+   }
+  ],
+  "AR06": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Ziro"
+   }
+  ],
+  "AR07": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Daporijo"
+   }
+  ],
+  "AR08": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Along"
+   }
+  ],
+  "AR09": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Pasighat"
+   }
+  ],
+  "AR10": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Anini"
+   }
+  ],
+  "AR11": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Tezu"
+   }
+  ],
+  "AR12": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Changlang"
+   }
+  ],
+  "AR13": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Khonsa"
+   }
+  ],
+  "AR14": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Yingkiong"
+   }
+  ],
+  "AR15": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Koloriang"
+   }
+  ],
+  "AR16": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Roing"
+   }
+  ],
+  "AR17": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Hawai"
+   }
+  ],
+  "AR19": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Palin"
+   }
+  ],
+  "AR20": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Namsai"
+   }
+  ],
+  "AR22": [
+   {
+    "admin1": "Arunachal Pradesh",
+    "note": "RTO Siji"
+   }
+  ],
+  "AS": [
+   {
+    "admin1": "Assam"
+   }
+  ],
+  "AS01": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Guwahati"
+   }
+  ],
+  "AS02": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Nagaon"
+   }
+  ],
+  "AS03": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Jorhat"
+   }
+  ],
+  "AS04": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Sivasagar"
+   }
+  ],
+  "AS05": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Golaghat"
+   }
+  ],
+  "AS06": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Dibrugarh"
+   }
+  ],
+  "AS07": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Lakhimpur"
+   }
+  ],
+  "AS08": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Haflong"
+   }
+  ],
+  "AS09": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Karbi Anglong"
+   }
+  ],
+  "AS10": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Karimganj"
+   }
+  ],
+  "AS11": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Silchar"
+   }
+  ],
+  "AS12": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Tezpur"
+   }
+  ],
+  "AS13": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Darrang"
+   }
+  ],
+  "AS14": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Nalbari"
+   }
+  ],
+  "AS15": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Barpeta"
+   }
+  ],
+  "AS16": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Kokrajhar"
+   }
+  ],
+  "AS17": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Dhubri"
+   }
+  ],
+  "AS18": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Goalpara"
+   }
+  ],
+  "AS19": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Bongaigaon"
+   }
+  ],
+  "AS20": [
+   {
+    "admin1": "Assam"
+   }
+  ],
+  "AS21": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Morigaon"
+   }
+  ],
+  "AS22": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Dhemaji"
+   }
+  ],
+  "AS23": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Tinsukia"
+   }
+  ],
+  "AS24": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Hailakandi"
+   }
+  ],
+  "AS25": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Kamrup"
+   }
+  ],
+  "AS26": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Kajalgaon"
+   }
+  ],
+  "AS27": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Udalguri"
+   }
+  ],
+  "AS29": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Majuli"
+   }
+  ],
+  "AS30": [
+   {
+    "admin1": "Assam"
+   }
+  ],
+  "AS31": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Hojai"
+   }
+  ],
+  "AS32": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Biswanath Chariali"
+   }
+  ],
+  "AS33": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Charaideo"
+   }
+  ],
+  "AS34": [
+   {
+    "admin1": "Assam",
+    "note": "RTO Hatsingimari"
+   }
+  ],
+  "BR": [
+   {
+    "admin1": "Bihar"
+   }
+  ],
+  "BR01": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Patna"
+   }
+  ],
+  "BR02": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Gaya"
+   }
+  ],
+  "BR03": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Arrah"
+   }
+  ],
+  "BR04": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Chhapra"
+   }
+  ],
+  "BR05": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Motihari"
+   }
+  ],
+  "BR06": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Muzaffarpur"
+   }
+  ],
+  "BR07": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Darbhanga"
+   }
+  ],
+  "BR08": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Munger"
+   }
+  ],
+  "BR09": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Begusarai"
+   }
+  ],
+  "BR10": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Bhagalpur"
+   }
+  ],
+  "BR11": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Purnia"
+   }
+  ],
+  "BR19": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Saharsa"
+   }
+  ],
+  "BR21": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Bihar Sharif"
+   }
+  ],
+  "BR22": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Bettiah"
+   }
+  ],
+  "BR24": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Dehri"
+   }
+  ],
+  "BR25": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Jehanabad"
+   }
+  ],
+  "BR26": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Aurangabad"
+   }
+  ],
+  "BR27": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Nawada"
+   }
+  ],
+  "BR28": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Gopalganj"
+   }
+  ],
+  "BR29": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Siwan"
+   }
+  ],
+  "BR30": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Sitamarhi"
+   }
+  ],
+  "BR31": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Hajipur"
+   }
+  ],
+  "BR32": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Madhubani"
+   }
+  ],
+  "BR33": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Samastipur"
+   }
+  ],
+  "BR34": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Khagaria"
+   }
+  ],
+  "BR37": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Kishanganj"
+   }
+  ],
+  "BR38": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Araria"
+   }
+  ],
+  "BR39": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Katihar"
+   }
+  ],
+  "BR43": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Madhepura"
+   }
+  ],
+  "BR44": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Buxar"
+   }
+  ],
+  "BR45": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Bhabua"
+   }
+  ],
+  "BR46": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Jamui"
+   }
+  ],
+  "BR50": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Supaul"
+   }
+  ],
+  "BR51": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Banka"
+   }
+  ],
+  "BR52": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Sheikhpura"
+   }
+  ],
+  "BR53": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Lakhisarai"
+   }
+  ],
+  "BR55": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Sheohar"
+   }
+  ],
+  "BR56": [
+   {
+    "admin1": "Bihar",
+    "note": "RTO Arwal"
+   }
+  ],
+  "CG": [
+   {
+    "admin1": "Chhattisgarh"
+   }
+  ],
+  "CG01": [
+   {
+    "admin1": "Chhattisgarh"
+   }
+  ],
+  "CG02": [
+   {
+    "admin1": "Chhattisgarh"
+   }
+  ],
+  "CG03": [
+   {
+    "admin1": "Chhattisgarh"
+   }
+  ],
+  "CG04": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Raipur"
+   }
+  ],
+  "CG05": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Dhamtari"
+   }
+  ],
+  "CG06": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Mahasamund"
+   }
+  ],
+  "CG07": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Durg"
+   }
+  ],
+  "CG08": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Rajnandgaon"
+   }
+  ],
+  "CG09": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Kawardha"
+   }
+  ],
+  "CG10": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Bilaspur"
+   }
+  ],
+  "CG11": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Janjgir"
+   }
+  ],
+  "CG12": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Korba"
+   }
+  ],
+  "CG13": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Raigarh"
+   }
+  ],
+  "CG14": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Jashpur Nagar"
+   }
+  ],
+  "CG15": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Ambikapur"
+   }
+  ],
+  "CG16": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Baikunthpur"
+   }
+  ],
+  "CG17": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Jagdalpur"
+   }
+  ],
+  "CG18": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Dantewada"
+   }
+  ],
+  "CG19": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Kanker"
+   }
+  ],
+  "CG20": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Bijapur"
+   }
+  ],
+  "CG21": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Narayanpur"
+   }
+  ],
+  "CG22": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Baloda Bazar"
+   }
+  ],
+  "CG23": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Gariaband"
+   }
+  ],
+  "CG24": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Balod"
+   }
+  ],
+  "CG25": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Bemetara"
+   }
+  ],
+  "CG26": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Sukma"
+   }
+  ],
+  "CG27": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Kondagaon"
+   }
+  ],
+  "CG28": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Mungeli"
+   }
+  ],
+  "CG29": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Surajpur"
+   }
+  ],
+  "CG30": [
+   {
+    "admin1": "Chhattisgarh",
+    "note": "RTO Balrampur"
+   }
+  ],
+  "CH": [
+   {
+    "admin1": "Chandigarh"
+   }
+  ],
+  "CH01": [
+   {
+    "admin1": "Chandigarh",
+    "note": "RTO Chandigarh"
+   }
+  ],
+  "CH02": [
+   {
+    "admin1": "Chandigarh",
+    "note": "RTO Chandigarh"
+   }
+  ],
+  "CH03": [
+   {
+    "admin1": "Chandigarh",
+    "note": "RTO Chandigarh"
+   }
+  ],
+  "CH04": [
+   {
+    "admin1": "Chandigarh",
+    "note": "RTO Chandigarh"
+   }
+  ],
+  "DD": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ],
+  "DD01": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu",
+    "note": "RTO Silvassa (former Dadra and Nagar Haveli)"
+   }
+  ],
+  "DD02": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu",
+    "note": "RTO Diu"
+   }
+  ],
+  "DD03": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu",
+    "note": "RTO Daman"
+   }
+  ],
+  "DL": [
+   {
+    "admin1": "Delhi"
+   }
+  ],
+  "DL01": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Mall Road, Vishwavidyalaya"
+   }
+  ],
+  "DL02": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Indraprastha Depot"
+   }
+  ],
+  "DL03": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DDA Market, Sheikh Sarai"
+   }
+  ],
+  "DL04": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Janakpuri"
+   }
+  ],
+  "DL05": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Shahdara"
+   }
+  ],
+  "DL06": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO ISBT Sarai Kale Khan"
+   }
+  ],
+  "DL07": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DTC Depot, Mayur Vihar"
+   }
+  ],
+  "DL08": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DTC Depot, Wazirpur"
+   }
+  ],
+  "DL09": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Dwarka"
+   }
+  ],
+  "DL1": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Mall Road, Vishwavidyalaya"
+   }
+  ],
+  "DL10": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Raja Garden"
+   }
+  ],
+  "DL11": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Rohini"
+   }
+  ],
+  "DL12": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DTC Depot, Vasant Vihar"
+   }
+  ],
+  "DL13": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO CBD Ground, Surajmal Vihar"
+   }
+  ],
+  "DL2": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Indraprastha Depot"
+   }
+  ],
+  "DL3": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DDA Market, Sheikh Sarai"
+   }
+  ],
+  "DL4": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Janakpuri"
+   }
+  ],
+  "DL5": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Shahdara"
+   }
+  ],
+  "DL6": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO ISBT Sarai Kale Khan"
+   }
+  ],
+  "DL7": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DTC Depot, Mayur Vihar"
+   }
+  ],
+  "DL8": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO DTC Depot, Wazirpur"
+   }
+  ],
+  "DL9": [
+   {
+    "admin1": "Delhi",
+    "note": "RTO Dwarka"
+   }
+  ],
+  "DN": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu",
+    "note": "old Dadra and Nagar Haveli code; merged into DD in January 2020"
+   }
+  ],
+  "GA": [
+   {
+    "admin1": "Goa"
+   }
+  ],
+  "GA01": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Panaji"
+   }
+  ],
+  "GA02": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Margao"
+   }
+  ],
+  "GA03": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Mapusa"
+   }
+  ],
+  "GA04": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Bicholim"
+   }
+  ],
+  "GA05": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Ponda"
+   }
+  ],
+  "GA06": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Vasco da Gama"
+   }
+  ],
+  "GA07": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Panaji"
+   }
+  ],
+  "GA08": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Margao"
+   }
+  ],
+  "GA09": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Quepem"
+   }
+  ],
+  "GA10": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Canacona"
+   }
+  ],
+  "GA11": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Pernem"
+   }
+  ],
+  "GA12": [
+   {
+    "admin1": "Goa",
+    "note": "RTO Dharbandora"
+   }
+  ],
+  "GJ": [
+   {
+    "admin1": "Gujarat"
+   }
+  ],
+  "GJ01": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Ahmedabad (West), Subhash Bridge"
+   }
+  ],
+  "GJ02": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Mehsana"
+   }
+  ],
+  "GJ03": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Rajkot"
+   }
+  ],
+  "GJ04": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Bhavnagar"
+   }
+  ],
+  "GJ05": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Surat"
+   }
+  ],
+  "GJ06": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Vadodara"
+   }
+  ],
+  "GJ07": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Nadiad, Kheda District"
+   }
+  ],
+  "GJ08": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Palanpur, Banaskantha District"
+   }
+  ],
+  "GJ09": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Himmatnagar, Sabarkantha District"
+   }
+  ],
+  "GJ10": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Jamnagar"
+   }
+  ],
+  "GJ11": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Junagadh"
+   }
+  ],
+  "GJ12": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Bhuj, Kutch District (West)"
+   }
+  ],
+  "GJ13": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Surendranagar"
+   }
+  ],
+  "GJ14": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Amreli"
+   }
+  ],
+  "GJ15": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Valsad"
+   }
+  ],
+  "GJ16": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Bharuch"
+   }
+  ],
+  "GJ17": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Godhra, Panchmahal District"
+   }
+  ],
+  "GJ18": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Gandhinagar"
+   }
+  ],
+  "GJ19": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Bardoli, Surat District (East)"
+   }
+  ],
+  "GJ20": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Dahod"
+   }
+  ],
+  "GJ21": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Navsari"
+   }
+  ],
+  "GJ22": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Rajpipla, Narmada District"
+   }
+  ],
+  "GJ23": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Anand"
+   }
+  ],
+  "GJ24": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Patan"
+   }
+  ],
+  "GJ25": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Porbandar"
+   }
+  ],
+  "GJ26": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Vyara, Tapi District"
+   }
+  ],
+  "GJ27": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Ahmedabad (East), Vastral"
+   }
+  ],
+  "GJ28": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Not Allocated"
+   }
+  ],
+  "GJ29": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Not Allocated"
+   }
+  ],
+  "GJ30": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Dang District"
+   }
+  ],
+  "GJ31": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Modasa, Aravalli District"
+   }
+  ],
+  "GJ32": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Veraval, Gir Somnath District"
+   }
+  ],
+  "GJ33": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Botad"
+   }
+  ],
+  "GJ34": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Chhota Udaipur"
+   }
+  ],
+  "GJ35": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Lunawada, Mahisagar District"
+   }
+  ],
+  "GJ36": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Morbi"
+   }
+  ],
+  "GJ37": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Khambhaliya, Devbhoomi Dwarka District"
+   }
+  ],
+  "GJ38": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Bavla, Ahmedabad District (Rural)"
+   }
+  ],
+  "GJ39": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Anjar, Kutch District (East)"
+   }
+  ],
+  "GJ40": [
+   {
+    "admin1": "Gujarat",
+    "note": "RTO Tharad"
+   }
+  ],
+  "HP": [
+   {
+    "admin1": "Himachal Pradesh"
+   }
+  ],
+  "HP03": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Shimla (Urban)"
+   }
+  ],
+  "HP04": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Dharamsala"
+   }
+  ],
+  "HP05": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP06": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Rampur Bushahr"
+   }
+  ],
+  "HP07": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Shimla (Urban)"
+   }
+  ],
+  "HP08": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Chaupal"
+   }
+  ],
+  "HP09": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Theog"
+   }
+  ],
+  "HP10": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Rohru"
+   }
+  ],
+  "HP11": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Arki"
+   }
+  ],
+  "HP12": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nalagarh"
+   }
+  ],
+  "HP13": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kandaghat"
+   }
+  ],
+  "HP14": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Solan"
+   }
+  ],
+  "HP15": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Parwanoo"
+   }
+  ],
+  "HP16": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Rajgarh"
+   }
+  ],
+  "HP17": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Paonta Sahib"
+   }
+  ],
+  "HP18": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nahan"
+   }
+  ],
+  "HP19": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Amb"
+   }
+  ],
+  "HP20": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Una"
+   }
+  ],
+  "HP21": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "HP22": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "HP23": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Ghumarwin"
+   }
+  ],
+  "HP24": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Bilaspur"
+   }
+  ],
+  "HP25": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kalpa"
+   }
+  ],
+  "HP26": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nichar, Bhaba Nagar"
+   }
+  ],
+  "HP27": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Pooh"
+   }
+  ],
+  "HP28": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Sarkaghat"
+   }
+  ],
+  "HP29": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Jogindernagar"
+   }
+  ],
+  "HP30": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Karsog"
+   }
+  ],
+  "HP31": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Sundernagar"
+   }
+  ],
+  "HP32": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP33": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP34": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kullu"
+   }
+  ],
+  "HP35": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kullu"
+   }
+  ],
+  "HP36": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Dehra"
+   }
+  ],
+  "HP37": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Palampur"
+   }
+  ],
+  "HP38": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nurpur"
+   }
+  ],
+  "HP39": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Dharamshala"
+   }
+  ],
+  "HP40": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kangra"
+   }
+  ],
+  "HP41": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kaza"
+   }
+  ],
+  "HP42": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Keylong"
+   }
+  ],
+  "HP43": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Lahaul and Spiti"
+   }
+  ],
+  "HP44": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Chamba"
+   }
+  ],
+  "HP45": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Pangi"
+   }
+  ],
+  "HP46": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Bharmour"
+   }
+  ],
+  "HP47": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Dalhousie"
+   }
+  ],
+  "HP48": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Chamba"
+   }
+  ],
+  "HP49": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Banjar"
+   }
+  ],
+  "HP50": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Shimla"
+   }
+  ],
+  "HP53": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Baijnath"
+   }
+  ],
+  "HP54": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Jawali"
+   }
+  ],
+  "HP55": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nadaun"
+   }
+  ],
+  "HP56": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Jaisinghpur"
+   }
+  ],
+  "HP57": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Chowari"
+   }
+  ],
+  "HP58": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Manali"
+   }
+  ],
+  "HP59": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Solan"
+   }
+  ],
+  "HP60": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "HP61": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kullu"
+   }
+  ],
+  "HP62": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Shimla"
+   }
+  ],
+  "HP63": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Shimla"
+   }
+  ],
+  "HP64": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Solan"
+   }
+  ],
+  "HP65": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP66": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kullu"
+   }
+  ],
+  "HP67": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "HP68": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kangra, Dharmsala"
+   }
+  ],
+  "HP71": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nahan"
+   }
+  ],
+  "HP72": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Una"
+   }
+  ],
+  "HP73": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Chamba"
+   }
+  ],
+  "HP74": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "HP75": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Jubbal"
+   }
+  ],
+  "HP76": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP77": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Shimla"
+   }
+  ],
+  "HP78": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Una"
+   }
+  ],
+  "HP79": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Sirmaur"
+   }
+  ],
+  "HP80": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Una"
+   }
+  ],
+  "HP81": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Salooni"
+   }
+  ],
+  "HP82": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP83": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kangra"
+   }
+  ],
+  "HP84": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "HP85": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Sirmaur"
+   }
+  ],
+  "HP86": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP87": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Mandi"
+   }
+  ],
+  "HP88": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kangra"
+   }
+  ],
+  "HP89": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Bilaspur"
+   }
+  ],
+  "HP90": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kangra"
+   }
+  ],
+  "HP91": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Bilaspur"
+   }
+  ],
+  "HP92": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Rampur Bushahr"
+   }
+  ],
+  "HP93": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nalagarh"
+   }
+  ],
+  "HP94": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Nagrota Bagwan"
+   }
+  ],
+  "HP95": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kumarsain"
+   }
+  ],
+  "HP96": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kangra"
+   }
+  ],
+  "HP97": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Indora"
+   }
+  ],
+  "HP98": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kasauli"
+   }
+  ],
+  "HP99": [
+   {
+    "admin1": "Himachal Pradesh",
+    "note": "RTO Kotkhai"
+   }
+  ],
+  "HR": [
+   {
+    "admin1": "Haryana"
+   }
+  ],
+  "HR01": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ambala"
+   }
+  ],
+  "HR02": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Jagadhari"
+   }
+  ],
+  "HR03": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Panchkula"
+   }
+  ],
+  "HR04": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Naraingarh"
+   }
+  ],
+  "HR05": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Karnal"
+   }
+  ],
+  "HR06": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Panipat"
+   }
+  ],
+  "HR07": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Thanesar"
+   }
+  ],
+  "HR08": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kaithal"
+   }
+  ],
+  "HR09": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Guhla"
+   }
+  ],
+  "HR10": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Sonipat"
+   }
+  ],
+  "HR11": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Gohana"
+   }
+  ],
+  "HR12": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Rohtak"
+   }
+  ],
+  "HR13": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Bahadurgarh"
+   }
+  ],
+  "HR14": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Jhajjar"
+   }
+  ],
+  "HR15": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Meham"
+   }
+  ],
+  "HR16": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Bhiwani"
+   }
+  ],
+  "HR17": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Siwani"
+   }
+  ],
+  "HR18": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Loharu"
+   }
+  ],
+  "HR19": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Charkhi Dadri"
+   }
+  ],
+  "HR20": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Hisar"
+   }
+  ],
+  "HR21": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Hansi"
+   }
+  ],
+  "HR22": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Fatehabad"
+   }
+  ],
+  "HR23": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Tohana, Jakhal Mandi"
+   }
+  ],
+  "HR24": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Sirsa"
+   }
+  ],
+  "HR25": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Mandi Dabwali"
+   }
+  ],
+  "HR26": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Gurugram (Gurugram North)"
+   }
+  ],
+  "HR27": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Nuh"
+   }
+  ],
+  "HR28": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ferozepur Jhirka"
+   }
+  ],
+  "HR29": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ballabgarh (Faridabad South)"
+   }
+  ],
+  "HR30": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Palwal"
+   }
+  ],
+  "HR31": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Jind"
+   }
+  ],
+  "HR32": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Narwana"
+   }
+  ],
+  "HR33": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Safidon"
+   }
+  ],
+  "HR34": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Mahendragarh"
+   }
+  ],
+  "HR35": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Narnaul"
+   }
+  ],
+  "HR36": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Rewari"
+   }
+  ],
+  "HR37": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ambala"
+   }
+  ],
+  "HR38": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Faridabad"
+   }
+  ],
+  "HR39": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Hisar"
+   }
+  ],
+  "HR40": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Assandh"
+   }
+  ],
+  "HR41": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Pehowa"
+   }
+  ],
+  "HR42": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ganaur"
+   }
+  ],
+  "HR43": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kosli"
+   }
+  ],
+  "HR44": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ellenabad"
+   }
+  ],
+  "HR45": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Karnal"
+   }
+  ],
+  "HR46": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Rohtak"
+   }
+  ],
+  "HR47": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Rewari"
+   }
+  ],
+  "HR48": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Tosham"
+   }
+  ],
+  "HR49": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kalka"
+   }
+  ],
+  "HR50": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Hodal"
+   }
+  ],
+  "HR51": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Faridabad (Faridabad North)"
+   }
+  ],
+  "HR52": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Hathin"
+   }
+  ],
+  "HR53": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Adampur"
+   }
+  ],
+  "HR54": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Barara"
+   }
+  ],
+  "HR55": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Gurugram"
+   }
+  ],
+  "HR56": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Jind"
+   }
+  ],
+  "HR57": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Sirsa"
+   }
+  ],
+  "HR58": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Yamunanagar"
+   }
+  ],
+  "HR59": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ratia"
+   }
+  ],
+  "HR60": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Samalkha"
+   }
+  ],
+  "HR61": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Bhiwani"
+   }
+  ],
+  "HR62": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Fatehabad"
+   }
+  ],
+  "HR63": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Jhajjar"
+   }
+  ],
+  "HR64": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kaithal"
+   }
+  ],
+  "HR65": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kurukshetra"
+   }
+  ],
+  "HR66": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Narnaul"
+   }
+  ],
+  "HR67": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Panipat"
+   }
+  ],
+  "HR68": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Panchkula"
+   }
+  ],
+  "HR69": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Sonipat"
+   }
+  ],
+  "HR70": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Chandigarh"
+   }
+  ],
+  "HR71": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Bilaspur"
+   }
+  ],
+  "HR72": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Sohna"
+   }
+  ],
+  "HR73": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Palwal"
+   }
+  ],
+  "HR74": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Nuh"
+   }
+  ],
+  "HR75": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Indri"
+   }
+  ],
+  "HR76": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Pataudi"
+   }
+  ],
+  "HR77": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Beri"
+   }
+  ],
+  "HR78": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Shahabad Markanda"
+   }
+  ],
+  "HR79": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kharkhoda"
+   }
+  ],
+  "HR80": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Barwala"
+   }
+  ],
+  "HR81": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Bawal"
+   }
+  ],
+  "HR82": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kanina"
+   }
+  ],
+  "HR83": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kalayat"
+   }
+  ],
+  "HR84": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Charkhi Dadri"
+   }
+  ],
+  "HR85": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ambala Cantt"
+   }
+  ],
+  "HR86": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Narnaund"
+   }
+  ],
+  "HR87": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Badkhal (Faridabad West)"
+   }
+  ],
+  "HR88": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Badhra"
+   }
+  ],
+  "HR89": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Badli"
+   }
+  ],
+  "HR90": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Uchana"
+   }
+  ],
+  "HR91": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Gharaunda"
+   }
+  ],
+  "HR92": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Radaur"
+   }
+  ],
+  "HR93": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Punhana"
+   }
+  ],
+  "HR94": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Kalanwali"
+   }
+  ],
+  "HR95": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Sampla"
+   }
+  ],
+  "HR96": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Taoru"
+   }
+  ],
+  "HR97": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Ladwa"
+   }
+  ],
+  "HR98": [
+   {
+    "admin1": "Haryana",
+    "note": "RTO Badshahpur (Gurugram South)"
+   }
+  ],
+  "HR99": [
+   {
+    "admin1": "Haryana"
+   }
+  ],
+  "JH": [
+   {
+    "admin1": "Jharkhand"
+   }
+  ],
+  "JH01": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Ranchi"
+   }
+  ],
+  "JH02": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Hazaribagh"
+   }
+  ],
+  "JH03": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Daltonganj"
+   }
+  ],
+  "JH04": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Dumka"
+   }
+  ],
+  "JH05": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Jamshedpur"
+   }
+  ],
+  "JH06": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Chaibasa"
+   }
+  ],
+  "JH07": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Gumla"
+   }
+  ],
+  "JH08": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Lohardaga"
+   }
+  ],
+  "JH09": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Bokaro"
+   }
+  ],
+  "JH10": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Dhanbad"
+   }
+  ],
+  "JH11": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Giridih"
+   }
+  ],
+  "JH12": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Koderma"
+   }
+  ],
+  "JH13": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Chatra"
+   }
+  ],
+  "JH14": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Garhwa"
+   }
+  ],
+  "JH15": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Deoghar"
+   }
+  ],
+  "JH16": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Pakur"
+   }
+  ],
+  "JH17": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Godda"
+   }
+  ],
+  "JH18": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Sahibganj"
+   }
+  ],
+  "JH19": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Latehar"
+   }
+  ],
+  "JH20": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Simdega"
+   }
+  ],
+  "JH21": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Jamtara"
+   }
+  ],
+  "JH22": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Seraikela Kharsawan"
+   }
+  ],
+  "JH23": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Khunti"
+   }
+  ],
+  "JH24": [
+   {
+    "admin1": "Jharkhand",
+    "note": "RTO Ramgarh"
+   }
+  ],
+  "JK": [
+   {
+    "admin1": "Jammu and Kashmir"
+   }
+  ],
+  "JK01": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Srinagar"
+   }
+  ],
+  "JK02": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Jammu"
+   }
+  ],
+  "JK03": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Anantnag"
+   }
+  ],
+  "JK04": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Budgam"
+   }
+  ],
+  "JK05": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Baramulla"
+   }
+  ],
+  "JK06": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Doda"
+   }
+  ],
+  "JK08": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Lakhanpur, Kathua"
+   }
+  ],
+  "JK09": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Kupwara"
+   }
+  ],
+  "JK11": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Rajouri"
+   }
+  ],
+  "JK12": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Poonch"
+   }
+  ],
+  "JK13": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Pulwama"
+   }
+  ],
+  "JK14": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Udhampur"
+   }
+  ],
+  "JK15": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Bandipora"
+   }
+  ],
+  "JK16": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Ganderbal"
+   }
+  ],
+  "JK17": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Kishtwar"
+   }
+  ],
+  "JK18": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Kulgam"
+   }
+  ],
+  "JK19": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Ramban"
+   }
+  ],
+  "JK20": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Reasi"
+   }
+  ],
+  "JK21": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Samba"
+   }
+  ],
+  "JK22": [
+   {
+    "admin1": "Jammu and Kashmir",
+    "note": "RTO Shopian"
+   }
+  ],
+  "KA": [
+   {
+    "admin1": "Karnataka"
+   }
+  ],
+  "KA01": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bengaluru Central, HSR Layout (Previously located in Koramangala)"
+   }
+  ],
+  "KA02": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bengaluru West, Rajajinagar"
+   }
+  ],
+  "KA03": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bengaluru East, Kasturinagar (Previously located in Indiranagar)"
+   }
+  ],
+  "KA04": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Yeshwantpur"
+   }
+  ],
+  "KA05": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Jayaprakash Nagara (Previously located in Jayanagar)"
+   }
+  ],
+  "KA06": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Tumakuru"
+   }
+  ],
+  "KA07": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Kolar"
+   }
+  ],
+  "KA08": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Kolar (KGF region)"
+   }
+  ],
+  "KA09": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Mysuru West"
+   }
+  ],
+  "KA10": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chamarajanagar"
+   }
+  ],
+  "KA11": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Mandya"
+   }
+  ],
+  "KA12": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Madikeri"
+   }
+  ],
+  "KA13": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Hassan"
+   }
+  ],
+  "KA14": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Shivamogga"
+   }
+  ],
+  "KA15": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Sagara"
+   }
+  ],
+  "KA16": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chitradurga"
+   }
+  ],
+  "KA17": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Davanagere"
+   }
+  ],
+  "KA18": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chikkamagaluru"
+   }
+  ],
+  "KA19": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Mangaluru"
+   }
+  ],
+  "KA20": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Udupi"
+   }
+  ],
+  "KA21": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Puttur"
+   }
+  ],
+  "KA22": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Belagavi"
+   }
+  ],
+  "KA23": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chikkodi"
+   }
+  ],
+  "KA24": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bailhongal"
+   }
+  ],
+  "KA25": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Dharwad"
+   }
+  ],
+  "KA26": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Gadag"
+   }
+  ],
+  "KA27": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Haveri"
+   }
+  ],
+  "KA28": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Vijayapura"
+   }
+  ],
+  "KA29": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bagalkote"
+   }
+  ],
+  "KA30": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Karwar"
+   }
+  ],
+  "KA31": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Sirsi"
+   }
+  ],
+  "KA32": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Kalaburagi"
+   }
+  ],
+  "KA33": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Yadgir"
+   }
+  ],
+  "KA34": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Ballari"
+   }
+  ],
+  "KA35": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Hosapete"
+   }
+  ],
+  "KA36": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Raichur"
+   }
+  ],
+  "KA37": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Koppal"
+   }
+  ],
+  "KA38": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bidar"
+   }
+  ],
+  "KA39": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bhalki"
+   }
+  ],
+  "KA40": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chikkaballapura"
+   }
+  ],
+  "KA41": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Jnana Bharathi (Bengaluru Western Suburbs)"
+   }
+  ],
+  "KA42": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Ramanagara"
+   }
+  ],
+  "KA43": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Devanahalli"
+   }
+  ],
+  "KA44": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Tiptur"
+   }
+  ],
+  "KA45": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Hunsur"
+   }
+  ],
+  "KA46": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Sakleshpura, Hassan District"
+   }
+  ],
+  "KA47": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Honnavar, Uttara Kannada District"
+   }
+  ],
+  "KA48": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Jamkhandi, Bagalkote District"
+   }
+  ],
+  "KA49": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Gokak, Belagavi District"
+   }
+  ],
+  "KA50": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Yelahanka, Bengaluru (Bengaluru Northern Suburbs)"
+   }
+  ],
+  "KA51": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Electronic City, Bengaluru (Bengaluru Southern Suburbs)"
+   }
+  ],
+  "KA52": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Nelamangala, Bengaluru Rural District"
+   }
+  ],
+  "KA53": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Krishnarajapuram, Bengaluru (Bengaluru Eastern Suburbs)"
+   }
+  ],
+  "KA54": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Nagamangala, Mandya District"
+   }
+  ],
+  "KA55": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Mysuru East"
+   }
+  ],
+  "KA56": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Basavakalyan, Bidar District"
+   }
+  ],
+  "KA57": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO BMTC buses"
+   }
+  ],
+  "KA59": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chandapura, Bengaluru Urban District"
+   }
+  ],
+  "KA63": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Dharwad East"
+   }
+  ],
+  "KA64": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Madhugiri, Tumkur District"
+   }
+  ],
+  "KA65": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Dandeli, Uttara Kannada District"
+   }
+  ],
+  "KA66": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Tarikere, Chikkamagaluru District"
+   }
+  ],
+  "KA67": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Chintamani, Chikkaballapura District"
+   }
+  ],
+  "KA68": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Ranebennur, Haveri District"
+   }
+  ],
+  "KA69": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Ramdurg, Belagavi District"
+   }
+  ],
+  "KA70": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Bantwal, Dakshina Kannada District"
+   }
+  ],
+  "KA71": [
+   {
+    "admin1": "Karnataka",
+    "note": "RTO Athani, Belagavi District"
+   }
+  ],
+  "KL": [
+   {
+    "admin1": "Kerala"
+   }
+  ],
+  "KL01": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thiruvananthapuram"
+   }
+  ],
+  "KL02": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kollam"
+   }
+  ],
+  "KL03": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Pathanamthitta"
+   }
+  ],
+  "KL04": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Alappuzha"
+   }
+  ],
+  "KL05": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kottayam"
+   }
+  ],
+  "KL06": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Idukki"
+   }
+  ],
+  "KL07": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kochi, Ernakulam District."
+   }
+  ],
+  "KL08": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thrissur"
+   }
+  ],
+  "KL09": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Palakkad"
+   }
+  ],
+  "KL10": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Malappuram (part of Ernad, Perintalmanna & Tirur Taluks)"
+   }
+  ],
+  "KL11": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kozhikode"
+   }
+  ],
+  "KL12": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kalpetta, Wayanad District"
+   }
+  ],
+  "KL13": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kannur"
+   }
+  ],
+  "KL14": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kasaragod"
+   }
+  ],
+  "KL15": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Nationalised Sector I, Thiruvananthapuram"
+   }
+  ],
+  "KL16": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Attingal, Thiruvananthapuram District"
+   }
+  ],
+  "KL17": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Muvattupuzha, Ernakulam District"
+   }
+  ],
+  "KL18": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Vadakara, Kozhikode District"
+   }
+  ],
+  "KL19": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Parassala, Thiruvananthapuram District"
+   }
+  ],
+  "KL20": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Neyyattinkara, Thiruvananthapuram District"
+   }
+  ],
+  "KL21": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Nedumangad, Thiruvananthapuram District"
+   }
+  ],
+  "KL22": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kazhakkoottam, Thiruvananthapuram"
+   }
+  ],
+  "KL23": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Karunagappalli, Kollam District"
+   }
+  ],
+  "KL24": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kottarakkara, Kollam District"
+   }
+  ],
+  "KL25": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Punalur, Kollam District"
+   }
+  ],
+  "KL26": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Adoor, Pathanamthitta District"
+   }
+  ],
+  "KL27": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Tiruvalla, Pathanamthitta District"
+   }
+  ],
+  "KL28": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Mallappally, Pathanamthitta District"
+   }
+  ],
+  "KL29": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kayamkulam, Alappuzha District"
+   }
+  ],
+  "KL30": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Chengannur, Alappuzha District"
+   }
+  ],
+  "KL31": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Mavelikkara, Alappuzha District"
+   }
+  ],
+  "KL32": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Cherthala, Alappuzha District"
+   }
+  ],
+  "KL33": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Changanassery, Kottayam District"
+   }
+  ],
+  "KL34": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kanjirapalli, Kottayam District"
+   }
+  ],
+  "KL35": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Pala, Kottayam District"
+   }
+  ],
+  "KL36": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Vaikom, Kottayam District"
+   }
+  ],
+  "KL37": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Vandiperiyar, Idukki District"
+   }
+  ],
+  "KL38": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thodupuzha, Idukki District"
+   }
+  ],
+  "KL39": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thripunithura, Ernakulam District"
+   }
+  ],
+  "KL40": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Perumbavoor, Ernakulam District"
+   }
+  ],
+  "KL41": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Aluva, Ernakulam District"
+   }
+  ],
+  "KL42": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO North Paravur, Ernakulam District"
+   }
+  ],
+  "KL43": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Fort Kochi & Mattancherry, Ernakulam District"
+   }
+  ],
+  "KL44": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kothamangalam, Ernakulam District"
+   }
+  ],
+  "KL45": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Irinjalakuda, Thrissur District"
+   }
+  ],
+  "KL46": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Guruvayur, Thrissur District"
+   }
+  ],
+  "KL47": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kodungallur, Thrissur District"
+   }
+  ],
+  "KL48": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Wadakkancherry, Thrissur District"
+   }
+  ],
+  "KL49": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Alathur, Palakkad District"
+   }
+  ],
+  "KL50": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Mannarkkad, Palakkad District"
+   }
+  ],
+  "KL51": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Ottapalam, Palakkad District"
+   }
+  ],
+  "KL52": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Pattambi, Palakkad District"
+   }
+  ],
+  "KL53": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Perinthalmanna, Malappuram District"
+   }
+  ],
+  "KL54": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Ponnani, Malappuram District"
+   }
+  ],
+  "KL55": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Tirur, Malappuram District"
+   }
+  ],
+  "KL56": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Koyilandy, Kozhikode District"
+   }
+  ],
+  "KL57": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Koduvally, Kozhikode District"
+   }
+  ],
+  "KL58": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thalassery, Kannur District"
+   }
+  ],
+  "KL59": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Taliparamba, Kannur District"
+   }
+  ],
+  "KL60": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kanhangad, Kasargod District"
+   }
+  ],
+  "KL61": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kunnathur, Kollam District"
+   }
+  ],
+  "KL62": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Ranni, Pathanamthitta District"
+   }
+  ],
+  "KL63": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Angamaly, Ernakulam District"
+   }
+  ],
+  "KL64": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Chalakkudy, Thrissur District"
+   }
+  ],
+  "KL65": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Tirurangadi, Malappuram District"
+   }
+  ],
+  "KL66": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kuttanad, Alappuzha District"
+   }
+  ],
+  "KL67": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Uzhavoor, Kottayam District"
+   }
+  ],
+  "KL68": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Devikulam, Idukki District"
+   }
+  ],
+  "KL69": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Udumbanchola, Idukki District"
+   }
+  ],
+  "KL70": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Chittur, Palakkad District"
+   }
+  ],
+  "KL71": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Nilambur, Malappuram District"
+   }
+  ],
+  "KL72": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Mananthavady, Wayanad District"
+   }
+  ],
+  "KL73": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Sulthan Bathery, Wayanad District"
+   }
+  ],
+  "KL74": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kattakada, Thiruvananthapuram District"
+   }
+  ],
+  "KL75": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thriprayar, Thrissur District"
+   }
+  ],
+  "KL76": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Nanmanda, Kozhikode District"
+   }
+  ],
+  "KL77": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Perambra, Kozhikode District"
+   }
+  ],
+  "KL78": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Iritty, Kannur District"
+   }
+  ],
+  "KL79": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Vellarikundu, Kasargod District"
+   }
+  ],
+  "KL80": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Pathanapuram, Kollam District"
+   }
+  ],
+  "KL81": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Varkala, Thiruvananthapuram District"
+   }
+  ],
+  "KL82": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Chadayamangalam, Kollam District"
+   }
+  ],
+  "KL83": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Konni, Pathanamthitta District"
+   }
+  ],
+  "KL84": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Kondotty, Malappuram District"
+   }
+  ],
+  "KL85": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Ramanattukara-Feroke, Kozhikode District"
+   }
+  ],
+  "KL86": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Payyannur, Kannur District"
+   }
+  ],
+  "KL90": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Nationalised Sector II"
+   }
+  ],
+  "KL99": [
+   {
+    "admin1": "Kerala",
+    "note": "RTO Thiruvananthapuram"
+   }
+  ],
+  "LA": [
+   {
+    "admin1": "Ladakh"
+   }
+  ],
+  "LA01": [
+   {
+    "admin1": "Ladakh",
+    "note": "RTO Kargil"
+   }
+  ],
+  "LA02": [
+   {
+    "admin1": "Ladakh",
+    "note": "RTO Leh"
+   }
+  ],
+  "LD": [
+   {
+    "admin1": "Lakshadweep"
+   }
+  ],
+  "LD01": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Kavaratti"
+   }
+  ],
+  "LD02": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Agatti"
+   }
+  ],
+  "LD03": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Amini"
+   }
+  ],
+  "LD04": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Androth"
+   }
+  ],
+  "LD05": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Kadmat"
+   }
+  ],
+  "LD06": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Kiltan"
+   }
+  ],
+  "LD07": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Kalpeni"
+   }
+  ],
+  "LD08": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Kalpeni"
+   }
+  ],
+  "LD09": [
+   {
+    "admin1": "Lakshadweep",
+    "note": "RTO Minicoy"
+   }
+  ],
+  "MH": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ],
+  "MH01": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Mumbai Central (Tardeo)"
+   }
+  ],
+  "MH02": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Mumbai West (Andheri)"
+   }
+  ],
+  "MH03": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Mumbai East (Wadala)"
+   }
+  ],
+  "MH04": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Thane"
+   }
+  ],
+  "MH05": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Kalyan"
+   }
+  ],
+  "MH06": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Raigad"
+   }
+  ],
+  "MH07": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Sindhudurg"
+   }
+  ],
+  "MH08": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Ratnagiri"
+   }
+  ],
+  "MH09": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Kolhapur"
+   }
+  ],
+  "MH10": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Sangli"
+   }
+  ],
+  "MH11": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Satara"
+   }
+  ],
+  "MH12": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Pune"
+   }
+  ],
+  "MH13": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Solapur"
+   }
+  ],
+  "MH14": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Pimpri-Chinchwad"
+   }
+  ],
+  "MH15": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Nashik"
+   }
+  ],
+  "MH16": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Ahmednagar"
+   }
+  ],
+  "MH17": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Shrirampur"
+   }
+  ],
+  "MH18": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Dhule"
+   }
+  ],
+  "MH19": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Jalgaon"
+   }
+  ],
+  "MH20": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Chhatrapati Sambhajinagar"
+   }
+  ],
+  "MH21": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Jalna"
+   }
+  ],
+  "MH22": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Parbhani"
+   }
+  ],
+  "MH23": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Beed"
+   }
+  ],
+  "MH24": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Latur"
+   }
+  ],
+  "MH25": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Dharashiv"
+   }
+  ],
+  "MH26": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Nanded"
+   }
+  ],
+  "MH27": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Amravati"
+   }
+  ],
+  "MH28": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Buldhana"
+   }
+  ],
+  "MH29": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Yavatmal"
+   }
+  ],
+  "MH30": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Akola"
+   }
+  ],
+  "MH31": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Nagpur West"
+   }
+  ],
+  "MH32": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Wardha"
+   }
+  ],
+  "MH33": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Gadchiroli"
+   }
+  ],
+  "MH34": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Chandrapur"
+   }
+  ],
+  "MH35": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Gondia"
+   }
+  ],
+  "MH36": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Bhandara"
+   }
+  ],
+  "MH37": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Washim"
+   }
+  ],
+  "MH38": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Hingoli"
+   }
+  ],
+  "MH39": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Nandurbar"
+   }
+  ],
+  "MH40": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Nagpur Rural"
+   }
+  ],
+  "MH41": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Malegaon"
+   }
+  ],
+  "MH42": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Baramati"
+   }
+  ],
+  "MH43": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Navi Mumbai"
+   }
+  ],
+  "MH44": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Ambajogai"
+   }
+  ],
+  "MH45": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Akluj"
+   }
+  ],
+  "MH46": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Panvel"
+   }
+  ],
+  "MH47": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Mumbai North (Borivali)"
+   }
+  ],
+  "MH48": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Vasai"
+   }
+  ],
+  "MH49": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Nagpur East"
+   }
+  ],
+  "MH50": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Karad"
+   }
+  ],
+  "MH51": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Ichalkaranji"
+   }
+  ],
+  "MH52": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Chalisgaon"
+   }
+  ],
+  "MH53": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Phaltan"
+   }
+  ],
+  "MH54": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Bhadgaon"
+   }
+  ],
+  "MH55": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Udgir"
+   }
+  ],
+  "MH56": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Khamgaon"
+   }
+  ],
+  "MH57": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Vaijapur"
+   }
+  ],
+  "MH58": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Mira-Bhayandar"
+   }
+  ],
+  "MH59": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Jat"
+   }
+  ],
+  "MH60": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Palghar"
+   }
+  ],
+  "MH61": [
+   {
+    "admin1": "Maharashtra",
+    "note": "RTO Pune (New)"
+   }
+  ],
+  "ML": [
+   {
+    "admin1": "Meghalaya"
+   }
+  ],
+  "ML01": [
+   {
+    "admin1": "Meghalaya"
+   }
+  ],
+  "ML02": [
+   {
+    "admin1": "Meghalaya"
+   }
+  ],
+  "ML04": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO Jowai"
+   }
+  ],
+  "ML05": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO Shillong"
+   }
+  ],
+  "ML06": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO Nongstoin"
+   }
+  ],
+  "ML07": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO William Nagar"
+   }
+  ],
+  "ML08": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO Tura"
+   }
+  ],
+  "ML09": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO Baghmara"
+   }
+  ],
+  "ML10": [
+   {
+    "admin1": "Meghalaya",
+    "note": "RTO Nongpoh"
+   }
+  ],
+  "MN": [
+   {
+    "admin1": "Manipur"
+   }
+  ],
+  "MN01": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Imphal West"
+   }
+  ],
+  "MN02": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Churachandpur"
+   }
+  ],
+  "MN03": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Kangpokpi"
+   }
+  ],
+  "MN04": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Thoubal"
+   }
+  ],
+  "MN05": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Bishnupur"
+   }
+  ],
+  "MN06": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Imphal East"
+   }
+  ],
+  "MN07": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Ukhrul"
+   }
+  ],
+  "MN08": [
+   {
+    "admin1": "Manipur",
+    "note": "RTO Senapati"
+   }
+  ],
+  "MP": [
+   {
+    "admin1": "Madhya Pradesh"
+   }
+  ],
+  "MP01": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Bhopal"
+   }
+  ],
+  "MP02": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Bhopal"
+   }
+  ],
+  "MP03": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Bhopal"
+   }
+  ],
+  "MP04": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Bhopal"
+   }
+  ],
+  "MP05": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Hoshangabad"
+   }
+  ],
+  "MP06": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Morena"
+   }
+  ],
+  "MP07": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Gwalior"
+   }
+  ],
+  "MP08": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Guna"
+   }
+  ],
+  "MP09": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Indore"
+   }
+  ],
+  "MP10": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Khargone"
+   }
+  ],
+  "MP11": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Dhar"
+   }
+  ],
+  "MP12": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Khandwa"
+   }
+  ],
+  "MP13": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Ujjain"
+   }
+  ],
+  "MP14": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Mandsaur"
+   }
+  ],
+  "MP15": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Sagar"
+   }
+  ],
+  "MP16": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Chhatarpur"
+   }
+  ],
+  "MP17": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Rewa"
+   }
+  ],
+  "MP18": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Shahdol"
+   }
+  ],
+  "MP19": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Satna"
+   }
+  ],
+  "MP20": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Jabalpur"
+   }
+  ],
+  "MP21": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Katni"
+   }
+  ],
+  "MP22": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Seoni"
+   }
+  ],
+  "MP28": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Chhindwara"
+   }
+  ],
+  "MP30": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Bhind"
+   }
+  ],
+  "MP31": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Sheopur"
+   }
+  ],
+  "MP32": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Datia"
+   }
+  ],
+  "MP33": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Shivpuri"
+   }
+  ],
+  "MP34": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Damoh"
+   }
+  ],
+  "MP35": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Panna"
+   }
+  ],
+  "MP36": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Tikamgarh"
+   }
+  ],
+  "MP37": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Sehore"
+   }
+  ],
+  "MP38": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Raisen"
+   }
+  ],
+  "MP39": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Rajgarh"
+   }
+  ],
+  "MP40": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Vidisha"
+   }
+  ],
+  "MP41": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Dewas"
+   }
+  ],
+  "MP42": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Shajapur"
+   }
+  ],
+  "MP43": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Ratlam"
+   }
+  ],
+  "MP44": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Neemuch"
+   }
+  ],
+  "MP45": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Jhabua"
+   }
+  ],
+  "MP46": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Barwani"
+   }
+  ],
+  "MP47": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Harda"
+   }
+  ],
+  "MP48": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Betul"
+   }
+  ],
+  "MP49": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Narsinghpur"
+   }
+  ],
+  "MP50": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Balaghat"
+   }
+  ],
+  "MP51": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Mandla"
+   }
+  ],
+  "MP52": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Dindori"
+   }
+  ],
+  "MP53": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Sidhi"
+   }
+  ],
+  "MP54": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Umaria"
+   }
+  ],
+  "MP65": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Anuppur"
+   }
+  ],
+  "MP66": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Singrauli"
+   }
+  ],
+  "MP67": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Ashoknagar"
+   }
+  ],
+  "MP68": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Burhanpur"
+   }
+  ],
+  "MP69": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Alirajpur"
+   }
+  ],
+  "MP70": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Agar"
+   }
+  ],
+  "MP71": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Niwari"
+   }
+  ],
+  "MP73": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Maihar"
+   }
+  ],
+  "MP74": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Pandhurna"
+   }
+  ],
+  "MP79": [
+   {
+    "admin1": "Madhya Pradesh",
+    "note": "RTO Mauganj"
+   }
+  ],
+  "MZ": [
+   {
+    "admin1": "Mizoram"
+   }
+  ],
+  "MZ01": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Aizawl"
+   }
+  ],
+  "MZ02": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Lunglei"
+   }
+  ],
+  "MZ03": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Saiha"
+   }
+  ],
+  "MZ04": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Champhai"
+   }
+  ],
+  "MZ05": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Kolasib"
+   }
+  ],
+  "MZ06": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Serchhip"
+   }
+  ],
+  "MZ07": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Lawngtlai"
+   }
+  ],
+  "MZ08": [
+   {
+    "admin1": "Mizoram",
+    "note": "RTO Mamit"
+   }
+  ],
+  "NL": [
+   {
+    "admin1": "Nagaland"
+   }
+  ],
+  "NL01": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Kohima"
+   }
+  ],
+  "NL02": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Mokokchung District"
+   }
+  ],
+  "NL03": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Tuensang District"
+   }
+  ],
+  "NL04": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Mon District"
+   }
+  ],
+  "NL05": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Wokha District"
+   }
+  ],
+  "NL06": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Zünheboto District"
+   }
+  ],
+  "NL07": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Niuland District"
+   }
+  ],
+  "NL08": [
+   {
+    "admin1": "Nagaland",
+    "note": "RTO Phek District"
+   }
+  ],
+  "NL09": [
+   {
+    "admin1": "Nagaland"
+   }
+  ],
+  "NL10": [
+   {
+    "admin1": "Nagaland"
+   }
+  ],
+  "OD": [
+   {
+    "admin1": "Odisha"
+   }
+  ],
+  "OD01": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Balasore"
+   }
+  ],
+  "OD02": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bhubaneswar"
+   }
+  ],
+  "OD03": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bolangir"
+   }
+  ],
+  "OD04": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Chandikhol"
+   }
+  ],
+  "OD05": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Cuttack"
+   }
+  ],
+  "OD06": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Dhenkanal"
+   }
+  ],
+  "OD07": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Chatrapur"
+   }
+  ],
+  "OD08": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bhawanipatna"
+   }
+  ],
+  "OD09": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Keonjhar"
+   }
+  ],
+  "OD10": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Koraput"
+   }
+  ],
+  "OD11": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Baripada"
+   }
+  ],
+  "OD12": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Phulbani"
+   }
+  ],
+  "OD13": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Puri"
+   }
+  ],
+  "OD14": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Rourkela"
+   }
+  ],
+  "OD15": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Sambalpur"
+   }
+  ],
+  "OD16": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Sundargarh"
+   }
+  ],
+  "OD17": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bargarh"
+   }
+  ],
+  "OD18": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Rayagada"
+   }
+  ],
+  "OD19": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Angul"
+   }
+  ],
+  "OD20": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Paralakhemundi"
+   }
+  ],
+  "OD21": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Jagatsinghpur"
+   }
+  ],
+  "OD22": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bhadrak"
+   }
+  ],
+  "OD23": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Jharsuguda"
+   }
+  ],
+  "OD24": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Nabarangpur"
+   }
+  ],
+  "OD25": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Nayagarh"
+   }
+  ],
+  "OD26": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Nuapada"
+   }
+  ],
+  "OD27": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Boudh"
+   }
+  ],
+  "OD28": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Debagarh"
+   }
+  ],
+  "OD29": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Kendrapara"
+   }
+  ],
+  "OD30": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Malkangiri"
+   }
+  ],
+  "OD31": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Subarnapur"
+   }
+  ],
+  "OD32": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bhanjanagar"
+   }
+  ],
+  "OD33": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Bhubaneswar-II"
+   }
+  ],
+  "OD34": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Jajpur"
+   }
+  ],
+  "OD35": [
+   {
+    "admin1": "Odisha",
+    "note": "RTO Talcher"
+   }
+  ],
+  "OR": [
+   {
+    "admin1": "Odisha",
+    "note": "obsolete code (Orissa), replaced by OD; still on old vehicles"
+   }
+  ],
+  "PB": [
+   {
+    "admin1": "Punjab"
+   }
+  ],
+  "PB01": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Punjab"
+   }
+  ],
+  "PB02": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Amritsar (1)"
+   }
+  ],
+  "PB03": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Bathinda"
+   }
+  ],
+  "PB04": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Faridkot"
+   }
+  ],
+  "PB05": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Ferozpur"
+   }
+  ],
+  "PB06": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Gurdaspur"
+   }
+  ],
+  "PB07": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Hoshiarpur"
+   }
+  ],
+  "PB08": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Jalandhar (1)"
+   }
+  ],
+  "PB09": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Kapurthala"
+   }
+  ],
+  "PB10": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Ludhiana (West)"
+   }
+  ],
+  "PB11": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Patiala"
+   }
+  ],
+  "PB12": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Rupnagar"
+   }
+  ],
+  "PB13": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Sangrur"
+   }
+  ],
+  "PB14": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Ajnala"
+   }
+  ],
+  "PB15": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Abohar"
+   }
+  ],
+  "PB16": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Anandpur Sahib"
+   }
+  ],
+  "PB17": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Baba Bakala"
+   }
+  ],
+  "PB18": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Batala"
+   }
+  ],
+  "PB19": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Barnala"
+   }
+  ],
+  "PB20": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Balachaur"
+   }
+  ],
+  "PB21": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dasuya"
+   }
+  ],
+  "PB22": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Fazilka"
+   }
+  ],
+  "PB23": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Fatehgarh Sahib"
+   }
+  ],
+  "PB24": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Garhshankar"
+   }
+  ],
+  "PB25": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Jagraon"
+   }
+  ],
+  "PB26": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Khanna"
+   }
+  ],
+  "PB27": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Kharar"
+   }
+  ],
+  "PB28": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Malerkotla"
+   }
+  ],
+  "PB29": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Moga"
+   }
+  ],
+  "PB30": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Muktsar"
+   }
+  ],
+  "PB31": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Mansa"
+   }
+  ],
+  "PB32": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Nawanshahar"
+   }
+  ],
+  "PB33": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Nakodar"
+   }
+  ],
+  "PB34": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Nabha"
+   }
+  ],
+  "PB35": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Pathankot"
+   }
+  ],
+  "PB36": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Phagwara"
+   }
+  ],
+  "PB37": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Phillaur"
+   }
+  ],
+  "PB38": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Patti"
+   }
+  ],
+  "PB39": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Rajpura"
+   }
+  ],
+  "PB40": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Rampura Phul"
+   }
+  ],
+  "PB41": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Sultanpur Lodhi"
+   }
+  ],
+  "PB42": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Samana"
+   }
+  ],
+  "PB43": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Samrala"
+   }
+  ],
+  "PB44": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Sunam"
+   }
+  ],
+  "PB45": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Talwandi Sabo"
+   }
+  ],
+  "PB46": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Tarn Taran"
+   }
+  ],
+  "PB47": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Zira"
+   }
+  ],
+  "PB48": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Amloh"
+   }
+  ],
+  "PB49": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Khamanon"
+   }
+  ],
+  "PB50": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Budhlada"
+   }
+  ],
+  "PB51": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Sardulgarh"
+   }
+  ],
+  "PB52": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Bassi Pathana"
+   }
+  ],
+  "PB53": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Malout"
+   }
+  ],
+  "PB54": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Mukerian"
+   }
+  ],
+  "PB55": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Payal"
+   }
+  ],
+  "PB56": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Raikot"
+   }
+  ],
+  "PB57": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Bhulath"
+   }
+  ],
+  "PB58": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dera Baba Nanak"
+   }
+  ],
+  "PB59": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dhuri"
+   }
+  ],
+  "PB60": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Gidderbaha"
+   }
+  ],
+  "PB61": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Jalalabad"
+   }
+  ],
+  "PB62": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Jaitu"
+   }
+  ],
+  "PB63": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Khadoor Sahib"
+   }
+  ],
+  "PB64": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Moonak"
+   }
+  ],
+  "PB65": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Mohali"
+   }
+  ],
+  "PB66": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Nihal Singh Wala"
+   }
+  ],
+  "PB67": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Shahkot"
+   }
+  ],
+  "PB68": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dhar Kalan"
+   }
+  ],
+  "PB69": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Bagha Purana"
+   }
+  ],
+  "PB70": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dera Bassi"
+   }
+  ],
+  "PB71": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Chamkaur Sahib"
+   }
+  ],
+  "PB72": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Pattran"
+   }
+  ],
+  "PB73": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Tappa Mandi"
+   }
+  ],
+  "PB74": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Nangal"
+   }
+  ],
+  "PB75": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Lehragaga"
+   }
+  ],
+  "PB76": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dharamkot"
+   }
+  ],
+  "PB77": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Guru Har Sahai"
+   }
+  ],
+  "PB78": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Banga"
+   }
+  ],
+  "PB79": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Kotkapura"
+   }
+  ],
+  "PB80": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Maur"
+   }
+  ],
+  "PB81": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Majitha"
+   }
+  ],
+  "PB82": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Ahmedgarh"
+   }
+  ],
+  "PB83": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dudhan Sadhan"
+   }
+  ],
+  "PB84": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Bhawanigarh"
+   }
+  ],
+  "PB85": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Kalanaur"
+   }
+  ],
+  "PB86": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dirba"
+   }
+  ],
+  "PB87": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Morinda"
+   }
+  ],
+  "PB88": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Bhikhiwind"
+   }
+  ],
+  "PB89": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Amritsar (2)"
+   }
+  ],
+  "PB90": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Jalandhar (2)"
+   }
+  ],
+  "PB91": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Ludhiana (East)"
+   }
+  ],
+  "PB92": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Amargarh"
+   }
+  ],
+  "PB93": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Lopoke"
+   }
+  ],
+  "PB99": [
+   {
+    "admin1": "Punjab",
+    "note": "RTO Dinanagar"
+   }
+  ],
+  "PY": [
+   {
+    "admin1": "Puducherry"
+   }
+  ],
+  "PY01": [
+   {
+    "admin1": "Puducherry",
+    "note": "RTO Puducherry"
+   }
+  ],
+  "PY02": [
+   {
+    "admin1": "Puducherry",
+    "note": "RTO Karaikal"
+   }
+  ],
+  "PY03": [
+   {
+    "admin1": "Puducherry",
+    "note": "RTO Mahe"
+   }
+  ],
+  "PY04": [
+   {
+    "admin1": "Puducherry",
+    "note": "RTO Yanam"
+   }
+  ],
+  "PY05": [
+   {
+    "admin1": "Puducherry",
+    "note": "RTO Oulgaret"
+   }
+  ],
+  "RJ": [
+   {
+    "admin1": "Rajasthan"
+   }
+  ],
+  "RJ01": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Ajmer"
+   }
+  ],
+  "RJ02": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Alwar"
+   }
+  ],
+  "RJ03": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Banswara"
+   }
+  ],
+  "RJ04": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Barmer"
+   }
+  ],
+  "RJ05": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Bharatpur"
+   }
+  ],
+  "RJ06": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Bhilwara"
+   }
+  ],
+  "RJ07": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Bikaner"
+   }
+  ],
+  "RJ08": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Bundi"
+   }
+  ],
+  "RJ09": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Chittorgarh"
+   }
+  ],
+  "RJ10": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Churu"
+   }
+  ],
+  "RJ11": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Dholpur"
+   }
+  ],
+  "RJ12": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Dungarpur"
+   }
+  ],
+  "RJ13": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sri Ganganagar"
+   }
+  ],
+  "RJ14": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jaipur (South)"
+   }
+  ],
+  "RJ15": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jaisalmer"
+   }
+  ],
+  "RJ16": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jalore"
+   }
+  ],
+  "RJ17": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jhalawar"
+   }
+  ],
+  "RJ18": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jhunjhunu"
+   }
+  ],
+  "RJ19": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jodhpur"
+   }
+  ],
+  "RJ20": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Kota"
+   }
+  ],
+  "RJ21": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Nagaur"
+   }
+  ],
+  "RJ22": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Pali"
+   }
+  ],
+  "RJ23": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sikar"
+   }
+  ],
+  "RJ24": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sirohi"
+   }
+  ],
+  "RJ25": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sawai Madhopur"
+   }
+  ],
+  "RJ26": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Tonk"
+   }
+  ],
+  "RJ27": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Udaipur"
+   }
+  ],
+  "RJ28": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Baran"
+   }
+  ],
+  "RJ29": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Dausa"
+   }
+  ],
+  "RJ30": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Rajsamand"
+   }
+  ],
+  "RJ31": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Hanumangarh"
+   }
+  ],
+  "RJ32": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Kotputli"
+   }
+  ],
+  "RJ33": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Ramganj Mandi"
+   }
+  ],
+  "RJ34": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Karauli"
+   }
+  ],
+  "RJ35": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Pratapgarh"
+   }
+  ],
+  "RJ36": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Beawar"
+   }
+  ],
+  "RJ37": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Didwana"
+   }
+  ],
+  "RJ38": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Abu Road"
+   }
+  ],
+  "RJ39": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Balotra"
+   }
+  ],
+  "RJ40": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Bhiwadi"
+   }
+  ],
+  "RJ41": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Chomu"
+   }
+  ],
+  "RJ42": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Kishangarh"
+   }
+  ],
+  "RJ43": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Phalodi"
+   }
+  ],
+  "RJ44": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sujangarh"
+   }
+  ],
+  "RJ45": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jaipur (North)"
+   }
+  ],
+  "RJ46": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Bhinmal"
+   }
+  ],
+  "RJ47": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Dudu"
+   }
+  ],
+  "RJ48": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Kekri"
+   }
+  ],
+  "RJ49": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Nohar"
+   }
+  ],
+  "RJ50": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Nokha"
+   }
+  ],
+  "RJ51": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Shahpura"
+   }
+  ],
+  "RJ52": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Shahpura"
+   }
+  ],
+  "RJ53": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Khetri"
+   }
+  ],
+  "RJ54": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Piparcity"
+   }
+  ],
+  "RJ55": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Pokhran"
+   }
+  ],
+  "RJ56": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sadulshahar"
+   }
+  ],
+  "RJ57": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Sumerpur"
+   }
+  ],
+  "RJ58": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Salumbar"
+   }
+  ],
+  "RJ59": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Shahpura"
+   }
+  ],
+  "RJ60": [
+   {
+    "admin1": "Rajasthan",
+    "note": "RTO Jaipur(Additional)"
+   }
+  ],
+  "SK": [
+   {
+    "admin1": "Sikkim"
+   }
+  ],
+  "SK01": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Gangtok"
+   }
+  ],
+  "SK02": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Gyalshing"
+   }
+  ],
+  "SK03": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Mangan"
+   }
+  ],
+  "SK04": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Jorethang"
+   }
+  ],
+  "SK05": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Namchi"
+   }
+  ],
+  "SK06": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Soreng"
+   }
+  ],
+  "SK07": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Pakyong"
+   }
+  ],
+  "SK08": [
+   {
+    "admin1": "Sikkim",
+    "note": "RTO Singtam"
+   }
+  ],
+  "TG": [
+   {
+    "admin1": "Telangana"
+   }
+  ],
+  "TG01": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Adilabad"
+   }
+  ],
+  "TG02": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Karimnagar"
+   }
+  ],
+  "TG03": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Warangal"
+   }
+  ],
+  "TG04": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Khammam"
+   }
+  ],
+  "TG05": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Nalgonda"
+   }
+  ],
+  "TG06": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Mahbubnagar"
+   }
+  ],
+  "TG07": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Attapur (Hyderabad)*"
+   }
+  ],
+  "TG08": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Medchal (Hyderabad)*"
+   }
+  ],
+  "TG09": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Khairtabad (Hyderabad)"
+   }
+  ],
+  "TG10": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Secunderabad (Hyderabad)"
+   }
+  ],
+  "TG11": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Malakpet (Hyderabad)"
+   }
+  ],
+  "TG12": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Kishanbagh (Hyderabad)"
+   }
+  ],
+  "TG13": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Tolichowki (Hyderabad)"
+   }
+  ],
+  "TG14": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Hyderabad"
+   }
+  ],
+  "TG15": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Sangareddy"
+   }
+  ],
+  "TG16": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Nizamabad"
+   }
+  ],
+  "TG17": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Kamareddy"
+   }
+  ],
+  "TG18": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Nirmal"
+   }
+  ],
+  "TG19": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Mancherial"
+   }
+  ],
+  "TG20": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Asifabad"
+   }
+  ],
+  "TG21": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Jagtial"
+   }
+  ],
+  "TG22": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Peddapalli"
+   }
+  ],
+  "TG23": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Sircilla"
+   }
+  ],
+  "TG24": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Warangal"
+   }
+  ],
+  "TG25": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Bhupalpalle"
+   }
+  ],
+  "TG26": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Mahabubabad"
+   }
+  ],
+  "TG27": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Jangaon"
+   }
+  ],
+  "TG28": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Kothagudem"
+   }
+  ],
+  "TG29": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Suryapet"
+   }
+  ],
+  "TG30": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Bhuvanagiri"
+   }
+  ],
+  "TG31": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Nagarkurnool"
+   }
+  ],
+  "TG32": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Wanaparthy"
+   }
+  ],
+  "TG33": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Gadwal"
+   }
+  ],
+  "TG34": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Vikarabad"
+   }
+  ],
+  "TG35": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Medak"
+   }
+  ],
+  "TG36": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Siddipet"
+   }
+  ],
+  "TG37": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Mulugu"
+   }
+  ],
+  "TG38": [
+   {
+    "admin1": "Telangana",
+    "note": "RTO Narayanpet"
+   }
+  ],
+  "TN": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "TN01": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chennai (Central): Ayanavaram"
+   }
+  ],
+  "TN02": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chennai (North West): Anna Nagar"
+   }
+  ],
+  "TN03": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chennai (North East): Tondiarpet"
+   }
+  ],
+  "TN04": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chennai (East): Royapuram"
+   }
+  ],
+  "TN05": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Kolathur"
+   }
+  ],
+  "TN06": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chennai (South East): Mandavelli"
+   }
+  ],
+  "TN07": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Adyar"
+   }
+  ],
+  "TN09": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO K. K. Nagar"
+   }
+  ],
+  "TN10": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chennai (South West): Virugambakkam"
+   }
+  ],
+  "TN11": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tambaram"
+   }
+  ],
+  "TN12": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Poonamallee"
+   }
+  ],
+  "TN13": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Ambattur"
+   }
+  ],
+  "TN14": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Sholinganallur"
+   }
+  ],
+  "TN15": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Ulundurpet"
+   }
+  ],
+  "TN16": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tindivanam"
+   }
+  ],
+  "TN18": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Red Hills"
+   }
+  ],
+  "TN19": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chengalpattu"
+   }
+  ],
+  "TN20": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tiruvallur"
+   }
+  ],
+  "TN21": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Kanchipuram"
+   }
+  ],
+  "TN22": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Meenambakkam"
+   }
+  ],
+  "TN23": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Vellore"
+   }
+  ],
+  "TN24": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Krishnagiri"
+   }
+  ],
+  "TN25": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Thiruvannamalai"
+   }
+  ],
+  "TN27": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Salem"
+   }
+  ],
+  "TN28": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Namakkal (North)"
+   }
+  ],
+  "TN29": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Dharmapuri"
+   }
+  ],
+  "TN30": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Salem (West)"
+   }
+  ],
+  "TN31": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Cuddalore"
+   }
+  ],
+  "TN32": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Villupuram"
+   }
+  ],
+  "TN33": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Erode (East)"
+   }
+  ],
+  "TN34": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tiruchengode"
+   }
+  ],
+  "TN36": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Gobichettipalayam"
+   }
+  ],
+  "TN37": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Coimbatore (South)"
+   }
+  ],
+  "TN38": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Coimbatore (North)"
+   }
+  ],
+  "TN39": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tirupur (North)"
+   }
+  ],
+  "TN40": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Mettupalayam"
+   }
+  ],
+  "TN41": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Pollachi"
+   }
+  ],
+  "TN42": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tirupur (South)"
+   }
+  ],
+  "TN43": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Ooty"
+   }
+  ],
+  "TN45": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tiruchirapalli (West)"
+   }
+  ],
+  "TN46": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Perambalur"
+   }
+  ],
+  "TN47": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Karur"
+   }
+  ],
+  "TN48": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Srirangam"
+   }
+  ],
+  "TN49": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Thanjavur"
+   }
+  ],
+  "TN50": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tiruvarur"
+   }
+  ],
+  "TN51": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Nagapattinam"
+   }
+  ],
+  "TN52": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Sankagiri"
+   }
+  ],
+  "TN54": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Salem (East)"
+   }
+  ],
+  "TN55": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Pudukottai"
+   }
+  ],
+  "TN56": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Perundurai"
+   }
+  ],
+  "TN57": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Dindigul"
+   }
+  ],
+  "TN58": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Madurai (South)"
+   }
+  ],
+  "TN59": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Madurai (North)"
+   }
+  ],
+  "TN60": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Theni"
+   }
+  ],
+  "TN61": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Ariyalur"
+   }
+  ],
+  "TN63": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Sivaganga"
+   }
+  ],
+  "TN64": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Madurai (Central)"
+   }
+  ],
+  "TN65": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Ramanathapuram"
+   }
+  ],
+  "TN66": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Coimbatore (Central)"
+   }
+  ],
+  "TN67": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Virudhunagar"
+   }
+  ],
+  "TN68": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Kumbakonam"
+   }
+  ],
+  "TN69": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Thoothukudi"
+   }
+  ],
+  "TN70": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Hosur"
+   }
+  ],
+  "TN72": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tirunelveli"
+   }
+  ],
+  "TN73": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Ranipet"
+   }
+  ],
+  "TN74": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Nagercoil"
+   }
+  ],
+  "TN75": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Marthandam"
+   }
+  ],
+  "TN76": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tenkasi"
+   }
+  ],
+  "TN77": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Attur"
+   }
+  ],
+  "TN78": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Dharapuram"
+   }
+  ],
+  "TN79": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Sankarankovil"
+   }
+  ],
+  "TN81": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Tiruchirapalli (East)"
+   }
+  ],
+  "TN82": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Mayiladuthurai"
+   }
+  ],
+  "TN83": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Vaniyambadi"
+   }
+  ],
+  "TN84": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Srivilliputhur"
+   }
+  ],
+  "TN85": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Kundrathur"
+   }
+  ],
+  "TN86": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Erode (West)"
+   }
+  ],
+  "TN87": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Sriperumbudur"
+   }
+  ],
+  "TN88": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Namakkal (South)"
+   }
+  ],
+  "TN90": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Salem (South)"
+   }
+  ],
+  "TN91": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Chidambaram"
+   }
+  ],
+  "TN92": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Thiruchendur"
+   }
+  ],
+  "TN93": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Mettur"
+   }
+  ],
+  "TN94": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Palani"
+   }
+  ],
+  "TN95": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Sivakasi"
+   }
+  ],
+  "TN96": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Kovilpatti"
+   }
+  ],
+  "TN97": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Arani"
+   }
+  ],
+  "TN99": [
+   {
+    "admin1": "Tamil Nadu",
+    "note": "RTO Coimbatore (West)"
+   }
+  ],
+  "TR": [
+   {
+    "admin1": "Tripura"
+   }
+  ],
+  "TR01": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Agartala"
+   }
+  ],
+  "TR02": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Kailasahar"
+   }
+  ],
+  "TR03": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Udaipur"
+   }
+  ],
+  "TR04": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Ambassa"
+   }
+  ],
+  "TR05": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Dharmanagar"
+   }
+  ],
+  "TR06": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Teliamura"
+   }
+  ],
+  "TR07": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Bishramganj"
+   }
+  ],
+  "TR08": [
+   {
+    "admin1": "Tripura",
+    "note": "RTO Santirbazar"
+   }
+  ],
+  "TS": [
+   {
+    "admin1": "Telangana",
+    "note": "Telangana used TS 2014-2024, now TG; both occur"
+   }
+  ],
+  "UA": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "obsolete code (Uttaranchal), replaced by UK; still on old vehicles"
+   }
+  ],
+  "UK": [
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "UK01": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Almora"
+   }
+  ],
+  "UK02": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Bageshwar"
+   }
+  ],
+  "UK03": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Champawat"
+   }
+  ],
+  "UK04": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Haldwani"
+   }
+  ],
+  "UK05": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Pithoragarh"
+   }
+  ],
+  "UK06": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Rudrapur"
+   }
+  ],
+  "UK07": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Dehradun"
+   }
+  ],
+  "UK08": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Haridwar"
+   }
+  ],
+  "UK09": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Tehri"
+   }
+  ],
+  "UK10": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Uttarkashi"
+   }
+  ],
+  "UK11": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Gopeshwar"
+   }
+  ],
+  "UK12": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Pauri"
+   }
+  ],
+  "UK13": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Rudraprayag"
+   }
+  ],
+  "UK14": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Rishikesh"
+   }
+  ],
+  "UK15": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Kotdwar"
+   }
+  ],
+  "UK16": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Vikasnagar"
+   }
+  ],
+  "UK17": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Roorkee"
+   }
+  ],
+  "UK18": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Kashipur"
+   }
+  ],
+  "UK19": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Ramnagar"
+   }
+  ],
+  "UK20": [
+   {
+    "admin1": "Uttarakhand",
+    "note": "RTO Ranikhet"
+   }
+  ],
+  "UP": [
+   {
+    "admin1": "Uttar Pradesh"
+   }
+  ],
+  "UP11": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Saharanpur"
+   }
+  ],
+  "UP12": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Muzaffarnagar"
+   }
+  ],
+  "UP13": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Bulandshahr"
+   }
+  ],
+  "UP14": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Ghaziabad"
+   }
+  ],
+  "UP15": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Meerut"
+   }
+  ],
+  "UP16": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Noida"
+   }
+  ],
+  "UP17": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Baghpat"
+   }
+  ],
+  "UP19": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Shamli"
+   }
+  ],
+  "UP20": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Bijnor"
+   }
+  ],
+  "UP21": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Moradabad"
+   }
+  ],
+  "UP22": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Rampur"
+   }
+  ],
+  "UP23": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Amroha"
+   }
+  ],
+  "UP24": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Badaun"
+   }
+  ],
+  "UP25": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Bareilly"
+   }
+  ],
+  "UP26": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Pilibhit"
+   }
+  ],
+  "UP27": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Shahjahanpur"
+   }
+  ],
+  "UP30": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Hardoi"
+   }
+  ],
+  "UP31": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Lakhimpur"
+   }
+  ],
+  "UP32": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Lucknow"
+   }
+  ],
+  "UP33": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Raebareli"
+   }
+  ],
+  "UP34": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Sitapur"
+   }
+  ],
+  "UP35": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Unnao"
+   }
+  ],
+  "UP36": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Amethi"
+   }
+  ],
+  "UP37": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Hapur"
+   }
+  ],
+  "UP38": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Bahjoi"
+   }
+  ],
+  "UP40": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Bahraich"
+   }
+  ],
+  "UP41": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Barabanki"
+   }
+  ],
+  "UP42": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Ayodhya"
+   }
+  ],
+  "UP43": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Gonda"
+   }
+  ],
+  "UP44": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Sultanpur"
+   }
+  ],
+  "UP45": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Akbarpur"
+   }
+  ],
+  "UP46": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Shravasti"
+   }
+  ],
+  "UP47": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Balrampur"
+   }
+  ],
+  "UP50": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Azamgarh"
+   }
+  ],
+  "UP51": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Basti"
+   }
+  ],
+  "UP52": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Deoria"
+   }
+  ],
+  "UP53": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Gorakhpur"
+   }
+  ],
+  "UP54": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Mau"
+   }
+  ],
+  "UP55": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Siddharthnagar"
+   }
+  ],
+  "UP56": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Maharajganj"
+   }
+  ],
+  "UP57": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Padrauna"
+   }
+  ],
+  "UP58": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Khalilabad"
+   }
+  ],
+  "UP60": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Ballia"
+   }
+  ],
+  "UP61": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Ghazipur"
+   }
+  ],
+  "UP62": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Jaunpur"
+   }
+  ],
+  "UP63": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Mirzapur"
+   }
+  ],
+  "UP64": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Robertsganj"
+   }
+  ],
+  "UP65": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Varanasi"
+   }
+  ],
+  "UP66": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Gyanpur"
+   }
+  ],
+  "UP67": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Chandauli"
+   }
+  ],
+  "UP70": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Prayagraj"
+   }
+  ],
+  "UP71": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Fatehpur"
+   }
+  ],
+  "UP72": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Pratapgarh"
+   }
+  ],
+  "UP73": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Manjhanpur"
+   }
+  ],
+  "UP74": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Kannauj"
+   }
+  ],
+  "UP75": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Etawah"
+   }
+  ],
+  "UP76": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Farrukhabad"
+   }
+  ],
+  "UP77": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Akbarpur"
+   }
+  ],
+  "UP78": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Kanpur"
+   }
+  ],
+  "UP79": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Auraiya"
+   }
+  ],
+  "UP80": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Agra"
+   }
+  ],
+  "UP81": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Aligarh"
+   }
+  ],
+  "UP82": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Etah"
+   }
+  ],
+  "UP83": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Firozabad"
+   }
+  ],
+  "UP84": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Mainpuri"
+   }
+  ],
+  "UP85": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Mathura"
+   }
+  ],
+  "UP86": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Hathras"
+   }
+  ],
+  "UP87": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Kasganj"
+   }
+  ],
+  "UP90": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Banda"
+   }
+  ],
+  "UP91": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Hamirpur"
+   }
+  ],
+  "UP92": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Jalaun"
+   }
+  ],
+  "UP93": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Jhansi"
+   }
+  ],
+  "UP94": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Lalitpur"
+   }
+  ],
+  "UP95": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Mahoba"
+   }
+  ],
+  "UP96": [
+   {
+    "admin1": "Uttar Pradesh",
+    "note": "RTO Chitrakoot Dham"
+   }
+  ],
+  "WB": [
+   {
+    "admin1": "West Bengal"
+   }
+  ],
+  "WB01": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Beltala (two Wheelers)"
+   }
+  ],
+  "WB02": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB03": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Beltala (commercial goods carriages)"
+   }
+  ],
+  "WB04": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB05": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB06": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB07": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB08": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB09": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB10": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kolkata district"
+   }
+  ],
+  "WB11": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Howrah district"
+   }
+  ],
+  "WB12": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Howrah district"
+   }
+  ],
+  "WB13": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Howrah district"
+   }
+  ],
+  "WB14": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Howrah district"
+   }
+  ],
+  "WB15": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Hooghly district"
+   }
+  ],
+  "WB16": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Hooghly district"
+   }
+  ],
+  "WB17": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Hooghly district"
+   }
+  ],
+  "WB18": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Hooghly district"
+   }
+  ],
+  "WB19": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO South 24 Parganas district"
+   }
+  ],
+  "WB20": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO South 24 Parganas district"
+   }
+  ],
+  "WB21": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB22": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB23": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB24": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB25": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB26": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB27": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB28": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO North 24 Parganas district"
+   }
+  ],
+  "WB29": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Medinipur district"
+   }
+  ],
+  "WB30": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Medinipur district"
+   }
+  ],
+  "WB31": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Medinipur district"
+   }
+  ],
+  "WB32": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Medinipur district"
+   }
+  ],
+  "WB33": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Medinipur district"
+   }
+  ],
+  "WB34": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Medinipur district"
+   }
+  ],
+  "WB35": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Medinipur district"
+   }
+  ],
+  "WB36": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Medinipur district"
+   }
+  ],
+  "WB37": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Bardhaman district"
+   }
+  ],
+  "WB38": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Bardhaman district"
+   }
+  ],
+  "WB39": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO SBSTC buses are registered here."
+   }
+  ],
+  "WB40": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Paschim Bardhaman district"
+   }
+  ],
+  "WB41": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Bardhaman district"
+   }
+  ],
+  "WB42": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Bardhaman district"
+   }
+  ],
+  "WB43": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Bardhaman district"
+   }
+  ],
+  "WB44": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Bardhaman district"
+   }
+  ],
+  "WB45": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Birbhum district"
+   }
+  ],
+  "WB46": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Birbhum district"
+   }
+  ],
+  "WB47": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Birbhum district"
+   }
+  ],
+  "WB48": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Birbhum district"
+   }
+  ],
+  "WB49": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Jhargram district"
+   }
+  ],
+  "WB50": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Jhargram district"
+   }
+  ],
+  "WB51": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Nadia district"
+   }
+  ],
+  "WB52": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Nadia district"
+   }
+  ],
+  "WB53": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Birbhum district"
+   }
+  ],
+  "WB54": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Birbhum district"
+   }
+  ],
+  "WB55": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purulia district"
+   }
+  ],
+  "WB56": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purulia district"
+   }
+  ],
+  "WB57": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Murshidabad district"
+   }
+  ],
+  "WB58": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Murshidabad district"
+   }
+  ],
+  "WB59": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Uttar Dinajpur district"
+   }
+  ],
+  "WB60": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Uttar Dinajpur district"
+   }
+  ],
+  "WB61": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Dakshin Dinajpur district"
+   }
+  ],
+  "WB62": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Dakshin Dinajpur district"
+   }
+  ],
+  "WB63": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO NBSTC buses are registered here."
+   }
+  ],
+  "WB64": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Cooch Behar district"
+   }
+  ],
+  "WB65": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Malda district"
+   }
+  ],
+  "WB66": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Malda district"
+   }
+  ],
+  "WB67": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Bankura district"
+   }
+  ],
+  "WB68": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Bankura district"
+   }
+  ],
+  "WB69": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Alipurduar district"
+   }
+  ],
+  "WB70": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Alipurduar district"
+   }
+  ],
+  "WB71": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Jalpaiguri district"
+   }
+  ],
+  "WB72": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Jalpaiguri district"
+   }
+  ],
+  "WB73": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Darjeeling district"
+   }
+  ],
+  "WB74": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Darjeeling district"
+   }
+  ],
+  "WB75": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purba Bardhaman district"
+   }
+  ],
+  "WB76": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Darjeeling district"
+   }
+  ],
+  "WB77": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Darjeeling district"
+   }
+  ],
+  "WB78": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kalimpong district"
+   }
+  ],
+  "WB79": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Kalimpong district"
+   }
+  ],
+  "WB80": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purulia district"
+   }
+  ],
+  "WB81": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purulia district"
+   }
+  ],
+  "WB82": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Purulia district"
+   }
+  ],
+  "WB83": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Malda district"
+   }
+  ],
+  "WB84": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Malda district"
+   }
+  ],
+  "WB85": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Cooch Behar district"
+   }
+  ],
+  "WB86": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Cooch Behar district"
+   }
+  ],
+  "WB87": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Bankura district"
+   }
+  ],
+  "WB88": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Bankura district"
+   }
+  ],
+  "WB89": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Nadia district"
+   }
+  ],
+  "WB90": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Nadia district"
+   }
+  ],
+  "WB91": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Uttar Dinajpur district"
+   }
+  ],
+  "WB92": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Uttar Dinajpur district"
+   }
+  ],
+  "WB93": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Murshidabad district"
+   }
+  ],
+  "WB94": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Murshidabad district"
+   }
+  ],
+  "WB95": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO South 24 Parganas district"
+   }
+  ],
+  "WB96": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO South 24 Parganas district"
+   }
+  ],
+  "WB97": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO South 24 Parganas district"
+   }
+  ],
+  "WB98": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO South 24 Parganas district"
+   }
+  ],
+  "WB99": [
+   {
+    "admin1": "West Bengal",
+    "note": "RTO Murshidabad district"
+   }
+  ]
+ }
+}

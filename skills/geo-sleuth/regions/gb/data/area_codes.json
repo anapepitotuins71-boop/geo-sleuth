@@ -1,0 +1,3873 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+440",
+    "+44",
+    "0044"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0(?:1\\d{2,}|2\\d)",
+  "usage": "a UK landline (020 7946 0000, 0161 496 0000, 01202 123456, +44 (0)131 496 0000) or just its area code (020, 0161, 01202)",
+  "note": "Geographic numbers start 01 or 02. 02x and 011x/01x1 codes are 2-3 digits after the 0 (020 London, 0121 Birmingham, 0131 Edinburgh, 0141 Glasgow, 0161 Manchester, 029 Cardiff, 028 Northern Ireland); all other 01xxx codes are named after a town and often cover a rural catchment (the city field is the first-named place; the full Ofcom area name is in note). Five-digit sub-codes (013873, 016977, 017683…) are matched before their four-digit parent. A code names the exchange area where the line was set up; businesses keep numbers when they move and the 03 and 07 ranges are not geographic.",
+  "miss_note": "03 (UK-wide), 07 (mobile), 08 (freephone, shared cost) and 09 (premium) numbers carry no place; 01481 Guernsey, 01534 Jersey and 01624 Isle of Man are Crown Dependencies, not part of the UK; an unlisted 01xxx code is unused, or a typo",
+  "source": [
+   "https://en.wikipedia.org/wiki/List_of_dialling_codes_in_the_United_Kingdom (area names as in the Ofcom National Telephone Numbering Plan; nations assigned from each place's Wikipedia article)",
+   "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers (Ofcom numbering plan, referenced by that article; the data files themselves were not downloaded)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0 (Ofcom numbering data)",
+  "count": 605,
+  "prefix_keys": true
+ },
+ "entries": {
+  "0113": [
+   {
+    "admin1": "England",
+    "city": "Leeds"
+   }
+  ],
+  "0114": [
+   {
+    "admin1": "England",
+    "city": "Sheffield"
+   }
+  ],
+  "0115": [
+   {
+    "admin1": "England",
+    "city": "Nottingham"
+   }
+  ],
+  "0116": [
+   {
+    "admin1": "England",
+    "city": "Leicester"
+   }
+  ],
+  "0117": [
+   {
+    "admin1": "England",
+    "city": "Bristol"
+   }
+  ],
+  "0118": [
+   {
+    "admin1": "England",
+    "city": "Reading"
+   }
+  ],
+  "01200": [
+   {
+    "admin1": "England",
+    "city": "Clitheroe"
+   }
+  ],
+  "01202": [
+   {
+    "admin1": "England",
+    "city": "Bournemouth"
+   }
+  ],
+  "01204": [
+   {
+    "admin1": "England",
+    "city": "Bolton"
+   }
+  ],
+  "01205": [
+   {
+    "admin1": "England",
+    "city": "Boston"
+   }
+  ],
+  "01206": [
+   {
+    "admin1": "England",
+    "city": "Colchester"
+   }
+  ],
+  "01207": [
+   {
+    "admin1": "England",
+    "city": "Consett"
+   }
+  ],
+  "01208": [
+   {
+    "admin1": "England",
+    "city": "Bodmin"
+   }
+  ],
+  "01209": [
+   {
+    "admin1": "England",
+    "city": "Redruth",
+    "note": "Ofcom area name: Redruth, Cornwall"
+   }
+  ],
+  "0121": [
+   {
+    "admin1": "England",
+    "city": "Birmingham"
+   }
+  ],
+  "01223": [
+   {
+    "admin1": "England",
+    "city": "Cambridge"
+   }
+  ],
+  "01224": [
+   {
+    "admin1": "Scotland",
+    "city": "Aberdeen"
+   }
+  ],
+  "01225": [
+   {
+    "admin1": "England",
+    "city": "Bath"
+   }
+  ],
+  "01226": [
+   {
+    "admin1": "England",
+    "city": "Barnsley"
+   }
+  ],
+  "01227": [
+   {
+    "admin1": "England",
+    "city": "Canterbury"
+   }
+  ],
+  "01228": [
+   {
+    "admin1": "England",
+    "city": "Carlisle"
+   }
+  ],
+  "01229": [
+   {
+    "admin1": "England",
+    "city": "Barrow-in-Furness",
+    "note": "Ofcom area name: Barrow-in-Furness and Millom"
+   }
+  ],
+  "01233": [
+   {
+    "admin1": "England",
+    "city": "Ashford",
+    "note": "Ofcom area name: Ashford (Kent)"
+   }
+  ],
+  "01234": [
+   {
+    "admin1": "England",
+    "city": "Bedford"
+   }
+  ],
+  "01235": [
+   {
+    "admin1": "England",
+    "city": "Abingdon"
+   }
+  ],
+  "01236": [
+   {
+    "admin1": "Scotland",
+    "city": "Coatbridge"
+   }
+  ],
+  "01237": [
+   {
+    "admin1": "England",
+    "city": "Bideford"
+   }
+  ],
+  "01239": [
+   {
+    "admin1": "Wales",
+    "city": "Cardigan"
+   }
+  ],
+  "01241": [
+   {
+    "admin1": "Scotland",
+    "city": "Arbroath"
+   }
+  ],
+  "01242": [
+   {
+    "admin1": "England",
+    "city": "Cheltenham"
+   }
+  ],
+  "01243": [
+   {
+    "admin1": "England",
+    "city": "Chichester",
+    "note": "Ofcom area name: Chichester, West Sussex"
+   }
+  ],
+  "01244": [
+   {
+    "admin1": "England",
+    "city": "Chester"
+   }
+  ],
+  "01245": [
+   {
+    "admin1": "England",
+    "city": "Chelmsford"
+   }
+  ],
+  "01246": [
+   {
+    "admin1": "England",
+    "city": "Chesterfield"
+   }
+  ],
+  "01248": [
+   {
+    "admin1": "Wales",
+    "city": "Bangor",
+    "note": "Ofcom area name: Bangor (Gwynedd)"
+   }
+  ],
+  "01249": [
+   {
+    "admin1": "England",
+    "city": "Chippenham"
+   }
+  ],
+  "01250": [
+   {
+    "admin1": "Scotland",
+    "city": "Blairgowrie"
+   }
+  ],
+  "01252": [
+   {
+    "admin1": "England",
+    "city": "Aldershot"
+   }
+  ],
+  "01253": [
+   {
+    "admin1": "England",
+    "city": "Blackpool"
+   }
+  ],
+  "01254": [
+   {
+    "admin1": "England",
+    "city": "Blackburn"
+   }
+  ],
+  "01255": [
+   {
+    "admin1": "England",
+    "city": "Clacton-on-Sea"
+   }
+  ],
+  "01256": [
+   {
+    "admin1": "England",
+    "city": "Basingstoke"
+   }
+  ],
+  "01257": [
+   {
+    "admin1": "England",
+    "city": "Coppull",
+    "note": "Ofcom area name: Coppull, Chorley"
+   }
+  ],
+  "01258": [
+   {
+    "admin1": "England",
+    "city": "Blandford"
+   }
+  ],
+  "01259": [
+   {
+    "admin1": "Scotland",
+    "city": "Alloa"
+   }
+  ],
+  "01260": [
+   {
+    "admin1": "England",
+    "city": "Congleton"
+   }
+  ],
+  "01261": [
+   {
+    "admin1": "Scotland",
+    "city": "Banff"
+   }
+  ],
+  "01262": [
+   {
+    "admin1": "England",
+    "city": "Bridlington"
+   }
+  ],
+  "01263": [
+   {
+    "admin1": "England",
+    "city": "Cromer"
+   }
+  ],
+  "01264": [
+   {
+    "admin1": "England",
+    "city": "Andover"
+   }
+  ],
+  "01267": [
+   {
+    "admin1": "Wales",
+    "city": "Carmarthen"
+   }
+  ],
+  "01268": [
+   {
+    "admin1": "England",
+    "city": "Basildon"
+   }
+  ],
+  "01269": [
+   {
+    "admin1": "Wales",
+    "city": "Ammanford"
+   }
+  ],
+  "01270": [
+   {
+    "admin1": "England",
+    "city": "Crewe"
+   }
+  ],
+  "01271": [
+   {
+    "admin1": "England",
+    "city": "Barnstaple"
+   }
+  ],
+  "01273": [
+   {
+    "admin1": "England",
+    "city": "Brighton"
+   }
+  ],
+  "01274": [
+   {
+    "admin1": "England",
+    "city": "Bradford"
+   }
+  ],
+  "01275": [
+   {
+    "admin1": "England",
+    "city": "Clevedon",
+    "note": "Ofcom area name: Clevedon, Bristol"
+   }
+  ],
+  "01276": [
+   {
+    "admin1": "England",
+    "city": "Camberley"
+   }
+  ],
+  "01277": [
+   {
+    "admin1": "England",
+    "city": "Brentwood"
+   }
+  ],
+  "01278": [
+   {
+    "admin1": "England",
+    "city": "Bridgwater"
+   }
+  ],
+  "01279": [
+   {
+    "admin1": "England",
+    "city": "Bishop's Stortford"
+   }
+  ],
+  "01280": [
+   {
+    "admin1": "England",
+    "city": "Buckingham"
+   }
+  ],
+  "01282": [
+   {
+    "admin1": "England",
+    "city": "Burnley"
+   }
+  ],
+  "01283": [
+   {
+    "admin1": "England",
+    "city": "Burton upon Trent"
+   }
+  ],
+  "01284": [
+   {
+    "admin1": "England",
+    "city": "Bury St Edmunds"
+   }
+  ],
+  "01285": [
+   {
+    "admin1": "England",
+    "city": "Cirencester"
+   }
+  ],
+  "01286": [
+   {
+    "admin1": "Wales",
+    "city": "Caernarfon"
+   }
+  ],
+  "01287": [
+   {
+    "admin1": "England",
+    "city": "Guisborough",
+    "note": "Ofcom area name: Guisborough, Cleveland"
+   }
+  ],
+  "01288": [
+   {
+    "admin1": "England",
+    "city": "Bude"
+   }
+  ],
+  "01289": [
+   {
+    "admin1": "England",
+    "city": "Berwick-upon-Tweed"
+   }
+  ],
+  "01290": [
+   {
+    "admin1": "Scotland",
+    "city": "Cumnock",
+    "note": "Ofcom area name: Cumnock, Ayrshire"
+   }
+  ],
+  "01291": [
+   {
+    "admin1": "Wales",
+    "city": "Chepstow"
+   }
+  ],
+  "01292": [
+   {
+    "admin1": "Scotland",
+    "city": "Ayr"
+   }
+  ],
+  "01293": [
+   {
+    "admin1": "England",
+    "city": "Crawley"
+   }
+  ],
+  "01294": [
+   {
+    "admin1": "Scotland",
+    "city": "Ardrossan",
+    "note": "Ofcom area name: Ardrossan, Ayrshire"
+   }
+  ],
+  "01295": [
+   {
+    "admin1": "England",
+    "city": "Banbury"
+   }
+  ],
+  "01296": [
+   {
+    "admin1": "England",
+    "city": "Aylesbury"
+   }
+  ],
+  "01297": [
+   {
+    "admin1": "England",
+    "city": "Axminster"
+   }
+  ],
+  "01298": [
+   {
+    "admin1": "England",
+    "city": "Buxton"
+   }
+  ],
+  "01299": [
+   {
+    "admin1": "England",
+    "city": "Bewdley"
+   }
+  ],
+  "01300": [
+   {
+    "admin1": "England",
+    "city": "Cerne Abbas",
+    "note": "Ofcom area name: Cerne Abbas, Dorset"
+   }
+  ],
+  "01301": [
+   {
+    "admin1": "Scotland",
+    "city": "Arrochar"
+   }
+  ],
+  "01302": [
+   {
+    "admin1": "England",
+    "city": "Doncaster"
+   }
+  ],
+  "01303": [
+   {
+    "admin1": "England",
+    "city": "Folkestone"
+   }
+  ],
+  "01304": [
+   {
+    "admin1": "England",
+    "city": "Dover"
+   }
+  ],
+  "01305": [
+   {
+    "admin1": "England",
+    "city": "Dorchester"
+   }
+  ],
+  "01306": [
+   {
+    "admin1": "England",
+    "city": "Dorking"
+   }
+  ],
+  "01307": [
+   {
+    "admin1": "Scotland",
+    "city": "Forfar"
+   }
+  ],
+  "01308": [
+   {
+    "admin1": "England",
+    "city": "Bridport",
+    "note": "Ofcom area name: Bridport, Dorset"
+   }
+  ],
+  "01309": [
+   {
+    "admin1": "Scotland",
+    "city": "Forres"
+   }
+  ],
+  "0131": [
+   {
+    "admin1": "Scotland",
+    "city": "Edinburgh"
+   }
+  ],
+  "01320": [
+   {
+    "admin1": "Scotland",
+    "city": "Fort Augustus"
+   }
+  ],
+  "01322": [
+   {
+    "admin1": "England",
+    "city": "Dartford"
+   }
+  ],
+  "01323": [
+   {
+    "admin1": "England",
+    "city": "Eastbourne"
+   }
+  ],
+  "01324": [
+   {
+    "admin1": "Scotland",
+    "city": "Falkirk"
+   }
+  ],
+  "01325": [
+   {
+    "admin1": "England",
+    "city": "Darlington"
+   }
+  ],
+  "01326": [
+   {
+    "admin1": "England",
+    "city": "Falmouth"
+   }
+  ],
+  "01327": [
+   {
+    "admin1": "England",
+    "city": "Daventry"
+   }
+  ],
+  "01328": [
+   {
+    "admin1": "England",
+    "city": "Fakenham"
+   }
+  ],
+  "01329": [
+   {
+    "admin1": "England",
+    "city": "Fareham"
+   }
+  ],
+  "01330": [
+   {
+    "admin1": "Scotland",
+    "city": "Banchory",
+    "note": "Ofcom area name: Banchory, Deeside"
+   }
+  ],
+  "01332": [
+   {
+    "admin1": "England",
+    "city": "Derby"
+   }
+  ],
+  "01333": [
+   {
+    "admin1": "Scotland",
+    "city": "Peat Inn",
+    "note": "Ofcom area name: Peat Inn, Fife"
+   }
+  ],
+  "01334": [
+   {
+    "admin1": "Scotland",
+    "city": "St Andrews",
+    "note": "Ofcom area name: St Andrews, Fife"
+   }
+  ],
+  "01335": [
+   {
+    "admin1": "England",
+    "city": "Ashbourne",
+    "note": "Ofcom area name: Ashbourne, Derbyshire"
+   }
+  ],
+  "01337": [
+   {
+    "admin1": "Scotland",
+    "city": "Ladybank",
+    "note": "Ofcom area name: Ladybank, Fife"
+   }
+  ],
+  "01339": [
+   {
+    "admin1": "Scotland",
+    "city": "Aboyne",
+    "note": "Ofcom area name: Aboyne and Ballater, Deeside"
+   }
+  ],
+  "01340": [
+   {
+    "admin1": "Scotland",
+    "city": "Craigellachie",
+    "note": "Ofcom area name: Craigellachie, Elgin"
+   }
+  ],
+  "01341": [
+   {
+    "admin1": "Wales",
+    "city": "Barmouth",
+    "note": "Ofcom area name: Barmouth, Dolgellau"
+   }
+  ],
+  "01342": [
+   {
+    "admin1": "England",
+    "city": "East Grinstead"
+   }
+  ],
+  "01343": [
+   {
+    "admin1": "Scotland",
+    "city": "Elgin"
+   }
+  ],
+  "01344": [
+   {
+    "admin1": "England",
+    "city": "Bracknell",
+    "note": "Ofcom area name: Bracknell, Easthampstead"
+   }
+  ],
+  "01346": [
+   {
+    "admin1": "Scotland",
+    "city": "Fraserburgh"
+   }
+  ],
+  "01347": [
+   {
+    "admin1": "England",
+    "city": "Easingwold"
+   }
+  ],
+  "01348": [
+   {
+    "admin1": "Wales",
+    "city": "Fishguard"
+   }
+  ],
+  "01349": [
+   {
+    "admin1": "Scotland",
+    "city": "Dingwall"
+   }
+  ],
+  "01350": [
+   {
+    "admin1": "Scotland",
+    "city": "Dunkeld"
+   }
+  ],
+  "01352": [
+   {
+    "admin1": "Wales",
+    "city": "Mold",
+    "note": "Ofcom area name: Mold, Flint"
+   }
+  ],
+  "01353": [
+   {
+    "admin1": "England",
+    "city": "Ely"
+   }
+  ],
+  "01354": [
+   {
+    "admin1": "England",
+    "city": "Fenland",
+    "note": "Ofcom area name: Fenland, Cambridgeshire"
+   }
+  ],
+  "01355": [
+   {
+    "admin1": "Scotland",
+    "city": "East Kilbride"
+   }
+  ],
+  "01356": [
+   {
+    "admin1": "Scotland",
+    "city": "Brechin",
+    "note": "Ofcom area name: Brechin, Edzell"
+   }
+  ],
+  "01357": [
+   {
+    "admin1": "Scotland",
+    "city": "Strathaven",
+    "note": "Ofcom area name: Strathaven, East Kilbride"
+   }
+  ],
+  "01358": [
+   {
+    "admin1": "Scotland",
+    "city": "Ellon"
+   }
+  ],
+  "01359": [
+   {
+    "admin1": "England",
+    "city": "Pakenham",
+    "note": "Ofcom area name: Pakenham, Elmswell"
+   }
+  ],
+  "01360": [
+   {
+    "admin1": "Scotland",
+    "city": "Killearn",
+    "note": "Ofcom area name: Killearn, Drymen"
+   }
+  ],
+  "01361": [
+   {
+    "admin1": "Scotland",
+    "city": "Duns"
+   }
+  ],
+  "01362": [
+   {
+    "admin1": "England",
+    "city": "Dereham"
+   }
+  ],
+  "01363": [
+   {
+    "admin1": "England",
+    "city": "Crediton"
+   }
+  ],
+  "01364": [
+   {
+    "admin1": "England",
+    "city": "Ashburton",
+    "note": "Ofcom area name: Ashburton, Devon"
+   }
+  ],
+  "01366": [
+   {
+    "admin1": "England",
+    "city": "Downham Market"
+   }
+  ],
+  "01367": [
+   {
+    "admin1": "England",
+    "city": "Faringdon"
+   }
+  ],
+  "01368": [
+   {
+    "admin1": "Scotland",
+    "city": "Dunbar"
+   }
+  ],
+  "01369": [
+   {
+    "admin1": "Scotland",
+    "city": "Dunoon"
+   }
+  ],
+  "01371": [
+   {
+    "admin1": "England",
+    "city": "Great Dunmow",
+    "note": "Ofcom area name: Great Dunmow, Essex"
+   }
+  ],
+  "01372": [
+   {
+    "admin1": "England",
+    "city": "Esher"
+   }
+  ],
+  "01373": [
+   {
+    "admin1": "England",
+    "city": "Frome"
+   }
+  ],
+  "01375": [
+   {
+    "admin1": "England",
+    "city": "Grays Thurrock",
+    "note": "Ofcom area name: Grays Thurrock, Essex"
+   }
+  ],
+  "01376": [
+   {
+    "admin1": "England",
+    "city": "Braintree",
+    "note": "Ofcom area name: Braintree, Essex"
+   }
+  ],
+  "01377": [
+   {
+    "admin1": "England",
+    "city": "Driffield"
+   }
+  ],
+  "01379": [
+   {
+    "admin1": "England",
+    "city": "Diss"
+   }
+  ],
+  "01380": [
+   {
+    "admin1": "England",
+    "city": "Devizes"
+   }
+  ],
+  "01381": [
+   {
+    "admin1": "Scotland",
+    "city": "Fortrose"
+   }
+  ],
+  "01382": [
+   {
+    "admin1": "Scotland",
+    "city": "Dundee"
+   }
+  ],
+  "01383": [
+   {
+    "admin1": "Scotland",
+    "city": "Dunfermline"
+   }
+  ],
+  "01384": [
+   {
+    "admin1": "England",
+    "city": "Dudley"
+   }
+  ],
+  "01386": [
+   {
+    "admin1": "England",
+    "city": "Evesham"
+   }
+  ],
+  "01387": [
+   {
+    "admin1": "Scotland",
+    "city": "Dumfries"
+   }
+  ],
+  "013873": [
+   {
+    "admin1": "Scotland",
+    "city": "Langholm"
+   }
+  ],
+  "01388": [
+   {
+    "admin1": "England",
+    "city": "Bishop Auckland",
+    "note": "Ofcom area name: Bishop Auckland, Durham and Stanhope (Eastgate), Durham"
+   }
+  ],
+  "01389": [
+   {
+    "admin1": "Scotland",
+    "city": "Dumbarton"
+   }
+  ],
+  "01392": [
+   {
+    "admin1": "England",
+    "city": "Exeter"
+   }
+  ],
+  "01394": [
+   {
+    "admin1": "England",
+    "city": "Felixstowe"
+   }
+  ],
+  "01395": [
+   {
+    "admin1": "England",
+    "city": "Budleigh Salterton",
+    "note": "Ofcom area name: Budleigh Salterton, Exmouth"
+   }
+  ],
+  "01397": [
+   {
+    "admin1": "Scotland",
+    "city": "Fort William"
+   }
+  ],
+  "01398": [
+   {
+    "admin1": "England",
+    "city": "Dulverton",
+    "note": "Ofcom area name: Dulverton, Exmoor"
+   }
+  ],
+  "01400": [
+   {
+    "admin1": "England",
+    "city": "Honington"
+   }
+  ],
+  "01403": [
+   {
+    "admin1": "England",
+    "city": "Horsham"
+   }
+  ],
+  "01404": [
+   {
+    "admin1": "England",
+    "city": "Honiton"
+   }
+  ],
+  "01405": [
+   {
+    "admin1": "England",
+    "city": "Goole"
+   }
+  ],
+  "01406": [
+   {
+    "admin1": "England",
+    "city": "Holbeach"
+   }
+  ],
+  "01407": [
+   {
+    "admin1": "Wales",
+    "city": "Holyhead"
+   }
+  ],
+  "01408": [
+   {
+    "admin1": "Scotland",
+    "city": "Golspie"
+   }
+  ],
+  "01409": [
+   {
+    "admin1": "England",
+    "city": "Holsworthy"
+   }
+  ],
+  "0141": [
+   {
+    "admin1": "Scotland",
+    "city": "Glasgow"
+   }
+  ],
+  "01420": [
+   {
+    "admin1": "England",
+    "city": "Alton",
+    "note": "Ofcom area name: Alton, Hampshire"
+   }
+  ],
+  "01422": [
+   {
+    "admin1": "England",
+    "city": "Halifax"
+   }
+  ],
+  "01423": [
+   {
+    "admin1": "England",
+    "city": "Boroughbridge",
+    "note": "Ofcom area name: Boroughbridge and Harrogate"
+   }
+  ],
+  "01424": [
+   {
+    "admin1": "England",
+    "city": "Hastings"
+   }
+  ],
+  "01425": [
+   {
+    "admin1": "England",
+    "city": "Ringwood",
+    "note": "Ofcom area name: Ringwood, New Milton and Highcliffe, Hampshire"
+   }
+  ],
+  "01427": [
+   {
+    "admin1": "England",
+    "city": "Gainsborough"
+   }
+  ],
+  "01428": [
+   {
+    "admin1": "England",
+    "city": "Haslemere"
+   }
+  ],
+  "01429": [
+   {
+    "admin1": "England",
+    "city": "Hartlepool"
+   }
+  ],
+  "01430": [
+   {
+    "admin1": "England",
+    "city": "Market Weighton",
+    "note": "Ofcom area name: Market Weighton and North Cave, Howden"
+   }
+  ],
+  "01431": [
+   {
+    "admin1": "Scotland",
+    "city": "Helmsdale"
+   }
+  ],
+  "01432": [
+   {
+    "admin1": "England",
+    "city": "Hereford"
+   }
+  ],
+  "01433": [
+   {
+    "admin1": "England",
+    "city": "Hathersage"
+   }
+  ],
+  "01434": [
+   {
+    "admin1": "England",
+    "city": "Bellingham",
+    "note": "Ofcom area name: Bellingham, Haltwhistle and Hexham"
+   }
+  ],
+  "01435": [
+   {
+    "admin1": "England",
+    "city": "Heathfield"
+   }
+  ],
+  "01436": [
+   {
+    "admin1": "Scotland",
+    "city": "Helensburgh"
+   }
+  ],
+  "01437": [
+   {
+    "admin1": "Wales",
+    "city": "Clynderwen",
+    "note": "Ofcom area name: Clynderwen (Clunderwen) and Haverfordwest"
+   }
+  ],
+  "01438": [
+   {
+    "admin1": "England",
+    "city": "Stevenage",
+    "note": "Ofcom area name: Stevenage, Hertfordshire"
+   }
+  ],
+  "01439": [
+   {
+    "admin1": "England",
+    "city": "Helmsley"
+   }
+  ],
+  "01440": [
+   {
+    "admin1": "England",
+    "city": "Haverhill"
+   }
+  ],
+  "01442": [
+   {
+    "admin1": "England",
+    "city": "Hemel Hempstead"
+   }
+  ],
+  "01443": [
+   {
+    "admin1": "Wales",
+    "city": "Pontypridd",
+    "note": "Ofcom area name: Pontypridd, Glamorgan"
+   }
+  ],
+  "01444": [
+   {
+    "admin1": "England",
+    "city": "Haywards Heath",
+    "note": "Ofcom area name: Haywards Heath (also covers Burgess Hill)"
+   }
+  ],
+  "01445": [
+   {
+    "admin1": "Scotland",
+    "city": "Gairloch"
+   }
+  ],
+  "01446": [
+   {
+    "admin1": "Wales",
+    "city": "Barry",
+    "note": "Ofcom area name: Barry, Glamorgan"
+   }
+  ],
+  "01449": [
+   {
+    "admin1": "England",
+    "city": "Stowmarket",
+    "note": "Ofcom area name: Stowmarket, Gipping"
+   }
+  ],
+  "01450": [
+   {
+    "admin1": "Scotland",
+    "city": "Hawick"
+   }
+  ],
+  "01451": [
+   {
+    "admin1": "England",
+    "city": "Stow-on-the-Wold",
+    "note": "Ofcom area name: Stow-on-the-Wold, Gloucestershire"
+   }
+  ],
+  "01452": [
+   {
+    "admin1": "England",
+    "city": "Gloucester"
+   }
+  ],
+  "01453": [
+   {
+    "admin1": "England",
+    "city": "Dursley",
+    "note": "Ofcom area name: Dursley, Gloucestershire"
+   }
+  ],
+  "01454": [
+   {
+    "admin1": "England",
+    "city": "Chipping Sodbury",
+    "note": "Ofcom area name: Chipping Sodbury, Gloucestershire"
+   }
+  ],
+  "01455": [
+   {
+    "admin1": "England",
+    "city": "Hinckley"
+   }
+  ],
+  "01456": [
+   {
+    "admin1": "Scotland",
+    "city": "Glenurquhart"
+   }
+  ],
+  "01457": [
+   {
+    "admin1": "England",
+    "city": "Glossop",
+    "note": "Ofcom area name: Glossop, Saddleworth"
+   }
+  ],
+  "01458": [
+   {
+    "admin1": "England",
+    "city": "Glastonbury"
+   }
+  ],
+  "01460": [
+   {
+    "admin1": "England",
+    "city": "Chard",
+    "note": "Ofcom area name: Chard, Ilminster"
+   }
+  ],
+  "01461": [
+   {
+    "admin1": "Scotland",
+    "city": "Gretna"
+   }
+  ],
+  "01462": [
+   {
+    "admin1": "England",
+    "city": "Hitchin"
+   }
+  ],
+  "01463": [
+   {
+    "admin1": "Scotland",
+    "city": "Inverness"
+   }
+  ],
+  "01464": [
+   {
+    "admin1": "Scotland",
+    "city": "Insch"
+   }
+  ],
+  "01465": [
+   {
+    "admin1": "Scotland",
+    "city": "Girvan"
+   }
+  ],
+  "01466": [
+   {
+    "admin1": "Scotland",
+    "city": "Huntly"
+   }
+  ],
+  "01467": [
+   {
+    "admin1": "Scotland",
+    "city": "Inverurie"
+   }
+  ],
+  "01469": [
+   {
+    "admin1": "England",
+    "city": "Killingholme",
+    "note": "Ofcom area name: Killingholme, Immingham"
+   }
+  ],
+  "01470": [
+   {
+    "admin1": "Scotland",
+    "city": "Edinbane",
+    "note": "Ofcom area name: Edinbane, Isle of Skye"
+   }
+  ],
+  "01471": [
+   {
+    "admin1": "Scotland",
+    "city": "Broadford",
+    "note": "Ofcom area name: Broadford, Isle of Skye"
+   }
+  ],
+  "01472": [
+   {
+    "admin1": "England",
+    "city": "Grimsby"
+   }
+  ],
+  "01473": [
+   {
+    "admin1": "England",
+    "city": "Ipswich"
+   }
+  ],
+  "01474": [
+   {
+    "admin1": "England",
+    "city": "Gravesend"
+   }
+  ],
+  "01475": [
+   {
+    "admin1": "Scotland",
+    "city": "Greenock"
+   }
+  ],
+  "01476": [
+   {
+    "admin1": "England",
+    "city": "Grantham"
+   }
+  ],
+  "01477": [
+   {
+    "admin1": "England",
+    "city": "Holmes Chapel"
+   }
+  ],
+  "01478": [
+   {
+    "admin1": "Scotland",
+    "city": "Portree",
+    "note": "Ofcom area name: Portree, Isle of Skye"
+   }
+  ],
+  "01479": [
+   {
+    "admin1": "Scotland",
+    "city": "Grantown-on-Spey"
+   }
+  ],
+  "01480": [
+   {
+    "admin1": "England",
+    "city": "Huntingdon"
+   }
+  ],
+  "01482": [
+   {
+    "admin1": "England",
+    "city": "Hull"
+   }
+  ],
+  "01483": [
+   {
+    "admin1": "England",
+    "city": "Guildford"
+   }
+  ],
+  "01484": [
+   {
+    "admin1": "England",
+    "city": "Huddersfield"
+   }
+  ],
+  "01485": [
+   {
+    "admin1": "England",
+    "city": "Hunstanton"
+   }
+  ],
+  "01487": [
+   {
+    "admin1": "England",
+    "city": "Warboys",
+    "note": "Ofcom area name: Warboys, Huntingdon"
+   }
+  ],
+  "01488": [
+   {
+    "admin1": "England",
+    "city": "Hungerford"
+   }
+  ],
+  "01489": [
+   {
+    "admin1": "England",
+    "city": "Bishop's Waltham",
+    "note": "Ofcom area name: Bishop's Waltham, Hamble Valley"
+   }
+  ],
+  "01490": [
+   {
+    "admin1": "Wales",
+    "city": "Corwen",
+    "note": "Ofcom area name: Corwen, Gwynedd"
+   }
+  ],
+  "01491": [
+   {
+    "admin1": "England",
+    "city": "Henley-on-Thames"
+   }
+  ],
+  "01492": [
+   {
+    "admin1": "Wales",
+    "city": "Colwyn Bay",
+    "note": "Ofcom area name: Colwyn Bay, Gwynedd"
+   }
+  ],
+  "01493": [
+   {
+    "admin1": "England",
+    "city": "Great Yarmouth"
+   }
+  ],
+  "01494": [
+   {
+    "admin1": "England",
+    "city": "High Wycombe"
+   }
+  ],
+  "01495": [
+   {
+    "admin1": "Wales",
+    "city": "Pontypool",
+    "note": "Ofcom area name: Pontypool, Gwent"
+   }
+  ],
+  "01496": [
+   {
+    "admin1": "Scotland",
+    "city": "Port Ellen",
+    "note": "Ofcom area name: Port Ellen, Islay"
+   }
+  ],
+  "01497": [
+   {
+    "admin1": "Wales",
+    "city": "Hay-on-Wye"
+   }
+  ],
+  "01499": [
+   {
+    "admin1": "Scotland",
+    "city": "Inveraray"
+   }
+  ],
+  "01501": [
+   {
+    "admin1": "Scotland",
+    "city": "Harthill",
+    "note": "Ofcom area name: Harthill, Lothian"
+   }
+  ],
+  "01502": [
+   {
+    "admin1": "England",
+    "city": "Lowestoft"
+   }
+  ],
+  "01503": [
+   {
+    "admin1": "England",
+    "city": "Looe"
+   }
+  ],
+  "01505": [
+   {
+    "admin1": "Scotland",
+    "city": "Johnstone"
+   }
+  ],
+  "01506": [
+   {
+    "admin1": "Scotland",
+    "city": "Bathgate",
+    "note": "Ofcom area name: Bathgate, Lothian"
+   }
+  ],
+  "01507": [
+   {
+    "admin1": "England",
+    "city": "Alford",
+    "note": "Ofcom area name: Alford (Lincs), Louth and Spilsby"
+   }
+  ],
+  "01508": [
+   {
+    "admin1": "England",
+    "city": "Brooke",
+    "note": "Ofcom area name: Brooke and Loddon, Norfolk"
+   }
+  ],
+  "01509": [
+   {
+    "admin1": "England",
+    "city": "Loughborough"
+   }
+  ],
+  "0151": [
+   {
+    "admin1": "England",
+    "city": "Liverpool"
+   }
+  ],
+  "01520": [
+   {
+    "admin1": "Scotland",
+    "city": "Lochcarron"
+   }
+  ],
+  "01522": [
+   {
+    "admin1": "England",
+    "city": "Lincoln"
+   }
+  ],
+  "01524": [
+   {
+    "admin1": "England",
+    "city": "Cumbria (Arnside",
+    "note": "Ofcom area name: Cumbria (Arnside, Burton-in-Kendal area), North Yorkshire (including Bentham and surrounding areas) and a majority of North Lancashire including Lancaster"
+   }
+  ],
+  "015242": [
+   {
+    "admin1": "England",
+    "city": "Hornby-with-Farleton"
+   }
+  ],
+  "01525": [
+   {
+    "admin1": "England",
+    "city": "Leighton Buzzard"
+   }
+  ],
+  "01526": [
+   {
+    "admin1": "England",
+    "city": "Martin",
+    "note": "Ofcom area name: Martin, Lincolnshire"
+   }
+  ],
+  "01528": [
+   {
+    "admin1": "Scotland",
+    "city": "Laggan",
+    "note": "Ofcom area name: Laggan, Badenoch"
+   }
+  ],
+  "01529": [
+   {
+    "admin1": "England",
+    "city": "Sleaford",
+    "note": "Ofcom area name: Sleaford, Lincolnshire"
+   }
+  ],
+  "01530": [
+   {
+    "admin1": "England",
+    "city": "Coalville",
+    "note": "Ofcom area name: Coalville, Ashby-de-la-Zouch Leicestershire"
+   }
+  ],
+  "01531": [
+   {
+    "admin1": "England",
+    "city": "Ledbury"
+   }
+  ],
+  "01535": [
+   {
+    "admin1": "England",
+    "city": "Keighley"
+   }
+  ],
+  "01536": [
+   {
+    "admin1": "England",
+    "city": "Kettering"
+   }
+  ],
+  "01538": [
+   {
+    "admin1": "England",
+    "city": "Ipstones",
+    "note": "Ofcom area name: Ipstones, Leek"
+   }
+  ],
+  "01539": [
+   {
+    "admin1": "England",
+    "city": "Kendal"
+   }
+  ],
+  "015394": [
+   {
+    "admin1": "England",
+    "city": "Hawkshead"
+   }
+  ],
+  "015395": [
+   {
+    "admin1": "England",
+    "city": "Grange-over-Sands"
+   }
+  ],
+  "015396": [
+   {
+    "admin1": "England",
+    "city": "Sedbergh"
+   }
+  ],
+  "01540": [
+   {
+    "admin1": "Scotland",
+    "city": "Kingussie"
+   }
+  ],
+  "01542": [
+   {
+    "admin1": "Scotland",
+    "city": "Keith"
+   }
+  ],
+  "01543": [
+   {
+    "admin1": "England",
+    "city": "Cannock",
+    "note": "Ofcom area name: Cannock, Lichfield"
+   }
+  ],
+  "01544": [
+   {
+    "admin1": "England",
+    "city": "Kington"
+   }
+  ],
+  "01545": [
+   {
+    "admin1": "Wales",
+    "city": "Llanarth"
+   }
+  ],
+  "01546": [
+   {
+    "admin1": "Scotland",
+    "city": "Lochgilphead"
+   }
+  ],
+  "01547": [
+   {
+    "admin1": "Wales",
+    "city": "Knighton"
+   }
+  ],
+  "01548": [
+   {
+    "admin1": "England",
+    "city": "Kingsbridge"
+   }
+  ],
+  "01549": [
+   {
+    "admin1": "Scotland",
+    "city": "Lairg"
+   }
+  ],
+  "01550": [
+   {
+    "admin1": "Wales",
+    "city": "Llandovery"
+   }
+  ],
+  "01553": [
+   {
+    "admin1": "England",
+    "city": "King's Lynn"
+   }
+  ],
+  "01554": [
+   {
+    "admin1": "Wales",
+    "city": "Llanelli"
+   }
+  ],
+  "01555": [
+   {
+    "admin1": "Scotland",
+    "city": "Lanark"
+   }
+  ],
+  "01556": [
+   {
+    "admin1": "Scotland",
+    "city": "Castle Douglas",
+    "note": "Ofcom area name: Castle Douglas, Kirkcudbrightshire"
+   }
+  ],
+  "01557": [
+   {
+    "admin1": "Scotland",
+    "city": "Kirkcudbright"
+   }
+  ],
+  "01558": [
+   {
+    "admin1": "Wales",
+    "city": "Llandeilo"
+   }
+  ],
+  "01559": [
+   {
+    "admin1": "Wales",
+    "city": "Llandysul"
+   }
+  ],
+  "01560": [
+   {
+    "admin1": "Scotland",
+    "city": "Moscow",
+    "note": "Ofcom area name: Moscow (Kilmarnock-dependent)"
+   }
+  ],
+  "01561": [
+   {
+    "admin1": "Scotland",
+    "city": "Laurencekirk"
+   }
+  ],
+  "01562": [
+   {
+    "admin1": "England",
+    "city": "Kidderminster"
+   }
+  ],
+  "01563": [
+   {
+    "admin1": "Scotland",
+    "city": "Kilmarnock"
+   }
+  ],
+  "01564": [
+   {
+    "admin1": "England",
+    "city": "Lapworth",
+    "note": "Ofcom area name: Lapworth, Knowle"
+   }
+  ],
+  "01565": [
+   {
+    "admin1": "England",
+    "city": "Knutsford"
+   }
+  ],
+  "01566": [
+   {
+    "admin1": "England",
+    "city": "Launceston"
+   }
+  ],
+  "01567": [
+   {
+    "admin1": "Scotland",
+    "city": "Killin"
+   }
+  ],
+  "01568": [
+   {
+    "admin1": "England",
+    "city": "Leominster"
+   }
+  ],
+  "01569": [
+   {
+    "admin1": "Scotland",
+    "city": "Stonehaven",
+    "note": "Ofcom area name: Stonehaven, Kincardineshire"
+   }
+  ],
+  "01570": [
+   {
+    "admin1": "Wales",
+    "city": "Lampeter"
+   }
+  ],
+  "01571": [
+   {
+    "admin1": "Scotland",
+    "city": "Lochinver"
+   }
+  ],
+  "01572": [
+   {
+    "admin1": "England",
+    "city": "Oakham"
+   }
+  ],
+  "01573": [
+   {
+    "admin1": "Scotland",
+    "city": "Kelso"
+   }
+  ],
+  "01575": [
+   {
+    "admin1": "Scotland",
+    "city": "Kirriemuir"
+   }
+  ],
+  "01576": [
+   {
+    "admin1": "Scotland",
+    "city": "Lockerbie"
+   }
+  ],
+  "01577": [
+   {
+    "admin1": "Scotland",
+    "city": "Kinross"
+   }
+  ],
+  "01578": [
+   {
+    "admin1": "Scotland",
+    "city": "Lauder"
+   }
+  ],
+  "01579": [
+   {
+    "admin1": "England",
+    "city": "Liskeard"
+   }
+  ],
+  "01580": [
+   {
+    "admin1": "England",
+    "city": "Cranbrook",
+    "note": "Ofcom area name: Cranbrook, Kent"
+   }
+  ],
+  "01581": [
+   {
+    "admin1": "Scotland",
+    "city": "New Luce",
+    "note": "Ofcom area name: New Luce, Luce"
+   }
+  ],
+  "01582": [
+   {
+    "admin1": "England",
+    "city": "Luton"
+   }
+  ],
+  "01583": [
+   {
+    "admin1": "Scotland",
+    "city": "Carradale",
+    "note": "Ofcom area name: Carradale, Kintyre"
+   }
+  ],
+  "01584": [
+   {
+    "admin1": "England",
+    "city": "Ludlow"
+   }
+  ],
+  "01586": [
+   {
+    "admin1": "Scotland",
+    "city": "Campbeltown",
+    "note": "Ofcom area name: Campbeltown, Kintyre"
+   }
+  ],
+  "01588": [
+   {
+    "admin1": "England",
+    "city": "Bishop's Castle",
+    "note": "Ofcom area name: Bishop's Castle, Ludlow"
+   }
+  ],
+  "01590": [
+   {
+    "admin1": "England",
+    "city": "Lymington"
+   }
+  ],
+  "01591": [
+   {
+    "admin1": "Wales",
+    "city": "Llanwrtyd Wells"
+   }
+  ],
+  "01592": [
+   {
+    "admin1": "Scotland",
+    "city": "Kirkcaldy"
+   }
+  ],
+  "01593": [
+   {
+    "admin1": "Scotland",
+    "city": "Lybster"
+   }
+  ],
+  "01594": [
+   {
+    "admin1": "England",
+    "city": "Lydney",
+    "note": "Ofcom area name: Lydney (LY45)"
+   }
+  ],
+  "01595": [
+   {
+    "admin1": "Scotland",
+    "city": "Lerwick",
+    "note": "Ofcom area name: Lerwick, Foula and Fair Isle"
+   }
+  ],
+  "01597": [
+   {
+    "admin1": "Wales",
+    "city": "Llandrindod Wells"
+   }
+  ],
+  "01598": [
+   {
+    "admin1": "England",
+    "city": "Lynton"
+   }
+  ],
+  "01599": [
+   {
+    "admin1": "Scotland",
+    "city": "Kyle",
+    "note": "Ofcom area name: Kyle (KY90)"
+   }
+  ],
+  "01600": [
+   {
+    "admin1": "Wales",
+    "city": "Monmouth"
+   }
+  ],
+  "01603": [
+   {
+    "admin1": "England",
+    "city": "Norwich"
+   }
+  ],
+  "01604": [
+   {
+    "admin1": "England",
+    "city": "Northampton"
+   }
+  ],
+  "01606": [
+   {
+    "admin1": "England",
+    "city": "Northwich",
+    "note": "Ofcom area name: Northwich, Winsford"
+   }
+  ],
+  "01608": [
+   {
+    "admin1": "England",
+    "city": "Chipping Norton"
+   }
+  ],
+  "01609": [
+   {
+    "admin1": "England",
+    "city": "Northallerton"
+   }
+  ],
+  "0161": [
+   {
+    "admin1": "England",
+    "city": "Manchester"
+   }
+  ],
+  "01620": [
+   {
+    "admin1": "Scotland",
+    "city": "North Berwick"
+   }
+  ],
+  "01621": [
+   {
+    "admin1": "England",
+    "city": "Maldon"
+   }
+  ],
+  "01622": [
+   {
+    "admin1": "England",
+    "city": "Maidstone"
+   }
+  ],
+  "01623": [
+   {
+    "admin1": "England",
+    "city": "Mansfield"
+   }
+  ],
+  "01625": [
+   {
+    "admin1": "England",
+    "city": "Macclesfield"
+   }
+  ],
+  "01626": [
+   {
+    "admin1": "England",
+    "city": "Newton Abbot"
+   }
+  ],
+  "01628": [
+   {
+    "admin1": "England",
+    "city": "Maidenhead"
+   }
+  ],
+  "01629": [
+   {
+    "admin1": "England",
+    "city": "Matlock"
+   }
+  ],
+  "01630": [
+   {
+    "admin1": "England",
+    "city": "Market Drayton"
+   }
+  ],
+  "01631": [
+   {
+    "admin1": "Scotland",
+    "city": "Oban"
+   }
+  ],
+  "01634": [
+   {
+    "admin1": "England",
+    "city": "Medway"
+   }
+  ],
+  "01635": [
+   {
+    "admin1": "England",
+    "city": "Newbury"
+   }
+  ],
+  "01636": [
+   {
+    "admin1": "England",
+    "city": "Newark-on-Trent"
+   }
+  ],
+  "01637": [
+   {
+    "admin1": "England",
+    "city": "Newquay"
+   }
+  ],
+  "01638": [
+   {
+    "admin1": "England",
+    "city": "Newmarket"
+   }
+  ],
+  "01639": [
+   {
+    "admin1": "Wales",
+    "city": "Neath"
+   }
+  ],
+  "01641": [
+   {
+    "admin1": "Scotland",
+    "city": "Strathy",
+    "note": "Ofcom area name: Strathy, Melvich"
+   }
+  ],
+  "01642": [
+   {
+    "admin1": "England",
+    "city": "Middlesbrough"
+   }
+  ],
+  "01643": [
+   {
+    "admin1": "England",
+    "city": "Minehead"
+   }
+  ],
+  "01644": [
+   {
+    "admin1": "Scotland",
+    "city": "New Galloway"
+   }
+  ],
+  "01646": [
+   {
+    "admin1": "Wales",
+    "city": "Milford Haven"
+   }
+  ],
+  "01647": [
+   {
+    "admin1": "England",
+    "city": "Moretonhampstead"
+   }
+  ],
+  "01650": [
+   {
+    "admin1": "Wales",
+    "city": "Cemmaes Road",
+    "note": "Ofcom area name: Cemmaes Road, Machynlleth"
+   }
+  ],
+  "01651": [
+   {
+    "admin1": "Scotland",
+    "city": "Oldmeldrum"
+   }
+  ],
+  "01652": [
+   {
+    "admin1": "England",
+    "city": "Brigg",
+    "note": "Ofcom area name: Brigg, North Kelsey"
+   }
+  ],
+  "01653": [
+   {
+    "admin1": "England",
+    "city": "Malton"
+   }
+  ],
+  "01654": [
+   {
+    "admin1": "Wales",
+    "city": "Machynlleth"
+   }
+  ],
+  "01655": [
+   {
+    "admin1": "Scotland",
+    "city": "Maybole"
+   }
+  ],
+  "01656": [
+   {
+    "admin1": "Wales",
+    "city": "Bridgend",
+    "note": "Ofcom area name: Bridgend, Ogmore Vale"
+   }
+  ],
+  "01659": [
+   {
+    "admin1": "Scotland",
+    "city": "Sanquhar",
+    "note": "Ofcom area name: Sanquhar, Nithsdale"
+   }
+  ],
+  "01661": [
+   {
+    "admin1": "England",
+    "city": "Prudhoe",
+    "note": "Ofcom area name: Prudhoe, Northumberland"
+   }
+  ],
+  "01663": [
+   {
+    "admin1": "England",
+    "city": "New Mills"
+   }
+  ],
+  "01664": [
+   {
+    "admin1": "England",
+    "city": "Melton Mowbray"
+   }
+  ],
+  "01665": [
+   {
+    "admin1": "England",
+    "city": "Alnwick",
+    "note": "Ofcom area name: Alnwick, Northumberland"
+   }
+  ],
+  "01666": [
+   {
+    "admin1": "England",
+    "city": "Malmesbury"
+   }
+  ],
+  "01667": [
+   {
+    "admin1": "Scotland",
+    "city": "Nairn"
+   }
+  ],
+  "01668": [
+   {
+    "admin1": "England",
+    "city": "Bamburgh",
+    "note": "Ofcom area name: Bamburgh, Northumberland"
+   }
+  ],
+  "01669": [
+   {
+    "admin1": "England",
+    "city": "Rothbury",
+    "note": "Ofcom area name: Rothbury, Northumberland"
+   }
+  ],
+  "01670": [
+   {
+    "admin1": "England",
+    "city": "Morpeth"
+   }
+  ],
+  "01671": [
+   {
+    "admin1": "Scotland",
+    "city": "Newton Stewart"
+   }
+  ],
+  "01672": [
+   {
+    "admin1": "England",
+    "city": "Marlborough"
+   }
+  ],
+  "01673": [
+   {
+    "admin1": "England",
+    "city": "Market Rasen"
+   }
+  ],
+  "01674": [
+   {
+    "admin1": "Scotland",
+    "city": "Montrose"
+   }
+  ],
+  "01675": [
+   {
+    "admin1": "England",
+    "city": "Coleshill",
+    "note": "Ofcom area name: Coleshill, Warwickshire, Meriden"
+   }
+  ],
+  "01676": [
+   {
+    "admin1": "England",
+    "city": "Meriden"
+   }
+  ],
+  "01677": [
+   {
+    "admin1": "England",
+    "city": "Bedale",
+    "note": "Ofcom area name: Bedale, North Riding"
+   }
+  ],
+  "01678": [
+   {
+    "admin1": "Wales",
+    "city": "Bala",
+    "note": "Ofcom area name: Bala, Meirionydd"
+   }
+  ],
+  "01680": [
+   {
+    "admin1": "Scotland",
+    "city": "Craignure",
+    "note": "Ofcom area name: Craignure, Isle of Mull"
+   }
+  ],
+  "01681": [
+   {
+    "admin1": "Scotland",
+    "city": "Fionnphort",
+    "note": "Ofcom area name: Fionnphort, Isle of Mull"
+   }
+  ],
+  "01683": [
+   {
+    "admin1": "Scotland",
+    "city": "Moffat"
+   }
+  ],
+  "01684": [
+   {
+    "admin1": "England",
+    "city": "Malvern"
+   }
+  ],
+  "01685": [
+   {
+    "admin1": "Wales",
+    "city": "Merthyr Tydfil"
+   }
+  ],
+  "01686": [
+   {
+    "admin1": "Wales",
+    "city": "Llanidloes",
+    "note": "Ofcom area name: Llanidloes and Newtown"
+   }
+  ],
+  "01687": [
+   {
+    "admin1": "Scotland",
+    "city": "Mallaig"
+   }
+  ],
+  "01688": [
+   {
+    "admin1": "Scotland",
+    "city": "Tobermory",
+    "note": "Ofcom area name: Tobermory, Isle of Mull"
+   }
+  ],
+  "01689": [
+   {
+    "admin1": "England",
+    "city": "Orpington"
+   }
+  ],
+  "01690": [
+   {
+    "admin1": "Wales",
+    "city": "Betws-y-Coed",
+    "note": "Ofcom area name: Betws-y-Coed, North Wales"
+   }
+  ],
+  "01691": [
+   {
+    "admin1": "England",
+    "city": "Oswestry"
+   }
+  ],
+  "01692": [
+   {
+    "admin1": "England",
+    "city": "North Walsham"
+   }
+  ],
+  "01694": [
+   {
+    "admin1": "England",
+    "city": "Church Stretton",
+    "note": "Ofcom area name: Church Stretton, Mynd"
+   }
+  ],
+  "01695": [
+   {
+    "admin1": "England",
+    "city": "Skelmersdale",
+    "note": "Ofcom area name: Skelmersdale/Ormskirk"
+   },
+   {
+    "admin1": "England",
+    "city": "Ormskirk",
+    "note": "Ofcom area name: Skelmersdale/Ormskirk"
+   }
+  ],
+  "01697": [
+   {
+    "admin1": "England",
+    "city": "Brampton – disputed name — North West",
+    "note": "Ofcom area name: Brampton – disputed name — North West (NW)"
+   }
+  ],
+  "016973": [
+   {
+    "admin1": "England",
+    "city": "Wigton"
+   }
+  ],
+  "016974": [
+   {
+    "admin1": "England",
+    "city": "Raughton Head"
+   }
+  ],
+  "016977": [
+   {
+    "admin1": "England",
+    "city": "Brampton"
+   }
+  ],
+  "01698": [
+   {
+    "admin1": "Scotland",
+    "city": "Motherwell"
+   }
+  ],
+  "01700": [
+   {
+    "admin1": "Scotland",
+    "city": "Rothesay"
+   }
+  ],
+  "01702": [
+   {
+    "admin1": "England",
+    "city": "Southend-on-Sea"
+   }
+  ],
+  "01704": [
+   {
+    "admin1": "England",
+    "city": "Southport"
+   }
+  ],
+  "01706": [
+   {
+    "admin1": "England",
+    "city": "Rochdale",
+    "note": "Ofcom area name: Rochdale, Rossendale & Shaw"
+   }
+  ],
+  "01707": [
+   {
+    "admin1": "England",
+    "city": "Welwyn Garden City",
+    "note": "Ofcom area name: Welwyn Garden City and Potters Bar"
+   }
+  ],
+  "01709": [
+   {
+    "admin1": "England",
+    "city": "Rotherham"
+   }
+  ],
+  "01720": [
+   {
+    "admin1": "England",
+    "city": "Isles of Scilly"
+   }
+  ],
+  "01721": [
+   {
+    "admin1": "Scotland",
+    "city": "Peebles"
+   }
+  ],
+  "01722": [
+   {
+    "admin1": "England",
+    "city": "Salisbury"
+   }
+  ],
+  "01723": [
+   {
+    "admin1": "England",
+    "city": "Scarborough"
+   }
+  ],
+  "01724": [
+   {
+    "admin1": "England",
+    "city": "Scunthorpe"
+   }
+  ],
+  "01725": [
+   {
+    "admin1": "England",
+    "city": "Rockbourne"
+   }
+  ],
+  "01726": [
+   {
+    "admin1": "England",
+    "city": "St Austell"
+   }
+  ],
+  "01727": [
+   {
+    "admin1": "England",
+    "city": "St Albans"
+   }
+  ],
+  "01728": [
+   {
+    "admin1": "England",
+    "city": "Saxmundham"
+   }
+  ],
+  "01729": [
+   {
+    "admin1": "England",
+    "city": "Settle",
+    "note": "Ofcom area name: Settle, Ribblesdale"
+   }
+  ],
+  "01730": [
+   {
+    "admin1": "England",
+    "city": "Petersfield"
+   }
+  ],
+  "01732": [
+   {
+    "admin1": "England",
+    "city": "Sevenoaks"
+   }
+  ],
+  "01733": [
+   {
+    "admin1": "England",
+    "city": "Peterborough"
+   }
+  ],
+  "01736": [
+   {
+    "admin1": "England",
+    "city": "Penzance"
+   }
+  ],
+  "01737": [
+   {
+    "admin1": "England",
+    "city": "Redhill"
+   }
+  ],
+  "01738": [
+   {
+    "admin1": "Scotland",
+    "city": "Perth"
+   }
+  ],
+  "01740": [
+   {
+    "admin1": "England",
+    "city": "Sedgefield"
+   }
+  ],
+  "01743": [
+   {
+    "admin1": "England",
+    "city": "Shrewsbury"
+   }
+  ],
+  "01744": [
+   {
+    "admin1": "England",
+    "city": "St Helens"
+   }
+  ],
+  "01745": [
+   {
+    "admin1": "Wales",
+    "city": "Rhyl"
+   }
+  ],
+  "01746": [
+   {
+    "admin1": "England",
+    "city": "Bridgnorth",
+    "note": "Ofcom area name: Bridgnorth, Shropshire"
+   }
+  ],
+  "01747": [
+   {
+    "admin1": "England",
+    "city": "Shaftesbury"
+   }
+  ],
+  "01748": [
+   {
+    "admin1": "England",
+    "city": "Richmond"
+   }
+  ],
+  "01749": [
+   {
+    "admin1": "England",
+    "city": "Shepton Mallet"
+   }
+  ],
+  "01750": [
+   {
+    "admin1": "Scotland",
+    "city": "Selkirk"
+   }
+  ],
+  "01751": [
+   {
+    "admin1": "England",
+    "city": "Pickering"
+   }
+  ],
+  "01752": [
+   {
+    "admin1": "England",
+    "city": "Plymouth"
+   }
+  ],
+  "01753": [
+   {
+    "admin1": "England",
+    "city": "Slough"
+   }
+  ],
+  "01754": [
+   {
+    "admin1": "England",
+    "city": "Skegness"
+   }
+  ],
+  "01756": [
+   {
+    "admin1": "England",
+    "city": "Skipton"
+   }
+  ],
+  "01757": [
+   {
+    "admin1": "England",
+    "city": "Selby"
+   }
+  ],
+  "01758": [
+   {
+    "admin1": "Wales",
+    "city": "Pwllheli"
+   }
+  ],
+  "01759": [
+   {
+    "admin1": "England",
+    "city": "Pocklington"
+   }
+  ],
+  "01760": [
+   {
+    "admin1": "England",
+    "city": "Swaffham"
+   }
+  ],
+  "01761": [
+   {
+    "admin1": "England",
+    "city": "Temple Cloud",
+    "note": "Ofcom area name: Temple Cloud, Somerset"
+   }
+  ],
+  "01763": [
+   {
+    "admin1": "England",
+    "city": "Royston"
+   }
+  ],
+  "01764": [
+   {
+    "admin1": "Scotland",
+    "city": "Crieff",
+    "note": "Ofcom area name: Crieff, Ruthven"
+   }
+  ],
+  "01765": [
+   {
+    "admin1": "England",
+    "city": "Ripon"
+   }
+  ],
+  "01766": [
+   {
+    "admin1": "Wales",
+    "city": "Porthmadog"
+   }
+  ],
+  "01767": [
+   {
+    "admin1": "England",
+    "city": "Sandy"
+   }
+  ],
+  "01768": [
+   {
+    "admin1": "England",
+    "city": "Penrith"
+   }
+  ],
+  "017683": [
+   {
+    "admin1": "England",
+    "city": "Appleby-in-Westmorland"
+   }
+  ],
+  "017684": [
+   {
+    "admin1": "England",
+    "city": "Pooley Bridge"
+   }
+  ],
+  "017687": [
+   {
+    "admin1": "England",
+    "city": "Keswick"
+   }
+  ],
+  "01769": [
+   {
+    "admin1": "England",
+    "city": "South Molton"
+   }
+  ],
+  "01770": [
+   {
+    "admin1": "Scotland",
+    "city": "Isle of Arran"
+   }
+  ],
+  "01771": [
+   {
+    "admin1": "Scotland",
+    "city": "Maud",
+    "note": "Ofcom area name: Maud, Peterhead"
+   }
+  ],
+  "01772": [
+   {
+    "admin1": "England",
+    "city": "Preston"
+   }
+  ],
+  "01773": [
+   {
+    "admin1": "England",
+    "city": "Ripley"
+   }
+  ],
+  "01775": [
+   {
+    "admin1": "England",
+    "city": "Spalding"
+   }
+  ],
+  "01776": [
+   {
+    "admin1": "Scotland",
+    "city": "Stranraer"
+   }
+  ],
+  "01777": [
+   {
+    "admin1": "England",
+    "city": "Retford"
+   }
+  ],
+  "01778": [
+   {
+    "admin1": "England",
+    "city": "Market Deeping",
+    "note": "Ofcom area name: Market Deeping/Bourne (Spalding-dependent)"
+   },
+   {
+    "admin1": "England",
+    "city": "Bourne",
+    "note": "Ofcom area name: Market Deeping/Bourne (Spalding-dependent)"
+   }
+  ],
+  "01779": [
+   {
+    "admin1": "Scotland",
+    "city": "Peterhead"
+   }
+  ],
+  "01780": [
+   {
+    "admin1": "England",
+    "city": "Stamford"
+   }
+  ],
+  "01782": [
+   {
+    "admin1": "England",
+    "city": "Stoke-on-Trent"
+   }
+  ],
+  "01784": [
+   {
+    "admin1": "England",
+    "city": "Staines"
+   }
+  ],
+  "01785": [
+   {
+    "admin1": "England",
+    "city": "Stafford"
+   }
+  ],
+  "01786": [
+   {
+    "admin1": "Scotland",
+    "city": "Stirling"
+   }
+  ],
+  "01787": [
+   {
+    "admin1": "England",
+    "city": "Sudbury"
+   }
+  ],
+  "01788": [
+   {
+    "admin1": "England",
+    "city": "Rugby"
+   }
+  ],
+  "01789": [
+   {
+    "admin1": "England",
+    "city": "Stratford-upon-Avon"
+   }
+  ],
+  "01790": [
+   {
+    "admin1": "England",
+    "city": "Spilsby"
+   }
+  ],
+  "01792": [
+   {
+    "admin1": "Wales",
+    "city": "Swansea"
+   }
+  ],
+  "01793": [
+   {
+    "admin1": "England",
+    "city": "Swindon"
+   }
+  ],
+  "01794": [
+   {
+    "admin1": "England",
+    "city": "Romsey"
+   }
+  ],
+  "01795": [
+   {
+    "admin1": "England",
+    "city": "Sittingbourne",
+    "note": "Ofcom area name: Sittingbourne, Swale"
+   }
+  ],
+  "01796": [
+   {
+    "admin1": "Scotland",
+    "city": "Pitlochry"
+   }
+  ],
+  "01797": [
+   {
+    "admin1": "England",
+    "city": "Rye"
+   }
+  ],
+  "01798": [
+   {
+    "admin1": "England",
+    "city": "Pulborough",
+    "note": "Ofcom area name: Pulborough, Sussex"
+   }
+  ],
+  "01799": [
+   {
+    "admin1": "England",
+    "city": "Saffron Walden"
+   }
+  ],
+  "01803": [
+   {
+    "admin1": "England",
+    "city": "Torquay"
+   }
+  ],
+  "01805": [
+   {
+    "admin1": "England",
+    "city": "Torrington"
+   }
+  ],
+  "01806": [
+   {
+    "admin1": "Scotland",
+    "city": "Voe",
+    "note": "Ofcom area name: Voe, Shetland"
+   }
+  ],
+  "01807": [
+   {
+    "admin1": "Scotland",
+    "city": "Ballindalloch",
+    "note": "Ofcom area name: Ballindalloch, Tomintoul"
+   }
+  ],
+  "01808": [
+   {
+    "admin1": "Scotland",
+    "city": "Tomatin"
+   }
+  ],
+  "01809": [
+   {
+    "admin1": "Scotland",
+    "city": "Tomdoun"
+   }
+  ],
+  "01821": [
+   {
+    "admin1": "Scotland",
+    "city": "Kinrossie",
+    "note": "Ofcom area name: Kinrossie, Tayside"
+   }
+  ],
+  "01822": [
+   {
+    "admin1": "England",
+    "city": "Tavistock"
+   }
+  ],
+  "01823": [
+   {
+    "admin1": "England",
+    "city": "Taunton"
+   }
+  ],
+  "01824": [
+   {
+    "admin1": "Wales",
+    "city": "Ruthin",
+    "note": "Ofcom area name: Ruthin, Vale of Clwyd"
+   }
+  ],
+  "01825": [
+   {
+    "admin1": "England",
+    "city": "Uckfield"
+   }
+  ],
+  "01827": [
+   {
+    "admin1": "England",
+    "city": "Tamworth"
+   }
+  ],
+  "01828": [
+   {
+    "admin1": "Scotland",
+    "city": "Coupar Angus",
+    "note": "Ofcom area name: Coupar Angus, Tayside"
+   }
+  ],
+  "01829": [
+   {
+    "admin1": "England",
+    "city": "Tarporley"
+   }
+  ],
+  "01830": [
+   {
+    "admin1": "England",
+    "city": "Kirkwhelpington",
+    "note": "Ofcom area name: Kirkwhelpington, Otterburn"
+   }
+  ],
+  "01832": [
+   {
+    "admin1": "England",
+    "city": "Clopton",
+    "note": "Ofcom area name: Clopton, Oundle"
+   }
+  ],
+  "01833": [
+   {
+    "admin1": "England",
+    "city": "Barnard Castle",
+    "note": "Ofcom area name: Barnard Castle, Teesdale"
+   }
+  ],
+  "01834": [
+   {
+    "admin1": "Wales",
+    "city": "Narberth",
+    "note": "Ofcom area name: Narberth, Tenby"
+   }
+  ],
+  "01835": [
+   {
+    "admin1": "Scotland",
+    "city": "St Boswells",
+    "note": "Ofcom area name: St Boswells, Teviotdale"
+   }
+  ],
+  "01837": [
+   {
+    "admin1": "England",
+    "city": "Okehampton"
+   }
+  ],
+  "01838": [
+   {
+    "admin1": "Scotland",
+    "city": "Dalmally",
+    "note": "Ofcom area name: Dalmally, Tyndrum"
+   }
+  ],
+  "01840": [
+   {
+    "admin1": "England",
+    "city": "Camelford",
+    "note": "Ofcom area name: Camelford, Tintagel"
+   }
+  ],
+  "01841": [
+   {
+    "admin1": "England",
+    "city": "Padstow",
+    "note": "Ofcom area name: Padstow, Trevose Head"
+   }
+  ],
+  "01842": [
+   {
+    "admin1": "England",
+    "city": "Thetford"
+   }
+  ],
+  "01843": [
+   {
+    "admin1": "England",
+    "city": "Thanet"
+   }
+  ],
+  "01844": [
+   {
+    "admin1": "England",
+    "city": "Thame"
+   }
+  ],
+  "01845": [
+   {
+    "admin1": "England",
+    "city": "Thirsk"
+   }
+  ],
+  "01847": [
+   {
+    "admin1": "Scotland",
+    "city": "Thurso",
+    "note": "Ofcom area name: Thurso and Tongue"
+   }
+  ],
+  "01848": [
+   {
+    "admin1": "Scotland",
+    "city": "Thornhill"
+   }
+  ],
+  "01851": [
+   {
+    "admin1": "Scotland",
+    "city": "Great Bernera",
+    "note": "Ofcom area name: Great Bernera and Stornoway, Outer Hebrides"
+   }
+  ],
+  "01852": [
+   {
+    "admin1": "Scotland",
+    "city": "Kilmelford",
+    "note": "Ofcom area name: Kilmelford, Oban"
+   }
+  ],
+  "01854": [
+   {
+    "admin1": "Scotland",
+    "city": "Ullapool"
+   }
+  ],
+  "01855": [
+   {
+    "admin1": "Scotland",
+    "city": "Ballachulish",
+    "note": "Ofcom area name: Ballachulish, Onich"
+   }
+  ],
+  "01856": [
+   {
+    "admin1": "Scotland",
+    "city": "Orkney"
+   }
+  ],
+  "01857": [
+   {
+    "admin1": "Scotland",
+    "city": "Sanday",
+    "note": "Ofcom area name: Sanday, Orkney"
+   }
+  ],
+  "01858": [
+   {
+    "admin1": "England",
+    "city": "Market Harborough"
+   }
+  ],
+  "01859": [
+   {
+    "admin1": "Scotland",
+    "city": "Harris",
+    "note": "Ofcom area name: Harris, Outer Hebrides"
+   }
+  ],
+  "01862": [
+   {
+    "admin1": "Scotland",
+    "city": "Tain"
+   }
+  ],
+  "01863": [
+   {
+    "admin1": "Scotland",
+    "city": "Bonar Bridge"
+   }
+  ],
+  "01864": [
+   {
+    "admin1": "Scotland",
+    "city": "Tinto",
+    "note": "Ofcom area name: Tinto, Abington (Crawford)"
+   }
+  ],
+  "01865": [
+   {
+    "admin1": "England",
+    "city": "Oxford",
+    "note": "Ofcom area name: Oxford, University"
+   }
+  ],
+  "01866": [
+   {
+    "admin1": "Scotland",
+    "city": "Kilchrenan",
+    "note": "Ofcom area name: Kilchrenan, Oban"
+   }
+  ],
+  "01869": [
+   {
+    "admin1": "England",
+    "city": "Bicester",
+    "note": "Ofcom area name: Bicester, Oxfordshire"
+   }
+  ],
+  "01870": [
+   {
+    "admin1": "Scotland",
+    "city": "Isle of Benbecula",
+    "note": "Ofcom area name: Isle of Benbecula, Outer Hebrides, Uist"
+   }
+  ],
+  "01871": [
+   {
+    "admin1": "Scotland",
+    "city": "Castlebay",
+    "note": "Ofcom area name: Castlebay, Outer Hebrides"
+   }
+  ],
+  "01872": [
+   {
+    "admin1": "England",
+    "city": "Truro"
+   }
+  ],
+  "01873": [
+   {
+    "admin1": "Wales",
+    "city": "Abergavenny",
+    "note": "Ofcom area name: Abergavenny, Usk"
+   }
+  ],
+  "01874": [
+   {
+    "admin1": "Wales",
+    "city": "Brecon",
+    "note": "Ofcom area name: Brecon, Usk"
+   }
+  ],
+  "01875": [
+   {
+    "admin1": "Scotland",
+    "city": "Tranent"
+   }
+  ],
+  "01876": [
+   {
+    "admin1": "Scotland",
+    "city": "Lochmaddy",
+    "note": "Ofcom area name: Lochmaddy, Outer Hebrides, Uist"
+   }
+  ],
+  "01877": [
+   {
+    "admin1": "Scotland",
+    "city": "Callander",
+    "note": "Ofcom area name: Callander, Trossachs"
+   }
+  ],
+  "01878": [
+   {
+    "admin1": "Scotland",
+    "city": "Lochboisdale",
+    "note": "Ofcom area name: Lochboisdale, Outer Hebrides, Uist"
+   }
+  ],
+  "01879": [
+   {
+    "admin1": "Scotland",
+    "city": "Scarinish",
+    "note": "Ofcom area name: Scarinish, Tiree"
+   }
+  ],
+  "01880": [
+   {
+    "admin1": "Scotland",
+    "city": "Tarbert"
+   }
+  ],
+  "01882": [
+   {
+    "admin1": "Scotland",
+    "city": "Kinloch Rannoch",
+    "note": "Ofcom area name: Kinloch Rannoch, Tummel Bridge"
+   }
+  ],
+  "01883": [
+   {
+    "admin1": "England",
+    "city": "Caterham",
+    "note": "Ofcom area name: Caterham, Oxted"
+   }
+  ],
+  "01884": [
+   {
+    "admin1": "England",
+    "city": "Tiverton"
+   }
+  ],
+  "01885": [
+   {
+    "admin1": "England",
+    "city": "Pencombe",
+    "note": "Ofcom area name: Pencombe, Teme Valley"
+   }
+  ],
+  "01886": [
+   {
+    "admin1": "England",
+    "city": "Bromyard",
+    "note": "Ofcom area name: Bromyard, Teme Valley"
+   }
+  ],
+  "01887": [
+   {
+    "admin1": "Scotland",
+    "city": "Aberfeldy",
+    "note": "Ofcom area name: Aberfeldy, Tay Valley"
+   }
+  ],
+  "01888": [
+   {
+    "admin1": "Scotland",
+    "city": "Turriff"
+   }
+  ],
+  "01889": [
+   {
+    "admin1": "England",
+    "city": "Rugeley",
+    "note": "Ofcom area name: Rugeley, Trent Valley (Uttoxeter is a coincidental also-fit)"
+   }
+  ],
+  "01890": [
+   {
+    "admin1": "Scotland",
+    "city": "Ayton",
+    "note": "Ofcom area name: Ayton, Berwickshire and Coldstream, Tweed"
+   }
+  ],
+  "01892": [
+   {
+    "admin1": "England",
+    "city": "Tunbridge Wells"
+   }
+  ],
+  "01895": [
+   {
+    "admin1": "England",
+    "city": "Uxbridge"
+   }
+  ],
+  "01896": [
+   {
+    "admin1": "Scotland",
+    "city": "Galashiels",
+    "note": "Ofcom area name: Galashiels, Tweed"
+   }
+  ],
+  "01899": [
+   {
+    "admin1": "Scotland",
+    "city": "Biggar",
+    "note": "Ofcom area name: Biggar, Tweed"
+   }
+  ],
+  "01900": [
+   {
+    "admin1": "England",
+    "city": "Workington"
+   }
+  ],
+  "01902": [
+   {
+    "admin1": "England",
+    "city": "Wolverhampton"
+   }
+  ],
+  "01903": [
+   {
+    "admin1": "England",
+    "city": "Worthing"
+   }
+  ],
+  "01904": [
+   {
+    "admin1": "England",
+    "city": "York"
+   }
+  ],
+  "01905": [
+   {
+    "admin1": "England",
+    "city": "Worcester"
+   }
+  ],
+  "01908": [
+   {
+    "admin1": "England",
+    "city": "Milton Keynes",
+    "note": "Ofcom area name: Milton Keynes (originally Wolverton)"
+   }
+  ],
+  "01909": [
+   {
+    "admin1": "England",
+    "city": "Worksop"
+   }
+  ],
+  "0191": [
+   {
+    "admin1": "England",
+    "city": "Newcastle upon Tyne",
+    "note": "Tyneside (numbers begin 2, 4, 6, 8)"
+   },
+   {
+    "admin1": "England",
+    "city": "Sunderland",
+    "note": "Sunderland numbers"
+   },
+   {
+    "admin1": "England",
+    "city": "Durham",
+    "note": "Durham numbers"
+   }
+  ],
+  "01920": [
+   {
+    "admin1": "England",
+    "city": "Ware"
+   }
+  ],
+  "01922": [
+   {
+    "admin1": "England",
+    "city": "Walsall"
+   }
+  ],
+  "01923": [
+   {
+    "admin1": "England",
+    "city": "Watford"
+   }
+  ],
+  "01924": [
+   {
+    "admin1": "England",
+    "city": "Wakefield",
+    "note": "Ofcom area name: Wakefield and Dewsbury"
+   }
+  ],
+  "01925": [
+   {
+    "admin1": "England",
+    "city": "Warrington"
+   }
+  ],
+  "01926": [
+   {
+    "admin1": "England",
+    "city": "Warwick"
+   }
+  ],
+  "01928": [
+   {
+    "admin1": "England",
+    "city": "Runcorn",
+    "note": "Ofcom area name: Runcorn, Warrington"
+   }
+  ],
+  "01929": [
+   {
+    "admin1": "England",
+    "city": "Wareham"
+   }
+  ],
+  "01931": [
+   {
+    "admin1": "England",
+    "city": "Shap",
+    "note": "Ofcom area name: Shap, Westmorland"
+   }
+  ],
+  "01932": [
+   {
+    "admin1": "England",
+    "city": "Weybridge"
+   }
+  ],
+  "01933": [
+   {
+    "admin1": "England",
+    "city": "Wellingborough"
+   }
+  ],
+  "01934": [
+   {
+    "admin1": "England",
+    "city": "Weston-super-Mare"
+   }
+  ],
+  "01935": [
+   {
+    "admin1": "England",
+    "city": "Yeovil"
+   }
+  ],
+  "01937": [
+   {
+    "admin1": "England",
+    "city": "Wetherby"
+   }
+  ],
+  "01938": [
+   {
+    "admin1": "Wales",
+    "city": "Welshpool"
+   }
+  ],
+  "01939": [
+   {
+    "admin1": "England",
+    "city": "Wem"
+   }
+  ],
+  "01942": [
+   {
+    "admin1": "England",
+    "city": "Wigan"
+   }
+  ],
+  "01943": [
+   {
+    "admin1": "England",
+    "city": "Guiseley",
+    "note": "Ofcom area name: Guiseley, Wharfedale"
+   }
+  ],
+  "01944": [
+   {
+    "admin1": "England",
+    "city": "West Heslerton"
+   }
+  ],
+  "01945": [
+   {
+    "admin1": "England",
+    "city": "Wisbech"
+   }
+  ],
+  "01946": [
+   {
+    "admin1": "England",
+    "city": "Whitehaven"
+   }
+  ],
+  "019467": [
+   {
+    "admin1": "England",
+    "city": "Gosforth"
+   }
+  ],
+  "01947": [
+   {
+    "admin1": "England",
+    "city": "Whitby"
+   }
+  ],
+  "01948": [
+   {
+    "admin1": "England",
+    "city": "Whitchurch"
+   }
+  ],
+  "01949": [
+   {
+    "admin1": "England",
+    "city": "Whatton"
+   }
+  ],
+  "01950": [
+   {
+    "admin1": "Scotland",
+    "city": "Sandwick",
+    "note": "Ofcom area name: Sandwick, Yell"
+   }
+  ],
+  "01951": [
+   {
+    "admin1": "Scotland",
+    "city": "Colonsay",
+    "note": "Ofcom area name: Colonsay (colonsaY1)"
+   }
+  ],
+  "01952": [
+   {
+    "admin1": "England",
+    "city": "Telford",
+    "note": "Ofcom area name: Telford, Wellington"
+   }
+  ],
+  "01953": [
+   {
+    "admin1": "England",
+    "city": "Wymondham",
+    "note": "Ofcom area name: Wymondham, Wicklewood"
+   }
+  ],
+  "01954": [
+   {
+    "admin1": "England",
+    "city": "Madingley",
+    "note": "Ofcom area name: Madingley, Willingham"
+   }
+  ],
+  "01955": [
+   {
+    "admin1": "Scotland",
+    "city": "Wick"
+   }
+  ],
+  "01957": [
+   {
+    "admin1": "Scotland",
+    "city": "Mid Yell",
+    "note": "Ofcom area name: Mid Yell, Yell"
+   }
+  ],
+  "01959": [
+   {
+    "admin1": "England",
+    "city": "Westerham",
+    "note": "Ofcom area name: Westerham, Otford, West Kent"
+   }
+  ],
+  "01962": [
+   {
+    "admin1": "England",
+    "city": "Winchester"
+   }
+  ],
+  "01963": [
+   {
+    "admin1": "England",
+    "city": "Wincanton"
+   }
+  ],
+  "01964": [
+   {
+    "admin1": "England",
+    "city": "Hornsea",
+    "note": "Ofcom area name: Hornsea and Patrington, Withernsea"
+   }
+  ],
+  "01967": [
+   {
+    "admin1": "Scotland",
+    "city": "Strontian"
+   }
+  ],
+  "01968": [
+   {
+    "admin1": "Scotland",
+    "city": "Penicuik",
+    "note": "Ofcom area name: Penicuik, West Linton"
+   }
+  ],
+  "01969": [
+   {
+    "admin1": "England",
+    "city": "Leyburn",
+    "note": "Ofcom area name: Leyburn, Wensleydale"
+   }
+  ],
+  "01970": [
+   {
+    "admin1": "Wales",
+    "city": "Aberystwyth",
+    "note": "Ofcom area name: Aberystwyth, Ystwyth"
+   }
+  ],
+  "01971": [
+   {
+    "admin1": "Scotland",
+    "city": "Scourie",
+    "note": "Ofcom area name: Scourie, Wrath"
+   }
+  ],
+  "01972": [
+   {
+    "admin1": "Scotland",
+    "city": "Glenborrodale",
+    "note": "Ofcom area name: Glenborrodale (??)"
+   }
+  ],
+  "01974": [
+   {
+    "admin1": "Wales",
+    "city": "Llanon",
+    "note": "Ofcom area name: Llanon, Ystwyth"
+   }
+  ],
+  "01975": [
+   {
+    "admin1": "Scotland",
+    "city": "Alford",
+    "note": "Ofcom area name: Alford (Aberdeen) and Strathdon, Water"
+   }
+  ],
+  "01977": [
+   {
+    "admin1": "England",
+    "city": "Pontefract",
+    "note": "Ofcom area name: Pontefract, West Riding"
+   }
+  ],
+  "01978": [
+   {
+    "admin1": "Wales",
+    "city": "Wrexham"
+   }
+  ],
+  "01980": [
+   {
+    "admin1": "England",
+    "city": "Amesbury",
+    "note": "Ofcom area name: Amesbury, Wiltshire"
+   }
+  ],
+  "01981": [
+   {
+    "admin1": "England",
+    "city": "Wormbridge",
+    "note": "Ofcom area name: Wormbridge, Wye Valley"
+   }
+  ],
+  "01982": [
+   {
+    "admin1": "Wales",
+    "city": "Builth Wells",
+    "note": "Ofcom area name: Builth Wells, Wye Valley"
+   }
+  ],
+  "01983": [
+   {
+    "admin1": "England",
+    "city": "Isle of Wight"
+   }
+  ],
+  "01984": [
+   {
+    "admin1": "England",
+    "city": "Watchet",
+    "note": "Ofcom area name: Watchet (Williton)"
+   }
+  ],
+  "01985": [
+   {
+    "admin1": "England",
+    "city": "Warminster"
+   }
+  ],
+  "01986": [
+   {
+    "admin1": "England",
+    "city": "Bungay",
+    "note": "Ofcom area name: Bungay, Waveney"
+   }
+  ],
+  "01987": [
+   {
+    "admin1": "England",
+    "city": "Ebbsfleet"
+   }
+  ],
+  "01988": [
+   {
+    "admin1": "Scotland",
+    "city": "Wigtown"
+   }
+  ],
+  "01989": [
+   {
+    "admin1": "England",
+    "city": "Ross-on-Wye",
+    "note": "Ofcom area name: Ross-on-Wye, Wye Valley"
+   }
+  ],
+  "01992": [
+   {
+    "admin1": "England",
+    "city": "Lea Valley",
+    "note": "Ofcom area name: Lea Valley, Waltham X"
+   }
+  ],
+  "01993": [
+   {
+    "admin1": "England",
+    "city": "Witney"
+   }
+  ],
+  "01994": [
+   {
+    "admin1": "Wales",
+    "city": "St Clears",
+    "note": "Ofcom area name: St Clears, West Wales"
+   }
+  ],
+  "01995": [
+   {
+    "admin1": "England",
+    "city": "Garstang",
+    "note": "Ofcom area name: Garstang, Wyre"
+   }
+  ],
+  "01997": [
+   {
+    "admin1": "Scotland",
+    "city": "Strathpeffer",
+    "note": "Ofcom area name: Strathpeffer, Wyvis"
+   }
+  ],
+  "020": [
+   {
+    "admin1": "England",
+    "city": "London"
+   }
+  ],
+  "023": [
+   {
+    "admin1": "England",
+    "city": "Southampton",
+    "note": "wide area: Southampton numbers begin 80, 81, 82"
+   },
+   {
+    "admin1": "England",
+    "city": "Portsmouth",
+    "note": "wide area: Portsmouth numbers begin 92, 93, 94"
+   }
+  ],
+  "024": [
+   {
+    "admin1": "England",
+    "city": "Coventry",
+    "note": "wide area: Coventry numbers begin 75, 76, 77"
+   }
+  ],
+  "028": [
+   {
+    "admin1": "Northern Ireland",
+    "note": "all of Northern Ireland, one code; eight-digit local numbers"
+   }
+  ],
+  "029": [
+   {
+    "admin1": "Wales",
+    "city": "Cardiff",
+    "note": "wide area: Cardiff numbers begin 20, 21, 22"
+   }
+  ]
+ }
+}

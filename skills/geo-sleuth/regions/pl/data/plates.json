@@ -1,0 +1,4397 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:ABR|ACI|AGM|AGR|AGS|AKZ|ALI|ALS|AMA|AML|AND|AOR|AOS|AOT|APA|API|APL|APN|APP|APR|APS|APU|APW|APX|APY|APZ|ARA|ASC|ASE|ASI|ASK|ASZ|AWE|AWL|AWY|AZU|AZW|AZY|BAU|BBI|BGR|BHA|BIA|BIB|BKL|BLM|BMN|BSE|BSI|BSK|BSU|BWM|BZA|CAL|CBC|CBR|CBY|CCE|CCH|CCM|CGD|CGR|CIN|CLI|CMG|CNA|CRA|CRY|CSE|CSW|CTR|CTU|CWA|CWL|CZN|DBA|DBL|DDZ|DGL|DGR|DJA|DJE|DKA|DKL|DLB|DLE|DLU|DLW|DMI|DOA|DOL|DPL|DSR|DST|DSW|DTR|DWL|DWR|DZA|DZG|DZL|EBE|EBR|EKU|ELA|ELC|ELE|ELW|EOP|EPA|EPD|EPI|EPJ|ERA|ERW|ESI|ESK|ETM|EWE|EWI|EZD|EZG|FGW|FKR|FMI|FNW|FSD|FSL|FSU|FSW|FWS|FZA|FZG|FZI|GBY|GCH|GCZ|GDA|GKA|GKS|GKW|GKY|GKZ|GLE|GMB|GND|GPU|GSL|GSP|GST|GSZ|GTC|GWE|GWO|IBE|IBI|IBL|IBN|ICI|ICN|ICZ|IGL|IJZ|IKL|ILU|IMI|IMY|IPI|IPS|IRB|IRC|IRS|ITA|ITN|ITR|IWD|IWZ|IZA|IZO|IZY|JBA|JBC|JBR|JCH|JDA|JGR|JLI|JMI|JMY|JNS|JNT|JOL|JOS|JPR|JRA|JRK|JSU|JTA|JTT|JWA|JWI|KBA|KBC|KBR|KCH|KDA|KGR|KLI|KMI|KMY|KNS|KNT|KOL|KOS|KPR|KRA|KRK|KSU|KTA|KTT|KWA|KWI|LBI|LBL|LCH|LHR|LJA|LKR|LKS|LLB|LLE|LLU|LOP|LPA|LPU|LRA|LRY|LSW|LTM|LUB|LWL|LZA|MCH|MCT|MGN|MGO|MGS|MJA|MKA|MKE|MKL|MKN|MKO|MKR|MKS|MLE|MMI|MNT|MOB|MOS|MOT|MOZ|MPL|MRA|MSE|MSL|MSR|MSZ|MTU|MWA|MWL|MWR|MZL|NBA|NBR|NDZ|NEB|NEL|NGI|NGO|NIL|NKE|NLI|NMR|NNI|NNM|NOE|NOL|NOS|NOT|NOX|NPI|NSZ|NWE|OGL|OKL|OKR|ONA|ONY|OOL|OPO|OPR|OST|PCH|PCT|PGN|PGO|PGS|PJA|PKA|PKE|PKL|PKN|PKO|PKR|PKS|PLE|PMI|PNT|POB|POS|POT|POZ|PPL|PRA|PSE|PSL|PSR|PSZ|PTU|PWA|PWL|PWR|PZL|RBI|RBR|RDE|RJA|RJS|RKL|RKR|RLA|RLE|RLS|RLU|RMI|RNI|RPR|RPZ|RRS|RSA|RSR|RST|RTA|RZE|RZR|RZZ|SBE|SBI|SBL|SBN|SCI|SCN|SCZ|SGL|SJZ|SKL|SLU|SMI|SMY|SPI|SPS|SRB|SRC|SRS|STA|STN|STR|SWD|SWZ|SZA|SZO|SZY|TBU|TJE|TKA|TKC|TKI|TKM|TKN|TKP|TLW|TOP|TOS|TPI|TSA|TSK|TST|TSZ|VBA|VBL|VDZ|VGL|VGR|VJA|VJE|VKA|VKL|VLB|VLE|VLU|VLW|VMI|VOA|VOL|VPL|VSR|VST|VSW|VTR|VWL|VWR|VZA|VZG|VZL|WBR|WCI|WGM|WGR|WGS|WKZ|WLI|WLS|WMA|WML|WND|WOR|WOS|WOT|WPA|WPI|WPL|WPN|WPP|WPR|WPS|WPU|WPW|WPX|WPY|WPZ|WRA|WSC|WSE|WSI|WSK|WSZ|WWE|WWL|WWY|WZU|WZW|WZY|XBY|XCH|XCZ|XDA|XKA|XKS|XKW|XKY|XKZ|XLE|XMB|XND|XPU|XSL|XSP|XST|XSZ|XTC|XWE|XWO|YBI|YBR|YDE|YJA|YJS|YKL|YKR|YLA|YLE|YLS|YLU|YMI|YNI|YPR|YPZ|YRS|YSA|YSR|YST|YTA|YZE|YZR|YZZ|ZBI|ZCH|ZDR|ZGL|ZGR|ZGY|ZKA|ZKL|ZKO|ZLO|ZMY|ZPL|ZPY|ZSD|ZSL|ZST|ZSW|ZSZ|ZWA|AA|AB|AD|AE|AF|AG|AH|AI|AJ|AK|AL|AM|AN|AO|AP|AR|AS|AT|AU|AV|AW|AX|AY|AZ|BI|BL|BS|CB|CG|CT|CW|DB|DJ|DL|DW|DX|ED|EL|EP|ES|FG|FZ|GA|GD|GS|IB|IC|ID|IE|IG|IH|II|IJ|IK|IL|IM|IO|IR|IT|IW|IY|IZ|JK|JN|JR|JT|KK|KN|KR|KT|LB|LC|LU|LZ|MA|MK|ML|MN|MO|MP|MX|MY|MZ|NE|NO|OB|OK|OP|PA|PK|PL|PN|PO|PP|PX|PY|PZ|RK|RP|RT|RZ|SB|SC|SD|SE|SG|SH|SI|SJ|SK|SL|SM|SO|SR|ST|SW|SY|SZ|TK|VB|VJ|VL|VW|VX|WA|WB|WD|WE|WF|WG|WH|WI|WJ|WK|WL|WM|WN|WO|WP|WR|WS|WT|WU|WV|WW|WX|WY|WZ|XA|XD|XS|YK|YP|YT|YZ|ZK|ZS|ZZ)(?=\\d|$)",
+  "usage": "the district letters of a current Polish plate with or without the number (WA 12345, KR 1AB23, DBL 4567) or only the letters (WA, DBL); plates 2000+ have 2–3 letters, the first is the voivodeship",
+  "note": "Plates issued since 2000 start with a code of 2–3 letters: the first letter names the voivodeship, the next one (cities with powiat rights) or two (land powiats) the powiat. It names where the car was registered, not where the photo was taken. Since 2022 seven busy voivodeships get a second leading letter (V Lower Silesia, J Lesser Poland, A Masovia, Y Subcarpathia, X Pomerania, I Silesia, M Greater Poland) once the first pool is full, so those codes are recent. Plates before 2000 (white on black, three letters coding the 49 old voivodeships, Warsaw for example WA, WS or WI followed by more) are not in this table and remain valid until the car is resold. Warsaw uses a W/A plus district letter (WA…WY, AA…).",
+  "miss_note": "a plate that starts with a digit or has a single letter first (diplomatic W+digits, police HP, border guard HW, military U?, dealer, research ...B, individual plates with a P in the middle), a pre-2000 code, or a misread letter; two-letter codes that look right but are missing may be a code issued after this table's date",
+  "source": [
+   "https://github.com/gdr-aislop/polskie-tablice-rejestracyjne (app/src/main/assets/plates.json, a transcription of the Ministry of Infrastructure regulation annex via https://samorzad.pap.pl/sites/default/files/2024-01/wyr%C3%B3%C5%BCniki-powiaty.pdf; the file's 2026 additions are flagged unverified here)",
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland (format, old formats, the 2022 extra leading letters V J A Y X I M)",
+   "https://www.autocentrum.pl/newsy/nowe-tablice-rejestracyjne-w-polsce-sprawdz-co-zmienilo-sie-w-twoim-wojewodztwie/ (2026 report that the new first letters A M X V J Y I are being introduced gradually)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Facts from a Polish regulation (official legal texts are not protected by copyright, art. 4 of the Polish copyright act); transcription file has no license; Wikipedia CC BY-SA 4.0",
+  "count": 683
+ },
+ "entries": {
+  "AA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AB": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "ABR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat białobrzeski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ACI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ciechanowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AD": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AE": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AF": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AG": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat garwoliński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AGM": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grodziski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AGR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grójecki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AGS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat gostyniński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AH": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AJ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AK": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AKZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat kozienicki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AL": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat legionowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ALI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat lipski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ALS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat łosicki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AM": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat miński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AMA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat makowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AML": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat mławski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AN": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AND": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat nowodworski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AO": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Ostrołęka",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AOR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AOS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrołęcki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AOT": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat otwocki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AP": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Płock",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "API": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APL": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płocki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APN": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płoński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APP": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APU": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pułtuski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APW": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APX": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat przysuski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "APZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat przasnyski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Radom",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ARA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat radomski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Siedlce",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ASC": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sochaczewski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ASE": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sierpecki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ASI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat siedlecki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ASK": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sokołowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ASZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat szydłowiecki",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AT": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AU": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AV": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wołomiński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AW": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AWE": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat węgrowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AWL": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wołomiński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AWY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wyszkowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AX": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "AZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat warszawski zachodni",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AZU": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat żuromiński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AZW": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat zwoleński",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "AZY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat żyrardowski",
+    "note": "second voivodeship letter 'A' (voivodeship's main letter is 'W'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "BAU": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat augustowski"
+   }
+  ],
+  "BBI": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat bielski"
+   }
+  ],
+  "BGR": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat grajewski"
+   }
+  ],
+  "BHA": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat hajnowski"
+   }
+  ],
+  "BI": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "BIA": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat białostocki"
+   }
+  ],
+  "BIB": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat białostocki"
+   }
+  ],
+  "BKL": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat kolneński"
+   }
+  ],
+  "BL": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Łomża"
+   }
+  ],
+  "BLM": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat łomżyński"
+   }
+  ],
+  "BMN": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat moniecki"
+   }
+  ],
+  "BS": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Suwałki"
+   }
+  ],
+  "BSE": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat sejneński"
+   }
+  ],
+  "BSI": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat siemiatycki"
+   }
+  ],
+  "BSK": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat sokólski"
+   }
+  ],
+  "BSU": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat suwalski"
+   }
+  ],
+  "BWM": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat wysokomazowiecki"
+   }
+  ],
+  "BZA": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat zambrowski"
+   }
+  ],
+  "CAL": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat aleksandrowski"
+   }
+  ],
+  "CB": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "CBC": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat bydgoski"
+   }
+  ],
+  "CBR": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat brodnicki"
+   }
+  ],
+  "CBY": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat bydgoski"
+   }
+  ],
+  "CCE": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat chełmiński",
+    "unverified": true,
+    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+   }
+  ],
+  "CCH": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat chełmiński"
+   }
+  ],
+  "CCM": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat chełmiński",
+    "unverified": true,
+    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+   }
+  ],
+  "CG": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Grudziądz"
+   }
+  ],
+  "CGD": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat golubsko-dobrzyński"
+   }
+  ],
+  "CGR": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat grudziądzki"
+   }
+  ],
+  "CIN": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat inowrocławski"
+   }
+  ],
+  "CLI": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat lipnowski"
+   }
+  ],
+  "CMG": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat mogileński"
+   }
+  ],
+  "CNA": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat nakielski"
+   }
+  ],
+  "CRA": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat radziejowski"
+   }
+  ],
+  "CRY": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat rypiński"
+   }
+  ],
+  "CSE": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat sępoleński"
+   }
+  ],
+  "CSW": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat świecki"
+   }
+  ],
+  "CT": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Toruń"
+   }
+  ],
+  "CTR": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat toruński"
+   }
+  ],
+  "CTU": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat tucholski"
+   }
+  ],
+  "CW": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Włocławek"
+   }
+  ],
+  "CWA": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat wąbrzeski"
+   }
+  ],
+  "CWL": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat włocławski"
+   }
+  ],
+  "CZN": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat żniński"
+   }
+  ],
+  "DB": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wałbrzych"
+   }
+  ],
+  "DBA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wałbrzyski"
+   }
+  ],
+  "DBL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat bolesławiecki"
+   }
+  ],
+  "DDZ": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat dzierżoniowski"
+   }
+  ],
+  "DGL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat głogowski"
+   }
+  ],
+  "DGR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat górowski"
+   }
+  ],
+  "DJ": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Jelenia Góra"
+   }
+  ],
+  "DJA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat jaworski"
+   }
+  ],
+  "DJE": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat karkonoski"
+   }
+  ],
+  "DKA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kamiennogórski"
+   }
+  ],
+  "DKL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kłodzki"
+   }
+  ],
+  "DL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Legnica"
+   }
+  ],
+  "DLB": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubański"
+   }
+  ],
+  "DLE": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat legnicki"
+   }
+  ],
+  "DLU": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubiński"
+   }
+  ],
+  "DLW": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lwówecki"
+   }
+  ],
+  "DMI": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat milicki"
+   }
+  ],
+  "DOA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oławski"
+   }
+  ],
+  "DOL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oleśnicki"
+   }
+  ],
+  "DPL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat polkowicki"
+   }
+  ],
+  "DSR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat średzki"
+   }
+  ],
+  "DST": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat strzeliński"
+   }
+  ],
+  "DSW": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat świdnicki"
+   }
+  ],
+  "DTR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat trzebnicki"
+   }
+  ],
+  "DW": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "DWL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wołowski"
+   }
+  ],
+  "DWR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "DX": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "DZA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat ząbkowicki"
+   }
+  ],
+  "DZG": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat zgorzelecki"
+   }
+  ],
+  "DZL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat złotoryjski"
+   }
+  ],
+  "EBE": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat bełchatowski"
+   }
+  ],
+  "EBR": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat brzeziński"
+   }
+  ],
+  "ED": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "EKU": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat kutnowski"
+   }
+  ],
+  "EL": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "ELA": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łaski"
+   }
+  ],
+  "ELC": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łowicki"
+   }
+  ],
+  "ELE": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łęczycki"
+   }
+  ],
+  "ELW": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łódzki wschodni"
+   }
+  ],
+  "EOP": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat opoczyński"
+   }
+  ],
+  "EP": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Piotrków Trybunalski"
+   }
+  ],
+  "EPA": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat pabianicki"
+   }
+  ],
+  "EPD": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat poddębicki"
+   }
+  ],
+  "EPI": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat piotrkowski"
+   }
+  ],
+  "EPJ": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat pajęczański"
+   }
+  ],
+  "ERA": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat radomszczański"
+   }
+  ],
+  "ERW": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat rawski"
+   }
+  ],
+  "ES": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Skierniewice"
+   }
+  ],
+  "ESI": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat sieradzki"
+   }
+  ],
+  "ESK": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat skierniewicki"
+   }
+  ],
+  "ETM": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat tomaszowski"
+   }
+  ],
+  "EWE": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat wieruszowski"
+   }
+  ],
+  "EWI": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat wieluński"
+   }
+  ],
+  "EZD": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat zduńskowolski"
+   }
+  ],
+  "EZG": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat zgierski"
+   }
+  ],
+  "FG": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Gorzów Wielkopolski"
+   }
+  ],
+  "FGW": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat gorzowski"
+   }
+  ],
+  "FKR": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat krośnieński"
+   }
+  ],
+  "FMI": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat międzyrzecki"
+   }
+  ],
+  "FNW": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat nowosolski"
+   }
+  ],
+  "FSD": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat strzelecko-drezdenecki"
+   }
+  ],
+  "FSL": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat słubicki"
+   }
+  ],
+  "FSU": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat sulęciński"
+   }
+  ],
+  "FSW": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat świebodziński"
+   }
+  ],
+  "FWS": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat wschowski"
+   }
+  ],
+  "FZ": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "FZA": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat żarski"
+   }
+  ],
+  "FZG": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat żagański"
+   }
+  ],
+  "FZI": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat zielonogórski"
+   }
+  ],
+  "GA": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "GBY": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat bytowski"
+   }
+  ],
+  "GCH": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat chojnicki"
+   }
+  ],
+  "GCZ": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat człuchowski"
+   }
+  ],
+  "GD": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "GDA": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat gdański"
+   }
+  ],
+  "GKA": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski"
+   }
+  ],
+  "GKS": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kościerski"
+   }
+  ],
+  "GKW": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kwidzyński"
+   }
+  ],
+  "GKY": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski"
+   }
+  ],
+  "GKZ": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski"
+   }
+  ],
+  "GLE": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat lęborski"
+   }
+  ],
+  "GMB": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat malborski"
+   }
+  ],
+  "GND": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat nowodworski"
+   }
+  ],
+  "GPU": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat pucki"
+   }
+  ],
+  "GS": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Słupsk"
+   }
+  ],
+  "GSL": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat słupski"
+   }
+  ],
+  "GSP": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Sopot"
+   }
+  ],
+  "GST": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat starogardzki"
+   }
+  ],
+  "GSZ": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat sztumski"
+   }
+  ],
+  "GTC": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat tczewski"
+   }
+  ],
+  "GWE": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat wejherowski"
+   }
+  ],
+  "GWO": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat wejherowski"
+   }
+  ],
+  "IB": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bielsko-Biała",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IBE": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IBI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bielski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IBL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bieruńsko-lędziński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IBN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IC": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Częstochowa",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ICI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ICN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ICZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat częstochowski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ID": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Dąbrowa Górnicza",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IE": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IG": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Gliwice",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IGL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat gliwicki",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IH": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Chorzów",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "II": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Siemianowice Śląskie",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IJ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Jaworzno",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IJZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Jastrzębie-Zdrój",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IK": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IKL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat kłobucki",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Ruda Śląska",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ILU": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat lubliniecki",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IM": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Mysłowice",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IMI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat mikołowski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IMY": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat myszkowski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IO": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Sosnowiec",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IPI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Piekary Śląskie",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IPS": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat pszczyński",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IR": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Rybnik",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IRB": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat rybnicki",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IRC": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat raciborski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IRS": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Ruda Śląska",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IT": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Tychy",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ITA": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ITN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "unverified": true,
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+   }
+  ],
+  "ITR": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "unverified": true,
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+   }
+  ],
+  "IW": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Świętochłowice",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IWD": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat wodzisławski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IWZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat wodzisławski",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IY": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bytom",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Zabrze",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IZA": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat zawierciański",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IZO": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Żory",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "IZY": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat żywiecki",
+    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JBA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat bocheński",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JBC": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat bocheński",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JBR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat brzeski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JCH": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat chrzanowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JDA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat dąbrowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JGR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat gorlicki",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JK": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JLI": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat limanowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JMI": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat miechowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JMY": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat myślenicki",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JN": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Nowy Sącz",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JNS": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowosądecki",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JNT": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowotarski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JOL": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat olkuski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JOS": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat oświęcimski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JPR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat proszowicki",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JRA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat krakowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JRK": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat krakowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JSU": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat suski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JT": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Tarnów",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JTA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tarnowski",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JTT": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tatrzański",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JWA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat wadowicki",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "JWI": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat wielicki",
+    "note": "second voivodeship letter 'J' (voivodeship's main letter is 'K'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "KBA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat bocheński"
+   }
+  ],
+  "KBC": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat bocheński"
+   }
+  ],
+  "KBR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat brzeski"
+   }
+  ],
+  "KCH": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat chrzanowski"
+   }
+  ],
+  "KDA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat dąbrowski"
+   }
+  ],
+  "KGR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat gorlicki"
+   }
+  ],
+  "KK": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "KLI": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat limanowski"
+   }
+  ],
+  "KMI": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat miechowski"
+   }
+  ],
+  "KMY": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat myślenicki"
+   }
+  ],
+  "KN": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Nowy Sącz"
+   }
+  ],
+  "KNS": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowosądecki"
+   }
+  ],
+  "KNT": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowotarski"
+   }
+  ],
+  "KOL": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat olkuski"
+   }
+  ],
+  "KOS": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat oświęcimski"
+   }
+  ],
+  "KPR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat proszowicki"
+   }
+  ],
+  "KR": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "KRA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat krakowski"
+   }
+  ],
+  "KRK": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat krakowski"
+   }
+  ],
+  "KSU": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat suski"
+   }
+  ],
+  "KT": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Tarnów"
+   }
+  ],
+  "KTA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tarnowski"
+   }
+  ],
+  "KTT": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tatrzański"
+   }
+  ],
+  "KWA": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat wadowicki"
+   }
+  ],
+  "KWI": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat wielicki"
+   }
+  ],
+  "LB": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Biała Podlaska"
+   }
+  ],
+  "LBI": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat bialski"
+   }
+  ],
+  "LBL": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat biłgorajski"
+   }
+  ],
+  "LC": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Chełm"
+   }
+  ],
+  "LCH": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat chełmski"
+   }
+  ],
+  "LHR": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat hrubieszowski"
+   }
+  ],
+  "LJA": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat janowski"
+   }
+  ],
+  "LKR": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat kraśnicki"
+   }
+  ],
+  "LKS": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat krasnostawski"
+   }
+  ],
+  "LLB": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat lubartowski"
+   }
+  ],
+  "LLE": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat łęczyński"
+   }
+  ],
+  "LLU": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat łukowski"
+   }
+  ],
+  "LOP": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat opolski"
+   }
+  ],
+  "LPA": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat parczewski"
+   }
+  ],
+  "LPU": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat puławski"
+   }
+  ],
+  "LRA": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat radzyński"
+   }
+  ],
+  "LRY": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat rycki"
+   }
+  ],
+  "LSW": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat świdnicki"
+   }
+  ],
+  "LTM": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat tomaszowski"
+   }
+  ],
+  "LU": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "LUB": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat lubelski"
+   }
+  ],
+  "LWL": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat włodawski"
+   }
+  ],
+  "LZ": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Zamość"
+   }
+  ],
+  "LZA": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat zamojski"
+   }
+  ],
+  "MA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Kalisz",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MCH": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat chodzieski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MCT": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat czarnkowsko-trzcianecki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MGN": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat gnieźnieński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MGO": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat grodziski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MGS": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat gostyński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MJA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat jarociński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MK": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Kalisz",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kaliski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKE": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kępiński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kolski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKN": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat koniński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKO": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Konin",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKR": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat krotoszyński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MKS": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kościański",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "ML": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Leszno",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MLE": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat leszczyński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MMI": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat międzychodzki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MN": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Konin",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MNT": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat nowotomyski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MO": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MOB": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat obornicki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MOS": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat ostrowski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MOT": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat ostrzeszowski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MOZ": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat poznański",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MP": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pilski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MPL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pleszewski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MRA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat rawicki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MSE": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat śremski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MSL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat słupecki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MSR": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat średzki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MSZ": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat szamotulski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MTU": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat turecki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MWA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wągrowiecki",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MWL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wolsztyński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MWR": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wrzesiński",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MX": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MY": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MZ": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat poznański",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "MZL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat złotowski",
+    "note": "second voivodeship letter 'M' (voivodeship's main letter is 'P'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; letter M for Greater Poland was reserved and reported as not yet issued"
+   }
+  ],
+  "NBA": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat bartoszycki"
+   }
+  ],
+  "NBR": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat braniewski"
+   }
+  ],
+  "NDZ": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat działdowski"
+   }
+  ],
+  "NE": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Elbląg"
+   }
+  ],
+  "NEB": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat elbląski"
+   }
+  ],
+  "NEL": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ełcki"
+   }
+  ],
+  "NGI": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat giżycki"
+   }
+  ],
+  "NGO": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat gołdapski"
+   }
+  ],
+  "NIL": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat iławski"
+   }
+  ],
+  "NKE": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat kętrzyński"
+   }
+  ],
+  "NLI": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat lidzbarski"
+   }
+  ],
+  "NMR": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat mrągowski"
+   }
+  ],
+  "NNI": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat nidzicki"
+   }
+  ],
+  "NNM": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat nowomiejski"
+   }
+  ],
+  "NO": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "NOE": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat olecki"
+   }
+  ],
+  "NOL": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat olsztyński"
+   }
+  ],
+  "NOS": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ostródzki"
+   }
+  ],
+  "NOT": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ostródzki"
+   }
+  ],
+  "NOX": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ostródzki"
+   }
+  ],
+  "NPI": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat piski"
+   }
+  ],
+  "NSZ": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat szczycieński"
+   }
+  ],
+  "NWE": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat węgorzewski"
+   }
+  ],
+  "OB": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat brzeski"
+   }
+  ],
+  "OGL": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat głubczycki"
+   }
+  ],
+  "OK": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat kędzierzyńsko-kozielski"
+   }
+  ],
+  "OKL": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat kluczborski"
+   }
+  ],
+  "OKR": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat krapkowicki"
+   }
+  ],
+  "ONA": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat namysłowski"
+   }
+  ],
+  "ONY": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat nyski"
+   }
+  ],
+  "OOL": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat oleski"
+   }
+  ],
+  "OP": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "OPO": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat opolski"
+   }
+  ],
+  "OPR": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat prudnicki"
+   }
+  ],
+  "OST": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat strzelecki"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Kalisz"
+   }
+  ],
+  "PCH": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat chodzieski"
+   }
+  ],
+  "PCT": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat czarnkowsko-trzcianecki"
+   }
+  ],
+  "PGN": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat gnieźnieński"
+   }
+  ],
+  "PGO": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat grodziski"
+   }
+  ],
+  "PGS": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat gostyński"
+   }
+  ],
+  "PJA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat jarociński"
+   }
+  ],
+  "PK": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Kalisz"
+   }
+  ],
+  "PKA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kaliski"
+   }
+  ],
+  "PKE": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kępiński"
+   }
+  ],
+  "PKL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kolski"
+   }
+  ],
+  "PKN": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat koniński"
+   }
+  ],
+  "PKO": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Konin"
+   }
+  ],
+  "PKR": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat krotoszyński"
+   }
+  ],
+  "PKS": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kościański"
+   }
+  ],
+  "PL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Leszno"
+   }
+  ],
+  "PLE": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat leszczyński"
+   }
+  ],
+  "PMI": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat międzychodzki"
+   }
+  ],
+  "PN": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Konin"
+   }
+  ],
+  "PNT": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat nowotomyski"
+   }
+  ],
+  "PO": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "POB": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat obornicki"
+   }
+  ],
+  "POS": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat ostrowski"
+   }
+  ],
+  "POT": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat ostrzeszowski"
+   }
+  ],
+  "POZ": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat poznański"
+   }
+  ],
+  "PP": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pilski"
+   }
+  ],
+  "PPL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pleszewski"
+   }
+  ],
+  "PRA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat rawicki"
+   }
+  ],
+  "PSE": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat śremski"
+   }
+  ],
+  "PSL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat słupecki"
+   }
+  ],
+  "PSR": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat średzki"
+   }
+  ],
+  "PSZ": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat szamotulski"
+   }
+  ],
+  "PTU": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat turecki"
+   }
+  ],
+  "PWA": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wągrowiecki"
+   }
+  ],
+  "PWL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wolsztyński"
+   }
+  ],
+  "PWR": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wrzesiński"
+   }
+  ],
+  "PX": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "PY": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "PZ": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat poznański"
+   }
+  ],
+  "PZL": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat złotowski"
+   }
+  ],
+  "RBI": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat bieszczadzki"
+   }
+  ],
+  "RBR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat brzozowski"
+   }
+  ],
+  "RDE": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat dębicki"
+   }
+  ],
+  "RJA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jarosławski"
+   }
+  ],
+  "RJS": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jasielski"
+   }
+  ],
+  "RK": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Krosno"
+   }
+  ],
+  "RKL": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat kolbuszowski"
+   }
+  ],
+  "RKR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat krośnieński"
+   }
+  ],
+  "RLA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat łańcucki"
+   }
+  ],
+  "RLE": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leżajski"
+   }
+  ],
+  "RLS": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leski"
+   }
+  ],
+  "RLU": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat lubaczowski"
+   }
+  ],
+  "RMI": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat mielecki"
+   }
+  ],
+  "RNI": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat niżański"
+   }
+  ],
+  "RP": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Przemyśl"
+   }
+  ],
+  "RPR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przemyski"
+   }
+  ],
+  "RPZ": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przeworski"
+   }
+  ],
+  "RRS": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat ropczycko-sędziszowski"
+   }
+  ],
+  "RSA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat sanocki"
+   }
+  ],
+  "RSR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat strzyżowski"
+   }
+  ],
+  "RST": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat stalowowolski"
+   }
+  ],
+  "RT": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Tarnobrzeg"
+   }
+  ],
+  "RTA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat tarnobrzeski"
+   }
+  ],
+  "RZ": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "RZE": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski"
+   }
+  ],
+  "RZR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski"
+   }
+  ],
+  "RZZ": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski"
+   }
+  ],
+  "SB": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bielsko-Biała"
+   }
+  ],
+  "SBE": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński"
+   }
+  ],
+  "SBI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bielski"
+   }
+  ],
+  "SBL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bieruńsko-lędziński"
+   }
+  ],
+  "SBN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński"
+   }
+  ],
+  "SC": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Częstochowa"
+   }
+  ],
+  "SCI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński"
+   }
+  ],
+  "SCN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński"
+   }
+  ],
+  "SCZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat częstochowski"
+   }
+  ],
+  "SD": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Dąbrowa Górnicza"
+   }
+  ],
+  "SE": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński"
+   }
+  ],
+  "SG": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Gliwice"
+   }
+  ],
+  "SGL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat gliwicki"
+   }
+  ],
+  "SH": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Chorzów"
+   }
+  ],
+  "SI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Siemianowice Śląskie"
+   }
+  ],
+  "SJ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Jaworzno"
+   }
+  ],
+  "SJZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Jastrzębie-Zdrój"
+   }
+  ],
+  "SK": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "SKL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat kłobucki"
+   }
+  ],
+  "SL": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Ruda Śląska"
+   }
+  ],
+  "SLU": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat lubliniecki"
+   }
+  ],
+  "SM": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Mysłowice"
+   }
+  ],
+  "SMI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat mikołowski"
+   }
+  ],
+  "SMY": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat myszkowski"
+   }
+  ],
+  "SO": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Sosnowiec"
+   }
+  ],
+  "SPI": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Piekary Śląskie"
+   }
+  ],
+  "SPS": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat pszczyński"
+   }
+  ],
+  "SR": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Rybnik"
+   }
+  ],
+  "SRB": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat rybnicki"
+   }
+  ],
+  "SRC": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat raciborski"
+   }
+  ],
+  "SRS": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Ruda Śląska"
+   }
+  ],
+  "ST": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Tychy"
+   }
+  ],
+  "STA": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski"
+   }
+  ],
+  "STN": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "unverified": true,
+    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+   }
+  ],
+  "STR": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski",
+    "unverified": true,
+    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+   }
+  ],
+  "SW": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Świętochłowice"
+   }
+  ],
+  "SWD": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat wodzisławski"
+   }
+  ],
+  "SWZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat wodzisławski"
+   }
+  ],
+  "SY": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bytom"
+   }
+  ],
+  "SZ": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Zabrze"
+   }
+  ],
+  "SZA": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat zawierciański"
+   }
+  ],
+  "SZO": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Żory"
+   }
+  ],
+  "SZY": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat żywiecki"
+   }
+  ],
+  "TBU": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat buski"
+   }
+  ],
+  "TJE": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat jędrzejowski"
+   }
+  ],
+  "TK": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "TKA": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kazimierski"
+   }
+  ],
+  "TKC": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kielecki"
+   }
+  ],
+  "TKI": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kielecki"
+   }
+  ],
+  "TKM": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kielecki"
+   }
+  ],
+  "TKN": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat konecki"
+   }
+  ],
+  "TKP": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kielecki"
+   }
+  ],
+  "TLW": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat włoszczowski"
+   }
+  ],
+  "TOP": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat opatowski"
+   }
+  ],
+  "TOS": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat ostrowiecki"
+   }
+  ],
+  "TPI": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat pińczowski"
+   }
+  ],
+  "TSA": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat sandomierski"
+   }
+  ],
+  "TSK": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat skarżyski"
+   }
+  ],
+  "TST": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat starachowicki"
+   }
+  ],
+  "TSZ": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat staszowski"
+   }
+  ],
+  "VB": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wałbrzych",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VBA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wałbrzyski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VBL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat bolesławiecki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VDZ": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat dzierżoniowski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VGL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat głogowski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VGR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat górowski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VJ": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Jelenia Góra",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VJA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat jaworski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VJE": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat karkonoski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VKA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kamiennogórski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VKL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kłodzki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Legnica",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VLB": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubański",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VLE": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat legnicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VLU": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubiński",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VLW": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lwówecki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VMI": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat milicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VOA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oławski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VOL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oleśnicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VPL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat polkowicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VSR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat średzki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VST": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat strzeliński",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VSW": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat świdnicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VTR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat trzebnicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VW": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VWL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wołowski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VWR": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VX": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VZA": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat ząbkowicki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VZG": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat zgorzelecki",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "VZL": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat złotoryjski",
+    "note": "second voivodeship letter 'V' (voivodeship's main letter is 'D'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "WA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WB": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WBR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat białobrzeski"
+   }
+  ],
+  "WCI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ciechanowski"
+   }
+  ],
+  "WD": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WE": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WF": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WG": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat garwoliński"
+   }
+  ],
+  "WGM": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grodziski"
+   }
+  ],
+  "WGR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grójecki"
+   }
+  ],
+  "WGS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat gostyniński"
+   }
+  ],
+  "WH": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WJ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WK": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WKZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat kozienicki"
+   }
+  ],
+  "WL": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat legionowski"
+   }
+  ],
+  "WLI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat lipski"
+   }
+  ],
+  "WLS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat łosicki"
+   }
+  ],
+  "WM": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat miński"
+   }
+  ],
+  "WMA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat makowski"
+   }
+  ],
+  "WML": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat mławski"
+   }
+  ],
+  "WN": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WND": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat nowodworski"
+   }
+  ],
+  "WO": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Ostrołęka"
+   }
+  ],
+  "WOR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrowski"
+   }
+  ],
+  "WOS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrołęcki"
+   }
+  ],
+  "WOT": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat otwocki"
+   }
+  ],
+  "WP": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Płock"
+   }
+  ],
+  "WPA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński"
+   }
+  ],
+  "WPI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński"
+   }
+  ],
+  "WPL": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płocki"
+   }
+  ],
+  "WPN": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płoński"
+   }
+  ],
+  "WPP": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski"
+   }
+  ],
+  "WPR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski"
+   }
+  ],
+  "WPS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski"
+   }
+  ],
+  "WPU": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pułtuski"
+   }
+  ],
+  "WPW": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński"
+   }
+  ],
+  "WPX": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński"
+   }
+  ],
+  "WPY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat przysuski"
+   }
+  ],
+  "WPZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat przasnyski"
+   }
+  ],
+  "WR": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Radom"
+   }
+  ],
+  "WRA": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat radomski"
+   }
+  ],
+  "WS": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Siedlce"
+   }
+  ],
+  "WSC": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sochaczewski"
+   }
+  ],
+  "WSE": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sierpecki"
+   }
+  ],
+  "WSI": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat siedlecki"
+   }
+  ],
+  "WSK": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sokołowski"
+   }
+  ],
+  "WSZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat szydłowiecki"
+   }
+  ],
+  "WT": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WU": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WV": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wołomiński"
+   }
+  ],
+  "WW": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WWE": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat węgrowski"
+   }
+  ],
+  "WWL": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wołomiński"
+   }
+  ],
+  "WWY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wyszkowski"
+   }
+  ],
+  "WX": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "the second letter names a Warsaw district; several districts share some letters"
+   }
+  ],
+  "WZ": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat warszawski zachodni"
+   }
+  ],
+  "WZU": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat żuromiński"
+   }
+  ],
+  "WZW": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat zwoleński"
+   }
+  ],
+  "WZY": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat żyrardowski"
+   }
+  ],
+  "XA": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XBY": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat bytowski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XCH": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat chojnicki",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XCZ": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat człuchowski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XD": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XDA": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat gdański",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XKA": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XKS": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kościerski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XKW": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kwidzyński",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XKY": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XKZ": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XLE": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat lęborski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XMB": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat malborski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XND": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat nowodworski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XPU": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat pucki",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XS": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Słupsk",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XSL": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat słupski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XSP": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Sopot",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XST": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat starogardzki",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XSZ": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat sztumski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XTC": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat tczewski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XWE": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat wejherowski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "XWO": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat wejherowski",
+    "note": "second voivodeship letter 'X' (voivodeship's main letter is 'G'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YBI": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat bieszczadzki",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YBR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat brzozowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YDE": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat dębicki",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YJA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jarosławski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YJS": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jasielski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YK": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Krosno",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YKL": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat kolbuszowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YKR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat krośnieński",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YLA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat łańcucki",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YLE": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leżajski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YLS": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YLU": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat lubaczowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YMI": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat mielecki",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YNI": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat niżański",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YP": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Przemyśl",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YPR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przemyski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YPZ": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przeworski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YRS": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat ropczycko-sędziszowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YSA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat sanocki",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YSR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat strzyżowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YST": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat stalowowolski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YT": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Tarnobrzeg",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YTA": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat tarnobrzeski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YZ": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YZE": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YZR": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "YZZ": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski",
+    "note": "second voivodeship letter 'Y' (voivodeship's main letter is 'R'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
+   }
+  ],
+  "ZBI": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat białogardzki"
+   }
+  ],
+  "ZCH": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat choszczeński"
+   }
+  ],
+  "ZDR": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat drawski"
+   }
+  ],
+  "ZGL": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat goleniowski"
+   }
+  ],
+  "ZGR": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat gryfiński"
+   }
+  ],
+  "ZGY": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat gryficki"
+   }
+  ],
+  "ZK": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "ZKA": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat kamieński"
+   }
+  ],
+  "ZKL": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat kołobrzeski"
+   }
+  ],
+  "ZKO": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat koszaliński"
+   }
+  ],
+  "ZLO": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat łobeski"
+   }
+  ],
+  "ZMY": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat myśliborski"
+   }
+  ],
+  "ZPL": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat policki"
+   }
+  ],
+  "ZPY": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat pyrzycki"
+   }
+  ],
+  "ZS": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "ZSD": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat świdwiński"
+   }
+  ],
+  "ZSL": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat sławieński"
+   }
+  ],
+  "ZST": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat stargardzki"
+   }
+  ],
+  "ZSW": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Świnoujście"
+   }
+  ],
+  "ZSZ": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat szczecinecki"
+   }
+  ],
+  "ZWA": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat wałecki"
+   }
+  ],
+  "ZZ": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ]
+ }
+}

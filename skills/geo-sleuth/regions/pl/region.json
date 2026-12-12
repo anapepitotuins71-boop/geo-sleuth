@@ -1,0 +1,33 @@
+{
+ "code": "PL",
+ "name": "Poland",
+ "names": ["Poland", "Polska", "Rzeczpospolita Polska", "Republic of Poland", "Polen", "Pologne", "Polonia", "Polsko", "PL", "POL"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "docs": ["clues.md"],
+ "admin_levels": {"4": "admin1", "6": "admin2"},
+ "level_names": {
+  "admin1": "województwo (voivodeship; 16)",
+  "admin2": "powiat (county; 314 land powiats and 66 cities with powiat rights)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "services": {
+  "poi": {"sources": "osm", "country": "pl"},
+  "street_view": "gsv.py",
+  "datum": "ETRF2000 / PL-ETRF2000, within about 1 m of WGS84: report WGS84 only. Older Polish maps may use the 1942 or 1965 systems with offsets of tens to hundreds of metres: never mix them"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "a plate with letters (`WA 12345`, `KR 1AB23`), a landline (`22 123 45 67`) or a postcode (`30-001`) → `clues.py lookup plate|area-code|postal-code <value> --country pl` + `board.py apply`; the plate names the powiat of registration (first letter the voivodeship, a leading V J A Y X I M means a recent plate), the postcode and the 2-digit landline zone name where the business is; read street words in Polish (ul., al., pl., os.) and the blue EU strip with PL",
+  "livery": "city buses and trams → `revimg.py --query \"autobus MPK <miasto>\" --text-engines bingintl` per candidate; each city's transport company (MPK, ZTM, ZKM) has its own livery and a name on the side; PKP Intercity and regional rail carry the operator's colours (Polregio, Koleje Mazowieckie, SKM in Tricity)",
+  "municipal": "street-name plates (`ul.` ulica, `al.` aleja, `pl.` plac, `os.` osiedle) with house-number blocks, village entrance signs, bollards, bins, bike lanes → `gsv.py sheet --points` per candidate built-up area; one contact sheet per candidate",
+  "network": "route numbers: A (motorway), S (expressway), single or double digits for national roads (DK), three digits for voivodeship roads (DW) → `osm.py route --ref 7`; then the voivodeship's orthophoto per candidate to compare rivers and lakes",
+  "terrain": "five belts from north to south: Baltic coast and dunes, glacial lake districts (Pomerania, Masuria), the central lowland (Oder and Vistula), the uplands with coal (Silesia, Kraków) and the mountains (Sudetes, Carpathians, Tatras) → `terrain.py view` or z13 satellite per candidate",
+  "phenology": "rapeseed fields in yellow in late April to May, rye and wheat harvest in July–August, forests of pine on sand in the north and west; weak evidence on its own"
+ }
+}

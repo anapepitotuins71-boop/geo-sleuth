@@ -1,0 +1,202 @@
+[
+ {
+  "kind": "plate",
+  "value": "WA 12345",
+  "expect": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "KR 1AB23",
+  "expect": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "DBL 4567",
+  "expect": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat bolesławiecki"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "PO-12345",
+  "expect": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "GD 5678A",
+  "expect": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "VW 1234",
+  "expect": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "AE 12345",
+  "expect": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "STA 123",
+  "expect": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "HP 12345",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "1234 AB",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "W 001 123",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "22 123 45 67",
+  "expect": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+48 12 345 67 89",
+  "expect": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(58) 123-45-67",
+  "expect": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0048 71 3456789",
+  "expect": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "85",
+  "expect": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "501 234 567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "+48 600 100 200",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "79-000",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "30-001",
+  "expect": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "PL-80-001",
+  "expect": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "26",
+  "expect": [
+   {
+    "admin1": "województwo mazowieckie"
+   },
+   {
+    "admin1": "województwo świętokrzyskie"
+   },
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "1234",
+  "expect": []
+ }
+]

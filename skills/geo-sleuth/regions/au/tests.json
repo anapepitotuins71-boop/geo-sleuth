@@ -1,0 +1,22 @@
+[
+ {"kind": "area-code", "value": "02 9876 5432", "expect": [{"admin1": "New South Wales", "city": "Sydney"}]},
+ {"kind": "area-code", "value": "(03) 9123 4567", "expect": [{"admin1": "Victoria", "city": "Melbourne"}]},
+ {"kind": "area-code", "value": "+61 7 3123 4567", "expect": [{"admin1": "Queensland", "city": "Brisbane"}]},
+ {"kind": "area-code", "value": "+61 (0)8 9321 0000", "expect": [{"admin1": "Western Australia", "city": "Perth"}]},
+ {"kind": "area-code", "value": "02 6021 0000", "expect": [{"admin1": "New South Wales", "city": "Albury"}, {"admin1": "Victoria", "city": "Wodonga"}]},
+ {"kind": "area-code", "value": "02 6162 0000", "expect": [{"admin1": "Australian Capital Territory", "city": "Canberra"}, {"admin1": "New South Wales", "city": "Queanbeyan"}]},
+ {"kind": "area-code", "value": "08 8080 0000", "expect": [{"admin1": "New South Wales", "city": "Broken Hill"}]},
+ {"kind": "area-code", "value": "03", "expect": [{"admin1": "Victoria"}, {"admin1": "Tasmania"}]},
+ {"kind": "area-code", "value": "0412 345 678", "expect": []},
+ {"kind": "area-code", "value": "1300 123 456", "expect": []},
+ {"kind": "postal-code", "value": "2000", "expect": [{"admin1": "New South Wales"}]},
+ {"kind": "postal-code", "value": "AU-3000", "expect": [{"admin1": "Victoria"}]},
+ {"kind": "postal-code", "value": "6000", "expect": [{"admin1": "Western Australia"}]},
+ {"kind": "postal-code", "value": "0800", "expect": [{"admin1": "Northern Territory"}]},
+ {"kind": "postal-code", "value": "2600", "expect": [{"admin1": "Australian Capital Territory"}]},
+ {"kind": "postal-code", "value": "2650", "expect": [{"admin1": "New South Wales"}]},
+ {"kind": "postal-code", "value": "2620", "expect": [{"admin1": "New South Wales"}, {"admin1": "Australian Capital Territory"}]},
+ {"kind": "postal-code", "value": "2899", "expect": [{"admin1": "Norfolk Island"}]},
+ {"kind": "postal-code", "value": "0300", "expect": []},
+ {"kind": "postal-code", "value": "SW1A 1AA", "expect": []}
+]

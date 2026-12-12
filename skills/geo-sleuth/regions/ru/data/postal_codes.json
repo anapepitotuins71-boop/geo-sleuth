@@ -1,0 +1,884 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "RU-",
+    "RU"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^\\d{3}(?=\\d{3}$|$)",
+  "usage": "a 6-digit Russian postal index (101000, 190000) or just its first three digits (101); the first three digits name the federal subject",
+  "note": "INCOMPLETE: only the prefixes named by the source are listed, and that source is an older snapshot, so former okrugs (Komi-Permyak, Taymyr, Evenk, Ust-Orda, Chita, Agin-Buryat, Koryak) are mapped to the subject that absorbed them and say so. Larger subjects own more prefixes than are listed here. Moscow 101-129 and Saint Petersburg 190-199 are whole ranges.",
+  "miss_note": "a prefix this table does not list (it is not a proof that the place is outside Russia): use pochta.ru's index search for the whole directory.",
+  "source": [
+   "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_postal_codes_in_Russia (Wikipedia mirror, prefixes by zone)",
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Russia (first three digits = subject; Moscow 101-129, Saint Petersburg 190-199, Crimea 295-299)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 165,
+  "prefix_keys": true
+ },
+ "entries": {
+  "101": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "102": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "103": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "104": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "105": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "106": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "107": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "108": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "109": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "110": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "111": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "112": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "113": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "114": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "115": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "116": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "117": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "118": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "119": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "120": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "121": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "122": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "123": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "124": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "125": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "126": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "127": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "128": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "129": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "140": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "141": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "142": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "144": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "150": [
+   {
+    "admin1": "Ярославская область"
+   }
+  ],
+  "152": [
+   {
+    "admin1": "Ярославская область"
+   }
+  ],
+  "153": [
+   {
+    "admin1": "Ивановская область"
+   }
+  ],
+  "156": [
+   {
+    "admin1": "Костромская область"
+   }
+  ],
+  "160": [
+   {
+    "admin1": "Вологодская область"
+   }
+  ],
+  "161": [
+   {
+    "admin1": "Вологодская область"
+   }
+  ],
+  "162": [
+   {
+    "admin1": "Вологодская область"
+   }
+  ],
+  "163": [
+   {
+    "admin1": "Архангельская область"
+   }
+  ],
+  "166": [
+   {
+    "admin1": "Ненецкий автономный округ"
+   }
+  ],
+  "167": [
+   {
+    "admin1": "Республика Коми"
+   }
+  ],
+  "168": [
+   {
+    "admin1": "Республика Коми"
+   }
+  ],
+  "169": [
+   {
+    "admin1": "Республика Коми"
+   }
+  ],
+  "170": [
+   {
+    "admin1": "Тверская область"
+   }
+  ],
+  "173": [
+   {
+    "admin1": "Новгородская область"
+   }
+  ],
+  "180": [
+   {
+    "admin1": "Псковская область"
+   }
+  ],
+  "183": [
+   {
+    "admin1": "Мурманская область"
+   }
+  ],
+  "184": [
+   {
+    "admin1": "Мурманская область"
+   }
+  ],
+  "185": [
+   {
+    "admin1": "Карелия"
+   }
+  ],
+  "186": [
+   {
+    "admin1": "Карелия"
+   }
+  ],
+  "187": [
+   {
+    "admin1": "Ленинградская область"
+   }
+  ],
+  "188": [
+   {
+    "admin1": "Ленинградская область"
+   }
+  ],
+  "190": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "191": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "192": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "193": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "194": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "195": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "196": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "197": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "198": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "199": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "214": [
+   {
+    "admin1": "Смоленская область"
+   }
+  ],
+  "236": [
+   {
+    "admin1": "Калининградская область"
+   }
+  ],
+  "241": [
+   {
+    "admin1": "Брянская область"
+   }
+  ],
+  "242": [
+   {
+    "admin1": "Брянская область"
+   }
+  ],
+  "243": [
+   {
+    "admin1": "Брянская область"
+   }
+  ],
+  "249": [
+   {
+    "admin1": "Калужская область"
+   }
+  ],
+  "295": [
+   {
+    "admin1": "Республика Крым",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   },
+   {
+    "admin1": "Севастополь",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "296": [
+   {
+    "admin1": "Республика Крым",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   },
+   {
+    "admin1": "Севастополь",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "297": [
+   {
+    "admin1": "Республика Крым",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   },
+   {
+    "admin1": "Севастополь",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "298": [
+   {
+    "admin1": "Республика Крым",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   },
+   {
+    "admin1": "Севастополь",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "299": [
+   {
+    "admin1": "Республика Крым",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   },
+   {
+    "admin1": "Севастополь",
+    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "300": [
+   {
+    "admin1": "Тульская область"
+   }
+  ],
+  "301": [
+   {
+    "admin1": "Тульская область"
+   }
+  ],
+  "302": [
+   {
+    "admin1": "Орловская область"
+   }
+  ],
+  "305": [
+   {
+    "admin1": "Курская область"
+   }
+  ],
+  "308": [
+   {
+    "admin1": "Белгородская область"
+   }
+  ],
+  "344": [
+   {
+    "admin1": "Ростовская область"
+   }
+  ],
+  "350": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "355": [
+   {
+    "admin1": "Ставропольский край"
+   }
+  ],
+  "358": [
+   {
+    "admin1": "Калмыкия"
+   }
+  ],
+  "359": [
+   {
+    "admin1": "Калмыкия"
+   }
+  ],
+  "360": [
+   {
+    "admin1": "Кабардино-Балкария"
+   }
+  ],
+  "361": [
+   {
+    "admin1": "Кабардино-Балкария"
+   }
+  ],
+  "362": [
+   {
+    "admin1": "Республика Северная Осетия — Алания"
+   }
+  ],
+  "363": [
+   {
+    "admin1": "Республика Северная Осетия — Алания"
+   }
+  ],
+  "364": [
+   {
+    "admin1": "Чечня"
+   }
+  ],
+  "367": [
+   {
+    "admin1": "Дагестан"
+   }
+  ],
+  "368": [
+   {
+    "admin1": "Дагестан"
+   }
+  ],
+  "369": [
+   {
+    "admin1": "Карачаево-Черкесия"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Адыгея"
+   }
+  ],
+  "386": [
+   {
+    "admin1": "Ингушетия"
+   }
+  ],
+  "390": [
+   {
+    "admin1": "Рязанская область"
+   }
+  ],
+  "392": [
+   {
+    "admin1": "Тамбовская область"
+   }
+  ],
+  "394": [
+   {
+    "admin1": "Воронежская область"
+   }
+  ],
+  "396": [
+   {
+    "admin1": "Воронежская область"
+   }
+  ],
+  "397": [
+   {
+    "admin1": "Воронежская область"
+   }
+  ],
+  "398": [
+   {
+    "admin1": "Липецкая область"
+   }
+  ],
+  "400": [
+   {
+    "admin1": "Волгоградская область"
+   }
+  ],
+  "403": [
+   {
+    "admin1": "Волгоградская область"
+   }
+  ],
+  "404": [
+   {
+    "admin1": "Волгоградская область"
+   }
+  ],
+  "410": [
+   {
+    "admin1": "Саратовская область"
+   }
+  ],
+  "414": [
+   {
+    "admin1": "Астраханская область"
+   }
+  ],
+  "420": [
+   {
+    "admin1": "Татарстан"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "Марий Эл"
+   }
+  ],
+  "425": [
+   {
+    "admin1": "Марий Эл"
+   }
+  ],
+  "426": [
+   {
+    "admin1": "Удмуртия"
+   }
+  ],
+  "428": [
+   {
+    "admin1": "Чувашия"
+   }
+  ],
+  "429": [
+   {
+    "admin1": "Чувашия"
+   }
+  ],
+  "430": [
+   {
+    "admin1": "Мордовия"
+   }
+  ],
+  "431": [
+   {
+    "admin1": "Мордовия"
+   }
+  ],
+  "432": [
+   {
+    "admin1": "Ульяновская область"
+   }
+  ],
+  "440": [
+   {
+    "admin1": "Пензенская область"
+   }
+  ],
+  "443": [
+   {
+    "admin1": "Самарская область"
+   }
+  ],
+  "450": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "452": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "453": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "454": [
+   {
+    "admin1": "Челябинская область"
+   }
+  ],
+  "460": [
+   {
+    "admin1": "Оренбургская область"
+   }
+  ],
+  "600": [
+   {
+    "admin1": "Владимирская область"
+   }
+  ],
+  "601": [
+   {
+    "admin1": "Владимирская область"
+   }
+  ],
+  "602": [
+   {
+    "admin1": "Владимирская область"
+   }
+  ],
+  "603": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "606": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "607": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "610": [
+   {
+    "admin1": "Кировская область"
+   }
+  ],
+  "614": [
+   {
+    "admin1": "Пермский край"
+   }
+  ],
+  "619": [
+   {
+    "admin1": "Пермский край",
+    "note": "former Komi-Permyak Autonomous Okrug, merged into Perm Krai in 2005"
+   }
+  ],
+  "620": [
+   {
+    "admin1": "Свердловская область"
+   }
+  ],
+  "625": [
+   {
+    "admin1": "Тюменская область"
+   }
+  ],
+  "628": [
+   {
+    "admin1": "Ханты-Мансийский автономный округ — Югра"
+   }
+  ],
+  "629": [
+   {
+    "admin1": "Ямало-Ненецкий автономный округ"
+   }
+  ],
+  "630": [
+   {
+    "admin1": "Новосибирская область"
+   }
+  ],
+  "634": [
+   {
+    "admin1": "Томская область"
+   }
+  ],
+  "640": [
+   {
+    "admin1": "Курганская область"
+   }
+  ],
+  "644": [
+   {
+    "admin1": "Омская область"
+   }
+  ],
+  "647": [
+   {
+    "admin1": "Красноярский край",
+    "note": "former Taymyr Autonomous Okrug, now part of Krasnoyarsk Krai"
+   }
+  ],
+  "648": [
+   {
+    "admin1": "Красноярский край",
+    "note": "former Evenk Autonomous Okrug, now part of Krasnoyarsk Krai"
+   }
+  ],
+  "649": [
+   {
+    "admin1": "Республика Алтай"
+   }
+  ],
+  "650": [
+   {
+    "admin1": "Кемеровская область"
+   }
+  ],
+  "655": [
+   {
+    "admin1": "Республика Хакасия"
+   }
+  ],
+  "656": [
+   {
+    "admin1": "Алтайский край"
+   }
+  ],
+  "660": [
+   {
+    "admin1": "Красноярский край"
+   }
+  ],
+  "664": [
+   {
+    "admin1": "Иркутская область"
+   }
+  ],
+  "665": [
+   {
+    "admin1": "Иркутская область"
+   }
+  ],
+  "667": [
+   {
+    "admin1": "Республика Тыва"
+   }
+  ],
+  "669": [
+   {
+    "admin1": "Иркутская область",
+    "note": "former Ust-Orda Buryat Autonomous Okrug, merged into Irkutsk Oblast in 2008"
+   }
+  ],
+  "670": [
+   {
+    "admin1": "Республика Бурятия"
+   }
+  ],
+  "671": [
+   {
+    "admin1": "Республика Бурятия"
+   }
+  ],
+  "672": [
+   {
+    "admin1": "Забайкальский край",
+    "note": "former Chita Oblast, merged into Zabaykalsky Krai in 2008"
+   }
+  ],
+  "675": [
+   {
+    "admin1": "Амурская область"
+   }
+  ],
+  "677": [
+   {
+    "admin1": "Республика Саха (Якутия)"
+   }
+  ],
+  "678": [
+   {
+    "admin1": "Республика Саха (Якутия)"
+   }
+  ],
+  "679": [
+   {
+    "admin1": "Еврейская автономная область"
+   }
+  ],
+  "680": [
+   {
+    "admin1": "Хабаровский край"
+   }
+  ],
+  "683": [
+   {
+    "admin1": "Камчатский край"
+   }
+  ],
+  "685": [
+   {
+    "admin1": "Магаданская область"
+   }
+  ],
+  "687": [
+   {
+    "admin1": "Забайкальский край",
+    "note": "former Agin-Buryat Autonomous Okrug, merged into Zabaykalsky Krai in 2008"
+   }
+  ],
+  "688": [
+   {
+    "admin1": "Камчатский край",
+    "note": "former Koryak Autonomous Okrug, now part of Kamchatka Krai"
+   }
+  ],
+  "689": [
+   {
+    "admin1": "Чукотский автономный округ"
+   }
+  ],
+  "690": [
+   {
+    "admin1": "Приморский край"
+   }
+  ],
+  "693": [
+   {
+    "admin1": "Сахалинская область"
+   }
+  ]
+ }
+}

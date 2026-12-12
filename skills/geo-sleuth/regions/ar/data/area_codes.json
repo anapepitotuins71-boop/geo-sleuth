@@ -1,0 +1,1840 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+549",
+    "00549",
+    "+54",
+    "0054",
+    "0"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(?:11|[23]\\d{2,3})(?=\\d{6,8}$|\\d{0,8}$)",
+  "usage": "an Argentine number with its area code (011 4321-0987, (0221) 456-7890, +54 9 351 …, 0261 15 …) or just the code (11, 221, 3834): 2 digits for Buenos Aires, 3 or 4 for the rest",
+  "note": "Código de área (indicativo interurbano): 11 is the Buenos Aires metropolitan area (AMBA); everything else has 3 or 4 digits starting 2 or 3 (a 3-digit code means a larger city, a 4-digit code a town in that region). Landline subscribers write 0 + area code + number; mobile numbers add 15 after the code (0261 15 456-7890) and are written 9 + code + number in international form. Codes shown here were updated for the 21 cities whose codes changed in 2011–2012 (e.g. Posadas 3752→376, Bariloche 2944→294, Tandil 2293→249, Junín 2362→236, Pilar 2322→230, Escobar 3488→348, San Nicolás 3461→336, Corrientes 3783→379, Resistencia 3722→362, Formosa 3717→370, Catamarca 3833→383, La Rioja 3822→380, San Luis 2652→266, San Rafael 2627→260, San Martín MZ 2623→263, General Roca 2941→298, Trelew 2965→280, Bell Ville 3534→3537, Tartagal 3875→3873, San Pedro JY 3884→3888, Sáenz Peña 3732→364): old signs may still show the old code. The table holds the 298 codes found in the sources, not every ENACOM area, so a miss on a small-town code is possible. Province names were assigned by hand from the locality names; rows I was less sure of carry unverified: true.",
+  "miss_note": "a code not in this selection (small localities are missing), a pre-1997 or pre-2011 code, 0800/0810 non-geographic numbers, or a misread. An area code covering a town near a provincial border may belong to the neighbouring province: check the town name",
+  "source": [
+   "https://github.com/C2Call/C2Call-SDK (Pod/Assets/np-54.xml: Argentina numbering plan with area codes and localities, seen as a GitHub code-search result; license of that file unknown, only the numbering facts are used; provinces were assigned by hand from the locality names)",
+   "https://www.enacom.gob.ar/indicativos-interurbanos_p143 (ENACOM official list; only the first ten rows were readable: 11, 220, 2202, 221, 2221, 2223–2227, which match the table)",
+   "https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000090001PDFS.pdf (CNC notice listing the 21 area code changes of 2011–2012)",
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Argentina (2-, 3- and 4-digit area codes, trunk code 0, mobile prefix 15)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Facts from the ENACOM numbering plan (Argentine regulator); the compiled table is derived data",
+  "count": 298,
+  "prefix_keys": true
+ },
+ "entries": {
+  "220": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Merlo"
+   }
+  ],
+  "2202": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "González Catán"
+   }
+  ],
+  "221": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "La Plata"
+   }
+  ],
+  "2221": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Magdalena"
+   }
+  ],
+  "2223": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Coronel Brandsen"
+   }
+  ],
+  "2224": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Glew"
+   }
+  ],
+  "2225": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Alejandro Korn"
+   }
+  ],
+  "2226": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Cañuelas"
+   }
+  ],
+  "2227": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Lobos"
+   }
+  ],
+  "2229": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Juan María Gutiérrez"
+   }
+  ],
+  "223": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Mar del Plata"
+   }
+  ],
+  "2241": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Chascomús"
+   }
+  ],
+  "2242": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Lezama",
+    "unverified": true
+   }
+  ],
+  "2243": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "General Belgrano"
+   }
+  ],
+  "2244": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Las Flores"
+   }
+  ],
+  "2245": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Dolores"
+   }
+  ],
+  "2246": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Santa Teresita"
+   }
+  ],
+  "2252": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "San Clemente del Tuyú"
+   }
+  ],
+  "2254": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Pinamar"
+   }
+  ],
+  "2255": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Villa Gesell"
+   }
+  ],
+  "2257": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Mar de Ajó"
+   }
+  ],
+  "2261": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Lobería"
+   }
+  ],
+  "2262": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Necochea"
+   }
+  ],
+  "2264": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "La Dulce",
+    "unverified": true
+   }
+  ],
+  "2265": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Coronel Vidal",
+    "unverified": true
+   }
+  ],
+  "2266": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Balcarce"
+   }
+  ],
+  "2267": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "General Madariaga"
+   }
+  ],
+  "2268": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Maipú"
+   }
+  ],
+  "2271": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Monte"
+   }
+  ],
+  "2272": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Navarro"
+   }
+  ],
+  "2273": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Carmen de Areco"
+   }
+  ],
+  "2274": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Carlos Spegazzini",
+    "unverified": true
+   }
+  ],
+  "2281": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Azul"
+   }
+  ],
+  "2283": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Tapalqué"
+   }
+  ],
+  "2284": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Olavarría"
+   }
+  ],
+  "2285": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Laprida"
+   }
+  ],
+  "2286": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "General Lamadrid"
+   }
+  ],
+  "2291": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Miramar"
+   }
+  ],
+  "2292": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Benito Juárez"
+   }
+  ],
+  "249": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Tandil"
+   }
+  ],
+  "2296": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Ayacucho"
+   }
+  ],
+  "2297": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Rauch"
+   }
+  ],
+  "2314": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Bolívar"
+   }
+  ],
+  "2316": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Daireaux"
+   }
+  ],
+  "2317": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "9 de Julio"
+   }
+  ],
+  "2320": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "José C. Paz"
+   }
+  ],
+  "230": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Pilar"
+   }
+  ],
+  "2323": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Luján"
+   }
+  ],
+  "2324": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Mercedes"
+   }
+  ],
+  "2325": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "San Andrés de Giles"
+   }
+  ],
+  "2326": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "San Antonio de Areco"
+   }
+  ],
+  "2337": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "América",
+    "unverified": true
+   }
+  ],
+  "2342": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Bragado"
+   }
+  ],
+  "2343": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Norberto de la Riestra"
+   }
+  ],
+  "2344": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Saladillo"
+   }
+  ],
+  "2345": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "25 de Mayo"
+   }
+  ],
+  "2346": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Chivilcoy"
+   }
+  ],
+  "2352": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Chacabuco"
+   }
+  ],
+  "2353": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "General Arenales"
+   }
+  ],
+  "2354": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Juan B. Alberdi"
+   }
+  ],
+  "2355": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Lincoln"
+   }
+  ],
+  "2356": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "General Pinto"
+   }
+  ],
+  "2357": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Carlos Tejedor"
+   }
+  ],
+  "2358": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Los Toldos"
+   }
+  ],
+  "236": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Junín"
+   }
+  ],
+  "237": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Moreno"
+   }
+  ],
+  "2392": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Trenque Lauquen"
+   }
+  ],
+  "2393": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Salazar",
+    "unverified": true
+   }
+  ],
+  "2394": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Tres Lomas"
+   }
+  ],
+  "2395": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Carlos Casares"
+   }
+  ],
+  "2396": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Pehuajó"
+   }
+  ],
+  "2473": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Colón"
+   }
+  ],
+  "2474": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Salto"
+   }
+  ],
+  "2475": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Rojas"
+   }
+  ],
+  "2477": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Pergamino"
+   }
+  ],
+  "2478": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Arrecifes"
+   }
+  ],
+  "291": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Bahía Blanca"
+   }
+  ],
+  "2921": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Coronel Dorrego"
+   }
+  ],
+  "2922": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Coronel Pringles"
+   }
+  ],
+  "2923": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Pigüé"
+   }
+  ],
+  "2924": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Darregueira"
+   }
+  ],
+  "2925": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Villa Iris"
+   }
+  ],
+  "2926": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Coronel Suárez"
+   }
+  ],
+  "2927": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Médanos"
+   }
+  ],
+  "2928": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Pedro Luro"
+   }
+  ],
+  "2929": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Guaminí"
+   }
+  ],
+  "2932": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Punta Alta"
+   }
+  ],
+  "2933": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Huanguelén Sur"
+   }
+  ],
+  "2935": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Rivera"
+   }
+  ],
+  "2936": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Carhué"
+   }
+  ],
+  "2982": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Claromecó"
+   }
+  ],
+  "2983": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Tres Arroyos"
+   }
+  ],
+  "3329": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "San Pedro"
+   }
+  ],
+  "3388": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "General Villegas"
+   }
+  ],
+  "3407": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Ramallo"
+   }
+  ],
+  "336": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "San Nicolás"
+   }
+  ],
+  "3487": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Zárate"
+   }
+  ],
+  "348": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Escobar"
+   }
+  ],
+  "3489": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Campana"
+   }
+  ],
+  "261": [
+   {
+    "admin1": "Mendoza",
+    "note": "Mendoza"
+   }
+  ],
+  "2622": [
+   {
+    "admin1": "Mendoza",
+    "note": "Tunuyán"
+   }
+  ],
+  "263": [
+   {
+    "admin1": "Mendoza",
+    "note": "San Martín"
+   }
+  ],
+  "2624": [
+   {
+    "admin1": "Mendoza",
+    "note": "Uspallata"
+   }
+  ],
+  "2625": [
+   {
+    "admin1": "Mendoza",
+    "note": "General Alvear"
+   }
+  ],
+  "2626": [
+   {
+    "admin1": "Mendoza",
+    "note": "La Paz"
+   }
+  ],
+  "260": [
+   {
+    "admin1": "Mendoza",
+    "note": "San Rafael"
+   }
+  ],
+  "264": [
+   {
+    "admin1": "San Juan",
+    "note": "San Juan"
+   }
+  ],
+  "2646": [
+   {
+    "admin1": "San Juan",
+    "note": "San Agustín del Valle Fértil"
+   }
+  ],
+  "2647": [
+   {
+    "admin1": "San Juan",
+    "note": "Jáchal"
+   }
+  ],
+  "2648": [
+   {
+    "admin1": "San Juan",
+    "note": "Barreal"
+   }
+  ],
+  "2651": [
+   {
+    "admin1": "San Luis",
+    "note": "Quines"
+   }
+  ],
+  "266": [
+   {
+    "admin1": "San Luis",
+    "note": "San Luis"
+   }
+  ],
+  "2655": [
+   {
+    "admin1": "San Luis",
+    "note": "La Toma"
+   }
+  ],
+  "2656": [
+   {
+    "admin1": "San Luis",
+    "note": "Merlo"
+   }
+  ],
+  "2657": [
+   {
+    "admin1": "San Luis",
+    "note": "Mercedes"
+   }
+  ],
+  "2658": [
+   {
+    "admin1": "San Luis",
+    "note": "Buena Esperanza"
+   }
+  ],
+  "2901": [
+   {
+    "admin1": "Tierra del Fuego",
+    "note": "Ushuaia"
+   }
+  ],
+  "2964": [
+   {
+    "admin1": "Tierra del Fuego",
+    "note": "Río Grande"
+   }
+  ],
+  "2902": [
+   {
+    "admin1": "Santa Cruz",
+    "note": "28 de Noviembre"
+   }
+  ],
+  "2962": [
+   {
+    "admin1": "Santa Cruz",
+    "note": "San Julián"
+   }
+  ],
+  "2963": [
+   {
+    "admin1": "Santa Cruz",
+    "note": "Perito Moreno"
+   }
+  ],
+  "2966": [
+   {
+    "admin1": "Santa Cruz",
+    "note": "Río Gallegos"
+   }
+  ],
+  "2903": [
+   {
+    "admin1": "Chubut",
+    "note": "Río Mayo"
+   }
+  ],
+  "280": [
+   {
+    "admin1": "Chubut",
+    "note": "Trelew"
+   }
+  ],
+  "2945": [
+   {
+    "admin1": "Chubut",
+    "note": "Esquel"
+   }
+  ],
+  "297": [
+   {
+    "admin1": "Chubut",
+    "note": "Comodoro Rivadavia"
+   }
+  ],
+  "2920": [
+   {
+    "admin1": "Río Negro",
+    "note": "Viedma"
+   }
+  ],
+  "2931": [
+   {
+    "admin1": "Río Negro",
+    "note": "Río Colorado"
+   }
+  ],
+  "2934": [
+   {
+    "admin1": "Río Negro",
+    "note": "San Antonio Oeste"
+   }
+  ],
+  "2940": [
+   {
+    "admin1": "Río Negro",
+    "note": "Ingeniero Jacobacci"
+   }
+  ],
+  "298": [
+   {
+    "admin1": "Río Negro",
+    "note": "General Roca"
+   }
+  ],
+  "294": [
+   {
+    "admin1": "Río Negro",
+    "note": "San Carlos de Bariloche"
+   }
+  ],
+  "2946": [
+   {
+    "admin1": "Río Negro",
+    "note": "Choele Choel"
+   }
+  ],
+  "2942": [
+   {
+    "admin1": "Neuquén",
+    "note": "Zapala"
+   }
+  ],
+  "2948": [
+   {
+    "admin1": "Neuquén",
+    "note": "Chos Malal"
+   }
+  ],
+  "2972": [
+   {
+    "admin1": "Neuquén",
+    "note": "San Martín de los Andes"
+   }
+  ],
+  "299": [
+   {
+    "admin1": "Neuquén",
+    "note": "Neuquén"
+   }
+  ],
+  "2302": [
+   {
+    "admin1": "La Pampa",
+    "note": "General Pico"
+   }
+  ],
+  "2331": [
+   {
+    "admin1": "La Pampa",
+    "note": "Realicó"
+   }
+  ],
+  "2333": [
+   {
+    "admin1": "La Pampa",
+    "note": "Winifreda"
+   }
+  ],
+  "2334": [
+   {
+    "admin1": "La Pampa",
+    "note": "Eduardo Castex"
+   }
+  ],
+  "2335": [
+   {
+    "admin1": "La Pampa",
+    "note": "Caleufú",
+    "unverified": true
+   }
+  ],
+  "2338": [
+   {
+    "admin1": "La Pampa",
+    "note": "Victorica"
+   }
+  ],
+  "2952": [
+   {
+    "admin1": "La Pampa",
+    "note": "General Acha"
+   }
+  ],
+  "2953": [
+   {
+    "admin1": "La Pampa",
+    "note": "Macachín"
+   }
+  ],
+  "2954": [
+   {
+    "admin1": "La Pampa",
+    "note": "Santa Rosa"
+   }
+  ],
+  "3400": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Villa Constitución"
+   }
+  ],
+  "3401": [
+   {
+    "admin1": "Santa Fe",
+    "note": "El Trébol"
+   }
+  ],
+  "3402": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Arroyo Seco"
+   }
+  ],
+  "3404": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Gálvez"
+   }
+  ],
+  "3405": [
+   {
+    "admin1": "Santa Fe",
+    "note": "San Javier"
+   }
+  ],
+  "3406": [
+   {
+    "admin1": "Santa Fe",
+    "note": "San Jorge"
+   }
+  ],
+  "3408": [
+   {
+    "admin1": "Santa Fe",
+    "note": "San Cristóbal"
+   }
+  ],
+  "3409": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Moisés Ville",
+    "unverified": true
+   }
+  ],
+  "341": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Rosario"
+   }
+  ],
+  "342": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Santa Fe"
+   }
+  ],
+  "3460": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Santa Teresa",
+    "unverified": true
+   }
+  ],
+  "3462": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Venado Tuerto"
+   }
+  ],
+  "3464": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Casilda"
+   }
+  ],
+  "3465": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Firmat"
+   }
+  ],
+  "3466": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Barrancas",
+    "unverified": true
+   }
+  ],
+  "3469": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Acebal"
+   }
+  ],
+  "3471": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Cañada de Gómez"
+   }
+  ],
+  "3476": [
+   {
+    "admin1": "Santa Fe",
+    "note": "San Lorenzo"
+   }
+  ],
+  "3382": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Rufino"
+   }
+  ],
+  "3482": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Reconquista"
+   }
+  ],
+  "3483": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Vera"
+   }
+  ],
+  "3491": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Ceres"
+   }
+  ],
+  "3492": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Rafaela"
+   }
+  ],
+  "3493": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Sunchales"
+   }
+  ],
+  "3496": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Esperanza"
+   }
+  ],
+  "3497": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Llambi Campbell",
+    "unverified": true
+   }
+  ],
+  "3498": [
+   {
+    "admin1": "Santa Fe",
+    "note": "Gobernador Crespo"
+   }
+  ],
+  "343": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Paraná"
+   }
+  ],
+  "3435": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Nogoyá"
+   }
+  ],
+  "3436": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Victoria"
+   }
+  ],
+  "3437": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "La Paz"
+   }
+  ],
+  "3438": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Alcaraz",
+    "unverified": true
+   }
+  ],
+  "3442": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Concepción del Uruguay"
+   }
+  ],
+  "3444": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Gualeguay"
+   }
+  ],
+  "3445": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Rosario del Tala"
+   }
+  ],
+  "3446": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Gualeguaychú"
+   }
+  ],
+  "3447": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Colón"
+   }
+  ],
+  "345": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Concordia"
+   }
+  ],
+  "3454": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Federal"
+   }
+  ],
+  "3455": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Villaguay"
+   }
+  ],
+  "3456": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "Chajarí"
+   }
+  ],
+  "3458": [
+   {
+    "admin1": "Entre Ríos",
+    "note": "San José de Feliciano"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "Córdoba",
+    "note": "Córdoba"
+   }
+  ],
+  "3521": [
+   {
+    "admin1": "Córdoba",
+    "note": "Deán Funes"
+   }
+  ],
+  "3522": [
+   {
+    "admin1": "Córdoba",
+    "note": "San Francisco del Chañar"
+   }
+  ],
+  "3524": [
+   {
+    "admin1": "Córdoba",
+    "note": "Villa del Totoral"
+   }
+  ],
+  "3525": [
+   {
+    "admin1": "Córdoba",
+    "note": "Jesús María"
+   }
+  ],
+  "353": [
+   {
+    "admin1": "Córdoba",
+    "note": "Villa María"
+   }
+  ],
+  "3532": [
+   {
+    "admin1": "Córdoba",
+    "note": "Oliva"
+   }
+  ],
+  "3533": [
+   {
+    "admin1": "Córdoba",
+    "note": "Las Varillas"
+   }
+  ],
+  "3537": [
+   {
+    "admin1": "Córdoba",
+    "note": "Bell Ville"
+   }
+  ],
+  "3541": [
+   {
+    "admin1": "Córdoba",
+    "note": "Villa Carlos Paz"
+   }
+  ],
+  "3542": [
+   {
+    "admin1": "Córdoba",
+    "note": "Salsacate"
+   }
+  ],
+  "3543": [
+   {
+    "admin1": "Córdoba",
+    "note": "Argüello"
+   }
+  ],
+  "3544": [
+   {
+    "admin1": "Córdoba",
+    "note": "Villa Dolores"
+   }
+  ],
+  "3546": [
+   {
+    "admin1": "Córdoba",
+    "note": "Santa Rosa de Calamuchita"
+   }
+  ],
+  "3547": [
+   {
+    "admin1": "Córdoba",
+    "note": "Alta Gracia"
+   }
+  ],
+  "3548": [
+   {
+    "admin1": "Córdoba",
+    "note": "La Falda"
+   }
+  ],
+  "3549": [
+   {
+    "admin1": "Córdoba",
+    "note": "Cruz del Eje"
+   }
+  ],
+  "3562": [
+   {
+    "admin1": "Córdoba",
+    "note": "Morteros"
+   }
+  ],
+  "3563": [
+   {
+    "admin1": "Córdoba",
+    "note": "Balnearia"
+   }
+  ],
+  "3564": [
+   {
+    "admin1": "Córdoba",
+    "note": "San Francisco"
+   }
+  ],
+  "3571": [
+   {
+    "admin1": "Córdoba",
+    "note": "Río Tercero"
+   }
+  ],
+  "3572": [
+   {
+    "admin1": "Córdoba",
+    "note": "Río Segundo"
+   }
+  ],
+  "3573": [
+   {
+    "admin1": "Córdoba",
+    "note": "Villa del Rosario"
+   }
+  ],
+  "3574": [
+   {
+    "admin1": "Córdoba",
+    "note": "Río Primero"
+   }
+  ],
+  "3575": [
+   {
+    "admin1": "Córdoba",
+    "note": "La Puerta"
+   }
+  ],
+  "3576": [
+   {
+    "admin1": "Córdoba",
+    "note": "Arroyito"
+   }
+  ],
+  "358": [
+   {
+    "admin1": "Córdoba",
+    "note": "Río Cuarto"
+   }
+  ],
+  "3582": [
+   {
+    "admin1": "Córdoba",
+    "note": "Coronel Moldes"
+   }
+  ],
+  "3583": [
+   {
+    "admin1": "Córdoba",
+    "note": "Vicuña Mackenna"
+   }
+  ],
+  "3584": [
+   {
+    "admin1": "Córdoba",
+    "note": "La Carlota"
+   }
+  ],
+  "3585": [
+   {
+    "admin1": "Córdoba",
+    "note": "Adelia María"
+   }
+  ],
+  "2336": [
+   {
+    "admin1": "Córdoba",
+    "note": "Huinca Renancó"
+   }
+  ],
+  "3385": [
+   {
+    "admin1": "Córdoba",
+    "note": "Laboulaye"
+   }
+  ],
+  "3463": [
+   {
+    "admin1": "Córdoba",
+    "note": "Canals"
+   }
+  ],
+  "3467": [
+   {
+    "admin1": "Córdoba",
+    "note": "Inriville"
+   }
+  ],
+  "3468": [
+   {
+    "admin1": "Córdoba",
+    "note": "Corral de Bustos"
+   }
+  ],
+  "3472": [
+   {
+    "admin1": "Córdoba",
+    "note": "Marcos Juárez"
+   }
+  ],
+  "3711": [
+   {
+    "admin1": "Formosa",
+    "note": "General Mosconi"
+   }
+  ],
+  "3715": [
+   {
+    "admin1": "Formosa",
+    "note": "Las Lomitas"
+   }
+  ],
+  "3716": [
+   {
+    "admin1": "Formosa",
+    "note": "Comandante Fontana"
+   }
+  ],
+  "370": [
+   {
+    "admin1": "Formosa",
+    "note": "Formosa"
+   }
+  ],
+  "3718": [
+   {
+    "admin1": "Formosa",
+    "note": "Clorinda"
+   }
+  ],
+  "3721": [
+   {
+    "admin1": "Chaco",
+    "note": "Charadai",
+    "unverified": true
+   }
+  ],
+  "362": [
+   {
+    "admin1": "Chaco",
+    "note": "Resistencia"
+   }
+  ],
+  "3725": [
+   {
+    "admin1": "Chaco",
+    "note": "General José de San Martín"
+   }
+  ],
+  "3731": [
+   {
+    "admin1": "Chaco",
+    "note": "Charata"
+   }
+  ],
+  "364": [
+   {
+    "admin1": "Chaco",
+    "note": "Presidencia Roque Sáenz Peña"
+   }
+  ],
+  "3734": [
+   {
+    "admin1": "Chaco",
+    "note": "Machagai"
+   }
+  ],
+  "3735": [
+   {
+    "admin1": "Chaco",
+    "note": "Villa Ángela"
+   }
+  ],
+  "3741": [
+   {
+    "admin1": "Misiones",
+    "note": "Bernardo de Irigoyen"
+   }
+  ],
+  "3743": [
+   {
+    "admin1": "Misiones",
+    "note": "Puerto Rico"
+   }
+  ],
+  "3751": [
+   {
+    "admin1": "Misiones",
+    "note": "Eldorado"
+   }
+  ],
+  "376": [
+   {
+    "admin1": "Misiones",
+    "note": "Posadas"
+   }
+  ],
+  "3754": [
+   {
+    "admin1": "Misiones",
+    "note": "San Javier"
+   }
+  ],
+  "3755": [
+   {
+    "admin1": "Misiones",
+    "note": "Oberá"
+   }
+  ],
+  "3757": [
+   {
+    "admin1": "Misiones",
+    "note": "Puerto Iguazú"
+   }
+  ],
+  "3758": [
+   {
+    "admin1": "Misiones",
+    "note": "Apóstoles"
+   }
+  ],
+  "3756": [
+   {
+    "admin1": "Corrientes",
+    "note": "Santo Tomé",
+    "unverified": true
+   }
+  ],
+  "3772": [
+   {
+    "admin1": "Corrientes",
+    "note": "Paso de los Libres"
+   }
+  ],
+  "3773": [
+   {
+    "admin1": "Corrientes",
+    "note": "Mercedes"
+   }
+  ],
+  "3774": [
+   {
+    "admin1": "Corrientes",
+    "note": "Curuzú Cuatiá"
+   }
+  ],
+  "3775": [
+   {
+    "admin1": "Corrientes",
+    "note": "Monte Caseros"
+   }
+  ],
+  "3777": [
+   {
+    "admin1": "Corrientes",
+    "note": "Goya"
+   }
+  ],
+  "3781": [
+   {
+    "admin1": "Corrientes",
+    "note": "Caá Catí"
+   }
+  ],
+  "3782": [
+   {
+    "admin1": "Corrientes",
+    "note": "Saladas"
+   }
+  ],
+  "379": [
+   {
+    "admin1": "Corrientes",
+    "note": "Corrientes"
+   }
+  ],
+  "3786": [
+   {
+    "admin1": "Corrientes",
+    "note": "Ituzaingó"
+   }
+  ],
+  "381": [
+   {
+    "admin1": "Tucumán",
+    "note": "San Miguel de Tucumán"
+   }
+  ],
+  "3861": [
+   {
+    "admin1": "Tucumán",
+    "note": "Rapelli",
+    "unverified": true
+   }
+  ],
+  "3862": [
+   {
+    "admin1": "Tucumán",
+    "note": "Trancas"
+   }
+  ],
+  "3863": [
+   {
+    "admin1": "Tucumán",
+    "note": "Monteros"
+   }
+  ],
+  "3865": [
+   {
+    "admin1": "Tucumán",
+    "note": "Concepción"
+   }
+  ],
+  "3867": [
+   {
+    "admin1": "Tucumán",
+    "note": "Tafí del Valle"
+   }
+  ],
+  "3869": [
+   {
+    "admin1": "Tucumán",
+    "note": "Ranchillos",
+    "unverified": true
+   }
+  ],
+  "3891": [
+   {
+    "admin1": "Tucumán",
+    "note": "Monteagudo"
+   }
+  ],
+  "3892": [
+   {
+    "admin1": "Tucumán",
+    "note": "Amaicha del Valle"
+   }
+  ],
+  "3894": [
+   {
+    "admin1": "Tucumán",
+    "note": "Burruyacu"
+   }
+  ],
+  "3832": [
+   {
+    "admin1": "Catamarca",
+    "note": "Recreo"
+   }
+  ],
+  "383": [
+   {
+    "admin1": "Catamarca",
+    "note": "San Fernando del Valle de Catamarca"
+   }
+  ],
+  "3835": [
+   {
+    "admin1": "Catamarca",
+    "note": "Andalgalá"
+   }
+  ],
+  "3837": [
+   {
+    "admin1": "Catamarca",
+    "note": "Tinogasta"
+   }
+  ],
+  "3838": [
+   {
+    "admin1": "Catamarca",
+    "note": "Santa María"
+   }
+  ],
+  "3821": [
+   {
+    "admin1": "La Rioja",
+    "note": "Chepes"
+   }
+  ],
+  "380": [
+   {
+    "admin1": "La Rioja",
+    "note": "La Rioja"
+   }
+  ],
+  "3825": [
+   {
+    "admin1": "La Rioja",
+    "note": "Chilecito"
+   }
+  ],
+  "3826": [
+   {
+    "admin1": "La Rioja",
+    "note": "Chamical"
+   }
+  ],
+  "3827": [
+   {
+    "admin1": "La Rioja",
+    "note": "Aimogasta"
+   }
+  ],
+  "3841": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Monte Quemado"
+   }
+  ],
+  "3843": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Quimilí"
+   }
+  ],
+  "3844": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Añatuya"
+   }
+  ],
+  "3845": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Villa San Martín"
+   }
+  ],
+  "3846": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Campo Gallo"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Santiago del Estero"
+   }
+  ],
+  "3854": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Frías"
+   }
+  ],
+  "3855": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Suncho Corral"
+   }
+  ],
+  "3856": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Sumampa"
+   }
+  ],
+  "3857": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Bandera"
+   }
+  ],
+  "3858": [
+   {
+    "admin1": "Santiago del Estero",
+    "note": "Termas de Río Hondo"
+   }
+  ],
+  "387": [
+   {
+    "admin1": "Salta",
+    "note": "Salta"
+   }
+  ],
+  "3868": [
+   {
+    "admin1": "Salta",
+    "note": "Cafayate"
+   }
+  ],
+  "3873": [
+   {
+    "admin1": "Salta",
+    "note": "Tartagal"
+   }
+  ],
+  "3876": [
+   {
+    "admin1": "Salta",
+    "note": "Metán"
+   }
+  ],
+  "3877": [
+   {
+    "admin1": "Salta",
+    "note": "Las Lajitas"
+   }
+  ],
+  "3878": [
+   {
+    "admin1": "Salta",
+    "note": "Orán"
+   }
+  ],
+  "388": [
+   {
+    "admin1": "Jujuy",
+    "note": "San Salvador de Jujuy"
+   }
+  ],
+  "3888": [
+   {
+    "admin1": "Jujuy",
+    "note": "San Pedro"
+   }
+  ],
+  "3885": [
+   {
+    "admin1": "Jujuy",
+    "note": "La Quiaca"
+   }
+  ],
+  "3886": [
+   {
+    "admin1": "Jujuy",
+    "note": "Libertador General San Martín"
+   }
+  ],
+  "3887": [
+   {
+    "admin1": "Jujuy",
+    "note": "Humahuaca"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Ciudad Autónoma de Buenos Aires",
+    "note": "AMBA (Área Metropolitana de Buenos Aires): the city and the surrounding conurbation"
+   },
+   {
+    "admin1": "Buenos Aires",
+    "note": "AMBA: the partidos of Greater Buenos Aires around the capital"
+   }
+  ]
+ }
+}

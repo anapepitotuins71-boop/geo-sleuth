@@ -1,0 +1,865 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.АВЕКМНОРСТУХABEKMHOPCTYXавекмнорстухabekmhopctyxRUSrus",
+   "upper": true
+  },
+  "key_pattern": "^(?:01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99|102|105|113|116|121|122|123|124|125|126|131|133|134|136|138|142|147|150|152|154|155|156|159|161|163|164|166|172|173|174|177|178|180|181|184|185|186|188|190|193|196|197|198|199|224|250|252|323|550|702|716|750|761|763|774|777|778|790|797|799|977|997)$",
+  "usage": "the region code only, the 2 or 3 digits in the right-hand box of the plate (77, 177, 797, 02, 702); a whole plate (А123ВС 77) cannot be cut to its trailing code by this table, so type just those digits",
+  "note": "Region where the vehicle was registered, not where the photo was taken. Since 1993 the right-hand box of a Russian plate holds the region code (2 digits, 3 digits for the busy regions and extra codes). Busy regions have several codes (Moscow 77, 97, 99, 177, 197, 199, 777, 797, 799, 977, 997). Plate letters (А В Е К М Н О Р С Т У Х, the only Cyrillic letters used, written with Latin look-alikes) are ignored: type digits only. Caution: a plate typed without its region box (А123ВС) loses its letters and its 3-digit serial would read as a region code (123): never type the serial.",
+  "miss_note": "not a regional code in the table: a misread digit, a plate of a special type (diplomatic, military, police, transit) that has no ordinary regional code, or a foreign plate",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia (regional codes table; plate format)",
+   "https://www.infullbroker.ru/articles/kody-regionov-na-avtomobilnykh-nomerakh-v-2025-godu/ (80, 81, 84, 85 added in 2022 for the new areas; former owners of those codes)",
+   "https://www.vbr.ru/avto/help/sovety-avtolyubitelyam/avtomobilnye-kody-regionov-rossii/ (80/180, 81/181, 82, 84/184, 85/185, 92)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 161
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Адыгея"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Республика Бурятия"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Республика Алтай"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Дагестан"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Ингушетия"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Кабардино-Балкария"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Калмыкия"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Карачаево-Черкесия"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "Карелия"
+   }
+  ],
+  "102": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "105": [
+   {
+    "admin1": "Дагестан"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Республика Коми"
+   }
+  ],
+  "113": [
+   {
+    "admin1": "Мордовия"
+   }
+  ],
+  "116": [
+   {
+    "admin1": "Татарстан"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Марий Эл"
+   }
+  ],
+  "121": [
+   {
+    "admin1": "Чувашия"
+   }
+  ],
+  "122": [
+   {
+    "admin1": "Алтайский край"
+   }
+  ],
+  "123": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "124": [
+   {
+    "admin1": "Красноярский край"
+   }
+  ],
+  "125": [
+   {
+    "admin1": "Приморский край"
+   }
+  ],
+  "126": [
+   {
+    "admin1": "Ставропольский край"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Мордовия"
+   }
+  ],
+  "131": [
+   {
+    "admin1": "Белгородская область"
+   }
+  ],
+  "133": [
+   {
+    "admin1": "Владимирская область"
+   }
+  ],
+  "134": [
+   {
+    "admin1": "Волгоградская область"
+   }
+  ],
+  "136": [
+   {
+    "admin1": "Воронежская область"
+   }
+  ],
+  "138": [
+   {
+    "admin1": "Иркутская область"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Республика Саха (Якутия)"
+   }
+  ],
+  "142": [
+   {
+    "admin1": "Кемеровская область"
+   }
+  ],
+  "147": [
+   {
+    "admin1": "Ленинградская область"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Республика Северная Осетия — Алания"
+   }
+  ],
+  "150": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "152": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "154": [
+   {
+    "admin1": "Новосибирская область"
+   }
+  ],
+  "155": [
+   {
+    "admin1": "Омская область"
+   }
+  ],
+  "156": [
+   {
+    "admin1": "Оренбургская область"
+   }
+  ],
+  "159": [
+   {
+    "admin1": "Пермский край"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Татарстан"
+   }
+  ],
+  "161": [
+   {
+    "admin1": "Ростовская область"
+   }
+  ],
+  "163": [
+   {
+    "admin1": "Самарская область"
+   }
+  ],
+  "164": [
+   {
+    "admin1": "Саратовская область"
+   }
+  ],
+  "166": [
+   {
+    "admin1": "Свердловская область"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "Республика Тыва"
+   }
+  ],
+  "172": [
+   {
+    "admin1": "Тюменская область"
+   }
+  ],
+  "173": [
+   {
+    "admin1": "Ульяновская область"
+   }
+  ],
+  "174": [
+   {
+    "admin1": "Челябинская область"
+   }
+  ],
+  "177": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "178": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "Удмуртия"
+   }
+  ],
+  "180": [
+   {
+    "admin1": "Донецька область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast"
+   }
+  ],
+  "181": [
+   {
+    "admin1": "Луганська область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast"
+   }
+  ],
+  "184": [
+   {
+    "admin1": "Херсонська область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast"
+   }
+  ],
+  "185": [
+   {
+    "admin1": "Запорізька область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast"
+   }
+  ],
+  "186": [
+   {
+    "admin1": "Ханты-Мансийский автономный округ — Югра"
+   }
+  ],
+  "188": [
+   {
+    "admin1": "Харківська область",
+    "unverified": true,
+    "note": "listed by the source as initially assigned to Russian-occupied parts of Kharkiv Oblast, very few plates issued; Ukraine's Kharkiv Oblast is not in this admin table"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "Республика Хакасия"
+   }
+  ],
+  "190": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "193": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "196": [
+   {
+    "admin1": "Свердловская область"
+   }
+  ],
+  "197": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "198": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "199": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "Чечня",
+    "note": "discontinued (95 is current); the source writes it in parentheses"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Чувашия"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Алтайский край"
+   }
+  ],
+  "224": [
+   {
+    "admin1": "Красноярский край"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Красноярский край"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Приморский край"
+   }
+  ],
+  "250": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "252": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "Ставропольский край"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Хабаровский край"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Амурская область"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "Архангельская область"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Астраханская область"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Белгородская область"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Брянская область"
+   }
+  ],
+  "323": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Владимирская область"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Волгоградская область"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Вологодская область"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Воронежская область"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Ивановская область"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Иркутская область"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Калининградская область"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Калужская область"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Камчатский край"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Кемеровская область"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Кировская область"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Костромская область"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Курганская область"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Курская область"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Ленинградская область"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Липецкая область"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Магаданская область"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Мурманская область"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Новгородская область"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Новосибирская область"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Омская область"
+   }
+  ],
+  "550": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Оренбургская область"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Орловская область"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "Пензенская область"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "Пермский край"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "Псковская область"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Ростовская область"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Рязанская область"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Самарская область"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Саратовская область"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Сахалинская область"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Свердловская область"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Смоленская область"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Тамбовская область"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Тверская область"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "Томская область"
+   }
+  ],
+  "702": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "Тульская область"
+   }
+  ],
+  "716": [
+   {
+    "admin1": "Татарстан"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "Тюменская область"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "Ульяновская область"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "Челябинская область"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Забайкальский край"
+   }
+  ],
+  "750": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "Ярославская область"
+   }
+  ],
+  "761": [
+   {
+    "admin1": "Ростовская область"
+   }
+  ],
+  "763": [
+   {
+    "admin1": "Самарская область"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "774": [
+   {
+    "admin1": "Челябинская область"
+   }
+  ],
+  "777": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "778": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "Еврейская автономная область"
+   }
+  ],
+  "790": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "797": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "799": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "Забайкальский край",
+    "note": "old code of the Agin-Buryat okrug, merged 2008; no longer issued there"
+   },
+   {
+    "admin1": "Донецька область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Пермский край",
+    "note": "old code of the Komi-Permyak okrug, merged 2005; no longer issued there"
+   },
+   {
+    "admin1": "Луганська область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Камчатский край",
+    "note": "code of a merged former okrug (marked discontinued in the source); no longer issued there"
+   },
+   {
+    "admin1": "Республика Крым",
+    "note": "administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Ненецкий автономный округ"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Красноярский край",
+    "note": "old code of the Taymyr okrug, merged 2007; no longer issued there"
+   },
+   {
+    "admin1": "Херсонська область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Иркутская область",
+    "note": "old code of the Ust-Orda Buryat okrug, merged 2008; no longer issued there"
+   },
+   {
+    "admin1": "Запорізька область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "Ханты-Мансийский автономный округ — Югра"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "Чукотский автономный округ"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "Красноярский край",
+    "note": "code of a merged former okrug; marked discontinued in the source"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "Ямало-Ненецкий автономный округ"
+   }
+  ],
+  "90": [
+   {
+    "admin1": "Московская область"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Калининградская область",
+    "unverified": true,
+    "note": "the source writes 91 in parentheses next to 39"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "Севастополь",
+    "note": "administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "Байқоңыр Қ.Ә.",
+    "note": "Baikonur cosmodrome and city, leased by Russia from Kazakhstan; the source lists 94 for Baikonur and other territories outside Russia proper"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "Чечня"
+   }
+  ],
+  "96": [
+   {
+    "admin1": "Свердловская область"
+   }
+  ],
+  "97": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "977": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "98": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "99": [
+   {
+    "admin1": "Москва"
+   }
+  ],
+  "997": [
+   {
+    "admin1": "Москва"
+   }
+  ]
+ }
+}
