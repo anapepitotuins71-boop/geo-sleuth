@@ -214,6 +214,33 @@ def _inherited(b: dict, name: str, own_clues: set[str], parents: dict[str, str] 
     return list(best.values())
 
 
+PATTERN_FAMILIES = {"plates": "vehicles", "markings": "road", "bollards": "road", "signs": "road",
+                    "poles": "infrastructure", "furniture": "infrastructure", "script": "script"}
+
+
+def evidence_log_weight(b, evidence):
+    """Bound correlated observations before adding verified evidence and priors."""
+    import patterns
+    groups = {}
+    verified = 0.0
+    for item in evidence:
+        clue = b["clues"][item["clue"]]
+        value = math.log(max(item["lr"], 1e-9))
+        if clue["status"] in ("read", "computed"):
+            verified += value
+            continue
+        kind = clue["kind"]
+        if kind == "pattern":
+            pid = clue["text"].partition(":")[0].removeprefix("pattern ")
+            kind = (patterns.get_or_none(pid) or {}).get("category", kind)
+        family = PATTERN_FAMILIES.get(kind, {"infra": "infrastructure", "driving-side": "vehicles",
+                                             "plate": "vehicles", "letters": "script",
+                                             "language": "script"}.get(kind, kind))
+        groups[family] = groups.get(family, 0) + value
+    weak = sum(max(-math.log(5), min(math.log(5), v)) for v in groups.values())
+    return verified + max(-math.log(12), min(math.log(12), weak))
+
+
 def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
     rows = []
     parents = _parents(b)
@@ -226,8 +253,7 @@ def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
         logit = math.log(prior) + math.log(max(c.get("prior", 1.0), 1e-9))
         ev = [e for e in b["evidence"] if e["candidate"] == name]
         ev += _inherited(b, name, {e["clue"] for e in ev}, parents)
-        for e in ev:
-            logit += math.log(max(e["lr"], 1e-9))
+        logit += evidence_log_weight(b, ev)
         rows.append({"name": name, "logit": logit, "n_ev": len(ev),
                      "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")),
                      # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support
@@ -1018,6 +1044,14 @@ def cmd_check(args, p: Path) -> None:
 
 def cmd_report(args, p: Path) -> None:
     b = _load(p)
+    if b.get("private_interior"):
+        # Never copy precise pre-existing candidates/evidence or coordinates into a private report.
+        if args.merge:
+            sys.exit("Private interior: use the standalone coarse report; merging a coordinate report is disabled.")
+        rows = [r for r in _scores(b, "country", args.prior_by) if not r["excluded"]]
+        print(json.dumps({"privacy": "Private interior: maximum precision is city or neighbourhood.",
+                          "countries": [r["name"] for r in rows[:3]]}, ensure_ascii=False))
+        return
     lv, rows, alive = _frontier_rows(b, args.prior_by)
     rep = {"candidate_levels": {}, "main": None, "alternatives": [], "excluded": [], "unused_clues": [],
            "downweighted_not_excluded": [], "falsify": b["falsify"]}
