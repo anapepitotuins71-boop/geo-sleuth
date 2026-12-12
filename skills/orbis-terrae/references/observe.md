@@ -77,6 +77,12 @@ Details in `sky.md`. Without a time of day, shadow direction is only a weak cons
 
 `uv run scripts/patterns.py checklist` turns layers 1–6 into a list of recognizable designs with the countries they point to: the letters themselves (Hangul, Georgian, Polish ł, Romanian ș…), plate design (Mercosur top band, yellow rear plate, blue bands at both ends), bollards, warning-sign shape and stop-sign word, utility poles, line colors, post boxes, roofs. Check every crop against it; when an item fits, `patterns.py show <id>` and compare with its `compare` image search before `board.py pattern <id> --file <crop>`. A design you can't match to an entry goes in as a plain observed clue, described by shape and color.
 
+## 7c. Brands, models and corporate uniforms (garments and logos only)
+
+**Fixed privacy rule: inspect only garments, footwear, uniforms, and visible logos — never identify people, infer personal attributes, or use faces.** Crop tightly around the shoe, sleeve patch, apron, or courier backpack before saving a crop.
+
+`uv run scripts/brands.py checklist` covers regional footwear/sportswear/streetwear brands, signature models, and supermarket, fast-food, delivery, and postal uniforms (`data/brands.json`, limits in `references/brands.md`). Verify the actual emblem or wordmark (not just jacket color) with `brands.py show <id>` before recording `board.py brand <id> --file <logo crop>`. Brand clues have capped weight (`≤3` combined) and never exclude countries; once coordinates exist, `brands.py nearby <brand> --board board.json` queries Overpass for nearby stores or offices to narrow the search zone.
+
 ## 8. Negative clues
 
 Write down what is absent: no utility poles, no snow, no palms, no motorcycles, no Chinese-character signs, no office towers. Negative clues can exclude regions just like positive ones.

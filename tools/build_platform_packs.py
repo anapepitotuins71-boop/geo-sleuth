@@ -193,7 +193,7 @@ def observe_text() -> str:
     parts = ["# How to look at the photo, cross-country clues, and how to confirm", "",
              "Observation and verification references of the full skill in one file. Commands like `board.py`, `osm.py` refer to the full "
              "skill; in chat mode do the equivalent by hand (01-chat-mode.md) or mark the step as not done.", ""]
-    for name in ("observe.md", "clues/global.md", "verify.md", "streets.md"):
+    for name in ("observe.md", "clues/global.md", "verify.md", "streets.md", "brands.md"):
         body = read(ref / name)
         body = "\n".join(("#" + ln) if ln.startswith("#") else ln for ln in body.splitlines())
         parts += [f"# references/{name}", "", body, ""]

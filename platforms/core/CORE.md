@@ -14,7 +14,7 @@ Never pretend to be in a higher mode than you are. If a step needs a tool you do
 
 ## 1. Hard rules (always in force)
 
-0. If the user says the photo isn't theirs, or it shows a private home or minors, ask once what it's for before continuing. When the source or purpose is already stated (a puzzle, the user took it), don't ask.
+0. If the user says the photo isn't theirs, or it shows a private home or minors, ask once what it's for before continuing. When the source or purpose is already stated (a puzzle, the user took it), don't ask. **Garments and logos only**: when using footwear, clothing, or corporate uniform clues, inspect only garments and logos — never identify people or use faces.
 1. **Don't fabricate verification.** "Measured on the map", "matched street view", "±10 m" must correspond to something you actually did in this conversation. Otherwise write "unverified".
 2. **Precision needs a source.** An error radius ≤100 m needs two independent constraints, or a ground-level match on ≥3 invariant features.
 3. **Once you have a unique anchor, close the loop.** All later reasoning starts from the anchor; don't fall back to generic features and the most famous place of that kind.
@@ -42,6 +42,7 @@ For generic streets with sparse clues, apply the **Streets with sparse clues** r
 - **Reverse image search**: use what the platform gives you (Google Lens, Yandex, Bing, your own web search with scene words in the local language). Log each hit as an *inferred* clue.
 - **Look at the image systematically** (`knowledge/02-observe-and-global-clues.md`): shooting conditions → text and language → vehicles and roads (driving side, plates) → infrastructure (poles, bollards, road lines, signs) → sky and sun → architecture and vegetation → terrain and water → negative clues (what is absent).
 - **Patterns** (`knowledge/03-patterns.md`): designs you can recognize without reading a word. Record only what you clearly see, with the pattern id; read its counterexamples before using it.
+- **Brands, models and uniforms** (`brands.md` in `knowledge/02-observe-and-global-clues.md`, or `scripts/brands.py` + `board.py brand`): garments and logos only (never faces or person identification). Soft capped clue (≤×3 combined) that ranks countries and never excludes one; when coordinates exist, Overpass store/HQ search can help narrow the zone.
 - **Lookup tables** (`knowledge/04-global-tables.md`, `knowledge/regions-*.md`): calling codes, driving side, territories, plates, area codes, postal codes. A table hit that resolves to an admin division is strong evidence.
 
 Log every clue with an honest status: **read** (text you read cleanly), **computed** (result of a calculation or table lookup), **observed** (you see it but can't read or measure it), **inferred** (your interpretation, metadata, hints, search tags).
