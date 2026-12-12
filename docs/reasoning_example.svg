@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="941" viewBox="0 0 1400 941">
+<style>
+  text { font-family: 'Inter', 'Noto Sans', 'DejaVu Sans', system-ui, -apple-system, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace; }
+</style>
+<rect x="0" y="0" width="1400" height="941" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1400" height="86" fill="#0F172A"/>
+<text x="28" y="28" fill="#38BDF8" font-size="11" font-weight="700" letter-spacing="1.4">ORBIS TERRAE · GEOLOCATION REASONING</text>
+<text x="28" y="54" fill="#FFFFFF" font-size="22" font-weight="700">Case: Paris Saint-Germain (envmatch + sun)</text>
+<text x="28" y="74" fill="#94A3B8" font-size="12">Photo: paris_saint_germain.jpg · Frontier: point · Country: FR · Candidates: 5</text>
+<rect x="1006" y="15" width="370" height="56" rx="10" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
+<text x="1020" y="35" fill="#6EE7B7" font-size="10.5" font-weight="700" letter-spacing="0.8">CHOSEN CANDIDATE (#1)</text>
+<text x="1020" y="58" fill="#FFFFFF" font-size="16" font-weight="700">#1 Café de Flore (5/5)</text>
+<text x="1362" y="48" text-anchor="end" fill="#34D399" font-size="22" font-weight="700">94%</text>
+<text x="1362" y="64" text-anchor="end" fill="#A7F3D0" font-size="10">2 verified / 4 ev.</text>
+<rect x="24" y="102" width="685" height="490" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="129" fill="#0F172A" font-size="14" font-weight="700">Schematic Map — Chosen vs. Discarded Candidates</text>
+<text x="693" y="128" text-anchor="end" fill="#475569" font-size="11">Code-only schematic (no external map tiles)</text>
+<line x1="38" y1="140" x2="695" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+<clipPath id="map-clip"><rect x="40" y="154" width="653" height="422" rx="8"/></clipPath>
+<rect x="40" y="154" width="653" height="422" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<g clip-path="url(#map-clip)">
+<line x1="203.2" y1="154" x2="203.2" y2="576" stroke="#D8E1EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="207.2" y="570" fill="#94A3B8" font-size="9.5" class="mono">2.321°E</text>
+<line x1="366.5" y1="154" x2="366.5" y2="576" stroke="#D8E1EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="370.5" y="570" fill="#94A3B8" font-size="9.5" class="mono">2.337°E</text>
+<line x1="529.8" y1="154" x2="529.8" y2="576" stroke="#D8E1EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="533.8" y="570" fill="#94A3B8" font-size="9.5" class="mono">2.353°E</text>
+<line x1="40" y1="259.5" x2="693" y2="259.5" stroke="#D8E1EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="46" y="255.5" fill="#94A3B8" font-size="9.5" class="mono">48.864°N</text>
+<line x1="40" y1="365.0" x2="693" y2="365.0" stroke="#D8E1EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="46" y="361.0" fill="#94A3B8" font-size="9.5" class="mono">48.858°N</text>
+<line x1="40" y1="470.5" x2="693" y2="470.5" stroke="#D8E1EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="46" y="466.5" fill="#94A3B8" font-size="9.5" class="mono">48.851°N</text>
+<circle cx="366.5" cy="370.5" r="139.7" fill="#0D9488" fill-opacity="0.06" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="6 5"/>
+<circle cx="366.5" cy="370.5" r="3" fill="#0D9488"/>
+<rect x="324.7" y="219.8" width="33.5" height="33.5" fill="#DC2626" fill-opacity="0.06" stroke="#DC2626" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="291.6" y="398.2" width="33.5" height="33.5" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.2"/>
+<rect x="376.9" y="277.7" width="33.5" height="33.5" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.2"/>
+<rect x="237.9" y="384.0" width="33.5" height="33.5" fill="#2563EB" fill-opacity="0.06" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.2"/>
+<rect x="313.3" y="408.0" width="33.5" height="33.5" fill="#059669" fill-opacity="0.10" stroke="#059669" stroke-opacity="0.55" stroke-width="1.2"/>
+<line x1="330.0" y1="424.8" x2="280.4" y2="450.7" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="280.4" cy="450.7" r="5.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="330.0" y1="424.8" x2="372.2" y2="402.7" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75"/>
+<circle cx="341.5" cy="236.5" r="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<line x1="337.5" y1="232.5" x2="345.5" y2="240.5" stroke="#DC2626" stroke-width="2"/>
+<line x1="345.5" y1="232.5" x2="337.5" y2="240.5" stroke="#DC2626" stroke-width="2"/>
+<circle cx="308.4" cy="414.9" r="7.6" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="393.7" cy="294.5" r="7.0" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="254.6" cy="400.8" r="7.0" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="330.0" cy="424.8" r="18" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.5"/>
+<circle cx="330.0" cy="424.8" r="9" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="330.0" cy="424.8" r="3" fill="#FFFFFF"/>
+<line x1="341.5" y1="236.5" x2="447.1" y2="219.5" stroke="#FCA5A5" stroke-width="1" stroke-opacity="0.8"/>
+<rect x="355.5" y="208.5" width="183.2" height="22.0" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.1"/>
+<text x="362.5" y="223.5" fill="#991B1B" font-size="10.5" font-weight="600">x #3 Florence Lefebvre (5/5)</text>
+<line x1="308.4" y1="414.9" x2="411.0" y2="435.9" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.8"/>
+<rect x="322.4" y="424.9" width="177.3" height="22.0" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="329.4" y="439.9" fill="#1E3A8A" font-size="10.5" font-weight="600">#2 Café de Flore (5/5) (4%)</text>
+<line x1="393.7" y1="294.5" x2="484.5" y2="277.5" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.8"/>
+<rect x="407.7" y="266.5" width="153.7" height="22.0" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="414.7" y="281.5" fill="#1E3A8A" font-size="10.5" font-weight="600">#4 Le Petit Flore (4/5)</text>
+<line x1="254.6" y1="400.8" x2="178.5" y2="383.8" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.8"/>
+<rect x="116.4" y="372.8" width="124.2" height="22.0" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.1"/>
+<text x="123.4" y="387.8" fill="#1E3A8A" font-size="10.5" font-weight="600">#5 Le Florès (4/5)</text>
+<line x1="330.0" y1="424.8" x2="435.6" y2="407.8" stroke="#10B981" stroke-width="1" stroke-opacity="0.8"/>
+<rect x="344.0" y="396.8" width="183.2" height="22.0" rx="5" fill="#065F46" stroke="#10B981" stroke-width="1.1"/>
+<text x="351.0" y="411.8" fill="#FFFFFF" font-size="10.5" font-weight="700">#1 Café de Flore (5/5) (94%)</text>
+</g>
+<circle cx="667" cy="182" r="16" fill="#FFFFFF" fill-opacity="0.9" stroke="#CBD5E1"/>
+<polygon points="667,171 662,185 667,182 672,185" fill="#0F172A"/>
+<text x="667" y="194" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="700">N</text>
+<rect x="48" y="542" width="156.0" height="24" rx="4" fill="#FFFFFF" fill-opacity="0.88" stroke="#E2E8F0"/>
+<line x1="54" y1="558" x2="194.0" y2="558" stroke="#0F172A" stroke-width="2.5"/>
+<line x1="54" y1="554" x2="54" y2="560" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="194.0" y1="554" x2="194.0" y2="560" stroke="#0F172A" stroke-width="1.8"/>
+<text x="124.0" y="553" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="600">2.0 km</text>
+<rect x="568.4" y="546" width="114.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#0D9488" stroke-opacity="0.55"/>
+<text x="625.7" y="559.5" text-anchor="middle" fill="#0D9488" font-size="9.8" font-weight="700">envmatch r=1.0 km</text>
+<rect x="50" y="164" width="278" height="24" rx="5" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0"/>
+<circle cx="62" cy="176" r="4.5" fill="#059669"/>
+<text x="71" y="179.5" fill="#0F172A" font-size="10" font-weight="600">Chosen</text>
+<circle cx="122" cy="176" r="4.5" fill="#2563EB"/>
+<text x="131" y="179.5" fill="#0F172A" font-size="10">Open</text>
+<text x="172" y="179.5" fill="#DC2626" font-size="11" font-weight="700">✕</text>
+<text x="185" y="179.5" fill="#0F172A" font-size="10">Excluded</text>
+<circle cx="246" cy="176" r="4.5" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="2 2"/>
+<text x="255" y="179.5" fill="#0F172A" font-size="10">Search area</text>
+<rect x="24" y="612" width="376" height="255" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="40" y="639" fill="#0F172A" font-size="14" font-weight="700">Candidate Posterior Ranking</text>
+<text x="384" y="638" text-anchor="end" fill="#475569" font-size="11">5 at point</text>
+<line x1="38" y1="650" x2="386" y2="650" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="40" y="666" width="344" height="24" rx="5" fill="#ECFDF5"/>
+<rect x="40" y="666" width="324.7" height="24" rx="5" fill="#059669" fill-opacity="0.22"/>
+<text x="48" y="681.5" fill="#0F172A" font-size="11" font-weight="700">★ Café de Flore (5/5)</text>
+<text x="376" y="681.5" text-anchor="end" fill="#059669" font-size="11" font-weight="700">94%</text>
+<rect x="40" y="696" width="344" height="24" rx="5" fill="#F1F5F9"/>
+<rect x="40" y="696" width="13.2" height="24" rx="5" fill="#2563EB" fill-opacity="0.22"/>
+<text x="48" y="711.5" fill="#0F172A" font-size="11" font-weight="500">• #2 Café de Flore (5/5)</text>
+<text x="376" y="711.5" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">4%</text>
+<rect x="40" y="726" width="344" height="24" rx="5" fill="#F1F5F9"/>
+<rect x="40" y="726" width="6.0" height="24" rx="5" fill="#2563EB" fill-opacity="0.22"/>
+<text x="48" y="741.5" fill="#0F172A" font-size="11" font-weight="500">• #4 Le Petit Flore (4/5)</text>
+<text x="376" y="741.5" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">1%</text>
+<rect x="40" y="756" width="344" height="24" rx="5" fill="#F1F5F9"/>
+<rect x="40" y="756" width="6.0" height="24" rx="5" fill="#2563EB" fill-opacity="0.22"/>
+<text x="48" y="771.5" fill="#0F172A" font-size="11" font-weight="500">• #5 Le Florès (4/5)</text>
+<text x="376" y="771.5" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">1%</text>
+<rect x="40" y="786" width="344" height="24" rx="5" fill="#FEF2F2"/>
+<text x="48" y="801.5" fill="#0F172A" font-size="11" font-weight="500">✕ #3 Florence Lefebvre (5/5)</text>
+<text x="376" y="801.5" text-anchor="end" fill="#DC2626" font-size="11" font-weight="700">EXCLUDED</text>
+<rect x="414" y="612" width="295" height="255" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="430" y="639" fill="#0F172A" font-size="14" font-weight="700">Sun &amp; Shadow Geometry</text>
+<text x="693" y="638" text-anchor="end" fill="#475569" font-size="11">K3</text>
+<line x1="428" y1="650" x2="695" y2="650" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="561.5" cy="726.0" r="54.0" fill="#FFFBEB" fill-opacity="0.45" stroke="#CBD5E1" stroke-width="1.3"/>
+<circle cx="561.5" cy="726.0" r="27.0" fill="none" stroke="#E2E8F0" stroke-dasharray="2 3"/>
+<text x="561.5" y="664.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">N</text>
+<line x1="561.5" y1="677.0" x2="561.5" y2="672.0" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="627.5" y="730.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">E</text>
+<line x1="610.5" y1="726.0" x2="615.5" y2="726.0" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="561.5" y="796.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">S</text>
+<line x1="561.5" y1="775.0" x2="561.5" y2="780.0" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="495.5" y="730.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">W</text>
+<line x1="512.5" y1="726.0" x2="507.5" y2="726.0" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="520.8" y1="747.3" x2="561.5" y2="726.0" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="4 3"/>
+<circle cx="520.8" cy="747.3" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="520.8" cy="747.3" r="12" fill="none" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="2 3"/>
+<line x1="561.5" y1="726.0" x2="579.9" y2="716.4" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+<polygon points="579.9,716.4 575.1,724.0 570.9,716.0" fill="#334155"/>
+<circle cx="561.5" cy="726.0" r="3.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+<text x="430" y="814" fill="#F59E0B" font-size="11" font-weight="700">☀ Sun:</text>
+<text x="486" y="814" fill="#0F172A" font-size="11" class="mono">az 242.4° · elev 51.3°</text>
+<text x="430" y="832" fill="#334155" font-size="11" font-weight="700">▬ Shadow:</text>
+<text x="504" y="832" fill="#0F172A" font-size="11" class="mono">→ 62.4° · ratio 0.80×</text>
+<text x="430" y="850" fill="#94A3B8" font-size="9.5" class="mono">UTC: 2024-06-15T14:20:00</text>
+<rect x="729" y="102" width="647" height="422" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="745" y="129" fill="#0F172A" font-size="14" font-weight="700">Clues Used — Weight &amp; Strength Color</text>
+<text x="1360" y="128" text-anchor="end" fill="#475569" font-size="11">5/6 used</text>
+<line x1="743" y1="140" x2="1362" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="745.0" y="145" width="107.2" height="17" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-opacity="0.45"/>
+<circle cx="752.0" cy="153.5" r="3" fill="#1D4ED8"/>
+<text x="758.0" y="157" fill="#1D4ED8" font-size="9.5" font-weight="600">computed (&lt;=50x)</text>
+<rect x="858.2" y="145" width="84.4" height="17" rx="4" fill="#D1FAE5" stroke="#047857" stroke-opacity="0.45"/>
+<circle cx="865.2" cy="153.5" r="3" fill="#047857"/>
+<text x="871.2" y="157" fill="#047857" font-size="9.5" font-weight="600">read (&lt;=50x)</text>
+<rect x="948.6" y="145" width="101.5" height="17" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-opacity="0.45"/>
+<circle cx="955.6" cy="153.5" r="3" fill="#D97706"/>
+<text x="961.6" y="157" fill="#D97706" font-size="9.5" font-weight="600">observed (&lt;=5x)</text>
+<rect x="1056.1" y="145" width="158.5" height="17" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-opacity="0.45"/>
+<circle cx="1063.1" cy="153.5" r="3" fill="#0F766E"/>
+<text x="1069.1" y="157" fill="#0F766E" font-size="9.5" font-weight="600">envmatch (&lt;=3x, no excl.)</text>
+<rect x="1220.6" y="145" width="101.5" height="17" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-opacity="0.45"/>
+<circle cx="1227.6" cy="153.5" r="3" fill="#7C3AED"/>
+<text x="1233.6" y="157" fill="#7C3AED" font-size="9.5" font-weight="600">inferred (&lt;=3x)</text>
+<g opacity="1.0">
+<rect x="745" y="176" width="615" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="745" y="176" width="5" height="46" rx="2.5" fill="#1D4ED8"/>
+<rect x="757" y="183" width="32" height="17" rx="4" fill="#DBEAFE"/>
+<text x="773" y="195" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="700">K5</text>
+<text x="795" y="194.5" fill="#1D4ED8" font-size="10" font-weight="700">computed · terrain</text>
+<text x="757" y="212" fill="#0F172A" font-size="11">Sight-line frame check: Romanesque bell tower absent at Rue de Rennes / …</text>
+<rect x="1242" y="184" width="110" height="18" rx="4" fill="#FEF2F2" stroke="#DC2626"/>
+<text x="1297.0" y="196" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700">EXCLUDES (1)</text>
+<text x="1352" y="214" text-anchor="end" fill="#475569" font-size="9.5">#3 Florence Lefebvr…</text>
+</g>
+<g opacity="1.0">
+<rect x="745" y="230" width="615" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="745" y="230" width="5" height="46" rx="2.5" fill="#047857"/>
+<rect x="757" y="237" width="32" height="17" rx="4" fill="#D1FAE5"/>
+<text x="773" y="249" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="700">K2</text>
+<text x="795" y="248.5" fill="#047857" font-size="10" font-weight="700">read · text</text>
+<text x="757" y="266" fill="#0F172A" font-size="11">Green corner awning reads &#x27;Café de Flore&#x27; above sidewalk tables</text>
+<text x="1352" y="246" text-anchor="end" fill="#047857" font-size="11" font-weight="700" class="mono">×12 for</text>
+<rect x="1238" y="252" width="114" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1238" y="252" width="72.4" height="7" rx="3.5" fill="#047857"/>
+<text x="1352" y="271" text-anchor="end" fill="#475569" font-size="9.5">→ #1 Café de Flore …</text>
+</g>
+<g opacity="1.0">
+<rect x="745" y="284" width="615" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="745" y="284" width="5" height="46" rx="2.5" fill="#1D4ED8"/>
+<rect x="757" y="291" width="32" height="17" rx="4" fill="#DBEAFE"/>
+<text x="773" y="303" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="700">K3</text>
+<text x="795" y="302.5" fill="#1D4ED8" font-size="10" font-weight="700">computed · sun</text>
+<text x="757" y="320" fill="#0F172A" font-size="11">Sun az 242.4° elev 51.3°, shadows toward 62.4°, ratio 0.8</text>
+<text x="1352" y="300" text-anchor="end" fill="#1D4ED8" font-size="11" font-weight="700" class="mono">×3.5 for</text>
+<rect x="1238" y="306" width="114" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1238" y="306" width="36.5" height="7" rx="3.5" fill="#1D4ED8"/>
+<text x="1352" y="325" text-anchor="end" fill="#475569" font-size="9.5">→ #1 Café de Flore …</text>
+</g>
+<g opacity="1.0">
+<rect x="745" y="338" width="615" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="745" y="338" width="5" height="46" rx="2.5" fill="#0F766E"/>
+<rect x="757" y="345" width="32" height="17" rx="4" fill="#CCFBF1"/>
+<text x="773" y="357" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="700">K1</text>
+<text x="795" y="356.5" fill="#0F766E" font-size="10" font-weight="700">envmatch · bounded ≤3×</text>
+<text x="757" y="374" fill="#0F172A" font-size="11">envmatch (road_type:primary, lanes:4, junction:T, building_type:church, …</text>
+<text x="1352" y="354" text-anchor="end" fill="#0F766E" font-size="11" font-weight="700" class="mono">×2.9 for</text>
+<rect x="1238" y="360" width="114" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1238" y="360" width="31.0" height="7" rx="3.5" fill="#0F766E"/>
+<text x="1352" y="379" text-anchor="end" fill="#475569" font-size="9.5">→ #1 Café de Flore …</text>
+</g>
+<g opacity="1.0">
+<rect x="745" y="392" width="615" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="745" y="392" width="5" height="46" rx="2.5" fill="#D97706"/>
+<rect x="757" y="399" width="32" height="17" rx="4" fill="#FEF3C7"/>
+<text x="773" y="411" text-anchor="middle" fill="#D97706" font-size="10.5" font-weight="700">K4</text>
+<text x="795" y="410.5" fill="#D97706" font-size="10" font-weight="700">observed · municipal</text>
+<text x="757" y="428" fill="#0F172A" font-size="11">Haussmannian limestone facade and dark-green Parisian streetlamp</text>
+<text x="1352" y="408" text-anchor="end" fill="#D97706" font-size="11" font-weight="700" class="mono">×2.2 for</text>
+<rect x="1238" y="414" width="114" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1238" y="414" width="23.0" height="7" rx="3.5" fill="#D97706"/>
+<text x="1352" y="433" text-anchor="end" fill="#475569" font-size="9.5">→ #1 Café de Flore …</text>
+</g>
+<g opacity="0.52">
+<rect x="745" y="446" width="615" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="745" y="446" width="5" height="46" rx="2.5" fill="#7C3AED"/>
+<rect x="757" y="453" width="32" height="17" rx="4" fill="#EDE9FE"/>
+<text x="773" y="465" text-anchor="middle" fill="#7C3AED" font-size="10.5" font-weight="700">K6</text>
+<text x="795" y="464.5" fill="#7C3AED" font-size="10" font-weight="700">inferred · hint</text>
+<text x="757" y="482" fill="#0F172A" font-size="11">Pedestrian café crowd suggests Saint-Germain commercial stretch</text>
+<text x="1352" y="472" text-anchor="end" fill="#94A3B8" font-size="10">unused</text>
+</g>
+<rect x="729" y="544" width="647" height="323" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="745" y="571" fill="#0F172A" font-size="14" font-weight="700">Matched Visual Map Features (envmatch)</text>
+<text x="1360" y="570" text-anchor="end" fill="#475569" font-size="11">5/5 matched · score 0.95</text>
+<line x1="743" y1="582" x2="1362" y2="582" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="745" y="596" width="615" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+<text x="755" y="614" fill="#0D9488" font-size="12" font-weight="700">✓</text>
+<text x="773" y="614" fill="#0F172A" font-size="11" font-weight="700">road_type:primary</text>
+<text x="933" y="614" fill="#475569" font-size="10.2">primary &#x27;Place Jean-Paul Sartre et Simone d…</text>
+<rect x="1280" y="606" width="54" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1280" y="606" width="51.8" height="7" rx="3.5" fill="#0D9488"/>
+<text x="1354" y="614" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" class="mono">0.96</text>
+<rect x="745" y="630" width="615" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+<text x="755" y="648" fill="#0D9488" font-size="12" font-weight="700">✓</text>
+<text x="773" y="648" fill="#0F172A" font-size="11" font-weight="700">lanes:4</text>
+<text x="933" y="648" fill="#475569" font-size="10.2">4 lanes on Boulevard Saint-Germain (14 m)</text>
+<rect x="1280" y="640" width="54" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1280" y="640" width="52.1" height="7" rx="3.5" fill="#0D9488"/>
+<text x="1354" y="648" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" class="mono">0.96</text>
+<rect x="745" y="664" width="615" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+<text x="755" y="682" fill="#0D9488" font-size="12" font-weight="700">✓</text>
+<text x="773" y="682" fill="#0F172A" font-size="11" font-weight="700">junction:T</text>
+<text x="933" y="682" fill="#475569" font-size="10.2">T-junction (Rue Bonaparte / Rue Gozlin, 25 …</text>
+<rect x="1280" y="674" width="54" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1280" y="674" width="48.4" height="7" rx="3.5" fill="#0D9488"/>
+<text x="1354" y="682" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" class="mono">0.90</text>
+<rect x="745" y="698" width="615" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+<text x="755" y="716" fill="#0D9488" font-size="12" font-weight="700">✓</text>
+<text x="773" y="716" fill="#0F172A" font-size="11" font-weight="700">building_type:church</text>
+<text x="933" y="716" fill="#475569" font-size="10.2">Chapelle Saint-Symphorien (57 m)</text>
+<rect x="1280" y="708" width="54" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1280" y="708" width="50.8" height="7" rx="3.5" fill="#0D9488"/>
+<text x="1354" y="716" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" class="mono">0.94</text>
+<rect x="745" y="732" width="615" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+<text x="755" y="750" fill="#0D9488" font-size="12" font-weight="700">✓</text>
+<text x="773" y="750" fill="#0F172A" font-size="11" font-weight="700">shop:Café de Flore</text>
+<text x="933" y="750" fill="#475569" font-size="10.2">Café de Flore (67 m)</text>
+<rect x="1280" y="742" width="54" height="7" rx="3.5" fill="#E2E8F0"/>
+<rect x="1280" y="742" width="48.8" height="7" rx="3.5" fill="#0D9488"/>
+<text x="1354" y="750" text-anchor="end" fill="#0D9488" font-size="10" font-weight="700" class="mono">0.90</text>
+<text x="745" y="855" fill="#0D9488" font-size="10" font-weight="600">Bounded-weight hint (LR &lt;= 3x): OSM map matches rank candidates and never exclude zones.</text>
+<rect x="24" y="879" width="1352" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="38" y="898" fill="#475569" font-size="10.5">Falsify: #1 Café de Flore (5/5): Give up if the Romanesque steeple of Saint-Germain-de…</text>
+<text x="1362" y="898" text-anchor="end" fill="#94A3B8" font-size="10">Rendered from board.json · pure Python (no external services)</text>
+</svg>
