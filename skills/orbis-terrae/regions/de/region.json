@@ -1,0 +1,33 @@
+{
+ "code": "DE",
+ "name": "Germany",
+ "names": ["Germany", "Deutschland", "Bundesrepublik Deutschland", "Federal Republic of Germany", "Allemagne", "Alemania", "Germania", "DE", "D", "DEU"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "docs": ["clues.md"],
+ "admin_levels": {"4": "admin1", "6": "admin2"},
+ "level_names": {
+  "admin1": "Land (federal state; 16, incl. the city-states Berlin, Bremen, Hamburg)",
+  "admin2": "Landkreis / Kreis / kreisfreie Stadt (district or independent city; 400)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "services": {
+  "poi": {"sources": "osm", "country": "de"},
+  "street_view": "gsv.py",
+  "datum": "ETRS89 (the official datum, UTM zone 32/33), within about 1 m of WGS84: report WGS84 only. Older maps and cadastral plans in Gauss-Krüger/DHDN differ by 100 m or more: never mix the two"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "a plate (letters before the first space or hyphen: `M-AB 1234`, `B XY 123`), a landline (030, 089, 0201…), a postcode (5 digits, `D-80331`) → `clues.py lookup plate|area-code|postal-code <value> --country de` + `board.py apply`; the postcode and the landline name where the business is, the plate only where the car was registered; read the round Zulassungsplakette between the letters and the digits for the Land coat of arms and the registering office",
+  "livery": "city buses and trams → `revimg.py --query \"<Stadt> Straßenbahn Linie\" --text-engines bingintl` per candidate; every city or Verkehrsverbund has its own livery and line-number style; S-Bahn systems exist only in some metropolitan areas; interurban coaches show the Verbund logo",
+  "municipal": "street-name plates (Straße/Weg/Platz with house-number blocks), Ortstafel (yellow place sign), bollards, bins, bike lanes → `gsv.py sheet --points` per candidate built-up area; one contact sheet per candidate",
+  "network": "road IDs: A (blue, Autobahn), B (yellow, Bundesstraße), L/St/S (Landes- or Staatsstraße; St in Bayern, S in Sachsen), K (Kreisstraße); the Autobahn exit number and a small kilometre post fix the point → `osm.py route --ref \"A 8\"` or `osm.py along`; then the Land's orthophoto per candidate",
+  "terrain": "five big zones: North German Plain (flat, dikes, marsh, heath), Central Uplands (Mittelgebirge: Harz, Eifel, Black Forest, Thuringian Forest), Rhine-Main and Upper Rhine lowland, Alpine foreland with hops and onion domes, and the Alps → `terrain.py view` or z13 satellite per candidate",
+  "phenology": "vineyards on south-facing slopes (Mosel, Rhine, Main, Baden, Saale-Unstrut), hops (Hallertau), asparagus and Spargel stands, rapeseed in April–May, maize in late summer; weak evidence on its own"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "code": "MX",
+ "name": "Mexico",
+ "names": [
+  "Mexico",
+  "México",
+  "墨西哥",
+  "MX",
+  "Mexique",
+  "Mexiko",
+  "Estados Unidos Mexicanos",
+  "United Mexican States"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "entidad federativa (31 states and Mexico City, OSM admin_level 4)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "mx"
+  },
+  "street_view": "gsv.py",
+  "datum": "ITRF08 (epoch 2010) is the official Mexican frame since 2018 and agrees with WGS84 to well under a metre; older INEGI maps use NAD27 or ITRF92 with shifts of tens of metres: report WGS84 only"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "CP (código postal, five digits on shop signs, vans, street-name plates: the first two digits name the state) or the clave LADA of a phone number (55, 33, 81 or three digits) → `clues.py lookup postal-code|area-code <value> --country mx` + `board.py apply`; the state name printed on the plate is the state clue (no letter-range table exists)",
+  "livery": "city buses and combis → `revimg.py --query \"transporte público <ciudad>\" --text-engines bingintl`; Metrobús lines and peseros/colectivos are colour-coded per city",
+  "municipal": "street-name plates carry the colonia and the CP in Mexico City and many cities; public-works signs name the state government and logo → `gsv.py sheet --points` per candidate; Mérida and the Yucatán peninsula number their streets and name cross streets with `x`",
+  "network": "federal highways are `MEX nn` (odd north-south, even east-west), toll roads `cuota` vs `libre`; kilometre posts carry the highway number → `osm.py route --ref \"MEX 15\"`"
+ }
+}

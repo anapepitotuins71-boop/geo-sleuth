@@ -1,0 +1,28 @@
+{
+ "code": "IN",
+ "name": "India",
+ "names": ["India", "Bharat", "भारत", "Republic of India", "Bhārat Gaṇarājya", "IN"],
+ "status": "community",
+ "maintainers": ["Michael"],
+ "admin_levels": {"4": "admin1"},
+ "level_names": {"admin1": "state / union territory (rajya / kendra shasit pradesh)"},
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {"file": "data/plates.json"},
+  "area-code": {"file": "data/area_codes.json"},
+  "postal-code": {"file": "data/postal_codes.json"}
+ },
+ "docs": ["clues.md"],
+ "services": {
+  "poi": {"sources": "osm", "country": "in"},
+  "street_view": "gsv.py",
+  "datum": "WGS84 in practice; old Survey of India topographic sheets use the Everest datum (offsets of up to a few hundred metres), so never mix those with GPS positions"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "PIN code (shop boards, courier slips, hoardings: 6 digits), landline with STD code (011, 022, 080 on shop boards) or a plate (MH 12 AB 1234; the first two letters are the state, the two digits the RTO) → `clues.py lookup postal-code|area-code|plate <value> --country in` + `board.py apply`; BH-series plates (21 BH 1234 AA) and mobile numbers carry no place",
+  "livery": "state road transport buses (each state corporation has its own colours and logo) and auto-rickshaw/taxi colours differ by city: Delhi-Agra green-yellow CNG autos, Kolkata yellow Ambassador taxis → `revimg.py --query \"<state> state transport bus\"` per candidate",
+  "municipal": "script and language on shop boards and road signs (Devanagari/Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia), highway location markers, street-name signs → `gsv.py sheet --points` per candidate city, one contact sheet each",
+  "network": "National Highway numbers (even = north-south, odd = east-west) and location markers naming the next town → `osm.py route --ref NH44`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
+ }
+}

@@ -1,0 +1,1745 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+39",
+    "0039"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(?:06698|0121|0122|0123|0124|0125|0131|0141|0142|0143|0144|0161|0163|0165|0166|0171|0172|0173|0174|0175|0182|0183|0184|0185|0187|0321|0322|0323|0324|0331|0332|0341|0342|0343|0344|0345|0346|0362|0363|0364|0365|0371|0372|0373|0374|0375|0376|0377|0381|0382|0383|0384|0385|0386|0421|0422|0423|0424|0425|0426|0427|0428|0429|0431|0432|0433|0434|0435|0436|0437|0438|0439|0442|0444|0445|0461|0462|0463|0464|0465|0471|0472|0473|0474|0521|0522|0523|0524|0525|0532|0533|0534|0535|0536|0541|0542|0543|0544|0545|0546|0547|0564|0565|0566|0571|0572|0573|0574|0575|0577|0578|0583|0584|0585|0586|0587|0588|0721|0722|0731|0732|0733|0734|0735|0736|0737|0742|0743|0744|0746|0761|0763|0765|0766|0771|0773|0774|0775|0776|0781|0782|0783|0784|0785|0789|0823|0824|0825|0827|0828|0831|0832|0833|0835|0836|0861|0862|0863|0864|0865|0871|0872|0873|0874|0875|0881|0882|0883|0884|0885|0921|0922|0923|0924|0925|0931|0932|0933|0934|0935|0941|0942|0961|0962|0963|0964|0965|0966|0967|0968|0971|0972|0973|0974|0975|0976|0981|0982|0983|0984|0985|010|011|015|019|030|031|035|039|040|041|045|048|049|050|051|055|059|070|071|075|079|080|081|085|089|090|091|095|02|06|0\\d{1,3})",
+  "usage": "an Italian landline written with its leading 0 (06 6988 1234, +39 02 1234 5678, 0471 123456) or just the prefix (06, 011, 0471)",
+  "note": "Italian prefixes are 2 to 4 digits and the 0 is part of the number, also from abroad. There are 232 numbering districts (distretti) built around a seat; a district follows the old telephone exchanges, not the province boundary, so about a sixth of the prefixes cover comuni of two or more provinces (02 reaches Varese, Lodi, Pavia, Bergamo, Como and Monza). Every province listed for a prefix is a candidate; the board keeps them all. Prefixes of provinces whose per-comune list was not read (see source) only show the district seat and may reach into a neighbouring province. Numbers keep working after a move, so a faded sign can carry an old prefix. 0549 is San Marino (its own +378 country), 06 698 is Vatican City, Campione d'Italia uses Swiss +41 91.",
+  "miss_note": "3xx mobile numbers, 80x free and shared-cost numbers, 89x premium numbers and 5x VoIP/IP numbers are not geographic; an 0xx prefix that misses is usually a misread digit or a prefix pasted together with the first digits of the subscriber number",
+  "source": [
+   "https://github.com/google/libphonenumber/blob/master/resources/geocoding/it/39.txt (232 districts, seat per prefix; derived from it.wikipedia 'Elenco degli indicativi geografici in Italia')",
+   "https://www.tuttitalia.it/lombardia/provincia-di-varese/59-prefisso/ (per-province prefix pages: comuni of a province by prefix; 41 provinces read, see note)",
+   "https://en.wikipedia.org/wiki/List_of_dialling_codes_in_Italy (multi-province districts: 0363, 0375, 0431, 0439, 0571, 0572, 0578, 0934)",
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Italy (structure, San Marino, Vatican, Campione)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Apache 2.0 (libphonenumber geocoding data); facts from tuttitalia.it and Wikipedia (CC BY-SA 4.0), hand-compiled",
+  "count": 231,
+  "prefix_keys": true,
+  "unverified_rows": {
+   "070": [
+    {
+     "admin1": "Sardegna",
+     "admin2": "Medio Campidano",
+     "note": "Sardinia's provinces were redrawn in 2025: the district's comuni are placed by the new OSM provinces; this one is inferred, not from a source",
+     "unverified": true
+    }
+   ],
+   "0785": [
+    {
+     "admin1": "Sardegna",
+     "admin2": "Oristano",
+     "note": "Sardinia's provinces were redrawn in 2025: the district's comuni are placed by the new OSM provinces; this one is inferred, not from a source",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+ },
+ "entries": {
+  "010": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Genova",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "011": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Asti",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0121": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino"
+   }
+  ],
+  "0122": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino"
+   }
+  ],
+  "0123": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino"
+   }
+  ],
+  "0124": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino"
+   }
+  ],
+  "0125": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino"
+   }
+  ],
+  "0131": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria"
+   }
+  ],
+  "0141": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Asti",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0142": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria"
+   }
+  ],
+  "0143": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria"
+   }
+  ],
+  "0144": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Asti",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "015": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Biella",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Vercelli",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0161": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Vercelli",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Biella",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0163": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Vercelli",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Biella",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0165": [
+   {
+    "admin1": "Valle d'Aosta"
+   }
+  ],
+  "0166": [
+   {
+    "admin1": "Valle d'Aosta"
+   }
+  ],
+  "0171": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo"
+   }
+  ],
+  "0172": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo"
+   }
+  ],
+  "0173": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo"
+   }
+  ],
+  "0174": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo"
+   }
+  ],
+  "0175": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo"
+   }
+  ],
+  "0182": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Savona"
+   }
+  ],
+  "0183": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Provincia di Imperia"
+   }
+  ],
+  "0184": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Provincia di Imperia"
+   }
+  ],
+  "0185": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Genova"
+   }
+  ],
+  "0187": [
+   {
+    "admin1": "Liguria",
+    "admin2": "La Spezia"
+   }
+  ],
+  "019": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Savona",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Milano",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Varese",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lodi",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Bergamo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Como",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Monza e della Brianza",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "030": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Brescia"
+   }
+  ],
+  "031": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Como",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lecco",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0321": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara"
+   }
+  ],
+  "0322": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Verbano-Cusio-Ossola",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0323": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Verbano-Cusio-Ossola",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0324": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Verbano-Cusio-Ossola"
+   }
+  ],
+  "0331": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Varese",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Milano",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Como",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0332": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Varese"
+   }
+  ],
+  "0341": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lecco"
+   }
+  ],
+  "0342": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Sondrio"
+   }
+  ],
+  "0343": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Sondrio"
+   }
+  ],
+  "0344": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Como"
+   }
+  ],
+  "0345": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Bergamo"
+   }
+  ],
+  "0346": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Bergamo"
+   }
+  ],
+  "035": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Bergamo",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Brescia",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0362": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Monza e della Brianza"
+   }
+  ],
+  "0363": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Bergamo",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Milano",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0364": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Brescia"
+   }
+  ],
+  "0365": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Brescia"
+   }
+  ],
+  "0371": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lodi",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Milano",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0372": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona"
+   }
+  ],
+  "0373": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona"
+   }
+  ],
+  "0374": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona"
+   }
+  ],
+  "0375": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Mantova",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0376": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Mantova",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0377": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lodi"
+   }
+  ],
+  "0381": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia"
+   }
+  ],
+  "0382": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia"
+   }
+  ],
+  "0383": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia"
+   }
+  ],
+  "0384": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia"
+   }
+  ],
+  "0385": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia"
+   }
+  ],
+  "0386": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Mantova"
+   }
+  ],
+  "039": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Monza e della Brianza",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lecco",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "040": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Trieste"
+   }
+  ],
+  "041": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Venezia"
+   }
+  ],
+  "0421": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Venezia"
+   }
+  ],
+  "0422": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Treviso"
+   }
+  ],
+  "0423": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Treviso"
+   }
+  ],
+  "0424": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Vicenza"
+   }
+  ],
+  "0425": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Rovigo",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Veneto",
+    "admin2": "Padova",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0426": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Rovigo"
+   }
+  ],
+  "0427": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Pordenone",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0428": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine"
+   }
+  ],
+  "0429": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Padova"
+   }
+  ],
+  "0431": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Gorizia",
+    "note": "some comuni of this province use this prefix (en.wikipedia list of dialling codes)"
+   }
+  ],
+  "0432": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine"
+   }
+  ],
+  "0433": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine"
+   }
+  ],
+  "0434": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Pordenone"
+   }
+  ],
+  "0435": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Belluno",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0436": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Belluno"
+   }
+  ],
+  "0437": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Belluno"
+   }
+  ],
+  "0438": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Treviso"
+   }
+  ],
+  "0439": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Belluno",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento",
+    "note": "some comuni of this province use this prefix (en.wikipedia list of dialling codes)"
+   }
+  ],
+  "0442": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Verona"
+   }
+  ],
+  "0444": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Vicenza"
+   }
+  ],
+  "0445": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Vicenza"
+   }
+  ],
+  "045": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Verona"
+   }
+  ],
+  "0461": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento"
+   }
+  ],
+  "0462": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento"
+   }
+  ],
+  "0463": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento"
+   }
+  ],
+  "0464": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento"
+   }
+  ],
+  "0465": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento"
+   }
+  ],
+  "0471": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Bolzano - Bozen"
+   }
+  ],
+  "0472": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Bolzano - Bozen"
+   }
+  ],
+  "0473": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Bolzano - Bozen"
+   }
+  ],
+  "0474": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Bolzano - Bozen"
+   }
+  ],
+  "048": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Gorizia"
+   }
+  ],
+  "049": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Padova"
+   }
+  ],
+  "050": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pisa"
+   }
+  ],
+  "051": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Bologna",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ferrara",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0521": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Parma"
+   }
+  ],
+  "0522": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Reggio Emilia"
+   }
+  ],
+  "0523": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Piacenza"
+   }
+  ],
+  "0524": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Parma"
+   }
+  ],
+  "0525": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Parma"
+   }
+  ],
+  "0532": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ferrara"
+   }
+  ],
+  "0533": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ferrara"
+   }
+  ],
+  "0534": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Bologna"
+   }
+  ],
+  "0535": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Modena"
+   }
+  ],
+  "0536": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Modena",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Reggio Emilia",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0541": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Rimini",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Forlì-Cesena",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0542": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Bologna"
+   }
+  ],
+  "0543": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Forlì-Cesena"
+   }
+  ],
+  "0544": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ravenna"
+   }
+  ],
+  "0545": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ravenna"
+   }
+  ],
+  "0546": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ravenna",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Forlì-Cesena",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0547": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Forlì-Cesena"
+   }
+  ],
+  "055": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Firenze"
+   }
+  ],
+  "0564": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Grosseto"
+   }
+  ],
+  "0565": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Livorno"
+   }
+  ],
+  "0566": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Grosseto"
+   }
+  ],
+  "0571": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Firenze",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Toscana",
+    "admin2": "Pisa",
+    "note": "some comuni of this province use this prefix (en.wikipedia list of dialling codes)"
+   }
+  ],
+  "0572": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pistoia",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Toscana",
+    "admin2": "Lucca",
+    "note": "some comuni of this province use this prefix (en.wikipedia list of dialling codes)"
+   }
+  ],
+  "0573": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pistoia"
+   }
+  ],
+  "0574": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Prato",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Toscana",
+    "admin2": "Pistoia",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0575": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Arezzo"
+   }
+  ],
+  "0577": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Siena"
+   }
+  ],
+  "0578": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Siena",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Umbria",
+    "admin2": "Perugia",
+    "note": "some comuni of this province use this prefix (en.wikipedia list of dialling codes)"
+   }
+  ],
+  "0583": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Lucca"
+   }
+  ],
+  "0584": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Lucca"
+   }
+  ],
+  "0585": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Massa-Carrara"
+   }
+  ],
+  "0586": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Livorno"
+   }
+  ],
+  "0587": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pisa"
+   }
+  ],
+  "0588": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pisa"
+   }
+  ],
+  "059": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Modena"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Roma Capitale",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lazio",
+    "admin2": "Viterbo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "070": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Cagliari",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   }
+  ],
+  "071": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ancona"
+   }
+  ],
+  "0721": [
+   {
+    "admin1": "Marche",
+    "admin2": "Pesaro e Urbino"
+   }
+  ],
+  "0722": [
+   {
+    "admin1": "Marche",
+    "admin2": "Pesaro e Urbino",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Rimini",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0731": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ancona"
+   }
+  ],
+  "0732": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ancona"
+   }
+  ],
+  "0733": [
+   {
+    "admin1": "Marche",
+    "admin2": "Macerata"
+   }
+  ],
+  "0734": [
+   {
+    "admin1": "Marche",
+    "admin2": "Fermo"
+   }
+  ],
+  "0735": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ascoli Piceno"
+   }
+  ],
+  "0736": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ascoli Piceno"
+   }
+  ],
+  "0737": [
+   {
+    "admin1": "Marche",
+    "admin2": "Macerata"
+   }
+  ],
+  "0742": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Perugia"
+   }
+  ],
+  "0743": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Perugia"
+   }
+  ],
+  "0744": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Terni"
+   }
+  ],
+  "0746": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Rieti"
+   }
+  ],
+  "075": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Perugia"
+   }
+  ],
+  "0761": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Viterbo"
+   }
+  ],
+  "0763": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Terni",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lazio",
+    "admin2": "Viterbo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0765": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Rieti"
+   }
+  ],
+  "0766": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Roma Capitale",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Lazio",
+    "admin2": "Viterbo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0771": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Latina"
+   }
+  ],
+  "0773": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Latina"
+   }
+  ],
+  "0774": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Roma Capitale"
+   }
+  ],
+  "0775": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Frosinone"
+   }
+  ],
+  "0776": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Frosinone"
+   }
+  ],
+  "0781": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente"
+   }
+  ],
+  "0782": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Ogliastra"
+   }
+  ],
+  "0783": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Oristano"
+   }
+  ],
+  "0784": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Nuoro"
+   }
+  ],
+  "0785": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Nuoro",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   }
+  ],
+  "0789": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Gallura Nord-Est Sardegna"
+   }
+  ],
+  "079": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sassari"
+   }
+  ],
+  "080": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Bari"
+   }
+  ],
+  "081": [
+   {
+    "admin1": "Campania",
+    "admin2": "Napoli",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Campania",
+    "admin2": "Avellino",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0823": [
+   {
+    "admin1": "Campania",
+    "admin2": "Caserta"
+   }
+  ],
+  "0824": [
+   {
+    "admin1": "Campania",
+    "admin2": "Benevento",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Campania",
+    "admin2": "Avellino",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0825": [
+   {
+    "admin1": "Campania",
+    "admin2": "Avellino"
+   }
+  ],
+  "0827": [
+   {
+    "admin1": "Campania",
+    "admin2": "Avellino"
+   }
+  ],
+  "0828": [
+   {
+    "admin1": "Campania",
+    "admin2": "Salerno"
+   }
+  ],
+  "0831": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Brindisi"
+   }
+  ],
+  "0832": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Lecce"
+   }
+  ],
+  "0833": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Lecce"
+   }
+  ],
+  "0835": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Matera"
+   }
+  ],
+  "0836": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Lecce"
+   }
+  ],
+  "085": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Pescara"
+   }
+  ],
+  "0861": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Teramo"
+   }
+  ],
+  "0862": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "L'Aquila"
+   }
+  ],
+  "0863": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "L'Aquila"
+   }
+  ],
+  "0864": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "L'Aquila"
+   }
+  ],
+  "0865": [
+   {
+    "admin1": "Molise",
+    "admin2": "Isernia"
+   }
+  ],
+  "0871": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Chieti"
+   }
+  ],
+  "0872": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Chieti"
+   }
+  ],
+  "0873": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Chieti"
+   }
+  ],
+  "0874": [
+   {
+    "admin1": "Molise",
+    "admin2": "Campobasso"
+   }
+  ],
+  "0875": [
+   {
+    "admin1": "Molise",
+    "admin2": "Campobasso"
+   }
+  ],
+  "0881": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Foggia"
+   }
+  ],
+  "0882": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Foggia"
+   }
+  ],
+  "0883": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Barletta-Andria-Trani"
+   }
+  ],
+  "0884": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Foggia"
+   }
+  ],
+  "0885": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Foggia"
+   }
+  ],
+  "089": [
+   {
+    "admin1": "Campania",
+    "admin2": "Salerno"
+   }
+  ],
+  "090": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Messina"
+   }
+  ],
+  "091": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Palermo"
+   }
+  ],
+  "0921": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Palermo"
+   }
+  ],
+  "0922": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Agrigento"
+   }
+  ],
+  "0923": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Trapani"
+   }
+  ],
+  "0924": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Trapani",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Sicilia",
+    "admin2": "Palermo",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0925": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Agrigento"
+   }
+  ],
+  "0931": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Siracusa"
+   }
+  ],
+  "0932": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Ragusa"
+   }
+  ],
+  "0933": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Catania"
+   }
+  ],
+  "0934": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Caltanissetta",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Sicilia",
+    "admin2": "Enna",
+    "note": "some comuni of this province use this prefix (en.wikipedia list of dialling codes)"
+   }
+  ],
+  "0935": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Enna"
+   }
+  ],
+  "0941": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Messina"
+   }
+  ],
+  "0942": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Messina"
+   }
+  ],
+  "095": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Catania"
+   }
+  ],
+  "0961": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Catanzaro"
+   }
+  ],
+  "0962": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Crotone"
+   }
+  ],
+  "0963": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Vibo Valentia"
+   }
+  ],
+  "0964": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Reggio Calabria"
+   }
+  ],
+  "0965": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Reggio Calabria"
+   }
+  ],
+  "0966": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Reggio Calabria"
+   }
+  ],
+  "0967": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Catanzaro"
+   }
+  ],
+  "0968": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Catanzaro",
+    "note": "district seat or main province; see the other rows for comuni of the same prefix in neighbouring provinces"
+   },
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza",
+    "note": "some comuni of this province use this prefix (tuttitalia.it list for the province)"
+   }
+  ],
+  "0971": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Potenza"
+   }
+  ],
+  "0972": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Potenza"
+   }
+  ],
+  "0973": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Potenza"
+   }
+  ],
+  "0974": [
+   {
+    "admin1": "Campania",
+    "admin2": "Salerno"
+   }
+  ],
+  "0975": [
+   {
+    "admin1": "Campania",
+    "admin2": "Salerno"
+   }
+  ],
+  "0976": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Potenza"
+   }
+  ],
+  "0981": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza"
+   }
+  ],
+  "0982": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza"
+   }
+  ],
+  "0983": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza"
+   }
+  ],
+  "0984": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza"
+   }
+  ],
+  "0985": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza"
+   }
+  ],
+  "06698": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Roma Capitale",
+    "note": "Vatican City (outside Italy) uses 06 698 xxx; the Rome district"
+   }
+  ]
+ }
+}

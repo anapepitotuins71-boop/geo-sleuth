@@ -1,0 +1,57 @@
+{
+ "code": "BR",
+ "name": "Brazil",
+ "names": [
+  "Brazil",
+  "Brasil",
+  "República Federativa do Brasil",
+  "Federative Republic of Brazil",
+  "Brésil",
+  "Brasilien",
+  "BR"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1",
+  "8": "admin2"
+ },
+ "level_names": {
+  "admin1": "estado / Distrito Federal (state, OSM admin_level 4)",
+  "admin2": "município (municipality, OSM admin_level 8; this pack lists only the state capitals)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  },
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "br"
+  },
+  "street_view": "gsv.py",
+  "datum": "SIRGAS 2000, official in Brazil since 2005 and within about 1 m of WGS84: report WGS84 only. Older Brazilian maps and cadastres may be in SAD 69 or Córrego Alegre (shifted by tens of metres): never mix the two"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "CEP (shop signs, delivery vans, ads, invoices), DDD in parentheses on a sign or van, or the three letters of a plate (grey ABC-1234 or Mercosur ABC1D23) → `clues.py lookup postal-code|area-code|plate <value> --country br` + `board.py apply`; the CEP names the state exactly, the DDD names a state or part of one, the plate letters name the state of FIRST registration only",
+  "terrain": "coast vs plateau vs floodplain: Brazilian state capitals sit on very different terrain (Salvador's two levels, Belo Horizonte's hills, flat Goiânia/Brasília plateau) → `terrain.py view` per candidate before street-level checks",
+  "livery": "city buses → `revimg.py --query \"ônibus <cidade>\" --text-engines bingintl` per candidate city: each city's concession has its own livery, and Curitiba colour-codes its tiers (red express, orange feeders, green inter-neighbourhood, yellow conventional); read the destination board and the line number, then the prefeitura's page for the operator",
+  "municipal": "the old grey plate carries the municipality and state initials in a band above the letters → read it first; then street-name plates (each prefeitura has its own design: Rua/Avenida/Travessa), bus stops and bollards → `gsv.py sheet --points` per candidate built-up area",
+  "network": "federal roads are BR-nnn (number tells direction: 0xx radial from Brasília, 1xx north–south, 2xx east–west, 3xx diagonal, 4xx connectors), state roads carry the state's UF prefix (SP-280, MG-010, PR-323) → `osm.py route --ref <ID>`; then compare river bridges at zoom 13 with `tiles.py fetch`",
+  "phenology": "biome by region: Amazon forest (north), caatinga thorn scrub (interior northeast), cerrado savanna (centre), pantanal wetland (Mato Grosso do Sul), Atlantic forest (coast), araucaria pine and campos (south) — see clues.md; vegetation with a month is weak evidence alone"
+ }
+}

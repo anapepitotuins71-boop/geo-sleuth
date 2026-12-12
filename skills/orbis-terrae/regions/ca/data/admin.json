@@ -1,0 +1,142 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Provinces_and_territories_of_Canada (10 provinces, 3 territories)",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:CA (codes AB, BC, MB, NB, NL, NT, NS, NU, ON, PE, QC, SK, YT)",
+   "OpenStreetMap boundary=administrative admin_level=4 (provinces and territories; OSM spells Québec with the accent and the Northwest Territories bilingually, both kept as aliases; names not re-checked online)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 13
+ },
+ "items": [
+  {
+   "name": "Alberta",
+   "code": "AB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "AB"
+   ]
+  },
+  {
+   "name": "British Columbia",
+   "code": "BC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "BC",
+    "Colombie-Britannique"
+   ]
+  },
+  {
+   "name": "Manitoba",
+   "code": "MB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "MB"
+   ]
+  },
+  {
+   "name": "New Brunswick",
+   "code": "NB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NB",
+    "Nouveau-Brunswick"
+   ]
+  },
+  {
+   "name": "Newfoundland and Labrador",
+   "code": "NL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NL",
+    "Terre-Neuve-et-Labrador",
+    "Newfoundland"
+   ]
+  },
+  {
+   "name": "Northwest Territories",
+   "code": "NT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NT",
+    "Territoires du Nord-Ouest",
+    "Northwest Territories / Territoires du Nord-Ouest"
+   ]
+  },
+  {
+   "name": "Nova Scotia",
+   "code": "NS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NS",
+    "Nouvelle-Écosse"
+   ]
+  },
+  {
+   "name": "Nunavut",
+   "code": "NU",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NU"
+   ]
+  },
+  {
+   "name": "Ontario",
+   "code": "ON",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ON"
+   ]
+  },
+  {
+   "name": "Prince Edward Island",
+   "code": "PE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "PE",
+    "Île-du-Prince-Édouard",
+    "PEI"
+   ]
+  },
+  {
+   "name": "Québec",
+   "code": "QC",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "QC",
+    "Quebec"
+   ]
+  },
+  {
+   "name": "Saskatchewan",
+   "code": "SK",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "SK"
+   ]
+  },
+  {
+   "name": "Yukon",
+   "code": "YT",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "YT",
+    "Yukon Territory"
+   ]
+  }
+ ]
+}

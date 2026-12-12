@@ -1,0 +1,11 @@
+[
+ {"kind": "area-code", "value": "02-123-4567", "expect": [{"admin1": "Bangkok"}, {"admin1": "Nonthaburi"}, {"admin1": "Pathum Thani"}, {"admin1": "Samut Prakan"}, {"admin1": "Nakhon Pathom"}]},
+ {"kind": "area-code", "value": "+66 53 234 567", "expect": [{"admin1": "Chiang Mai"}, {"admin1": "Chiang Rai"}, {"admin1": "Lamphun"}, {"admin1": "Mae Hong Son"}]},
+ {"kind": "area-code", "value": "076-123-456", "expect": [{"admin1": "Phang Nga"}, {"admin1": "Phuket"}]},
+ {"kind": "area-code", "value": "081-234-5678", "expect": []},
+ {"kind": "area-code", "value": "02", "expect": []},
+ {"kind": "postal-code", "value": "10110", "expect": [{"admin1": "Bangkok"}, {"admin1": "Samut Prakan"}]},
+ {"kind": "postal-code", "value": "50200", "expect": [{"admin1": "Chiang Mai"}]},
+ {"kind": "postal-code", "value": "83000", "expect": [{"admin1": "Phuket"}]},
+ {"kind": "postal-code", "value": "99000", "expect": []}
+]

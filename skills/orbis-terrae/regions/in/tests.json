@@ -1,0 +1,216 @@
+[
+ {
+  "kind": "plate",
+  "value": "MH 12 AB 1234",
+  "expect": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "KA-01-AB-1234",
+  "expect": [
+   {
+    "admin1": "Karnataka"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "DL 1C AB 1234",
+  "expect": [
+   {
+    "admin1": "Delhi"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "TN",
+  "expect": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "TS 09 EA 1234",
+  "expect": [
+   {
+    "admin1": "Telangana"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "UP32",
+  "expect": [
+   {
+    "admin1": "Uttar Pradesh"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "21 BH 1234 AA",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "ZZ 12 AB 1234",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "011 2345 6789",
+  "expect": [
+   {
+    "admin1": "Delhi"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+91 80 2345 6789",
+  "expect": [
+   {
+    "admin1": "Karnataka"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(0172) 2700000",
+  "expect": [
+   {
+    "admin1": "Chandigarh"
+   },
+   {
+    "admin1": "Punjab"
+   },
+   {
+    "admin1": "Haryana"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0471-2331234",
+  "expect": [
+   {
+    "admin1": "Kerala"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "1800 123 456",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "411001",
+  "expect": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "560 001",
+  "expect": [
+   {
+    "admin1": "Karnataka"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "180001",
+  "expect": [
+   {
+    "admin1": "Jammu and Kashmir"
+   },
+   {
+    "admin1": "Ladakh"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "403001",
+  "expect": [
+   {
+    "admin1": "Goa"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "682001",
+  "expect": [
+   {
+    "admin1": "Kerala"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "682555",
+  "expect": [
+   {
+    "admin1": "Lakshadweep"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "396001",
+  "expect": [
+   {
+    "admin1": "Gujarat"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "396210",
+  "expect": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "396230",
+  "expect": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "362520",
+  "expect": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "900001",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "12345",
+  "expect": []
+ }
+]

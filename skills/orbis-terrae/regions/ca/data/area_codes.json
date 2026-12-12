@@ -1,0 +1,328 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://github.com/google/libphonenumber (resources/geocoding/en/1.txt for the area code → province name; resources/PhoneNumberMetadata.xml territory CA for which codes are Canadian; Apache-2.0)",
+   "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes (checked: overlays 263, 354, 368, 382, 428, 468, 474, 584, 683, 742, 753, 257, 942 and the non-geographic 600, 622, 633; the Toronto and Montréal notes on 416/647 and 514/438 are from the same list)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Apache-2.0 (libphonenumber data); facts from Wikipedia (CC BY-SA 4.0)",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+1",
+    "001",
+    "1"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[2-9]\\d\\d(?=(\\d{7})?$)",
+  "prefix_keys": true,
+  "usage": "a Canadian phone number (+1 416 555 0100, (416) 555-0100, 1-416-555-0100) or just its 3-digit area code (416)",
+  "note": "Every Canadian NPA names one province, except 867 (Yukon, Northwest Territories and Nunavut share it) and 902/782 (Nova Scotia and Prince Edward Island share them): those are listed as several places. Most codes are overlays (416/647/437/942 Toronto, 905/289/365/742 the Greater Toronto Area outside Toronto plus Hamilton and Niagara, 514/438/263 Montréal, 604/778/236/672/257 British Columbia, 403/587/825/368 and 780 Alberta) so a new overlay says no more than the old code. The same +1 is used in the US and the Caribbean; US codes are in the US pack, so a lookup without --country returns only the country whose table lists the code.",
+  "miss_note": "600, 622 and 633 are Canadian non-geographic codes (private lines, Telesat/ERS); 8xx toll-free, 900, 5xx personal-communication codes are not geographic; US and Caribbean NANP codes belong to other countries; or a misread digit or a code newer than 2026-12",
+  "count": 56
+ },
+ "entries": {
+  "204": [
+   {
+    "admin1": "Manitoba"
+   }
+  ],
+  "226": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "236": [
+   {
+    "admin1": "British Columbia"
+   }
+  ],
+  "249": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "250": [
+   {
+    "admin1": "British Columbia"
+   }
+  ],
+  "257": [
+   {
+    "admin1": "British Columbia",
+    "note": "overlay on 236/250/604/672/778, in service 2025 (spelled 'British Colombia' in the libphonenumber source)"
+   }
+  ],
+  "263": [
+   {
+    "admin1": "Québec",
+    "city": "Montréal"
+   }
+  ],
+  "273": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "289": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "306": [
+   {
+    "admin1": "Saskatchewan"
+   }
+  ],
+  "343": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "354": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "365": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "367": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "368": [
+   {
+    "admin1": "Alberta"
+   }
+  ],
+  "382": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "403": [
+   {
+    "admin1": "Alberta"
+   }
+  ],
+  "416": [
+   {
+    "admin1": "Ontario",
+    "city": "Toronto"
+   }
+  ],
+  "418": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "428": [
+   {
+    "admin1": "New Brunswick"
+   }
+  ],
+  "431": [
+   {
+    "admin1": "Manitoba"
+   }
+  ],
+  "437": [
+   {
+    "admin1": "Ontario",
+    "city": "Toronto"
+   }
+  ],
+  "438": [
+   {
+    "admin1": "Québec",
+    "city": "Montréal"
+   }
+  ],
+  "450": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "468": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "474": [
+   {
+    "admin1": "Saskatchewan"
+   }
+  ],
+  "506": [
+   {
+    "admin1": "New Brunswick"
+   }
+  ],
+  "514": [
+   {
+    "admin1": "Québec",
+    "city": "Montréal"
+   }
+  ],
+  "519": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "548": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "579": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "581": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "584": [
+   {
+    "admin1": "Manitoba"
+   }
+  ],
+  "587": [
+   {
+    "admin1": "Alberta"
+   }
+  ],
+  "604": [
+   {
+    "admin1": "British Columbia"
+   }
+  ],
+  "613": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "639": [
+   {
+    "admin1": "Saskatchewan"
+   }
+  ],
+  "647": [
+   {
+    "admin1": "Ontario",
+    "city": "Toronto"
+   }
+  ],
+  "672": [
+   {
+    "admin1": "British Columbia"
+   }
+  ],
+  "683": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "705": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "709": [
+   {
+    "admin1": "Newfoundland and Labrador"
+   }
+  ],
+  "742": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "753": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "778": [
+   {
+    "admin1": "British Columbia"
+   }
+  ],
+  "780": [
+   {
+    "admin1": "Alberta"
+   }
+  ],
+  "782": [
+   {
+    "admin1": "Nova Scotia"
+   },
+   {
+    "admin1": "Prince Edward Island"
+   }
+  ],
+  "807": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "819": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "825": [
+   {
+    "admin1": "Alberta"
+   }
+  ],
+  "867": [
+   {
+    "admin1": "Yukon"
+   },
+   {
+    "admin1": "Northwest Territories"
+   },
+   {
+    "admin1": "Nunavut"
+   }
+  ],
+  "873": [
+   {
+    "admin1": "Québec"
+   }
+  ],
+  "879": [
+   {
+    "admin1": "Newfoundland and Labrador"
+   }
+  ],
+  "902": [
+   {
+    "admin1": "Nova Scotia"
+   },
+   {
+    "admin1": "Prince Edward Island"
+   }
+  ],
+  "905": [
+   {
+    "admin1": "Ontario"
+   }
+  ],
+  "942": [
+   {
+    "admin1": "Ontario",
+    "city": "Toronto"
+   }
+  ]
+ }
+}

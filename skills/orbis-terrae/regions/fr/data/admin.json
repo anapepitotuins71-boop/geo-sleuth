@@ -1,0 +1,747 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Departments_of_France (departments, numbering)",
+   "https://nominatim.openstreetmap.org (OpenStreetMap relations: names as the `name` tag spells them, admin_level 4 regions and 6 departments; checked 2026-12-12)",
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France (codes 2A, 2B, 971 to 978)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 114
+ },
+ "items": [
+  {
+   "name": "Guadeloupe",
+   "code": "01",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Martinique",
+   "code": "02",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Guyane",
+   "code": "03",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Guyane française",
+    "French Guiana"
+   ]
+  },
+  {
+   "name": "La Réunion",
+   "code": "04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Réunion",
+    "Reunion"
+   ]
+  },
+  {
+   "name": "Mayotte",
+   "code": "06",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Île-de-France",
+   "code": "11",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ile-de-France",
+    "Île de France"
+   ]
+  },
+  {
+   "name": "Centre-Val de Loire",
+   "code": "24",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Centre"
+   ]
+  },
+  {
+   "name": "Bourgogne-Franche-Comté",
+   "code": "27",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Normandie",
+   "code": "28",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Normandy"
+   ]
+  },
+  {
+   "name": "Hauts-de-France",
+   "code": "32",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Grand Est",
+   "code": "44",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Alsace-Champagne-Ardenne-Lorraine"
+   ]
+  },
+  {
+   "name": "Pays de la Loire",
+   "code": "52",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Bretagne",
+   "code": "53",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Brittany"
+   ]
+  },
+  {
+   "name": "Nouvelle-Aquitaine",
+   "code": "75",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Occitanie",
+   "code": "76",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Auvergne-Rhône-Alpes",
+   "code": "84",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Provence-Alpes-Côte d'Azur",
+   "code": "93",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "PACA",
+    "Provence-Alpes-Cote d'Azur"
+   ]
+  },
+  {
+   "name": "Corse",
+   "code": "94",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Corsica"
+   ]
+  },
+  {
+   "name": "Ain",
+   "code": "01",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Aisne",
+   "code": "02",
+   "level": 6,
+   "parent": "Hauts-de-France"
+  },
+  {
+   "name": "Allier",
+   "code": "03",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Alpes-de-Haute-Provence",
+   "code": "04",
+   "level": 6,
+   "parent": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "name": "Hautes-Alpes",
+   "code": "05",
+   "level": 6,
+   "parent": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "name": "Alpes-Maritimes",
+   "code": "06",
+   "level": 6,
+   "parent": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "name": "Ardèche",
+   "code": "07",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Ardennes",
+   "code": "08",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Ariège",
+   "code": "09",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Aube",
+   "code": "10",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Aude",
+   "code": "11",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Aveyron",
+   "code": "12",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Bouches-du-Rhône",
+   "code": "13",
+   "level": 6,
+   "parent": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "name": "Calvados",
+   "code": "14",
+   "level": 6,
+   "parent": "Normandie"
+  },
+  {
+   "name": "Cantal",
+   "code": "15",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Charente",
+   "code": "16",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Charente-Maritime",
+   "code": "17",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Cher",
+   "code": "18",
+   "level": 6,
+   "parent": "Centre-Val de Loire"
+  },
+  {
+   "name": "Corrèze",
+   "code": "19",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Côte-d'Or",
+   "code": "21",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté",
+   "aliases": [
+    "Côte-d’Or"
+   ]
+  },
+  {
+   "name": "Côtes-d'Armor",
+   "code": "22",
+   "level": 6,
+   "parent": "Bretagne",
+   "aliases": [
+    "Côtes-d’Armor"
+   ]
+  },
+  {
+   "name": "Creuse",
+   "code": "23",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Dordogne",
+   "code": "24",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Doubs",
+   "code": "25",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté"
+  },
+  {
+   "name": "Drôme",
+   "code": "26",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Eure",
+   "code": "27",
+   "level": 6,
+   "parent": "Normandie"
+  },
+  {
+   "name": "Eure-et-Loir",
+   "code": "28",
+   "level": 6,
+   "parent": "Centre-Val de Loire"
+  },
+  {
+   "name": "Finistère",
+   "code": "29",
+   "level": 6,
+   "parent": "Bretagne"
+  },
+  {
+   "name": "Corse-du-Sud",
+   "code": "2A",
+   "level": 6,
+   "parent": "Corse",
+   "aliases": [
+    "Corse du Sud"
+   ]
+  },
+  {
+   "name": "Haute-Corse",
+   "code": "2B",
+   "level": 6,
+   "parent": "Corse",
+   "aliases": [
+    "Haute Corse"
+   ]
+  },
+  {
+   "name": "Gard",
+   "code": "30",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Haute-Garonne",
+   "code": "31",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Gers",
+   "code": "32",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Gironde",
+   "code": "33",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Hérault",
+   "code": "34",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Ille-et-Vilaine",
+   "code": "35",
+   "level": 6,
+   "parent": "Bretagne"
+  },
+  {
+   "name": "Indre",
+   "code": "36",
+   "level": 6,
+   "parent": "Centre-Val de Loire"
+  },
+  {
+   "name": "Indre-et-Loire",
+   "code": "37",
+   "level": 6,
+   "parent": "Centre-Val de Loire"
+  },
+  {
+   "name": "Isère",
+   "code": "38",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Jura",
+   "code": "39",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté"
+  },
+  {
+   "name": "Landes",
+   "code": "40",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Loir-et-Cher",
+   "code": "41",
+   "level": 6,
+   "parent": "Centre-Val de Loire"
+  },
+  {
+   "name": "Loire",
+   "code": "42",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Haute-Loire",
+   "code": "43",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Loire-Atlantique",
+   "code": "44",
+   "level": 6,
+   "parent": "Pays de la Loire"
+  },
+  {
+   "name": "Loiret",
+   "code": "45",
+   "level": 6,
+   "parent": "Centre-Val de Loire"
+  },
+  {
+   "name": "Lot",
+   "code": "46",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Lot-et-Garonne",
+   "code": "47",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Lozère",
+   "code": "48",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Maine-et-Loire",
+   "code": "49",
+   "level": 6,
+   "parent": "Pays de la Loire"
+  },
+  {
+   "name": "Manche",
+   "code": "50",
+   "level": 6,
+   "parent": "Normandie"
+  },
+  {
+   "name": "Marne",
+   "code": "51",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Haute-Marne",
+   "code": "52",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Mayenne",
+   "code": "53",
+   "level": 6,
+   "parent": "Pays de la Loire"
+  },
+  {
+   "name": "Meurthe-et-Moselle",
+   "code": "54",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Meuse",
+   "code": "55",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Morbihan",
+   "code": "56",
+   "level": 6,
+   "parent": "Bretagne"
+  },
+  {
+   "name": "Moselle",
+   "code": "57",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Nièvre",
+   "code": "58",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté"
+  },
+  {
+   "name": "Nord",
+   "code": "59",
+   "level": 6,
+   "parent": "Hauts-de-France"
+  },
+  {
+   "name": "Oise",
+   "code": "60",
+   "level": 6,
+   "parent": "Hauts-de-France"
+  },
+  {
+   "name": "Orne",
+   "code": "61",
+   "level": 6,
+   "parent": "Normandie"
+  },
+  {
+   "name": "Pas-de-Calais",
+   "code": "62",
+   "level": 6,
+   "parent": "Hauts-de-France"
+  },
+  {
+   "name": "Puy-de-Dôme",
+   "code": "63",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Pyrénées-Atlantiques",
+   "code": "64",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Hautes-Pyrénées",
+   "code": "65",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Pyrénées-Orientales",
+   "code": "66",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Bas-Rhin",
+   "code": "67",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Haut-Rhin",
+   "code": "68",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Rhône",
+   "code": "69",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Haute-Saône",
+   "code": "70",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté"
+  },
+  {
+   "name": "Saône-et-Loire",
+   "code": "71",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté"
+  },
+  {
+   "name": "Sarthe",
+   "code": "72",
+   "level": 6,
+   "parent": "Pays de la Loire"
+  },
+  {
+   "name": "Savoie",
+   "code": "73",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Haute-Savoie",
+   "code": "74",
+   "level": 6,
+   "parent": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "name": "Paris",
+   "code": "75",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Seine-Maritime",
+   "code": "76",
+   "level": 6,
+   "parent": "Normandie"
+  },
+  {
+   "name": "Seine-et-Marne",
+   "code": "77",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Yvelines",
+   "code": "78",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Deux-Sèvres",
+   "code": "79",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Somme",
+   "code": "80",
+   "level": 6,
+   "parent": "Hauts-de-France"
+  },
+  {
+   "name": "Tarn",
+   "code": "81",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Tarn-et-Garonne",
+   "code": "82",
+   "level": 6,
+   "parent": "Occitanie"
+  },
+  {
+   "name": "Var",
+   "code": "83",
+   "level": 6,
+   "parent": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "name": "Vaucluse",
+   "code": "84",
+   "level": 6,
+   "parent": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "name": "Vendée",
+   "code": "85",
+   "level": 6,
+   "parent": "Pays de la Loire"
+  },
+  {
+   "name": "Vienne",
+   "code": "86",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Haute-Vienne",
+   "code": "87",
+   "level": 6,
+   "parent": "Nouvelle-Aquitaine"
+  },
+  {
+   "name": "Vosges",
+   "code": "88",
+   "level": 6,
+   "parent": "Grand Est"
+  },
+  {
+   "name": "Yonne",
+   "code": "89",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté"
+  },
+  {
+   "name": "Territoire-de-Belfort",
+   "code": "90",
+   "level": 6,
+   "parent": "Bourgogne-Franche-Comté",
+   "aliases": [
+    "Territoire de Belfort"
+   ]
+  },
+  {
+   "name": "Essonne",
+   "code": "91",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Hauts-de-Seine",
+   "code": "92",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Seine-Saint-Denis",
+   "code": "93",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Val-de-Marne",
+   "code": "94",
+   "level": 6,
+   "parent": "Île-de-France"
+  },
+  {
+   "name": "Val-d'Oise",
+   "code": "95",
+   "level": 6,
+   "parent": "Île-de-France",
+   "aliases": [
+    "Val-d’Oise"
+   ]
+  }
+ ]
+}

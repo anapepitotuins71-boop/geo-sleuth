@@ -1,0 +1,454 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+55",
+    "0055",
+    "0"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[1-9][1-9](?=\\d{8,9}$|$)",
+  "usage": "a Brazilian phone number with its DDD (11 98765-4321, (21) 2345-6789, +55 51 …, 0xx format) or just the two-digit DDD (11–99)",
+  "note": "The two-digit DDD names a state or a part of one (São Paulo state has nine codes 11–19, Rio de Janeiro 21/22/24, Paraná 41–46, Santa Catarina 47–49 …). Mobile numbers (9 digits starting with 9) share the DDD of the area where they were activated, so a mobile number is weaker evidence than a landline. A few border towns use the neighbouring state's code: those states are listed as a second place with the exact towns in the note. Brazilian carriers print the DDD in parentheses: (aa) nnnn-nnnn. A bare '55 …' stays DDD 55 (Rio Grande do Sul); only '+55' or '0055' is read as the country code.",
+  "miss_note": "DDDs 23, 25, 26, 29, 36, 39, 52, 56–59, 72, 76 and 78 are reserved/unused; 0800/0300/0500 and 4003/4004 numbers are non-geographic; a 3-digit prefix such as 0xx-176 is a pre-1997 code; otherwise a misread or a foreign number",
+  "source": [
+   "https://en.wikipedia.org/wiki/List_of_dialling_codes_in_Brazil (codes by state, area descriptions and the border exceptions)",
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Brazil (number format, 9-digit mobiles, 0 + carrier code + DDD)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 67,
+  "prefix_keys": true
+ },
+ "entries": {
+  "11": [
+   {
+    "admin1": "São Paulo",
+    "note": "Greater São Paulo (metropolitan area)"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "São Paulo",
+    "note": "Vale do Paraíba and northern coast (São José dos Campos, Taubaté, Ubatuba)"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "São Paulo",
+    "note": "Baixada Santista and southern coast (Santos, Registro, Itanhaém)"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "São Paulo",
+    "note": "Central (Bauru, Marília, Botucatu)"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "São Paulo",
+    "note": "Southwest (Sorocaba, Itapetininga)"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "São Paulo",
+    "note": "Northeast (Ribeirão Preto, Franca, São Carlos)"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "São Paulo",
+    "note": "Northwest (São José do Rio Preto, Catanduva, Barretos)"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "São Paulo",
+    "note": "West (Presidente Prudente, Araçatuba)"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "São Paulo",
+    "note": "Central-south (Campinas, Piracicaba, Limeira)"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Rio de Janeiro",
+    "note": "Greater Rio de Janeiro and Teresópolis"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Rio de Janeiro",
+    "note": "East and north (Campos dos Goytacazes, Cabo Frio, Nova Friburgo)"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Rio de Janeiro",
+    "note": "West (Petrópolis, Volta Redonda, Angra dos Reis)"
+   },
+   {
+    "admin1": "Minas Gerais",
+    "note": "only the border villages of Maringá (Bocaina de Minas) and Porto das Flores (Belmiro Braga), which use the Rio de Janeiro code"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Espírito Santo",
+    "note": "Central and north (Vitória, Linhares, Colatina)"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Espírito Santo",
+    "note": "South (Cachoeiro de Itapemirim, Castelo)"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "Central (Greater Belo Horizonte, Sete Lagoas, Ipatinga)"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "Southeast (Juiz de Fora, Muriaé, Barbacena)"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "East and northeast (Governador Valadares, Teófilo Otoni)"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "West (Uberlândia, Uberaba, Patos de Minas)"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "Southwest (Poços de Caldas, Varginha, Pouso Alegre)"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "Central-west (Divinópolis)"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Minas Gerais",
+    "note": "North (Montes Claros, Diamantina; since a split from 61 also Unaí and Paracatu)"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Paraná",
+    "note": "Greater Curitiba and coast (Paranaguá)"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Paraná",
+    "note": "Central-south (Ponta Grossa, Guarapuava)"
+   },
+   {
+    "admin1": "Santa Catarina",
+    "note": "only Porto União, which shares the code with União da Vitória (PR)"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Paraná",
+    "note": "Northeast (Londrina, Apucarana)"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Paraná",
+    "note": "Northwest (Maringá, Umuarama)"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Paraná",
+    "note": "West (Foz do Iguaçu, Cascavel)"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Paraná",
+    "note": "Southwest (Francisco Beltrão, Pato Branco)"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Santa Catarina",
+    "note": "Northeast (Joinville, Blumenau, Itajaí)"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Santa Catarina",
+    "note": "Greater Florianópolis and south (Criciúma, Tubarão)"
+   },
+   {
+    "admin1": "Paraná",
+    "note": "only Rio Negro, which shares the code with Mafra (SC)"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Santa Catarina",
+    "note": "Central and west (Lages, Chapecó)"
+   },
+   {
+    "admin1": "Paraná",
+    "note": "only Barracão, which shares the code with Dionísio Cerqueira (SC)"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Rio Grande do Sul",
+    "note": "Greater Porto Alegre, central-south (Santa Cruz do Sul) and north coast (Torres)"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Rio Grande do Sul",
+    "note": "South (Pelotas, Rio Grande, Bagé)"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Rio Grande do Sul",
+    "note": "North (Caxias do Sul, Passo Fundo)"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Rio Grande do Sul",
+    "note": "Central, west and northwest (Santa Maria, Uruguaiana, Ijuí)"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Distrito Federal",
+    "note": "entire Distrito Federal (Brasília)"
+   },
+   {
+    "admin1": "Goiás",
+    "note": "the area around Brasília: Formosa, Valparaíso de Goiás, Luziânia and neighbours"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Goiás",
+    "note": "Central and north (Greater Goiânia, Anápolis)"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Tocantins",
+    "note": "entire state (Palmas)"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Goiás",
+    "note": "South and west (Rio Verde, Itumbiara, Catalão)"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Mato Grosso",
+    "note": "Southwest (Cuiabá, Cáceres)"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Mato Grosso",
+    "note": "East and north (Rondonópolis, Sinop)"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Mato Grosso do Sul",
+    "note": "entire state (Campo Grande)"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Acre",
+    "note": "entire state (Rio Branco)"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Rondônia",
+    "note": "entire state (Porto Velho)"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "Bahia",
+    "note": "Greater Salvador"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "Bahia",
+    "note": "South (Ilhéus, Itabuna, Porto Seguro, Jequié)"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "Bahia",
+    "note": "Northwest (Juazeiro)"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Bahia",
+    "note": "Northeast (Feira de Santana)"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Bahia",
+    "note": "Southwest and west (Vitória da Conquista, Barreiras)"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "Sergipe",
+    "note": "entire state (Aracaju)"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Pernambuco",
+    "note": "East (Greater Recife, Caruaru, Fernando de Noronha)"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Alagoas",
+    "note": "entire state (Maceió)"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Paraíba",
+    "note": "entire state (João Pessoa)"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Rio Grande do Norte",
+    "note": "entire state (Natal)"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Ceará",
+    "note": "Greater Fortaleza"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "Piauí",
+    "note": "North (Teresina, Parnaíba)"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "Pernambuco",
+    "note": "Central and west (Petrolina, Garanhuns)"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "Ceará",
+    "note": "Central, west and south (Juazeiro do Norte, Sobral)"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "Piauí",
+    "note": "Central and south (Picos, Floriano)"
+   },
+   {
+    "admin1": "Maranhão",
+    "note": "only Barão de Grajaú and Alto Parnaíba (landlines), which share the code with Floriano and Santa Filomena (PI)"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Pará",
+    "note": "Northeast (Greater Belém, Capanema)"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "Amazonas",
+    "note": "Northeast (Greater Manaus, Itacoatiara, Parintins)"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Pará",
+    "note": "Central and west (Santarém, Altamira)"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "Pará",
+    "note": "Southeast (Marabá, Carajás)"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "Roraima",
+    "note": "entire state (Boa Vista)"
+   }
+  ],
+  "96": [
+   {
+    "admin1": "Amapá",
+    "note": "entire state (Macapá)"
+   }
+  ],
+  "97": [
+   {
+    "admin1": "Amazonas",
+    "note": "Central, south and west (Coari, Tabatinga, Humaitá)"
+   }
+  ],
+  "98": [
+   {
+    "admin1": "Maranhão",
+    "note": "North (Greater São Luís, Pinheiro)"
+   }
+  ],
+  "99": [
+   {
+    "admin1": "Maranhão",
+    "note": "Central and south (Imperatriz, Caxias); also Timon"
+   }
+  ]
+ }
+}

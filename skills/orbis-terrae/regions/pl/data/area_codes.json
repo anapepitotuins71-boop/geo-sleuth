@@ -1,0 +1,368 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+48",
+    "0048"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(?:12|13|14|15|16|17|18|22|23|24|25|29|32|33|34|41|42|43|44|46|48|52|54|55|56|58|59|61|62|63|65|67|68|71|74|75|76|77|81|82|83|84|85|86|87|89|91|94|95)\\d*$",
+  "usage": "a Polish landline (22 123 45 67, +48 12 345 67 89, (58) 123-45-67) or only its two-digit prefix (22, 12)",
+  "note": "Poland has 9-digit numbers with the 2-digit strefa numeracyjna as their first digits (closed numbering since 30 Sept 2009, per Wikipedia); the zones follow the 49 voivodeships of 1975–1998 and are named after their seat, so a zone covers more than the seat's powiat and does not follow today's 16 voivodeships exactly. Number portability and VoIP blur it. 26 (Ministry of Defence) and 47 (Ministry of the Interior) are not geographic and left out.",
+  "miss_note": "mobile numbers start with 45x, 50x, 51x, 53x, 57x, 60x, 66x, 69x, 72x, 73x, 78x, 79x, 88x; 80x, 70x and 30x lines are non-geographic",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Poland (the 50 two-digit zones and their seats, mobile prefixes)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia); powiat assignment hand-made",
+  "count": 49,
+  "prefix_keys": true
+ },
+ "entries": {
+  "12": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Krosno",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Tarnów",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Tarnobrzeg",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Przemyśl",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Nowy Sącz",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ciechanowski",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Płock",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Siedlce",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Ostrołęka",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bielsko-Biała",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Częstochowa",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat sieradzki",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Piotrków Trybunalski",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Skierniewice",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Radom",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Włocławek",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Elbląg",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Toruń",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Słupsk",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Kalisz",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Konin",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Leszno",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pilski",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wałbrzych",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Jelenia Góra",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Legnica",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Chełm",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Biała Podlaska",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Zamość",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Łomża",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Suwałki",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Gorzów Wielkopolski",
+    "note": "zone named after the old voivodeship seat; it also covers surrounding powiats and, at old voivodeship borders, parts of neighbouring voivodeships"
+   }
+  ]
+ }
+}

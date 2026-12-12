@@ -1,0 +1,338 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/States_and_union_territories_of_India (28 states, 8 union territories since 2020 merger)",
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India (state codes)",
+   "https://www.openstreetmap.org (boundary=administrative, admin_level=4: names as OSM's name tag spells them, English)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 36
+ },
+ "items": [
+  {
+   "name": "Andaman and Nicobar Islands",
+   "code": "AN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Andaman & Nicobar",
+    "अंडमान और निकोबार द्वीपसमूह"
+   ]
+  },
+  {
+   "name": "Andhra Pradesh",
+   "code": "AP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "आन्ध्र प्रदेश"
+   ]
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "code": "AR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "अरुणाचल प्रदेश"
+   ]
+  },
+  {
+   "name": "Assam",
+   "code": "AS",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "অসম"
+   ]
+  },
+  {
+   "name": "Bihar",
+   "code": "BR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "बिहार"
+   ]
+  },
+  {
+   "name": "Chandigarh",
+   "code": "CH",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "चंडीगढ़"
+   ]
+  },
+  {
+   "name": "Chhattisgarh",
+   "code": "CG",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "छत्तीसगढ़"
+   ]
+  },
+  {
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "code": "DD",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Dadra and Nagar Haveli",
+    "Daman and Diu",
+    "Dadra & Nagar Haveli and Daman & Diu"
+   ]
+  },
+  {
+   "name": "Delhi",
+   "code": "DL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "NCT of Delhi",
+    "National Capital Territory of Delhi",
+    "दिल्ली"
+   ]
+  },
+  {
+   "name": "Goa",
+   "code": "GA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "गोवा"
+   ]
+  },
+  {
+   "name": "Gujarat",
+   "code": "GJ",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ગુજરાત"
+   ]
+  },
+  {
+   "name": "Haryana",
+   "code": "HR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "हरियाणा"
+   ]
+  },
+  {
+   "name": "Himachal Pradesh",
+   "code": "HP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "हिमाचल प्रदेश"
+   ]
+  },
+  {
+   "name": "Jammu and Kashmir",
+   "code": "JK",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Jammu & Kashmir",
+    "जम्मू और कश्मीर"
+   ]
+  },
+  {
+   "name": "Jharkhand",
+   "code": "JH",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "झारखण्ड"
+   ]
+  },
+  {
+   "name": "Karnataka",
+   "code": "KA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ಕರ್ನಾಟಕ"
+   ]
+  },
+  {
+   "name": "Kerala",
+   "code": "KL",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "കേരളം",
+    "Keralam"
+   ]
+  },
+  {
+   "name": "Ladakh",
+   "code": "LA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "लद्दाख"
+   ]
+  },
+  {
+   "name": "Lakshadweep",
+   "code": "LD",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ലക്ഷദ്വീപ്"
+   ]
+  },
+  {
+   "name": "Madhya Pradesh",
+   "code": "MP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "मध्य प्रदेश"
+   ]
+  },
+  {
+   "name": "Maharashtra",
+   "code": "MH",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "महाराष्ट्र"
+   ]
+  },
+  {
+   "name": "Manipur",
+   "code": "MN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "মণিপুর"
+   ]
+  },
+  {
+   "name": "Meghalaya",
+   "code": "ML",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Mizoram",
+   "code": "MZ",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Nagaland",
+   "code": "NL",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Odisha",
+   "code": "OD",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Orissa",
+    "ଓଡ଼ିଶା"
+   ]
+  },
+  {
+   "name": "Puducherry",
+   "code": "PY",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Pondicherry",
+    "புதுச்சேரி"
+   ]
+  },
+  {
+   "name": "Punjab",
+   "code": "PB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ਪੰਜਾਬ"
+   ]
+  },
+  {
+   "name": "Rajasthan",
+   "code": "RJ",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "राजस्थान"
+   ]
+  },
+  {
+   "name": "Sikkim",
+   "code": "SK",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Tamil Nadu",
+   "code": "TN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "தமிழ்நாடு"
+   ]
+  },
+  {
+   "name": "Telangana",
+   "code": "TG",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "TS",
+    "తెలంగాణ"
+   ]
+  },
+  {
+   "name": "Tripura",
+   "code": "TR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "ত্রিপুরা"
+   ]
+  },
+  {
+   "name": "Uttar Pradesh",
+   "code": "UP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "उत्तर प्रदेश"
+   ]
+  },
+  {
+   "name": "Uttarakhand",
+   "code": "UK",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Uttaranchal",
+    "उत्तराखण्ड"
+   ]
+  },
+  {
+   "name": "West Bengal",
+   "code": "WB",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Paschimbanga",
+    "পশ্চিমবঙ্গ"
+   ]
+  }
+ ]
+}

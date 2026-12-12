@@ -1,0 +1,1224 @@
+{
+ "_meta": {
+  "source": [
+   "https://github.com/matteocontrini/comuni-json (ISTAT-based list of comuni, provinces and regions as of 2020)",
+   "https://nominatim.openstreetmap.org (OpenStreetMap relations: names as the `name` tag spells them, admin_level 4 regions and 6 provinces; Sardinia follows OSM's 2025 province set)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ISTAT data (CC BY 3.0 IT) via comuni-json / ODbL (OpenStreetMap names)",
+  "count": 129
+ },
+ "items": [
+  {
+   "name": "Piemonte",
+   "code": "01",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Piedmont"
+   ]
+  },
+  {
+   "name": "Valle d'Aosta",
+   "code": "02",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Aosta Valley",
+    "Valle d'Aosta / Vallée d'Aoste",
+    "Valle d'Aosta/Vallée d'Aoste",
+    "Vallée d'Aoste"
+   ]
+  },
+  {
+   "name": "Lombardia",
+   "code": "03",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Lombardy"
+   ]
+  },
+  {
+   "name": "Trentino-Alto Adige",
+   "code": "04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Südtirol",
+    "Trentino-Alto Adige/Südtirol",
+    "Trentino-South Tyrol",
+    "Trentino-Südtirol"
+   ]
+  },
+  {
+   "name": "Veneto",
+   "code": "05",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Friuli-Venezia Giulia",
+   "code": "06",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Liguria",
+   "code": "07",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Emilia-Romagna",
+   "code": "08",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Toscana",
+   "code": "09",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tuscany"
+   ]
+  },
+  {
+   "name": "Umbria",
+   "code": "10",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Marche",
+   "code": "11",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Lazio",
+   "code": "12",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Abruzzo",
+   "code": "13",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Molise",
+   "code": "14",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Campania",
+   "code": "15",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Puglia",
+   "code": "16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Apulia"
+   ]
+  },
+  {
+   "name": "Basilicata",
+   "code": "17",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Calabria",
+   "code": "18",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Sicilia",
+   "code": "19",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sicily"
+   ]
+  },
+  {
+   "name": "Sardegna",
+   "code": "20",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sardigna",
+    "Sardigna/Sardegna",
+    "Sardinia"
+   ]
+  },
+  {
+   "name": "Alessandria",
+   "code": "AL",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia di Alessandria"
+   ]
+  },
+  {
+   "name": "Asti",
+   "code": "AT",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia di Asti"
+   ]
+  },
+  {
+   "name": "Biella",
+   "code": "BI",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia di Biella"
+   ]
+  },
+  {
+   "name": "Cuneo",
+   "code": "CN",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia di Cuneo"
+   ]
+  },
+  {
+   "name": "Novara",
+   "code": "NO",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia di Novara"
+   ]
+  },
+  {
+   "name": "Torino",
+   "code": "TO",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Città Metropolitana di Torino",
+    "Città metropolitana di Torino",
+    "Provincia di Torino",
+    "Turin"
+   ]
+  },
+  {
+   "name": "Verbano-Cusio-Ossola",
+   "code": "VB",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia del Verbano-Cusio-Ossola",
+    "Provincia di Verbano-Cusio-Ossola"
+   ]
+  },
+  {
+   "name": "Vercelli",
+   "code": "VC",
+   "level": 6,
+   "parent": "Piemonte",
+   "aliases": [
+    "Provincia di Vercelli"
+   ]
+  },
+  {
+   "name": "Bergamo",
+   "code": "BG",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Bergamo"
+   ]
+  },
+  {
+   "name": "Brescia",
+   "code": "BS",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Brescia"
+   ]
+  },
+  {
+   "name": "Como",
+   "code": "CO",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Como"
+   ]
+  },
+  {
+   "name": "Cremona",
+   "code": "CR",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Cremona"
+   ]
+  },
+  {
+   "name": "Lecco",
+   "code": "LC",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Lecco"
+   ]
+  },
+  {
+   "name": "Lodi",
+   "code": "LO",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Lodi"
+   ]
+  },
+  {
+   "name": "Mantova",
+   "code": "MN",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Mantua",
+    "Provincia di Mantova"
+   ]
+  },
+  {
+   "name": "Milano",
+   "code": "MI",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Città metropolitana di Milano",
+    "Mailand",
+    "Milan",
+    "Provincia di Milano"
+   ]
+  },
+  {
+   "name": "Monza e della Brianza",
+   "code": "MB",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Monza and Brianza",
+    "Monza e Brianza",
+    "Provincia di Monza e della Brianza"
+   ]
+  },
+  {
+   "name": "Pavia",
+   "code": "PV",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Pavia"
+   ]
+  },
+  {
+   "name": "Sondrio",
+   "code": "SO",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Sondrio"
+   ]
+  },
+  {
+   "name": "Varese",
+   "code": "VA",
+   "level": 6,
+   "parent": "Lombardia",
+   "aliases": [
+    "Provincia di Varese"
+   ]
+  },
+  {
+   "name": "Bolzano - Bozen",
+   "code": "BZ",
+   "level": 6,
+   "parent": "Trentino-Alto Adige",
+   "aliases": [
+    "Bolzano",
+    "Bolzano/Bozen",
+    "Bozen",
+    "Provincia Autonoma di Bolzano - Autonome Provinz Bozen",
+    "Provincia di Bolzano/Bozen",
+    "South Tyrol"
+   ]
+  },
+  {
+   "name": "Provincia di Trento",
+   "code": "TN",
+   "level": 6,
+   "parent": "Trentino-Alto Adige",
+   "aliases": [
+    "Autonome Provinz Trient",
+    "Provincia Autonoma di Trento",
+    "Trento"
+   ]
+  },
+  {
+   "name": "Belluno",
+   "code": "BL",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Provincia di Belluno"
+   ]
+  },
+  {
+   "name": "Padova",
+   "code": "PD",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Padua",
+    "Province of Padua",
+    "Provincia di Padova"
+   ]
+  },
+  {
+   "name": "Rovigo",
+   "code": "RO",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Provincia di Rovigo"
+   ]
+  },
+  {
+   "name": "Treviso",
+   "code": "TV",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Province of Treviso",
+    "Provincia di Treviso"
+   ]
+  },
+  {
+   "name": "Venezia",
+   "code": "VE",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Città Metropolitana di Venezia",
+    "Città metropolitana di Venezia",
+    "Provincia di Venezia",
+    "Venice"
+   ]
+  },
+  {
+   "name": "Verona",
+   "code": "VR",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Provincia di Verona"
+   ]
+  },
+  {
+   "name": "Vicenza",
+   "code": "VI",
+   "level": 6,
+   "parent": "Veneto",
+   "aliases": [
+    "Provincia di Vicenza"
+   ]
+  },
+  {
+   "name": "Gorizia",
+   "code": "GO",
+   "level": 6,
+   "parent": "Friuli-Venezia Giulia",
+   "aliases": [
+    "Ente di decentramento regionale di Gorizia",
+    "Provincia di Gorizia"
+   ]
+  },
+  {
+   "name": "Pordenone",
+   "code": "PN",
+   "level": 6,
+   "parent": "Friuli-Venezia Giulia",
+   "aliases": [
+    "Ente di decentramento regionale di Pordenone",
+    "Provincia di Pordenone"
+   ]
+  },
+  {
+   "name": "Trieste",
+   "code": "TS",
+   "level": 6,
+   "parent": "Friuli-Venezia Giulia",
+   "aliases": [
+    "Ente di decentramento regionale di Trieste",
+    "Provincia di Trieste",
+    "Triest"
+   ]
+  },
+  {
+   "name": "Udine",
+   "code": "UD",
+   "level": 6,
+   "parent": "Friuli-Venezia Giulia",
+   "aliases": [
+    "Ente di decentramento regionale di Udine",
+    "Provincia di Udine"
+   ]
+  },
+  {
+   "name": "Genova",
+   "code": "GE",
+   "level": 6,
+   "parent": "Liguria",
+   "aliases": [
+    "Città Metropolitana di Genova",
+    "Città metropolitana di Genova",
+    "Genoa",
+    "Genua",
+    "Provincia di Genova"
+   ]
+  },
+  {
+   "name": "Provincia di Imperia",
+   "code": "IM",
+   "level": 6,
+   "parent": "Liguria",
+   "aliases": [
+    "Imperia"
+   ]
+  },
+  {
+   "name": "La Spezia",
+   "code": "SP",
+   "level": 6,
+   "parent": "Liguria",
+   "aliases": [
+    "Provincia della Spezia",
+    "Provincia di La Spezia"
+   ]
+  },
+  {
+   "name": "Savona",
+   "code": "SV",
+   "level": 6,
+   "parent": "Liguria",
+   "aliases": [
+    "Provincia di Savona"
+   ]
+  },
+  {
+   "name": "Bologna",
+   "code": "BO",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Città Metropolitana di Bologna",
+    "Città metropolitana di Bologna",
+    "Provincia di Bologna"
+   ]
+  },
+  {
+   "name": "Ferrara",
+   "code": "FE",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Ferrara"
+   ]
+  },
+  {
+   "name": "Forlì-Cesena",
+   "code": "FC",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Forlì-Cesena"
+   ]
+  },
+  {
+   "name": "Modena",
+   "code": "MO",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Modena"
+   ]
+  },
+  {
+   "name": "Parma",
+   "code": "PR",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Parma"
+   ]
+  },
+  {
+   "name": "Piacenza",
+   "code": "PC",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Piacenza"
+   ]
+  },
+  {
+   "name": "Ravenna",
+   "code": "RA",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Ravenna"
+   ]
+  },
+  {
+   "name": "Reggio Emilia",
+   "code": "RE",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Reggio Emilia",
+    "Provincia di Reggio nell'Emilia",
+    "Reggio nell'Emilia"
+   ]
+  },
+  {
+   "name": "Rimini",
+   "code": "RN",
+   "level": 6,
+   "parent": "Emilia-Romagna",
+   "aliases": [
+    "Provincia di Rimini"
+   ]
+  },
+  {
+   "name": "Arezzo",
+   "code": "AR",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Arezzo"
+   ]
+  },
+  {
+   "name": "Firenze",
+   "code": "FI",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Città Metropolitana di Firenze",
+    "Città metropolitana di Firenze",
+    "Florence",
+    "Provincia di Firenze"
+   ]
+  },
+  {
+   "name": "Grosseto",
+   "code": "GR",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Grosseto"
+   ]
+  },
+  {
+   "name": "Livorno",
+   "code": "LI",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Livorno"
+   ]
+  },
+  {
+   "name": "Lucca",
+   "code": "LU",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Lucca"
+   ]
+  },
+  {
+   "name": "Massa-Carrara",
+   "code": "MS",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Massa-Carrara"
+   ]
+  },
+  {
+   "name": "Pisa",
+   "code": "PI",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Pisa"
+   ]
+  },
+  {
+   "name": "Pistoia",
+   "code": "PT",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Pistoia"
+   ]
+  },
+  {
+   "name": "Prato",
+   "code": "PO",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Prato"
+   ]
+  },
+  {
+   "name": "Siena",
+   "code": "SI",
+   "level": 6,
+   "parent": "Toscana",
+   "aliases": [
+    "Provincia di Siena"
+   ]
+  },
+  {
+   "name": "Perugia",
+   "code": "PG",
+   "level": 6,
+   "parent": "Umbria",
+   "aliases": [
+    "Provincia di Perugia"
+   ]
+  },
+  {
+   "name": "Terni",
+   "code": "TR",
+   "level": 6,
+   "parent": "Umbria",
+   "aliases": [
+    "Provincia di Terni"
+   ]
+  },
+  {
+   "name": "Ancona",
+   "code": "AN",
+   "level": 6,
+   "parent": "Marche",
+   "aliases": [
+    "Provincia di Ancona"
+   ]
+  },
+  {
+   "name": "Ascoli Piceno",
+   "code": "AP",
+   "level": 6,
+   "parent": "Marche",
+   "aliases": [
+    "Provincia di Ascoli Piceno"
+   ]
+  },
+  {
+   "name": "Fermo",
+   "code": "FM",
+   "level": 6,
+   "parent": "Marche",
+   "aliases": [
+    "Provincia di Fermo"
+   ]
+  },
+  {
+   "name": "Macerata",
+   "code": "MC",
+   "level": 6,
+   "parent": "Marche",
+   "aliases": [
+    "Provincia di Macerata"
+   ]
+  },
+  {
+   "name": "Pesaro e Urbino",
+   "code": "PU",
+   "level": 6,
+   "parent": "Marche",
+   "aliases": [
+    "Pesaro und Urbino",
+    "Provincia di Pesaro e Urbino"
+   ]
+  },
+  {
+   "name": "Frosinone",
+   "code": "FR",
+   "level": 6,
+   "parent": "Lazio",
+   "aliases": [
+    "Provincia di Frosinone"
+   ]
+  },
+  {
+   "name": "Latina",
+   "code": "LT",
+   "level": 6,
+   "parent": "Lazio",
+   "aliases": [
+    "Provincia di Latina"
+   ]
+  },
+  {
+   "name": "Rieti",
+   "code": "RI",
+   "level": 6,
+   "parent": "Lazio",
+   "aliases": [
+    "Provincia di Rieti"
+   ]
+  },
+  {
+   "name": "Roma Capitale",
+   "code": "RM",
+   "level": 6,
+   "parent": "Lazio",
+   "aliases": [
+    "Città Metropolitana di Roma Capitale",
+    "Città metropolitana di Roma",
+    "Provincia di Roma",
+    "Roma",
+    "Rome"
+   ]
+  },
+  {
+   "name": "Viterbo",
+   "code": "VT",
+   "level": 6,
+   "parent": "Lazio",
+   "aliases": [
+    "Provincia di Viterbo"
+   ]
+  },
+  {
+   "name": "Chieti",
+   "code": "CH",
+   "level": 6,
+   "parent": "Abruzzo",
+   "aliases": [
+    "Provincia di Chieti"
+   ]
+  },
+  {
+   "name": "L'Aquila",
+   "code": "AQ",
+   "level": 6,
+   "parent": "Abruzzo",
+   "aliases": [
+    "Provincia dell'Aquila",
+    "Provincia di L'Aquila"
+   ]
+  },
+  {
+   "name": "Pescara",
+   "code": "PE",
+   "level": 6,
+   "parent": "Abruzzo",
+   "aliases": [
+    "Provincia di Pescara"
+   ]
+  },
+  {
+   "name": "Teramo",
+   "code": "TE",
+   "level": 6,
+   "parent": "Abruzzo",
+   "aliases": [
+    "Provincia di Teramo"
+   ]
+  },
+  {
+   "name": "Campobasso",
+   "code": "CB",
+   "level": 6,
+   "parent": "Molise",
+   "aliases": [
+    "Provincia di Campobasso"
+   ]
+  },
+  {
+   "name": "Isernia",
+   "code": "IS",
+   "level": 6,
+   "parent": "Molise",
+   "aliases": [
+    "Provincia di Isernia"
+   ]
+  },
+  {
+   "name": "Avellino",
+   "code": "AV",
+   "level": 6,
+   "parent": "Campania",
+   "aliases": [
+    "Provincia di Avellino"
+   ]
+  },
+  {
+   "name": "Benevento",
+   "code": "BN",
+   "level": 6,
+   "parent": "Campania",
+   "aliases": [
+    "Benevent",
+    "Provincia di Benevento"
+   ]
+  },
+  {
+   "name": "Caserta",
+   "code": "CE",
+   "level": 6,
+   "parent": "Campania",
+   "aliases": [
+    "Provincia di Caserta"
+   ]
+  },
+  {
+   "name": "Napoli",
+   "code": "NA",
+   "level": 6,
+   "parent": "Campania",
+   "aliases": [
+    "Città Metropolitana di Napoli",
+    "Città metropolitana di Napoli",
+    "Metropolitanstadt Neapel",
+    "Naples",
+    "Provincia di Napoli"
+   ]
+  },
+  {
+   "name": "Salerno",
+   "code": "SA",
+   "level": 6,
+   "parent": "Campania",
+   "aliases": [
+    "Provincia di Salerno"
+   ]
+  },
+  {
+   "name": "Bari",
+   "code": "BA",
+   "level": 6,
+   "parent": "Puglia",
+   "aliases": [
+    "Città Metropolitana di Bari",
+    "Città metropolitana di Bari",
+    "Provincia di Bari"
+   ]
+  },
+  {
+   "name": "Barletta-Andria-Trani",
+   "code": "BT",
+   "level": 6,
+   "parent": "Puglia",
+   "aliases": [
+    "Provincia di Barletta-Andria-Trani"
+   ]
+  },
+  {
+   "name": "Brindisi",
+   "code": "BR",
+   "level": 6,
+   "parent": "Puglia",
+   "aliases": [
+    "Provincia di Brindisi"
+   ]
+  },
+  {
+   "name": "Foggia",
+   "code": "FG",
+   "level": 6,
+   "parent": "Puglia",
+   "aliases": [
+    "Provincia di Foggia"
+   ]
+  },
+  {
+   "name": "Lecce",
+   "code": "LE",
+   "level": 6,
+   "parent": "Puglia",
+   "aliases": [
+    "Provincia di Lecce"
+   ]
+  },
+  {
+   "name": "Taranto",
+   "code": "TA",
+   "level": 6,
+   "parent": "Puglia",
+   "aliases": [
+    "Provincia di Taranto"
+   ]
+  },
+  {
+   "name": "Matera",
+   "code": "MT",
+   "level": 6,
+   "parent": "Basilicata",
+   "aliases": [
+    "Provincia di Matera"
+   ]
+  },
+  {
+   "name": "Potenza",
+   "code": "PZ",
+   "level": 6,
+   "parent": "Basilicata",
+   "aliases": [
+    "Provincia di Potenza"
+   ]
+  },
+  {
+   "name": "Catanzaro",
+   "code": "CZ",
+   "level": 6,
+   "parent": "Calabria",
+   "aliases": [
+    "Provincia di Catanzaro"
+   ]
+  },
+  {
+   "name": "Cosenza",
+   "code": "CS",
+   "level": 6,
+   "parent": "Calabria",
+   "aliases": [
+    "Provincia di Cosenza"
+   ]
+  },
+  {
+   "name": "Crotone",
+   "code": "KR",
+   "level": 6,
+   "parent": "Calabria",
+   "aliases": [
+    "Provincia di Crotone"
+   ]
+  },
+  {
+   "name": "Reggio Calabria",
+   "code": "RC",
+   "level": 6,
+   "parent": "Calabria",
+   "aliases": [
+    "Città metropolitana di Reggio Calabria",
+    "Città metropolitana di Reggio di Calabria",
+    "Provincia di Reggio Calabria"
+   ]
+  },
+  {
+   "name": "Vibo Valentia",
+   "code": "VV",
+   "level": 6,
+   "parent": "Calabria",
+   "aliases": [
+    "Provincia di Vibo Valentia"
+   ]
+  },
+  {
+   "name": "Agrigento",
+   "code": "AG",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Agrigent",
+    "Libero Consorzio Comunale di Agrigento",
+    "Provincia di Agrigento"
+   ]
+  },
+  {
+   "name": "Caltanissetta",
+   "code": "CL",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Libero Consorzio Comunale di Caltanissetta",
+    "Provincia di Caltanissetta"
+   ]
+  },
+  {
+   "name": "Catania",
+   "code": "CT",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Città Metropolitana di Catania",
+    "Città metropolitana di Catania",
+    "Provincia di Catania"
+   ]
+  },
+  {
+   "name": "Enna",
+   "code": "EN",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Libero Consorzio Comunale di Enna",
+    "Provincia di Enna"
+   ]
+  },
+  {
+   "name": "Messina",
+   "code": "ME",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Città Metropolitana di Messina",
+    "Città metropolitana di Messina",
+    "Provincia di Messina"
+   ]
+  },
+  {
+   "name": "Palermo",
+   "code": "PA",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Città Metropolitana di Palermo",
+    "Città metropolitana di Palermo",
+    "Provincia di Palermo"
+   ]
+  },
+  {
+   "name": "Ragusa",
+   "code": "RG",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Libero Consorzio Comunale di Ragusa",
+    "Provincia di Ragusa"
+   ]
+  },
+  {
+   "name": "Siracusa",
+   "code": "SR",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Libero Consorzio Comunale di Siracusa",
+    "Provincia di Siracusa",
+    "Syracuse",
+    "Syrakus"
+   ]
+  },
+  {
+   "name": "Trapani",
+   "code": "TP",
+   "level": 6,
+   "parent": "Sicilia",
+   "aliases": [
+    "Libero Consorzio Comunale di Trapani",
+    "Provincia di Trapani"
+   ]
+  },
+  {
+   "name": "Cagliari",
+   "code": "CA",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Casteddu/Cagliari",
+    "Città metropolitana di Cagliari"
+   ]
+  },
+  {
+   "name": "Sassari",
+   "code": "SS",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Tàttari/Sassari",
+    "Città metropolitana di Sassari"
+   ]
+  },
+  {
+   "name": "Nuoro",
+   "code": "NU",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Provincia di Nuoro"
+   ]
+  },
+  {
+   "name": "Oristano",
+   "code": "OR",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Aristanis/Oristano",
+    "Provincia di Oristano"
+   ]
+  },
+  {
+   "name": "Gallura Nord-Est Sardegna",
+   "code": "OT",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Gallura",
+    "Olbia-Tempio",
+    "Provincia di Olbia-Tempio",
+    "Provincia della Gallura Nord-Est Sardegna"
+   ]
+  },
+  {
+   "name": "Ogliastra",
+   "code": "OG",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Provincia dell'Ogliastra"
+   ]
+  },
+  {
+   "name": "Medio Campidano",
+   "code": "VS",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Provincia del Medio Campidano"
+   ]
+  },
+  {
+   "name": "Sulcis Iglesiente",
+   "code": "CI",
+   "level": 6,
+   "parent": "Sardegna",
+   "aliases": [
+    "Carbonia-Iglesias",
+    "Provincia di Carbonia-Iglesias",
+    "Provincia del Sulcis Iglesiente"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Spain (province codes 01–52, same as the INE codes)",
+   "https://en.wikipedia.org/wiki/Autonomous_communities_of_Spain (communities and their provinces; hand-compiled)",
+   "https://www.openstreetmap.org (boundary=administrative: admin_level=4 communities, 6 provinces; OSM spellings kept as aliases)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (Wikipedia) / ODbL (OpenStreetMap names)",
+  "count": 69
+ },
+ "items": [
+  {
+   "name": "Andalucía",
+   "code": "01",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Andalusia"
+   ]
+  },
+  {
+   "name": "Aragón",
+   "code": "02",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Aragon"
+   ]
+  },
+  {
+   "name": "Principado de Asturias",
+   "code": "03",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Asturies"
+   ]
+  },
+  {
+   "name": "Illes Balears",
+   "code": "04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Islas Baleares",
+    "Baleares",
+    "Balearic Islands"
+   ]
+  },
+  {
+   "name": "Canarias",
+   "code": "05",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Islas Canarias",
+    "Canary Islands"
+   ]
+  },
+  {
+   "name": "Cantabria",
+   "code": "06",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Castilla y León",
+   "code": "07",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Castile and León"
+   ]
+  },
+  {
+   "name": "Castilla-La Mancha",
+   "code": "08",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Castile-La Mancha"
+   ]
+  },
+  {
+   "name": "Cataluña",
+   "code": "09",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Catalunya",
+    "Catalonia"
+   ]
+  },
+  {
+   "name": "Comunitat Valenciana",
+   "code": "10",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Comunidad Valenciana",
+    "Valencian Community"
+   ]
+  },
+  {
+   "name": "Extremadura",
+   "code": "11",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Galicia",
+   "code": "12",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Comunidad de Madrid",
+   "code": "13",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Community of Madrid"
+   ]
+  },
+  {
+   "name": "Región de Murcia",
+   "code": "14",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Region of Murcia"
+   ]
+  },
+  {
+   "name": "Comunidad Foral de Navarra",
+   "code": "15",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Nafarroa",
+    "Navarre"
+   ]
+  },
+  {
+   "name": "País Vasco",
+   "code": "16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Euskadi",
+    "Basque Country"
+   ]
+  },
+  {
+   "name": "La Rioja",
+   "code": "17",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Ceuta",
+   "code": "18",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Melilla",
+   "code": "19",
+   "level": 4,
+   "parent": ""
+  },
+  {
+   "name": "Almería",
+   "code": "04",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Cádiz",
+   "code": "11",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Córdoba",
+   "code": "14",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Granada",
+   "code": "18",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Huelva",
+   "code": "21",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Jaén",
+   "code": "23",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Málaga",
+   "code": "29",
+   "level": 6,
+   "parent": "Andalucía"
+  },
+  {
+   "name": "Sevilla",
+   "code": "41",
+   "level": 6,
+   "parent": "Andalucía",
+   "aliases": [
+    "Seville"
+   ]
+  },
+  {
+   "name": "Huesca",
+   "code": "22",
+   "level": 6,
+   "parent": "Aragón",
+   "aliases": [
+    "Uesca"
+   ]
+  },
+  {
+   "name": "Teruel",
+   "code": "44",
+   "level": 6,
+   "parent": "Aragón"
+  },
+  {
+   "name": "Zaragoza",
+   "code": "50",
+   "level": 6,
+   "parent": "Aragón",
+   "aliases": [
+    "Saragossa"
+   ]
+  },
+  {
+   "name": "Asturias",
+   "code": "33",
+   "level": 6,
+   "parent": "Principado de Asturias",
+   "aliases": [
+    "Oviedo"
+   ]
+  },
+  {
+   "name": "Illes Balears",
+   "code": "07",
+   "level": 6,
+   "parent": "Illes Balears",
+   "aliases": [
+    "Islas Baleares",
+    "Baleares",
+    "Balears"
+   ]
+  },
+  {
+   "name": "Las Palmas",
+   "code": "35",
+   "level": 6,
+   "parent": "Canarias",
+   "aliases": [
+    "Palmas, Las"
+   ]
+  },
+  {
+   "name": "Santa Cruz de Tenerife",
+   "code": "38",
+   "level": 6,
+   "parent": "Canarias"
+  },
+  {
+   "name": "Cantabria",
+   "code": "39",
+   "level": 6,
+   "parent": "Cantabria",
+   "aliases": [
+    "Santander"
+   ]
+  },
+  {
+   "name": "Ávila",
+   "code": "05",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Burgos",
+   "code": "09",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "León",
+   "code": "24",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Palencia",
+   "code": "34",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Salamanca",
+   "code": "37",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Segovia",
+   "code": "40",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Soria",
+   "code": "42",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Valladolid",
+   "code": "47",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Zamora",
+   "code": "49",
+   "level": 6,
+   "parent": "Castilla y León"
+  },
+  {
+   "name": "Albacete",
+   "code": "02",
+   "level": 6,
+   "parent": "Castilla-La Mancha"
+  },
+  {
+   "name": "Ciudad Real",
+   "code": "13",
+   "level": 6,
+   "parent": "Castilla-La Mancha"
+  },
+  {
+   "name": "Cuenca",
+   "code": "16",
+   "level": 6,
+   "parent": "Castilla-La Mancha"
+  },
+  {
+   "name": "Guadalajara",
+   "code": "19",
+   "level": 6,
+   "parent": "Castilla-La Mancha"
+  },
+  {
+   "name": "Toledo",
+   "code": "45",
+   "level": 6,
+   "parent": "Castilla-La Mancha"
+  },
+  {
+   "name": "Barcelona",
+   "code": "08",
+   "level": 6,
+   "parent": "Cataluña"
+  },
+  {
+   "name": "Girona",
+   "code": "17",
+   "level": 6,
+   "parent": "Cataluña",
+   "aliases": [
+    "Gerona"
+   ]
+  },
+  {
+   "name": "Lleida",
+   "code": "25",
+   "level": 6,
+   "parent": "Cataluña",
+   "aliases": [
+    "Lérida"
+   ]
+  },
+  {
+   "name": "Tarragona",
+   "code": "43",
+   "level": 6,
+   "parent": "Cataluña"
+  },
+  {
+   "name": "Alicante",
+   "code": "03",
+   "level": 6,
+   "parent": "Comunitat Valenciana",
+   "aliases": [
+    "Alacant",
+    "Alicante/Alacant"
+   ]
+  },
+  {
+   "name": "Castellón",
+   "code": "12",
+   "level": 6,
+   "parent": "Comunitat Valenciana",
+   "aliases": [
+    "Castelló",
+    "Castellón/Castelló"
+   ]
+  },
+  {
+   "name": "Valencia",
+   "code": "46",
+   "level": 6,
+   "parent": "Comunitat Valenciana",
+   "aliases": [
+    "València",
+    "Valencia/València"
+   ]
+  },
+  {
+   "name": "Badajoz",
+   "code": "06",
+   "level": 6,
+   "parent": "Extremadura"
+  },
+  {
+   "name": "Cáceres",
+   "code": "10",
+   "level": 6,
+   "parent": "Extremadura"
+  },
+  {
+   "name": "A Coruña",
+   "code": "15",
+   "level": 6,
+   "parent": "Galicia",
+   "aliases": [
+    "La Coruña",
+    "Coruña"
+   ]
+  },
+  {
+   "name": "Lugo",
+   "code": "27",
+   "level": 6,
+   "parent": "Galicia"
+  },
+  {
+   "name": "Ourense",
+   "code": "32",
+   "level": 6,
+   "parent": "Galicia",
+   "aliases": [
+    "Orense"
+   ]
+  },
+  {
+   "name": "Pontevedra",
+   "code": "36",
+   "level": 6,
+   "parent": "Galicia"
+  },
+  {
+   "name": "Madrid",
+   "code": "28",
+   "level": 6,
+   "parent": "Comunidad de Madrid"
+  },
+  {
+   "name": "Murcia",
+   "code": "30",
+   "level": 6,
+   "parent": "Región de Murcia"
+  },
+  {
+   "name": "Navarra",
+   "code": "31",
+   "level": 6,
+   "parent": "Comunidad Foral de Navarra",
+   "aliases": [
+    "Nafarroa",
+    "Navarra - Nafarroa",
+    "Navarre"
+   ]
+  },
+  {
+   "name": "Álava",
+   "code": "01",
+   "level": 6,
+   "parent": "País Vasco",
+   "aliases": [
+    "Araba",
+    "Araba/Álava"
+   ]
+  },
+  {
+   "name": "Gipuzkoa",
+   "code": "20",
+   "level": 6,
+   "parent": "País Vasco",
+   "aliases": [
+    "Guipúzcoa"
+   ]
+  },
+  {
+   "name": "Bizkaia",
+   "code": "48",
+   "level": 6,
+   "parent": "País Vasco",
+   "aliases": [
+    "Vizcaya",
+    "Biscay"
+   ]
+  },
+  {
+   "name": "La Rioja",
+   "code": "26",
+   "level": 6,
+   "parent": "La Rioja",
+   "aliases": [
+    "Logroño"
+   ]
+  }
+ ]
+}

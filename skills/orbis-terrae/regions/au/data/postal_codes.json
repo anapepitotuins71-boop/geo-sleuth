@@ -1,0 +1,359 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " ",
+   "drop_prefix": [
+    "AUS-",
+    "AU-",
+    "AUS",
+    "AU"
+   ],
+   "upper": true
+  },
+  "key_pattern": "^\\d{4}$",
+  "usage": "a four-digit Australian postcode (2000, 3000, 6000, 0800), with or without a leading AU-",
+  "note": "The first digit gives the state or territory (1–2 NSW, 3 VIC, 4 QLD, 5 SA, 6 WA, 7 TAS, 0 NT) with exceptions: ACT uses 02xx and 2600–2618, 2900–2920 inside NSW's 2xxx range; 8xxx are Victorian and 9xxx Queensland PO box and large-volume codes; NT is 08xx–09xx. Postcodes are sorting information, not boundaries: a few border places use a neighbouring state's code (3644 Barooga NSW, 2620 split between NSW and ACT, 0872 across NT, SA and WA).",
+  "miss_note": "not four digits (a UK, US or Canadian code), or a leading 0 outside 02, 08 and 09 which no Australian postcode uses; four digits also fit other countries, so confirm with the state abbreviation (NSW, VIC, QLD, SA, WA, TAS, NT, ACT) that usually accompanies it",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postcodes_in_Australia (state ranges, border and external-territory exceptions; Australia Post is the authority)",
+   "https://auspost.com.au/postcode (Australia Post postcode finder, referenced by the article)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 42,
+  "prefix_keys": true,
+  "unverified_rows": {
+   "4375": [
+    {
+     "admin1": "New South Wales",
+     "note": "Cottonvale is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4377": [
+    {
+     "admin1": "New South Wales",
+     "note": "Maryland is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4380": [
+    {
+     "admin1": "New South Wales",
+     "note": "Mingoola is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4383": [
+    {
+     "admin1": "New South Wales",
+     "note": "Jennings is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4385": [
+    {
+     "admin1": "New South Wales",
+     "note": "Wikipedia lists Texas as NSW and QLD",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+ },
+ "entries": {
+  "02": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "0200–0299: large volume receivers and PO boxes only (e.g. ANU)"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Northern Territory",
+    "note": "0800–0899 (Darwin 0800, Alice Springs 0870)"
+   }
+  ],
+  "0872": [
+   {
+    "admin1": "Northern Territory",
+    "note": "postcode range NT"
+   },
+   {
+    "admin1": "South Australia",
+    "note": "Ernabella, Fregon, Indulkana, Mimili are in South Australia"
+   },
+   {
+    "admin1": "Western Australia",
+    "note": "Ngaanyatjarra-Giles, Gibson Desert North and South are in Western Australia"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Northern Territory",
+    "note": "0900–0999: large volume receivers and PO boxes only"
+   }
+  ],
+  "1": [
+   {
+    "admin1": "New South Wales",
+    "note": "1000–1999: large volume receivers and PO boxes only"
+   }
+  ],
+  "2": [
+   {
+    "admin1": "New South Wales",
+    "note": "2000–2599, 2619–2899, 2921–2999 (Sydney 2000)"
+   }
+  ],
+  "2406": [
+   {
+    "admin1": "New South Wales",
+    "note": "Mungindi straddles the NSW-Queensland border"
+   },
+   {
+    "admin1": "Queensland",
+    "note": "Mungindi straddles the NSW-Queensland border"
+   }
+  ],
+  "2540": [
+   {
+    "admin1": "New South Wales",
+    "note": "Vincentia, Huskisson"
+   },
+   {
+    "admin1": "Jervis Bay Territory",
+    "note": "Jervis Bay and HMAS Creswell share this postcode"
+   }
+  ],
+  "260": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2609 (Canberra 2600)"
+   }
+  ],
+  "2610": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2611": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618"
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "Coleman, Bimberi, Brindabella and Uriarra (NSW localities) use 2611"
+   }
+  ],
+  "2612": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2613": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2614": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2615": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2616": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2617": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2618": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2600–2618 (Canberra and surrounds)"
+   }
+  ],
+  "2620": [
+   {
+    "admin1": "New South Wales",
+    "note": "Gundaroo and NSW localities (Queanbeyan area)"
+   },
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "Hume, Kowen, Oaks Estate, Tharwa and Top Naas are in the ACT"
+   }
+  ],
+  "2899": [
+   {
+    "admin1": "Norfolk Island",
+    "note": "postal state NSW"
+   }
+  ],
+  "290": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2900–2919 (Tuggeranong and the south)"
+   }
+  ],
+  "291": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2900–2919 (Tuggeranong and the south)"
+   }
+  ],
+  "2920": [
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "2900–2920"
+   }
+  ],
+  "3": [
+   {
+    "admin1": "Victoria",
+    "note": "3000–3996 (Melbourne 3000)"
+   }
+  ],
+  "3644": [
+   {
+    "admin1": "Victoria",
+    "note": "Barooga and Lalalty use this Victorian postcode"
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "Barooga and Lalalty are in New South Wales"
+   }
+  ],
+  "3691": [
+   {
+    "admin1": "Victoria",
+    "note": "postcode range Victoria"
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "Lake Hume Village is in New South Wales"
+   }
+  ],
+  "3707": [
+   {
+    "admin1": "Victoria",
+    "note": "postcode range Victoria"
+   },
+   {
+    "admin1": "New South Wales",
+    "note": "Bringenbrong is in New South Wales"
+   }
+  ],
+  "4": [
+   {
+    "admin1": "Queensland",
+    "note": "4000–4999 (Brisbane 4000)"
+   }
+  ],
+  "4375": [
+   {
+    "admin1": "Queensland",
+    "note": "postcode range Queensland"
+   }
+  ],
+  "4377": [
+   {
+    "admin1": "Queensland",
+    "note": "postcode range Queensland"
+   }
+  ],
+  "4380": [
+   {
+    "admin1": "Queensland",
+    "note": "postcode range Queensland"
+   }
+  ],
+  "4383": [
+   {
+    "admin1": "Queensland",
+    "note": "postcode range Queensland"
+   }
+  ],
+  "4385": [
+   {
+    "admin1": "Queensland",
+    "note": "Texas"
+   }
+  ],
+  "4825": [
+   {
+    "admin1": "Queensland",
+    "note": "postcode range Queensland"
+   },
+   {
+    "admin1": "Northern Territory",
+    "note": "Alpurrurulam is in the Northern Territory"
+   }
+  ],
+  "5": [
+   {
+    "admin1": "South Australia",
+    "note": "5000–5799 (Adelaide 5000); 5800–5999 PO boxes and large volume receivers"
+   }
+  ],
+  "6": [
+   {
+    "admin1": "Western Australia",
+    "note": "6000–6797 (Perth 6000); 6800–6999 PO boxes and large volume receivers"
+   }
+  ],
+  "6798": [
+   {
+    "admin1": "Christmas Island",
+    "note": "postal state WA"
+   }
+  ],
+  "6799": [
+   {
+    "admin1": "Cocos (Keeling) Islands",
+    "note": "postal state WA"
+   }
+  ],
+  "7": [
+   {
+    "admin1": "Tasmania",
+    "note": "7000–7799 (Hobart 7000); 7800–7999 PO boxes and large volume receivers"
+   }
+  ],
+  "7151": [
+   {
+    "admin1": "Tasmania",
+    "note": "Macquarie Island, and the Australian Antarctic bases Casey, Davis and Mawson; also Heard and McDonald Islands"
+   }
+  ],
+  "8": [
+   {
+    "admin1": "Victoria",
+    "note": "8000–8999: large volume receivers and PO boxes only (Melbourne)"
+   }
+  ],
+  "9": [
+   {
+    "admin1": "Queensland",
+    "note": "9000–9999: large volume receivers and PO boxes only (Brisbane)"
+   }
+  ]
+ }
+}

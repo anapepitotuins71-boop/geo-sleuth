@@ -1,0 +1,878 @@
+{
+ "_meta": {
+  "source": [
+   "https://www.openstreetmap.org (boundary=administrative, admin_level=4; `name` tags checked with Nominatim 2026-12-12)",
+   "https://en.wikipedia.org/wiki/Federal_subjects_of_Russia (subject list; hand-compiled)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ODbL (OpenStreetMap names) / CC BY-SA 4.0 (Wikipedia)",
+  "count": 91,
+  "note": "Crimea, Sevastopol and the four 2022 areas are listed because Russian plates, area codes and postal codes name them; they are internationally recognised as Ukraine (see the UA pack). Names follow OSM: Ukrainian spelling where OSM uses it."
+ },
+ "items": [
+  {
+   "name": "Адыгея",
+   "code": "01",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Адыгея",
+    "Republic of Adygea"
+   ]
+  },
+  {
+   "name": "Башкортостан",
+   "code": "02",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Башкортостан",
+    "Republic of Bashkortostan"
+   ]
+  },
+  {
+   "name": "Республика Бурятия",
+   "code": "03",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Republic of Buryatia",
+    "Бурятия"
+   ]
+  },
+  {
+   "name": "Республика Алтай",
+   "code": "04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Altai Republic",
+    "Алтай"
+   ]
+  },
+  {
+   "name": "Дагестан",
+   "code": "05",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Дагестан",
+    "Republic of Dagestan"
+   ]
+  },
+  {
+   "name": "Ингушетия",
+   "code": "06",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Ингушетия",
+    "Republic of Ingushetia"
+   ]
+  },
+  {
+   "name": "Кабардино-Балкария",
+   "code": "07",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Кабардино-Балкарская Республика",
+    "Kabardino-Balkar Republic"
+   ]
+  },
+  {
+   "name": "Калмыкия",
+   "code": "08",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Калмыкия",
+    "Republic of Kalmykia"
+   ]
+  },
+  {
+   "name": "Карачаево-Черкесия",
+   "code": "09",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Карачаево-Черкесская Республика",
+    "Karachay-Cherkess Republic"
+   ]
+  },
+  {
+   "name": "Карелия",
+   "code": "10",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Карелия",
+    "Republic of Karelia"
+   ]
+  },
+  {
+   "name": "Республика Коми",
+   "code": "11",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Komi Republic",
+    "Коми"
+   ]
+  },
+  {
+   "name": "Марий Эл",
+   "code": "12",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Марий Эл",
+    "Mari El Republic"
+   ]
+  },
+  {
+   "name": "Мордовия",
+   "code": "13",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Мордовия",
+    "Republic of Mordovia"
+   ]
+  },
+  {
+   "name": "Республика Саха (Якутия)",
+   "code": "14",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sakha Republic",
+    "Саха (Якутия)"
+   ]
+  },
+  {
+   "name": "Республика Северная Осетия — Алания",
+   "code": "15",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Republic of North Ossetia–Alania",
+    "Северная Осетия — Алания"
+   ]
+  },
+  {
+   "name": "Татарстан",
+   "code": "16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Республика Татарстан",
+    "Republic of Tatarstan"
+   ]
+  },
+  {
+   "name": "Республика Тыва",
+   "code": "17",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tuva Republic",
+    "Тыва"
+   ]
+  },
+  {
+   "name": "Удмуртия",
+   "code": "18",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Удмуртская Республика",
+    "Udmurt Republic"
+   ]
+  },
+  {
+   "name": "Республика Хакасия",
+   "code": "19",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Republic of Khakassia",
+    "Хакасия"
+   ]
+  },
+  {
+   "name": "Чечня",
+   "code": "95",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Чеченская Республика",
+    "Chechen Republic"
+   ]
+  },
+  {
+   "name": "Чувашия",
+   "code": "21",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Чувашская Республика",
+    "Chuvash Republic"
+   ]
+  },
+  {
+   "name": "Алтайский край",
+   "code": "22",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Altai Krai"
+   ]
+  },
+  {
+   "name": "Краснодарский край",
+   "code": "23",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Krasnodar Krai"
+   ]
+  },
+  {
+   "name": "Красноярский край",
+   "code": "24",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Krasnoyarsk Krai"
+   ]
+  },
+  {
+   "name": "Приморский край",
+   "code": "25",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Primorsky Krai"
+   ]
+  },
+  {
+   "name": "Ставропольский край",
+   "code": "26",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Stavropol Krai"
+   ]
+  },
+  {
+   "name": "Хабаровский край",
+   "code": "27",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Khabarovsk Krai"
+   ]
+  },
+  {
+   "name": "Амурская область",
+   "code": "28",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Amur Oblast"
+   ]
+  },
+  {
+   "name": "Архангельская область",
+   "code": "29",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Arkhangelsk Oblast"
+   ]
+  },
+  {
+   "name": "Астраханская область",
+   "code": "30",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Astrakhan Oblast"
+   ]
+  },
+  {
+   "name": "Белгородская область",
+   "code": "31",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Belgorod Oblast"
+   ]
+  },
+  {
+   "name": "Брянская область",
+   "code": "32",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Bryansk Oblast"
+   ]
+  },
+  {
+   "name": "Владимирская область",
+   "code": "33",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Vladimir Oblast"
+   ]
+  },
+  {
+   "name": "Волгоградская область",
+   "code": "34",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Volgograd Oblast"
+   ]
+  },
+  {
+   "name": "Вологодская область",
+   "code": "35",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Vologda Oblast"
+   ]
+  },
+  {
+   "name": "Воронежская область",
+   "code": "36",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Voronezh Oblast"
+   ]
+  },
+  {
+   "name": "Ивановская область",
+   "code": "37",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ivanovo Oblast"
+   ]
+  },
+  {
+   "name": "Иркутская область",
+   "code": "38",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Irkutsk Oblast"
+   ]
+  },
+  {
+   "name": "Калининградская область",
+   "code": "39",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kaliningrad Oblast"
+   ]
+  },
+  {
+   "name": "Калужская область",
+   "code": "40",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kaluga Oblast"
+   ]
+  },
+  {
+   "name": "Камчатский край",
+   "code": "41",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kamchatka Krai"
+   ]
+  },
+  {
+   "name": "Кемеровская область",
+   "code": "42",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Кемеровская область — Кузбасс",
+    "Kemerovo Oblast",
+    "Кузбасс",
+    "Kuzbass"
+   ]
+  },
+  {
+   "name": "Кировская область",
+   "code": "43",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kirov Oblast"
+   ]
+  },
+  {
+   "name": "Костромская область",
+   "code": "44",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kostroma Oblast"
+   ]
+  },
+  {
+   "name": "Курганская область",
+   "code": "45",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kurgan Oblast"
+   ]
+  },
+  {
+   "name": "Курская область",
+   "code": "46",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kursk Oblast"
+   ]
+  },
+  {
+   "name": "Ленинградская область",
+   "code": "47",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Leningrad Oblast"
+   ]
+  },
+  {
+   "name": "Липецкая область",
+   "code": "48",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Lipetsk Oblast"
+   ]
+  },
+  {
+   "name": "Магаданская область",
+   "code": "49",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Magadan Oblast"
+   ]
+  },
+  {
+   "name": "Московская область",
+   "code": "50",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Moscow Oblast"
+   ]
+  },
+  {
+   "name": "Мурманская область",
+   "code": "51",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Murmansk Oblast"
+   ]
+  },
+  {
+   "name": "Нижегородская область",
+   "code": "52",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Nizhny Novgorod Oblast"
+   ]
+  },
+  {
+   "name": "Новгородская область",
+   "code": "53",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Novgorod Oblast"
+   ]
+  },
+  {
+   "name": "Новосибирская область",
+   "code": "54",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Novosibirsk Oblast"
+   ]
+  },
+  {
+   "name": "Омская область",
+   "code": "55",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Omsk Oblast"
+   ]
+  },
+  {
+   "name": "Оренбургская область",
+   "code": "56",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Orenburg Oblast"
+   ]
+  },
+  {
+   "name": "Орловская область",
+   "code": "57",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Oryol Oblast"
+   ]
+  },
+  {
+   "name": "Пензенская область",
+   "code": "58",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Penza Oblast"
+   ]
+  },
+  {
+   "name": "Пермский край",
+   "code": "59",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Perm Krai"
+   ]
+  },
+  {
+   "name": "Псковская область",
+   "code": "60",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Pskov Oblast"
+   ]
+  },
+  {
+   "name": "Ростовская область",
+   "code": "61",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Rostov Oblast"
+   ]
+  },
+  {
+   "name": "Рязанская область",
+   "code": "62",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ryazan Oblast"
+   ]
+  },
+  {
+   "name": "Самарская область",
+   "code": "63",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Samara Oblast"
+   ]
+  },
+  {
+   "name": "Саратовская область",
+   "code": "64",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Saratov Oblast"
+   ]
+  },
+  {
+   "name": "Сахалинская область",
+   "code": "65",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sakhalin Oblast"
+   ]
+  },
+  {
+   "name": "Свердловская область",
+   "code": "66",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sverdlovsk Oblast"
+   ]
+  },
+  {
+   "name": "Смоленская область",
+   "code": "67",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Smolensk Oblast"
+   ]
+  },
+  {
+   "name": "Тамбовская область",
+   "code": "68",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tambov Oblast"
+   ]
+  },
+  {
+   "name": "Тверская область",
+   "code": "69",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tver Oblast"
+   ]
+  },
+  {
+   "name": "Томская область",
+   "code": "70",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tomsk Oblast"
+   ]
+  },
+  {
+   "name": "Тульская область",
+   "code": "71",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tula Oblast"
+   ]
+  },
+  {
+   "name": "Тюменская область",
+   "code": "72",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Tyumen Oblast"
+   ]
+  },
+  {
+   "name": "Ульяновская область",
+   "code": "73",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Ulyanovsk Oblast"
+   ]
+  },
+  {
+   "name": "Челябинская область",
+   "code": "74",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Chelyabinsk Oblast"
+   ]
+  },
+  {
+   "name": "Забайкальский край",
+   "code": "75",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Zabaykalsky Krai"
+   ]
+  },
+  {
+   "name": "Ярославская область",
+   "code": "76",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Yaroslavl Oblast"
+   ]
+  },
+  {
+   "name": "Еврейская автономная область",
+   "code": "79",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Jewish Autonomous Oblast"
+   ]
+  },
+  {
+   "name": "Ненецкий автономный округ",
+   "code": "83",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Nenets Autonomous Okrug"
+   ]
+  },
+  {
+   "name": "Ханты-Мансийский автономный округ — Югра",
+   "code": "86",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Khanty-Mansi Autonomous Okrug"
+   ]
+  },
+  {
+   "name": "Чукотский автономный округ",
+   "code": "87",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Chukotka Autonomous Okrug"
+   ]
+  },
+  {
+   "name": "Ямало-Ненецкий автономный округ",
+   "code": "89",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Yamalo-Nenets Autonomous Okrug"
+   ]
+  },
+  {
+   "name": "Москва",
+   "code": "77",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Moscow",
+    "город Москва",
+    "г. Москва"
+   ]
+  },
+  {
+   "name": "Санкт-Петербург",
+   "code": "78",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Saint Petersburg",
+    "Питер",
+    "СПб",
+    "St Petersburg",
+    "Saint-Petersburg"
+   ]
+  },
+  {
+   "name": "Республика Крым",
+   "code": "RU-CR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Republic of Crimea",
+    "Крым"
+   ]
+  },
+  {
+   "name": "Севастополь",
+   "code": "RU-SEV",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Sevastopol",
+    "город Севастополь"
+   ]
+  },
+  {
+   "name": "Донецька область",
+   "code": "RU-DNR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Донецкая Народная Республика",
+    "Donetsk People's Republic",
+    "Донецкая область",
+    "ДНР",
+    "Donetsk Oblast"
+   ]
+  },
+  {
+   "name": "Луганська область",
+   "code": "RU-LNR",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Луганская Народная Республика",
+    "Luhansk People's Republic",
+    "Луганская область",
+    "ЛНР",
+    "Luhansk Oblast"
+   ]
+  },
+  {
+   "name": "Херсонська область",
+   "code": "RU-KHE",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Херсонская область",
+    "Kherson Oblast"
+   ]
+  },
+  {
+   "name": "Запорізька область",
+   "code": "RU-ZAP",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Запорожская область",
+    "Zaporozhye Oblast",
+    "Zaporizhzhia Oblast"
+   ]
+  },
+  {
+   "name": "Байқоңыр Қ.Ә.",
+   "code": "RU-BKN",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Байконур",
+    "Baikonur"
+   ]
+  },
+  {
+   "name": "Харківська область",
+   "code": "RU-KHA",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "Kharkiv Oblast",
+    "Харьковская область"
+   ]
+  }
+ ]
+}

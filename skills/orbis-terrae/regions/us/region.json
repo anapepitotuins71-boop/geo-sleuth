@@ -1,0 +1,54 @@
+{
+ "code": "US",
+ "name": "United States",
+ "names": [
+  "United States",
+  "USA",
+  "US",
+  "U.S.",
+  "U.S.A.",
+  "United States of America",
+  "America",
+  "Estados Unidos",
+  "États-Unis",
+  "Vereinigte Staaten",
+  "美国"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "state, District of Columbia or territory (OSM admin_level 4)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "us"
+  },
+  "street_view": "gsv.py",
+  "datum": "NAD83 (US maps, USGS and state survey data) is within about 1-2 m of WGS84 across the conterminous US: report WGS84 only; old NAD27 maps and State Plane coordinates (feet) must be converted before use"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "ZIP code (shop signs, vans, storefront windows: the first three digits name a state) or area code on a van or shopfront (+1 212 …) → `clues.py lookup postal-code|area-code <value> --country us` + `board.py apply`; the state name printed on the plate is the cheapest state clue, plate slogans and graphics a fallback (no plate table: US plates have no state code in the number)",
+  "livery": "city buses and transit agency names (MTA, CTA, SEPTA, Metro, RTD, Muni): read the agency and route number first, then `revimg.py --query \"<city> bus livery\" --text-engines bingintl`",
+  "municipal": "street-name blades and shield style: Interstate shield number, US route shield and the state's own route marker (California spade, Pennsylvania keystone, Washington's head, Ohio and Michigan formats) → `gsv.py sheet --points` per candidate; sheriff and police decals name the county",
+  "network": "Interstate numbers are a grid (odd north-south, even east-west; low numbers west and south) and exit numbers equal the mile in most states → `osm.py route --ref \"I 80\"`; mile marker + state + road fixes a position on the road"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+33",
+    "0033",
+    "+262",
+    "+590",
+    "+594",
+    "+596",
+    "+508"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^(?!0508)(?:0262|0263|0269|0590|0594|0596|01|02|03|04|05)",
+  "usage": "an overseas French landline (0262 12 34 56, +590 590 12 34 56) or its 4-digit prefix; metropolitan 01–05 numbers are accepted but return no place",
+  "note": "Only the overseas prefixes are in this table: their numbers stay specific to each territory. Metropolitan 01–05 numbers are left out on purpose: since 1 January 2023 (Arcep) a subscriber keeps the number after moving anywhere in metropolitan France and a new line may get another zone's number, so the zone (01 Île-de-France, 02 north-west, 03 north-east, 04 south-east, 05 south-west) is at most a weak historical hint for numbers on old signs, read by hand from clues.md, never automatic evidence.",
+  "miss_note": "01–05 metropolitan numbers: no region on purpose (zones abolished as a location since 2023, see note); 06/07 mobile, 08 special and 09 non-geographic (VoIP box) numbers say nothing about location; 0508 Saint-Pierre-et-Miquelon and 0690–0697 overseas mobiles are not in the table",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_France (zones 01 to 05, overseas prefixes 0262/0263, 0269, 0590, 0594, 0596, 0508)",
+   "https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/fin-du-decoupage-geographique-des-numeros-fixes-les-nouvelles-regles-en-vigueur.html (Arcep: end of geographic zoning on 1 January 2023)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0; zone-to-région assignments for 02 to 05 marked unverified",
+  "count": 6,
+  "prefix_keys": true
+ },
+ "entries": {
+  "0262": [
+   {
+    "admin1": "La Réunion",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0263": [
+   {
+    "admin1": "La Réunion",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0269": [
+   {
+    "admin1": "Mayotte",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0590": [
+   {
+    "admin1": "Guadeloupe",
+    "note": "also Saint-Barthélemy and Saint-Martin (overseas collectivities, outside this table)"
+   }
+  ],
+  "0594": [
+   {
+    "admin1": "Guyane",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0596": [
+   {
+    "admin1": "Martinique",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ]
+ }
+}

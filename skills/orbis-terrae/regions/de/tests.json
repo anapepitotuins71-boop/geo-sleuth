@@ -1,0 +1,324 @@
+[
+ {
+  "kind": "plate",
+  "value": "M-AB 1234",
+  "expect": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "B XY 123",
+  "expect": [
+   {
+    "admin1": "Berlin"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "HH AB 123E",
+  "expect": [
+   {
+    "admin1": "Hamburg"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "K-XY 12",
+  "expect": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "BK-AB 12",
+  "expect": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "HD AB 123",
+  "expect": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Heidelberg"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "WOR-AB 123",
+  "expect": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Tölz-Wolfratshausen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "ÜB-XY 12",
+  "expect": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "HB-AB 123",
+  "expect": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen"
+   },
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremerhaven"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "MTK AB 99",
+  "expect": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "MAI-X 5",
+  "expect": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "MTL-AB 1",
+  "expect": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "MUC AB 12",
+  "expect": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "AL-AB 12",
+  "expect": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "Y-123 456",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "0-123-4",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "BWL 1234",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "MAB1234",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "030 1234567",
+  "expect": [
+   {
+    "admin1": "Berlin"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+49 89 123456",
+  "expect": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(0201) 12345",
+  "expect": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0049 211 1234",
+  "expect": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "069/12345",
+  "expect": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "04141 1234",
+  "expect": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Stade"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0171 1234567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "0800 1234567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "0322 1234567",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "80331",
+  "expect": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "D-10115",
+  "expect": [
+   {
+    "admin1": "Berlin"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "DE 20095",
+  "expect": [
+   {
+    "admin1": "Hamburg"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "01",
+  "expect": [
+   {
+    "admin1": "Sachsen"
+   },
+   {
+    "admin1": "Brandenburg"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "00123",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "1010 AB",
+  "expect": []
+ }
+]

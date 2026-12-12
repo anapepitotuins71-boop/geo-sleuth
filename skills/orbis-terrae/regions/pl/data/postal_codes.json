@@ -1,0 +1,4929 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "PL"
+   ]
+  },
+  "key_pattern": "^(?:\\d{5}|\\d{2,3})$",
+  "usage": "a Polish kod pocztowy (00-950, 30-001, PL-31-123) or its first 2–3 digits",
+  "note": "Format XX-XXX. The first digit is a big region, the first two digits already name the voivodeship or two to three of them (e.g. 26 covers Mazovia, Świętokrzyskie and Łódź); the three-digit prefixes also name the powiats where at least two postcodes fall (up to five). Derived from GeoNames postcode places (place → powiat); the voivodeship list for a two-digit key drops voivodeships with fewer than four postcodes.",
+  "miss_note": "not 5 digits (or 2–3 for a prefix): a foreign code, a phone number, or a plate",
+  "source": [
+   "https://github.com/zauberware/postal-codes-json-xml-csv (data/PL.zip, GeoNames postal codes, last update 2026-11-10)",
+   "https://download.geonames.org/export/zip/ (original data)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY 4.0 (GeoNames); powiat names mapped by hand",
+  "count": 763,
+  "prefix_keys": true
+ },
+ "entries": {
+  "00": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "01": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "województwo mazowieckie",
+    "note": "53 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo lubelskie",
+    "note": "6 postcodes in this voivodeship"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "województwo mazowieckie"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "województwo warmińsko-mazurskie"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "województwo warmińsko-mazurskie"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "województwo warmińsko-mazurskie"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "województwo warmińsko-mazurskie"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "województwo warmińsko-mazurskie"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "województwo podlaskie"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "województwo podlaskie"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "województwo podlaskie"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "województwo podlaskie"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "województwo podlaskie",
+    "note": "13 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "note": "13 postcodes in this voivodeship"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "województwo lubelskie"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "województwo lubelskie"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "województwo lubelskie"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "województwo lubelskie"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "województwo lubelskie"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "województwo świętokrzyskie"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "województwo mazowieckie",
+    "note": "67 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo świętokrzyskie",
+    "note": "43 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "note": "9 postcodes in this voivodeship"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "note": "32 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "note": "8 postcodes in this voivodeship"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "województwo świętokrzyskie"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "województwo świętokrzyskie"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "województwo małopolskie"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "województwo małopolskie"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "województwo małopolskie"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "województwo małopolskie"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "województwo małopolskie",
+    "note": "127 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "note": "23 postcodes in this voivodeship"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "województwo podkarpackie"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "województwo podkarpackie"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "województwo podkarpackie"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "województwo podkarpackie",
+    "note": "92 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "note": "27 postcodes in this voivodeship"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "województwo podkarpackie"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "województwo śląskie"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "województwo śląskie"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "województwo śląskie"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "województwo śląskie"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "województwo śląskie"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "województwo opolskie"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "województwo opolskie"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "województwo opolskie",
+    "note": "47 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "note": "19 postcodes in this voivodeship"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "województwo opolskie"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "województwo opolskie"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "województwo dolnośląskie"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "województwo wielkopolskie"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "województwo wielkopolskie"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "województwo wielkopolskie"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "województwo wielkopolskie"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "województwo wielkopolskie"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "województwo lubuskie"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "województwo lubuskie"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "województwo lubuskie",
+    "note": "17 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "note": "7 postcodes in this voivodeship"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "województwo lubuskie"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "województwo lubuskie"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "note": "25 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo pomorskie",
+    "note": "14 postcodes in this voivodeship"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "województwo pomorskie",
+    "note": "32 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "note": "9 postcodes in this voivodeship"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "województwo zachodniopomorskie"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "województwo pomorskie"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "województwo pomorskie"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "województwo pomorskie",
+    "note": "24 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "note": "13 postcodes in this voivodeship"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "województwo pomorskie"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "województwo pomorskie"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "województwo kujawsko-pomorskie"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "województwo kujawsko-pomorskie"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "województwo kujawsko-pomorskie"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "województwo kujawsko-pomorskie"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "note": "28 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo pomorskie",
+    "note": "10 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "note": "8 postcodes in this voivodeship"
+   }
+  ],
+  "90": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "96": [
+   {
+    "admin1": "województwo łódzkie",
+    "note": "21 postcodes in this voivodeship"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "note": "19 postcodes in this voivodeship"
+   }
+  ],
+  "97": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "98": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "99": [
+   {
+    "admin1": "województwo łódzkie"
+   }
+  ],
+  "000": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "001": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "002": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "003": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "004": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "005": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "006": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "007": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "008": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "009": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "010": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "011": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "012": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "013": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "014": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "015": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "016": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "017": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "018": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "019": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "020": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "021": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "022": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "023": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "024": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "025": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "026": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "027": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "028": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "029": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "030": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "031": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "032": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "033": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "034": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "035": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "036": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "037": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "038": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "039": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "040": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "041": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "042": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "043": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "044": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "045": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "046": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "047": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "048": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "049": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "050": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat warszawski zachodni"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat miński"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wołomiński"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Warszawa"
+   }
+  ],
+  "051": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat legionowski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat nowodworski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płoński"
+   }
+  ],
+  "052": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wołomiński"
+   }
+  ],
+  "053": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat miński"
+   }
+  ],
+  "054": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat otwocki"
+   }
+  ],
+  "055": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat piaseczyński"
+   }
+  ],
+  "056": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grójecki"
+   }
+  ],
+  "058": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pruszkowski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grodziski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat warszawski zachodni"
+   }
+  ],
+  "061": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pułtuski"
+   }
+  ],
+  "062": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat makowski"
+   }
+  ],
+  "063": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat przasnyski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrołęcki"
+   }
+  ],
+  "064": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ciechanowski"
+   }
+  ],
+  "065": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat mławski"
+   }
+  ],
+  "071": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat węgrowski"
+   }
+  ],
+  "072": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat wyszkowski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat pułtuski"
+   }
+  ],
+  "073": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrowski"
+   }
+  ],
+  "074": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrołęcki"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Ostrołęka"
+   }
+  ],
+  "078": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat ostrołęcki"
+   }
+  ],
+  "081": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat siedlecki"
+   }
+  ],
+  "082": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat łosicki"
+   }
+  ],
+  "083": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sokołowski"
+   }
+  ],
+  "084": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat garwoliński"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat otwocki"
+   }
+  ],
+  "085": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat rycki"
+   }
+  ],
+  "089": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sokołowski"
+   }
+  ],
+  "091": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płoński"
+   }
+  ],
+  "092": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sierpecki"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płocki"
+   }
+  ],
+  "093": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat żuromiński"
+   }
+  ],
+  "094": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płocki"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Płock"
+   }
+  ],
+  "095": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat gostyniński"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat płocki"
+   }
+  ],
+  "100": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "101": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "102": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "103": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "104": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "105": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "106": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "107": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "108": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "109": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Olsztyn"
+   }
+  ],
+  "110": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat olsztyński"
+   }
+  ],
+  "111": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat lidzbarski"
+   }
+  ],
+  "112": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat bartoszycki"
+   }
+  ],
+  "113": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat olsztyński"
+   }
+  ],
+  "114": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat kętrzyński"
+   }
+  ],
+  "115": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat giżycki"
+   }
+  ],
+  "116": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat węgorzewski"
+   }
+  ],
+  "117": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat mrągowski"
+   }
+  ],
+  "121": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat szczycieński"
+   }
+  ],
+  "122": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat piski"
+   }
+  ],
+  "131": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat nidzicki"
+   }
+  ],
+  "132": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat działdowski"
+   }
+  ],
+  "133": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat nowomiejski"
+   }
+  ],
+  "141": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ostródzki"
+   }
+  ],
+  "142": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat iławski"
+   }
+  ],
+  "143": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ostródzki"
+   }
+  ],
+  "144": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat elbląski"
+   }
+  ],
+  "145": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat braniewski"
+   }
+  ],
+  "150": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "151": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "152": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "153": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "154": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "155": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "156": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "157": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "158": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "159": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "160": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat białostocki"
+   },
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Białystok"
+   }
+  ],
+  "161": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat sokólski"
+   }
+  ],
+  "162": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat sokólski"
+   }
+  ],
+  "163": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat augustowski"
+   }
+  ],
+  "164": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat suwalski"
+   },
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "Suwałki"
+   }
+  ],
+  "165": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat sejneński"
+   }
+  ],
+  "166": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat białostocki"
+   }
+  ],
+  "171": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat bielski"
+   }
+  ],
+  "172": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat hajnowski"
+   }
+  ],
+  "173": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat siemiatycki"
+   }
+  ],
+  "181": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat białostocki"
+   }
+  ],
+  "182": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat wysokomazowiecki"
+   }
+  ],
+  "183": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat zambrowski"
+   }
+  ],
+  "184": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat łomżyński"
+   }
+  ],
+  "185": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat kolneński"
+   }
+  ],
+  "191": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat moniecki"
+   }
+  ],
+  "192": [
+   {
+    "admin1": "województwo podlaskie",
+    "admin2": "powiat grajewski"
+   }
+  ],
+  "193": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat ełcki"
+   }
+  ],
+  "194": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat olecki"
+   }
+  ],
+  "195": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat gołdapski"
+   }
+  ],
+  "200": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "201": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "202": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "203": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "204": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "205": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "206": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "207": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "208": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "209": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Lublin"
+   }
+  ],
+  "210": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat lubelski"
+   },
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat łęczyński"
+   },
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat świdnicki"
+   }
+  ],
+  "211": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat lubartowski"
+   }
+  ],
+  "212": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat parczewski"
+   }
+  ],
+  "213": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat radzyński"
+   }
+  ],
+  "214": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat łukowski"
+   }
+  ],
+  "215": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat bialski"
+   }
+  ],
+  "221": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat chełmski"
+   }
+  ],
+  "222": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat włodawski"
+   }
+  ],
+  "223": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat krasnostawski"
+   }
+  ],
+  "224": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat zamojski"
+   },
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "Zamość"
+   }
+  ],
+  "225": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat hrubieszowski"
+   }
+  ],
+  "226": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat tomaszowski"
+   }
+  ],
+  "227": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat tomaszowski"
+   }
+  ],
+  "231": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat lubelski"
+   }
+  ],
+  "232": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat kraśnicki"
+   }
+  ],
+  "233": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat janowski"
+   }
+  ],
+  "234": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat biłgorajski"
+   }
+  ],
+  "241": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat puławski"
+   },
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat opolski"
+   }
+  ],
+  "242": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat lubelski"
+   }
+  ],
+  "243": [
+   {
+    "admin1": "województwo lubelskie",
+    "admin2": "powiat opolski"
+   }
+  ],
+  "250": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "251": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "252": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "253": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "254": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "255": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "256": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "257": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "258": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "Kielce"
+   }
+  ],
+  "259": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kielecki"
+   }
+  ],
+  "260": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kielecki"
+   }
+  ],
+  "261": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat skarżyski"
+   }
+  ],
+  "262": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat konecki"
+   }
+  ],
+  "263": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat opoczyński"
+   }
+  ],
+  "264": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat przysuski"
+   }
+  ],
+  "265": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat szydłowiecki"
+   }
+  ],
+  "266": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "Radom"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat radomski"
+   }
+  ],
+  "267": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat zwoleński"
+   }
+  ],
+  "268": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat białobrzeski"
+   }
+  ],
+  "269": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat kozienicki"
+   }
+  ],
+  "271": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat radomski"
+   }
+  ],
+  "272": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat starachowicki"
+   }
+  ],
+  "273": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat lipski"
+   }
+  ],
+  "274": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat ostrowiecki"
+   }
+  ],
+  "275": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat opatowski"
+   }
+  ],
+  "276": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat sandomierski"
+   },
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat opatowski"
+   }
+  ],
+  "281": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat buski"
+   }
+  ],
+  "282": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat staszowski"
+   }
+  ],
+  "283": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat jędrzejowski"
+   }
+  ],
+  "284": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat pińczowski"
+   }
+  ],
+  "285": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat kazimierski"
+   }
+  ],
+  "288": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat staszowski"
+   }
+  ],
+  "291": [
+   {
+    "admin1": "województwo świętokrzyskie",
+    "admin2": "powiat włoszczowski"
+   }
+  ],
+  "300": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "301": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "302": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "303": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "304": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "305": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "306": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "307": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "308": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "309": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "310": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "311": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "312": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "313": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "314": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "315": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "316": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "317": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "318": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "319": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Kraków"
+   }
+  ],
+  "320": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat krakowski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat wielicki"
+   }
+  ],
+  "321": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat proszowicki"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat krakowski"
+   }
+  ],
+  "322": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat miechowski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat suski"
+   }
+  ],
+  "323": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat olkuski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowosądecki"
+   }
+  ],
+  "324": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat myślenicki"
+   }
+  ],
+  "325": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat chrzanowski"
+   }
+  ],
+  "326": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat oświęcimski"
+   }
+  ],
+  "327": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat bocheński"
+   }
+  ],
+  "328": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat brzeski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tarnowski"
+   }
+  ],
+  "329": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat olkuski"
+   }
+  ],
+  "330": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowosądecki"
+   }
+  ],
+  "331": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tarnowski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "Tarnów"
+   }
+  ],
+  "332": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat dąbrowski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tarnowski"
+   }
+  ],
+  "333": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowosądecki"
+   }
+  ],
+  "334": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowosądecki"
+   }
+  ],
+  "341": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat wadowicki"
+   }
+  ],
+  "342": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat suski"
+   }
+  ],
+  "343": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat żywiecki"
+   }
+  ],
+  "344": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowotarski"
+   }
+  ],
+  "345": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tatrzański"
+   }
+  ],
+  "346": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat limanowski"
+   }
+  ],
+  "347": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat limanowski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat nowotarski"
+   }
+  ],
+  "348": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tatrzański"
+   }
+  ],
+  "350": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "352": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "353": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "354": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "355": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "356": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "359": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Rzeszów"
+   }
+  ],
+  "360": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat rzeszowski"
+   }
+  ],
+  "361": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat kolbuszowski"
+   }
+  ],
+  "362": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat brzozowski"
+   }
+  ],
+  "364": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat tarnobrzeski"
+   }
+  ],
+  "371": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat łańcucki"
+   }
+  ],
+  "372": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przeworski"
+   }
+  ],
+  "373": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leżajski"
+   }
+  ],
+  "374": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat niżański"
+   },
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat stalowowolski"
+   }
+  ],
+  "375": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jarosławski"
+   },
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przeworski"
+   }
+  ],
+  "376": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat lubaczowski"
+   }
+  ],
+  "377": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat przemyski"
+   }
+  ],
+  "381": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat strzyżowski"
+   }
+  ],
+  "382": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jasielski"
+   },
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat tarnowski"
+   }
+  ],
+  "383": [
+   {
+    "admin1": "województwo małopolskie",
+    "admin2": "powiat gorlicki"
+   }
+  ],
+  "384": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat krośnieński"
+   },
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "Krosno"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat sanocki"
+   }
+  ],
+  "386": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leski"
+   }
+  ],
+  "387": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat bieszczadzki"
+   },
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat leski"
+   }
+  ],
+  "391": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat ropczycko-sędziszowski"
+   }
+  ],
+  "392": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat dębicki"
+   }
+  ],
+  "393": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat mielecki"
+   }
+  ],
+  "394": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat tarnobrzeski"
+   }
+  ],
+  "395": [
+   {
+    "admin1": "województwo podkarpackie",
+    "admin2": "powiat jarosławski"
+   }
+  ],
+  "400": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "401": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "402": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "403": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "404": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "405": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "406": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "407": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "408": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Katowice"
+   }
+  ],
+  "411": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Siemianowice Śląskie"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bieruńsko-lędziński"
+   }
+  ],
+  "412": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Sosnowiec"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński"
+   }
+  ],
+  "413": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Dąbrowa Górnicza"
+   }
+  ],
+  "414": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bieruńsko-lędziński"
+   }
+  ],
+  "415": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Chorzów"
+   }
+  ],
+  "416": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Świętochłowice"
+   }
+  ],
+  "417": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Ruda Śląska"
+   }
+  ],
+  "418": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Zabrze"
+   }
+  ],
+  "419": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bytom"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Piekary Śląskie"
+   }
+  ],
+  "420": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski"
+   }
+  ],
+  "421": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat kłobucki"
+   }
+  ],
+  "422": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat częstochowski"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Częstochowa"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat lubliniecki"
+   }
+  ],
+  "423": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat myszkowski"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat zawierciański"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński"
+   }
+  ],
+  "425": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat będziński"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Dąbrowa Górnicza"
+   }
+  ],
+  "426": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat tarnogórski"
+   }
+  ],
+  "427": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat lubliniecki"
+   }
+  ],
+  "430": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bielsko-Biała"
+   }
+  ],
+  "431": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat mikołowski"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bieruńsko-lędziński"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Tychy"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat pszczyński"
+   }
+  ],
+  "432": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat pszczyński"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński"
+   }
+  ],
+  "433": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bielski"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Bielsko-Biała"
+   }
+  ],
+  "434": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński"
+   }
+  ],
+  "435": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat bielski"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat cieszyński"
+   }
+  ],
+  "436": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Jaworzno"
+   }
+  ],
+  "441": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat gliwicki"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Gliwice"
+   }
+  ],
+  "442": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Rybnik"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat rybnicki"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Żory"
+   }
+  ],
+  "443": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat wodzisławski"
+   },
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "Jastrzębie-Zdrój"
+   }
+  ],
+  "444": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat raciborski"
+   }
+  ],
+  "445": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat wodzisławski"
+   }
+  ],
+  "450": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "451": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "452": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "453": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "454": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "455": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "456": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "457": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "458": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "459": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "Opole"
+   }
+  ],
+  "460": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat opolski"
+   }
+  ],
+  "461": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat namysłowski"
+   }
+  ],
+  "462": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat kluczborski"
+   }
+  ],
+  "463": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat oleski"
+   }
+  ],
+  "471": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat strzelecki"
+   }
+  ],
+  "472": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat kędzierzyńsko-kozielski"
+   }
+  ],
+  "473": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat krapkowicki"
+   }
+  ],
+  "474": [
+   {
+    "admin1": "województwo śląskie",
+    "admin2": "powiat raciborski"
+   }
+  ],
+  "481": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat głubczycki"
+   }
+  ],
+  "482": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat prudnicki"
+   }
+  ],
+  "483": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat nyski"
+   }
+  ],
+  "491": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat opolski"
+   }
+  ],
+  "492": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat brzeski"
+   }
+  ],
+  "493": [
+   {
+    "admin1": "województwo opolskie",
+    "admin2": "powiat brzeski"
+   }
+  ],
+  "500": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "501": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "502": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "503": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "504": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "505": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "510": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "511": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "512": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "513": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "514": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "515": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "516": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "517": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "520": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "521": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "522": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "523": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "524": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "530": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "531": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "532": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "533": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "534": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "535": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "536": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "540": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "541": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "542": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "543": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "544": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "545": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "546": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "547": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wrocław"
+   }
+  ],
+  "550": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "551": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat trzebnicki"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "552": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oławski"
+   }
+  ],
+  "553": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat średzki"
+   }
+  ],
+  "555": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "559": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubiński"
+   }
+  ],
+  "561": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wołowski"
+   }
+  ],
+  "562": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat górowski"
+   }
+  ],
+  "563": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat milicki"
+   }
+  ],
+  "564": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oleśnicki"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "565": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat oleśnicki"
+   }
+  ],
+  "566": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lwówecki"
+   }
+  ],
+  "570": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kłodzki"
+   }
+  ],
+  "571": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat strzeliński"
+   }
+  ],
+  "572": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat ząbkowicki"
+   }
+  ],
+  "573": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kłodzki"
+   }
+  ],
+  "574": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kłodzki"
+   }
+  ],
+  "575": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kłodzki"
+   }
+  ],
+  "581": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat świdnicki"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wrocławski"
+   }
+  ],
+  "582": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat dzierżoniowski"
+   }
+  ],
+  "583": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat wałbrzyski"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wałbrzych"
+   }
+  ],
+  "584": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat kamiennogórski"
+   }
+  ],
+  "585": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat karkonoski"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Jelenia Góra"
+   }
+  ],
+  "589": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lwówecki"
+   }
+  ],
+  "591": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat polkowicki"
+   }
+  ],
+  "592": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Legnica"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat legnicki"
+   }
+  ],
+  "593": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubiński"
+   },
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "Wałbrzych"
+   }
+  ],
+  "594": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat jaworski"
+   }
+  ],
+  "595": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat złotoryjski"
+   }
+  ],
+  "596": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lwówecki"
+   }
+  ],
+  "597": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat bolesławiecki"
+   }
+  ],
+  "598": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat lubański"
+   }
+  ],
+  "599": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat zgorzelecki"
+   }
+  ],
+  "600": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "601": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "602": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "603": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "604": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "605": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "606": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "607": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "608": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "610": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "611": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "612": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "613": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "614": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "615": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "616": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "617": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "618": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "Poznań"
+   }
+  ],
+  "620": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat poznański"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat grodziski"
+   }
+  ],
+  "621": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wągrowiecki"
+   }
+  ],
+  "622": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat gnieźnieński"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wągrowiecki"
+   }
+  ],
+  "623": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wrzesiński"
+   }
+  ],
+  "624": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat słupecki"
+   }
+  ],
+  "625": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat koniński"
+   }
+  ],
+  "626": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kolski"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat koniński"
+   }
+  ],
+  "627": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat turecki"
+   }
+  ],
+  "628": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kaliski"
+   }
+  ],
+  "630": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat średzki"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat poznański"
+   }
+  ],
+  "631": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat śremski"
+   }
+  ],
+  "632": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat jarociński"
+   }
+  ],
+  "633": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pleszewski"
+   }
+  ],
+  "634": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat ostrowski"
+   }
+  ],
+  "635": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat ostrzeszowski"
+   }
+  ],
+  "636": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kępiński"
+   }
+  ],
+  "637": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat krotoszyński"
+   }
+  ],
+  "638": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat gostyński"
+   }
+  ],
+  "639": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat rawicki"
+   }
+  ],
+  "640": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat grodziski"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat kościański"
+   }
+  ],
+  "641": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat leszczyński"
+   }
+  ],
+  "642": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat wolsztyński"
+   }
+  ],
+  "643": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat nowotomyski"
+   }
+  ],
+  "644": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat międzychodzki"
+   }
+  ],
+  "645": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat szamotulski"
+   }
+  ],
+  "646": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat obornicki"
+   }
+  ],
+  "647": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat czarnkowsko-trzcianecki"
+   }
+  ],
+  "648": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat chodzieski"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pilski"
+   }
+  ],
+  "649": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat złotowski"
+   },
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pilski"
+   }
+  ],
+  "650": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "651": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "652": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "653": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "654": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "655": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "656": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "657": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "658": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "659": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   }
+  ],
+  "660": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "Zielona Góra"
+   },
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat zielonogórski"
+   },
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat międzyrzecki"
+   }
+  ],
+  "661": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat zielonogórski"
+   }
+  ],
+  "662": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat świebodziński"
+   }
+  ],
+  "663": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat międzyrzecki"
+   }
+  ],
+  "664": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat gorzowski"
+   },
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat sulęciński"
+   }
+  ],
+  "665": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat strzelecko-drezdenecki"
+   }
+  ],
+  "666": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat krośnieński"
+   }
+  ],
+  "671": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat nowosolski"
+   }
+  ],
+  "672": [
+   {
+    "admin1": "województwo dolnośląskie",
+    "admin2": "powiat głogowski"
+   }
+  ],
+  "673": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat żagański"
+   }
+  ],
+  "674": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat wschowski"
+   },
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat nowosolski"
+   }
+  ],
+  "676": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat międzyrzecki"
+   }
+  ],
+  "681": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat żagański"
+   }
+  ],
+  "682": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat żarski"
+   }
+  ],
+  "683": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat żarski"
+   }
+  ],
+  "691": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat słubicki"
+   }
+  ],
+  "692": [
+   {
+    "admin1": "województwo lubuskie",
+    "admin2": "powiat sulęciński"
+   }
+  ],
+  "700": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "701": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "702": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "703": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "704": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "705": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "706": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "707": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "708": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "709": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "710": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "711": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "712": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   },
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat policki"
+   }
+  ],
+  "713": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "714": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "715": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "716": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "717": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "718": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "719": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Szczecin"
+   }
+  ],
+  "720": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat policki"
+   }
+  ],
+  "721": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat goleniowski"
+   }
+  ],
+  "722": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat goleniowski"
+   }
+  ],
+  "723": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat gryficki"
+   },
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat łobeski"
+   }
+  ],
+  "724": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat kamieński"
+   }
+  ],
+  "725": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat kamieński"
+   }
+  ],
+  "726": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Świnoujście"
+   }
+  ],
+  "731": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat stargardzki"
+   },
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat łobeski"
+   }
+  ],
+  "732": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat choszczeński"
+   }
+  ],
+  "736": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Świnoujście"
+   }
+  ],
+  "741": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat gryfiński"
+   }
+  ],
+  "742": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat pyrzycki"
+   }
+  ],
+  "743": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat myśliborski"
+   }
+  ],
+  "744": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat myśliborski"
+   }
+  ],
+  "745": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat gryfiński"
+   }
+  ],
+  "750": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "751": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "752": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "753": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "754": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "755": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "756": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "757": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "758": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "759": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "760": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat koszaliński"
+   }
+  ],
+  "761": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat sławieński"
+   }
+  ],
+  "762": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat słupski"
+   },
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Słupsk"
+   }
+  ],
+  "766": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "Koszalin"
+   }
+  ],
+  "771": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat bytowski"
+   }
+  ],
+  "772": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat bytowski"
+   }
+  ],
+  "773": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat człuchowski"
+   }
+  ],
+  "774": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat złotowski"
+   }
+  ],
+  "781": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat kołobrzeski"
+   }
+  ],
+  "782": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat białogardzki"
+   }
+  ],
+  "783": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat świdwiński"
+   }
+  ],
+  "784": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat szczecinecki"
+   }
+  ],
+  "785": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat drawski"
+   }
+  ],
+  "786": [
+   {
+    "admin1": "województwo zachodniopomorskie",
+    "admin2": "powiat wałecki"
+   }
+  ],
+  "800": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "801": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "802": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "803": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "804": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "805": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "806": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "807": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "808": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "809": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdańsk"
+   }
+  ],
+  "810": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "811": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "812": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "813": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "814": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "815": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "816": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "817": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Sopot"
+   }
+  ],
+  "818": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Sopot"
+   }
+  ],
+  "819": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "Gdynia"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat nowodworski"
+   }
+  ],
+  "822": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat malborski"
+   }
+  ],
+  "823": [
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "Elbląg"
+   },
+   {
+    "admin1": "województwo warmińsko-mazurskie",
+    "admin2": "powiat elbląski"
+   }
+  ],
+  "824": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat sztumski"
+   }
+  ],
+  "825": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kwidzyński"
+   }
+  ],
+  "830": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat gdański"
+   }
+  ],
+  "831": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat tczewski"
+   }
+  ],
+  "832": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat starogardzki"
+   }
+  ],
+  "833": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kartuski"
+   }
+  ],
+  "834": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kościerski"
+   }
+  ],
+  "840": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat pucki"
+   }
+  ],
+  "841": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat pucki"
+   }
+  ],
+  "842": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat wejherowski"
+   }
+  ],
+  "843": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat lęborski"
+   }
+  ],
+  "844": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat kościerski"
+   }
+  ],
+  "850": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "851": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "852": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "853": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "854": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "855": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "856": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "857": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "858": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "859": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Bydgoszcz"
+   }
+  ],
+  "860": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat bydgoski"
+   }
+  ],
+  "861": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat świecki"
+   }
+  ],
+  "862": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat chełmiński"
+   }
+  ],
+  "863": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat grudziądzki"
+   }
+  ],
+  "865": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat bydgoski"
+   }
+  ],
+  "869": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat bydgoski"
+   }
+  ],
+  "871": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "Toruń"
+   },
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat toruński"
+   }
+  ],
+  "872": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat wąbrzeski"
+   }
+  ],
+  "873": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat brodnicki"
+   }
+  ],
+  "874": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat golubsko-dobrzyński"
+   }
+  ],
+  "875": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat rypiński"
+   }
+  ],
+  "876": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat lipnowski"
+   }
+  ],
+  "877": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat aleksandrowski"
+   }
+  ],
+  "878": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat włocławski"
+   }
+  ],
+  "881": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat inowrocławski"
+   }
+  ],
+  "882": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat radziejowski"
+   }
+  ],
+  "883": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat mogileński"
+   }
+  ],
+  "884": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat żniński"
+   }
+  ],
+  "890": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat bydgoski"
+   }
+  ],
+  "891": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat nakielski"
+   }
+  ],
+  "892": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat nakielski"
+   }
+  ],
+  "893": [
+   {
+    "admin1": "województwo wielkopolskie",
+    "admin2": "powiat pilski"
+   }
+  ],
+  "894": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat sępoleński"
+   }
+  ],
+  "895": [
+   {
+    "admin1": "województwo kujawsko-pomorskie",
+    "admin2": "powiat tucholski"
+   }
+  ],
+  "896": [
+   {
+    "admin1": "województwo pomorskie",
+    "admin2": "powiat chojnicki"
+   }
+  ],
+  "900": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "901": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "902": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "903": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "904": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "905": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "906": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "907": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "909": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "910": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "911": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "912": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "913": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "914": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "915": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "916": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "917": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "918": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "920": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "921": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "922": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "923": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "924": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "925": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "926": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "927": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "930": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "931": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "932": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "933": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "934": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "935": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "936": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "940": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "941": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "942": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "943": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "944": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Łódź"
+   }
+  ],
+  "950": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat zgierski"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łódzki wschodni"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat pabianicki"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat brzeziński"
+   }
+  ],
+  "951": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat zgierski"
+   }
+  ],
+  "952": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat pabianicki"
+   }
+  ],
+  "954": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łódzki wschodni"
+   }
+  ],
+  "961": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat skierniewicki"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "Skierniewice"
+   }
+  ],
+  "962": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat rawski"
+   }
+  ],
+  "963": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat żyrardowski"
+   },
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat grodziski"
+   }
+  ],
+  "965": [
+   {
+    "admin1": "województwo mazowieckie",
+    "admin2": "powiat sochaczewski"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat tomaszowski"
+   }
+  ],
+  "973": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat piotrkowski"
+   }
+  ],
+  "974": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat bełchatowski"
+   }
+  ],
+  "975": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat radomszczański"
+   }
+  ],
+  "981": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łaski"
+   }
+  ],
+  "982": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat sieradzki"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat zduńskowolski"
+   }
+  ],
+  "983": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat wieluński"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat pajęczański"
+   }
+  ],
+  "984": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat wieruszowski"
+   }
+  ],
+  "991": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łęczycki"
+   }
+  ],
+  "992": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat poddębicki"
+   }
+  ],
+  "993": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat kutnowski"
+   }
+  ],
+  "994": [
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat łowicki"
+   },
+   {
+    "admin1": "województwo łódzkie",
+    "admin2": "powiat skierniewicki"
+   }
+  ]
+ }
+}

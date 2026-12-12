@@ -1,0 +1,1443 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:AA|AB|AC|AE|AH|AI|AK|AM|AO|AP|AT|AX|BA|BB|BC|BE|BH|BI|BK|BM|BO|BT|BX|CA|CB|CC|CE|CH|CM|EA|EB|EC|EE|EH|EI|EK|EM|EO|EP|ET|EX|HA|HB|HC|HE|HH|HI|HK|HM|HO|HT|HX|IA|IB|IE|IH|IM|KA|KB|KC|KE|KH|KI|KK|KM|KO|KP|KT|KX|MB|MH|MI|MK|MO|MP|MT|OA|OB|OE|OH|OO|OX|PA|PB|PE|PH|PI|PP|PX|TC|TH|TI|TK|TM|TO|TP|TT|XA|XC|XE|XH|XI|XK|XM|XO|XT|XX|ІА|ІВ|ІЕ|ІМ|ІН|АІ|АА|АВ|АЕ|АК|АМ|АН|АО|АР|АС|АТ|АХ|ВІ|ВА|ВВ|ВЕ|ВК|ВМ|ВН|ВО|ВС|ВТ|ВХ|ЕІ|ЕА|ЕВ|ЕЕ|ЕК|ЕМ|ЕН|ЕО|ЕР|ЕС|ЕТ|ЕХ|КІ|КА|КВ|КЕ|КК|КМ|КН|КО|КР|КС|КТ|КХ|МІ|МВ|МК|МН|МО|МР|МТ|НІ|НА|НВ|НЕ|НК|НМ|НН|НО|НС|НТ|НХ|ОА|ОВ|ОЕ|ОН|ОО|ОХ|РІ|РА|РВ|РЕ|РН|РР|РХ|СА|СВ|СЕ|СМ|СН|СС|ТІ|ТК|ТМ|ТН|ТО|ТР|ТС|ТТ|ХІ|ХА|ХЕ|ХК|ХМ|ХН|ХО|ХС|ХТ|ХХ)(?=\\d{4}[A-ZА-ЯІ]{2}$|$)",
+  "usage": "the two region letters (KA, AX, ТТ) or a whole plate in the current format (AA 1234 BB, КА1234ВВ); Latin and Cyrillic look-alike letters both work",
+  "note": "Region where the vehicle was registered, not where the photo was taken. Current format since 2004: 2 letters (region) + 4 digits + 2 letters. The first pair was the oblast's own (AA Kyiv, AX Kharkiv); when it ran out a second pair was issued (2013: KA Kyiv, KX Kharkiv, HA Kirovohrad) and from 2021 a third and fourth (KK, TT Kyiv; EX, XX Kharkiv). Since 2021 plates are issued by the service centre where the car is registered, so the letters weaken as a location clue. A key can belong to two regions in different series (KK: Crimea in 2013, Kyiv in 2021). Plates of the 1995 format and the 1977-1993 Soviet format are not in this table.",
+  "miss_note": "not a regional pair: nationwide or special series (the source lists DI, DC, ED, PD as nationwide), temporary, diplomatic, police or military plates, a pre-2004 plate, a misread letter, or a foreign plate",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine (regional code table: 2004, 2013 and 2021 series; formats and dates)",
+   "https://news.dtkt.ua/society/auto/27092-v-ukrayini-vveli-novi-nomerni-znaki-dlia-avtomobiliv (2013 second codes: KA for Kyiv, KK for Crimea)",
+   "https://biz.nv.ua/markets/v-ukraine-pojavilis-novye-avtonomera-2485733.html (2013 amendments to DSTU 4278:2004: intervals НА-НХ, ІА-ІН, КА-КХ)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 214
+ },
+ "entries": {
+  "AA": [
+   {
+    "admin1": "Київ",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AB": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AC": [
+   {
+    "admin1": "Волинська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AE": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AH": [
+   {
+    "admin1": "Донецька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AI": [
+   {
+    "admin1": "Київська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AK": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "AM": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AO": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AP": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AT": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "AX": [
+   {
+    "admin1": "Харківська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BB": [
+   {
+    "admin1": "Луганська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BC": [
+   {
+    "admin1": "Львівська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BE": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BH": [
+   {
+    "admin1": "Одеська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BI": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BK": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BM": [
+   {
+    "admin1": "Сумська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BO": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BT": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "BX": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "CA": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "CB": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "CC": [
+   {
+    "admin1": "Львівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "CE": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "CH": [
+   {
+    "admin1": "Севастополь",
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "CM": [
+   {
+    "admin1": "Волинська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EA": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EB": [
+   {
+    "admin1": "Луганська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EC": [
+   {
+    "admin1": "Львівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EE": [
+   {
+    "admin1": "Київська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EH": [
+   {
+    "admin1": "Одеська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EI": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EK": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EM": [
+   {
+    "admin1": "Сумська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EO": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EP": [
+   {
+    "admin1": "Луганська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ET": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "EX": [
+   {
+    "admin1": "Харківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "HA": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HB": [
+   {
+    "admin1": "Луганська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HC": [
+   {
+    "admin1": "Львівська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HE": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HH": [
+   {
+    "admin1": "Одеська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HI": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HK": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HM": [
+   {
+    "admin1": "Сумська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HO": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HT": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "HX": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "IA": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "IB": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "IE": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "IH": [
+   {
+    "admin1": "Севастополь",
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "IM": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "KA": [
+   {
+    "admin1": "Київ",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KB": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KC": [
+   {
+    "admin1": "Волинська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KE": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KH": [
+   {
+    "admin1": "Донецька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KI": [
+   {
+    "admin1": "Київська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KK": [
+   {
+    "admin1": "Київ",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   },
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "KM": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KO": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KP": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KT": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "KX": [
+   {
+    "admin1": "Харківська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "MB": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "MH": [
+   {
+    "admin1": "Донецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "MI": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "MK": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "MO": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "MP": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "MT": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "OA": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "OB": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "OE": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "OH": [
+   {
+    "admin1": "Севастополь",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "OO": [
+   {
+    "admin1": "Одеська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "OX": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "PB": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "PE": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "PH": [
+   {
+    "admin1": "Севастополь",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "PI": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "PP": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "PX": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TC": [
+   {
+    "admin1": "Волинська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TH": [
+   {
+    "admin1": "Донецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TI": [
+   {
+    "admin1": "Київська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TK": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "TM": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TO": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TP": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "TT": [
+   {
+    "admin1": "Київ",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XA": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XC": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XE": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XH": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XI": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XK": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XM": [
+   {
+    "admin1": "Сумська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XO": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XT": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "XX": [
+   {
+    "admin1": "Харківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ІА": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "ІВ": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "ІЕ": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "ІМ": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ІН": [
+   {
+    "admin1": "Севастополь",
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "АІ": [
+   {
+    "admin1": "Київська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АА": [
+   {
+    "admin1": "Київ",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АВ": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АЕ": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АК": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "АМ": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АН": [
+   {
+    "admin1": "Донецька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АО": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АР": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АС": [
+   {
+    "admin1": "Волинська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АТ": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "АХ": [
+   {
+    "admin1": "Харківська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВІ": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВА": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВВ": [
+   {
+    "admin1": "Луганська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВЕ": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВК": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВМ": [
+   {
+    "admin1": "Сумська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВН": [
+   {
+    "admin1": "Одеська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВО": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВС": [
+   {
+    "admin1": "Львівська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВТ": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ВХ": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "ЕІ": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕА": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕВ": [
+   {
+    "admin1": "Луганська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕЕ": [
+   {
+    "admin1": "Київська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕК": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕМ": [
+   {
+    "admin1": "Сумська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕН": [
+   {
+    "admin1": "Одеська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕО": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕР": [
+   {
+    "admin1": "Луганська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕС": [
+   {
+    "admin1": "Львівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕТ": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ЕХ": [
+   {
+    "admin1": "Харківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "КІ": [
+   {
+    "admin1": "Київська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КА": [
+   {
+    "admin1": "Київ",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КВ": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КЕ": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КК": [
+   {
+    "admin1": "Київ",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   },
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "КМ": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КН": [
+   {
+    "admin1": "Донецька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КО": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КР": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КС": [
+   {
+    "admin1": "Волинська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КТ": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "КХ": [
+   {
+    "admin1": "Харківська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "МІ": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "МВ": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "МК": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "МН": [
+   {
+    "admin1": "Донецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "МО": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "МР": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "МТ": [
+   {
+    "admin1": "Закарпатська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "НІ": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НА": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НВ": [
+   {
+    "admin1": "Луганська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НЕ": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НК": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НМ": [
+   {
+    "admin1": "Сумська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НН": [
+   {
+    "admin1": "Одеська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НО": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НС": [
+   {
+    "admin1": "Львівська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НТ": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "НХ": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2013 series (second code, added when the 2004 codes ran out)"
+   }
+  ],
+  "ОА": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ОВ": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ОЕ": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ОН": [
+   {
+    "admin1": "Севастополь",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "ОО": [
+   {
+    "admin1": "Одеська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ОХ": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "РІ": [
+   {
+    "admin1": "Вінницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "РА": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "РВ": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "РЕ": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "РН": [
+   {
+    "admin1": "Севастополь",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "РР": [
+   {
+    "admin1": "Дніпропетровська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "РХ": [
+   {
+    "admin1": "Хмельницька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "СА": [
+   {
+    "admin1": "Черкаська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "СВ": [
+   {
+    "admin1": "Чернігівська область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "СЕ": [
+   {
+    "admin1": "Чернівецька область",
+    "note": "2004 series (first generation of the current format)"
+   }
+  ],
+  "СМ": [
+   {
+    "admin1": "Волинська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "СН": [
+   {
+    "admin1": "Севастополь",
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "СС": [
+   {
+    "admin1": "Львівська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТІ": [
+   {
+    "admin1": "Київська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТК": [
+   {
+    "admin1": "Автономна Республіка Крим",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
+   }
+  ],
+  "ТМ": [
+   {
+    "admin1": "Житомирська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТН": [
+   {
+    "admin1": "Донецька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТО": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТР": [
+   {
+    "admin1": "Запорізька область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТС": [
+   {
+    "admin1": "Волинська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ТТ": [
+   {
+    "admin1": "Київ",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХІ": [
+   {
+    "admin1": "Полтавська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХА": [
+   {
+    "admin1": "Кіровоградська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХЕ": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХК": [
+   {
+    "admin1": "Рівненська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХМ": [
+   {
+    "admin1": "Сумська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХН": [
+   {
+    "admin1": "Миколаївська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХО": [
+   {
+    "admin1": "Тернопільська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХС": [
+   {
+    "admin1": "Івано-Франківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХТ": [
+   {
+    "admin1": "Херсонська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ],
+  "ХХ": [
+   {
+    "admin1": "Харківська область",
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+   }
+  ]
+ }
+}
