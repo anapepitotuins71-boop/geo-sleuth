@@ -4,12 +4,12 @@
   "count": 101,
   "fetched": "2026-12-12",
   "source": [
-   "Wikipedia articles on scripts, plates and road signs (named per entry)",
-   "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-   "geohints.com (community GeoGuessr reference)"
+   "Wikipedia articles and Unicode code charts named per entry; normative texts (UK, Mercosur, Russia, Quebec, Japan, US MUTCD) where cited",
+   "https://geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
+   "https://geohints.com/ (community GeoGuessr reference)"
   ],
   "license": "Facts compiled in our own words; no images or text copied",
-  "note": "Visual patterns that point to countries. strong/medium/weak follow references/clues/README.md; 'also' countries count at half weight; 'closed' means the list is meant to be exhaustive, so other country candidates are down-weighted; 'against' countries are down-weighted explicitly. Strength from community GeoGuessr references is at most medium until three independent sources agree.",
+  "note": "Visual patterns that point to countries. strong/medium/weak follow references/clues/README.md; 'also' countries count at half weight; 'closed' means the list is meant to be exhaustive, so other country candidates are down-weighted; 'against' countries are down-weighted explicitly. Strength from community GeoGuessr references is at most medium until three independent sources agree. Every source is a URL. Strong entries have at least two: script entries pair the Wikipedia article (which countries write it) with the Unicode code chart (the letters themselves); other strong entries cite a normative text.",
   "categories": {
    "script": "writing systems and letters with diacritics",
    "plates": "vehicle plate design without reading the characters",
@@ -41,7 +41,9 @@
    "counterexamples": "Korean shops and churches abroad; bilingual Korean-Chinese signs in Yanbian (Jilin, China)",
    "compare": "<street> signs Korea",
    "sources": [
-    "wikipedia:Hangul"
+    "https://en.wikipedia.org/wiki/Hangul",
+    "https://www.unicode.org/charts/PDF/UAC00.pdf",
+    "https://www.unicode.org/charts/PDF/U1100.pdf"
    ]
   },
   {
@@ -60,7 +62,9 @@
    "counterexamples": "Japanese restaurants and shops abroad; の used decoratively on shop signs in Taiwan and Hong Kong",
    "compare": "<scene> Japan street",
    "sources": [
-    "wikipedia:Kana"
+    "https://en.wikipedia.org/wiki/Kana",
+    "https://www.unicode.org/charts/PDF/U3040.pdf",
+    "https://www.unicode.org/charts/PDF/U30A0.pdf"
    ]
   },
   {
@@ -79,7 +83,8 @@
    "counterexamples": "Thai restaurants abroad; Lao looks similar (rounder, fewer loops; check script-lao)",
    "compare": "<scene> Thailand",
    "sources": [
-    "wikipedia:Thai script"
+    "https://en.wikipedia.org/wiki/Thai_script",
+    "https://www.unicode.org/charts/PDF/U0E00.pdf"
    ]
   },
   {
@@ -98,7 +103,8 @@
    "counterexamples": "Easy to confuse with Thai; Lao text appears in northeastern Thailand only as Isan dialect written in Thai script",
    "compare": "<scene> Laos",
    "sources": [
-    "wikipedia:Lao script"
+    "https://en.wikipedia.org/wiki/Lao_script",
+    "https://www.unicode.org/charts/PDF/U0E80.pdf"
    ]
   },
   {
@@ -117,7 +123,8 @@
    "counterexamples": "Cambodian communities abroad; temple inscriptions in Thailand",
    "compare": "<scene> Cambodia",
    "sources": [
-    "wikipedia:Khmer script"
+    "https://en.wikipedia.org/wiki/Khmer_script",
+    "https://www.unicode.org/charts/PDF/U1780.pdf"
    ]
   },
   {
@@ -136,7 +143,8 @@
    "counterexamples": "Burmese migrant shops in Thailand (Mae Sot, Bangkok)",
    "compare": "<scene> Myanmar",
    "sources": [
-    "wikipedia:Burmese alphabet"
+    "https://en.wikipedia.org/wiki/Burmese_alphabet",
+    "https://www.unicode.org/charts/PDF/U1000.pdf"
    ]
   },
   {
@@ -155,7 +163,8 @@
    "counterexamples": "Abkhazia and South Ossetia (also Georgian-script areas historically)",
    "compare": "<scene> Georgia street",
    "sources": [
-    "wikipedia:Georgian scripts"
+    "https://en.wikipedia.org/wiki/Georgian_scripts",
+    "https://www.unicode.org/charts/PDF/U10A0.pdf"
    ]
   },
   {
@@ -174,7 +183,8 @@
    "counterexamples": "Armenian quarters abroad (Jerusalem, Beirut, Los Angeles); Nagorno-Karabakh signage",
    "compare": "<scene> Armenia",
    "sources": [
-    "wikipedia:Armenian alphabet"
+    "https://en.wikipedia.org/wiki/Armenian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0530.pdf"
    ]
   },
   {
@@ -194,7 +204,8 @@
    "counterexamples": "Ethiopian restaurants and churches abroad",
    "compare": "<scene> Ethiopia",
    "sources": [
-    "wikipedia:Ge'ez script"
+    "https://en.wikipedia.org/wiki/Ge'ez_script",
+    "https://www.unicode.org/charts/PDF/U1200.pdf"
    ]
   },
   {
@@ -215,7 +226,8 @@
    "counterexamples": "Jewish neighborhoods abroad; road signs in the West Bank carry Hebrew too",
    "compare": "<scene> Israel",
    "sources": [
-    "wikipedia:Hebrew alphabet"
+    "https://en.wikipedia.org/wiki/Hebrew_alphabet",
+    "https://www.unicode.org/charts/PDF/U0590.pdf"
    ]
   },
   {
@@ -235,7 +247,8 @@
    "counterexamples": "University and fraternity signs; Greek restaurants abroad",
    "compare": "<scene> Greece",
    "sources": [
-    "wikipedia:Greek alphabet"
+    "https://en.wikipedia.org/wiki/Greek_alphabet",
+    "https://www.unicode.org/charts/PDF/U0370.pdf"
    ]
   },
   {
@@ -254,7 +267,8 @@
    "counterexamples": "Rare outside the Maldives",
    "compare": "Male Maldives street",
    "sources": [
-    "wikipedia:Thaana"
+    "https://en.wikipedia.org/wiki/Thaana",
+    "https://www.unicode.org/charts/PDF/U0780.pdf"
    ]
   },
   {
@@ -277,7 +291,8 @@
    "counterexamples": "Tibetan monasteries in India (Dharamsala, Ladakh, Sikkim) and Nepal",
    "compare": "<scene> Bhutan",
    "sources": [
-    "wikipedia:Tibetan script"
+    "https://en.wikipedia.org/wiki/Tibetan_script",
+    "https://www.unicode.org/charts/PDF/U0F00.pdf"
    ]
   },
   {
@@ -297,7 +312,8 @@
    "counterexamples": "Mongolia mostly writes Cyrillic; vertical script is mandatory on official signs in Inner Mongolia",
    "compare": "<scene> Inner Mongolia sign",
    "sources": [
-    "wikipedia:Mongolian script"
+    "https://en.wikipedia.org/wiki/Mongolian_script",
+    "https://www.unicode.org/charts/PDF/U1800.pdf"
    ]
   },
   {
@@ -319,7 +335,8 @@
    "counterexamples": "Berber cultural signs in Libya, Mali and Niger",
    "compare": "<scene> Morocco official sign",
    "sources": [
-    "wikipedia:Tifinagh"
+    "https://en.wikipedia.org/wiki/Tifinagh",
+    "https://www.unicode.org/charts/PDF/U2D30.pdf"
    ]
   },
   {
@@ -339,7 +356,8 @@
    "counterexamples": "Bengali shops in London (Brick Lane) and the Gulf",
    "compare": "<scene> Bangladesh",
    "sources": [
-    "wikipedia:Bengali–Assamese script"
+    "https://en.wikipedia.org/wiki/Bengali–Assamese_script",
+    "https://www.unicode.org/charts/PDF/U0980.pdf"
    ]
   },
   {
@@ -359,7 +377,8 @@
    "counterexamples": "Hindu temples and Indian shops worldwide",
    "compare": "<scene> India",
    "sources": [
-    "wikipedia:Devanagari"
+    "https://en.wikipedia.org/wiki/Devanagari",
+    "https://www.unicode.org/charts/PDF/U0900.pdf"
    ]
   },
   {
@@ -382,7 +401,8 @@
    "counterexamples": "Official in Singapore; common in Malaysia",
    "compare": "<scene> Tamil Nadu",
    "sources": [
-    "wikipedia:Tamil script"
+    "https://en.wikipedia.org/wiki/Tamil_script",
+    "https://www.unicode.org/charts/PDF/U0B80.pdf"
    ]
   },
   {
@@ -401,7 +421,13 @@
    "counterexamples": "Diaspora shops (Punjabi in Canada and the UK)",
    "compare": "<scene> India <state>",
    "sources": [
-    "wikipedia:Brahmic scripts"
+    "https://en.wikipedia.org/wiki/Brahmic_scripts",
+    "https://www.unicode.org/charts/PDF/U0A00.pdf",
+    "https://www.unicode.org/charts/PDF/U0A80.pdf",
+    "https://www.unicode.org/charts/PDF/U0B00.pdf",
+    "https://www.unicode.org/charts/PDF/U0C00.pdf",
+    "https://www.unicode.org/charts/PDF/U0C80.pdf",
+    "https://www.unicode.org/charts/PDF/U0D00.pdf"
    ]
   },
   {
@@ -420,7 +446,8 @@
    "counterexamples": "Sri Lankan communities abroad",
    "compare": "<scene> Sri Lanka",
    "sources": [
-    "wikipedia:Sinhala script"
+    "https://en.wikipedia.org/wiki/Sinhala_script",
+    "https://www.unicode.org/charts/PDF/U0D80.pdf"
    ]
   },
   {
@@ -441,7 +468,8 @@
    "counterexamples": "Urdu is also official in parts of India; Indian Urdu signs are rarer",
    "compare": "<scene> Pakistan",
    "sources": [
-    "wikipedia:Urdu alphabet"
+    "https://en.wikipedia.org/wiki/Urdu_alphabet",
+    "https://www.unicode.org/charts/PDF/U0600.pdf"
    ]
   },
   {
@@ -464,7 +492,8 @@
    "counterexamples": "Urdu also uses گ چ پ; Kurdish (Iraqi Kurdistan) and Pashto use them too",
    "compare": "<scene> Iran",
    "sources": [
-    "wikipedia:Persian alphabet"
+    "https://en.wikipedia.org/wiki/Persian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0600.pdf"
    ]
   },
   {
@@ -483,7 +512,8 @@
    "counterexamples": "Belarusian also has і (but never ї, є); Ukrainian shops in Poland",
    "compare": "<scene> Ukraine",
    "sources": [
-    "wikipedia:Ukrainian alphabet"
+    "https://en.wikipedia.org/wiki/Ukrainian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -504,7 +534,8 @@
    "counterexamples": "Uzbek Cyrillic also uses ў (old signs in Uzbekistan); most Belarus signs are in Russian",
    "compare": "<scene> Belarus",
    "sources": [
-    "wikipedia:Belarusian alphabet"
+    "https://en.wikipedia.org/wiki/Belarusian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -525,7 +556,8 @@
    "counterexamples": "Macedonian shares љ, њ, џ, ј (check for ѓ, ќ, ѕ)",
    "compare": "<scene> Serbia",
    "sources": [
-    "wikipedia:Serbian Cyrillic alphabet"
+    "https://en.wikipedia.org/wiki/Serbian_Cyrillic_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -544,7 +576,8 @@
    "counterexamples": "Serbian Cyrillic shares љ, њ, џ, ј",
    "compare": "<scene> North Macedonia",
    "sources": [
-    "wikipedia:Macedonian alphabet"
+    "https://en.wikipedia.org/wiki/Macedonian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -565,7 +598,8 @@
    "counterexamples": "Kazakh communities in western Mongolia (Bayan-Ölgii) write Cyrillic Kazakh too",
    "compare": "<scene> Kazakhstan",
    "sources": [
-    "wikipedia:Kazakh alphabets"
+    "https://en.wikipedia.org/wiki/Kazakh_alphabets",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -587,7 +621,8 @@
    "counterexamples": "Mongolian has ө, ү (but no ң); a short Kazakh sign may lack its special letters; some languages of Russia (Bashkir, Tatar, Yakut, Altai) use ң, ө, ү too",
    "compare": "<scene> Kyrgyzstan",
    "sources": [
-    "wikipedia:Kyrgyz alphabets"
+    "https://en.wikipedia.org/wiki/Kyrgyz_alphabets",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -608,7 +643,8 @@
    "counterexamples": "Kyrgyz has ө, ү too (check for ң)",
    "compare": "<scene> Ulaanbaatar",
    "sources": [
-    "wikipedia:Mongolian Cyrillic alphabet"
+    "https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -627,7 +663,8 @@
    "counterexamples": "Short signs may lack ъ; Russian has ъ but rarely",
    "compare": "<scene> Bulgaria",
    "sources": [
-    "wikipedia:Bulgarian alphabet"
+    "https://en.wikipedia.org/wiki/Bulgarian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -650,7 +687,8 @@
    "counterexamples": "Russian is widespread on signs in Belarus, Kazakhstan, Kyrgyzstan and eastern Ukraine (older signs)",
    "compare": "<scene> Russia",
    "sources": [
-    "wikipedia:Russian alphabet"
+    "https://en.wikipedia.org/wiki/Russian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0400.pdf"
    ]
   },
   {
@@ -669,7 +707,8 @@
    "counterexamples": "Polish shops in the UK, Ireland, Germany",
    "compare": "<scene> Poland",
    "sources": [
-    "wikipedia:Polish alphabet"
+    "https://en.wikipedia.org/wiki/Polish_alphabet",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -688,7 +727,8 @@
    "counterexamples": "Slovak shares č, š, ž but not ř, ě, ů",
    "compare": "<scene> Czechia",
    "sources": [
-    "wikipedia:Czech orthography"
+    "https://en.wikipedia.org/wiki/Czech_orthography",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -707,7 +747,8 @@
    "counterexamples": "Czech shares č, š, ž",
    "compare": "<scene> Slovakia",
    "sources": [
-    "wikipedia:Slovak orthography"
+    "https://en.wikipedia.org/wiki/Slovak_orthography",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -730,7 +771,8 @@
    "counterexamples": "Hungarian minority signs in Romania (Transylvania), Slovakia (south), Serbia (Vojvodina)",
    "compare": "<scene> Hungary",
    "sources": [
-    "wikipedia:Hungarian alphabet"
+    "https://en.wikipedia.org/wiki/Hungarian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -750,7 +792,8 @@
    "counterexamples": "Signs sometimes use cedilla forms ş, ţ (look like Turkish ş)",
    "compare": "<scene> Romania",
    "sources": [
-    "wikipedia:Romanian alphabet"
+    "https://en.wikipedia.org/wiki/Romanian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0180.pdf"
    ]
   },
   {
@@ -772,7 +815,8 @@
    "counterexamples": "Northern Cyprus; Turkish shops in Germany; Azerbaijani shares ğ, ş, ı but adds ə",
    "compare": "<scene> Turkey",
    "sources": [
-    "wikipedia:Turkish alphabet"
+    "https://en.wikipedia.org/wiki/Turkish_alphabet",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -791,7 +835,8 @@
    "counterexamples": "Rare elsewhere",
    "compare": "<scene> Azerbaijan",
    "sources": [
-    "wikipedia:Azerbaijani alphabet"
+    "https://en.wikipedia.org/wiki/Azerbaijani_alphabet",
+    "https://www.unicode.org/charts/PDF/U0180.pdf"
    ]
   },
   {
@@ -812,7 +857,8 @@
    "counterexamples": "Faroese has ð (not þ)",
    "compare": "<scene> Iceland",
    "sources": [
-    "wikipedia:Icelandic orthography"
+    "https://en.wikipedia.org/wiki/Icelandic_orthography",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -835,7 +881,8 @@
    "counterexamples": "Faroese and Greenlandic signs also use ø, æ",
    "compare": "<scene> Denmark",
    "sources": [
-    "wikipedia:Danish and Norwegian alphabet"
+    "https://en.wikipedia.org/wiki/Danish_and_Norwegian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -857,8 +904,9 @@
    "counterexamples": "German has ä, ö (no å); Estonian has ä, ö plus õ",
    "compare": "<scene> Sweden",
    "sources": [
-    "wikipedia:Swedish alphabet",
-    "wikipedia:Finnish orthography"
+    "https://en.wikipedia.org/wiki/Swedish_alphabet",
+    "https://en.wikipedia.org/wiki/Finnish_orthography",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -877,7 +925,8 @@
    "counterexamples": "Portuguese has õ but not ä, ö, ü",
    "compare": "<scene> Estonia",
    "sources": [
-    "wikipedia:Estonian orthography"
+    "https://en.wikipedia.org/wiki/Estonian_orthography",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -896,7 +945,8 @@
    "counterexamples": "Lithuanian has ū but uses ė, ų, į",
    "compare": "<scene> Latvia",
    "sources": [
-    "wikipedia:Latvian orthography"
+    "https://en.wikipedia.org/wiki/Latvian_orthography",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -915,7 +965,8 @@
    "counterexamples": "Latvian shares ū, č, š, ž",
    "compare": "<scene> Lithuania",
    "sources": [
-    "wikipedia:Lithuanian orthography"
+    "https://en.wikipedia.org/wiki/Lithuanian_orthography",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -934,7 +985,9 @@
    "counterexamples": "Vietnamese shops abroad (US, France, Czechia, Germany)",
    "compare": "<scene> Vietnam",
    "sources": [
-    "wikipedia:Vietnamese alphabet"
+    "https://en.wikipedia.org/wiki/Vietnamese_alphabet",
+    "https://www.unicode.org/charts/PDF/U1E00.pdf",
+    "https://www.unicode.org/charts/PDF/U0180.pdf"
    ]
   },
   {
@@ -956,7 +1009,8 @@
    "counterexamples": "Slovenian has č, š, ž but not ć, đ",
    "compare": "<scene> Croatia",
    "sources": [
-    "wikipedia:Gaj's Latin alphabet"
+    "https://en.wikipedia.org/wiki/Gaj's_Latin_alphabet",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -979,7 +1033,8 @@
    "counterexamples": "A short Croatian or Czech text may show only č, š, ž",
    "compare": "<scene> Slovenia",
    "sources": [
-    "wikipedia:Slovene alphabet"
+    "https://en.wikipedia.org/wiki/Slovene_alphabet",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -1002,7 +1057,8 @@
    "counterexamples": "Kosovo, western North Macedonia and parts of Montenegro write Albanian",
    "compare": "<scene> Albania",
    "sources": [
-    "wikipedia:Albanian alphabet"
+    "https://en.wikipedia.org/wiki/Albanian_alphabet",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -1021,7 +1077,8 @@
    "counterexamples": "Rare elsewhere",
    "compare": "<scene> Malta",
    "sources": [
-    "wikipedia:Maltese alphabet"
+    "https://en.wikipedia.org/wiki/Maltese_alphabet",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -1048,7 +1105,8 @@
    "counterexamples": "Switzerland and Liechtenstein don't use ß (they write ss); Luxembourg and East Belgium use German too",
    "compare": "<scene> Germany",
    "sources": [
-    "wikipedia:ß"
+    "https://en.wikipedia.org/wiki/ß",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -1076,7 +1134,8 @@
    "counterexamples": "Lusophone Africa (Angola, Mozambique, Cape Verde) and Macau signage",
    "compare": "<scene> Portugal",
    "sources": [
-    "wikipedia:Portuguese orthography"
+    "https://en.wikipedia.org/wiki/Portuguese_orthography",
+    "https://www.unicode.org/charts/PDF/U0080.pdf"
    ]
   },
   {
@@ -1098,7 +1157,8 @@
    "counterexamples": "Valencian and Balearic signs (also Catalan); Roussillon in France has some Catalan signs",
    "compare": "<scene> Catalonia",
    "sources": [
-    "wikipedia:Catalan orthography"
+    "https://en.wikipedia.org/wiki/Catalan_orthography",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -1117,7 +1177,8 @@
    "counterexamples": "Welsh place names in Patagonia (Argentina) without bilingual road signs",
    "compare": "<scene> Wales",
    "sources": [
-    "wikipedia:Welsh orthography"
+    "https://en.wikipedia.org/wiki/Welsh_orthography",
+    "https://www.unicode.org/charts/PDF/U0100.pdf"
    ]
   },
   {
@@ -1143,7 +1204,9 @@
    "counterexamples": "Hong Kong, Gibraltar, Isle of Man, Jersey and Guernsey use the same scheme; Cyprus did until 2013 (older cars still carry it); British cars in Spain and France",
    "compare": "UK number plates",
    "sources": [
-    "wikipedia:Vehicle registration plates of the United Kingdom"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://www.gov.uk/displaying-number-plates/rules-number-plates",
+    "https://www.legislation.gov.uk/uksi/2001/561/schedule/2"
    ]
   },
   {
@@ -1165,16 +1228,16 @@
    "counterexamples": "Rear-only yellow means UK (other pattern); yellow plates also on taxis and trucks in many countries",
    "compare": "<country> car plate",
    "sources": [
-    "wikipedia:Vehicle registration plates of the Netherlands",
-    "wikipedia:Vehicle registration plates of Israel",
-    "wikipedia:Vehicle registration plates of Colombia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia"
    ]
   },
   {
    "id": "plate-mercosur",
    "category": "plates",
    "name": "Mercosur plate",
-   "look_for": "White plate with a blue band across the top carrying the country name and flag",
+   "look_for": "White plate with a blue band across the top (country name, MERCOSUR emblem) and the country's flag at the upper right",
    "countries": [
     "BR",
     "AR",
@@ -1189,7 +1252,8 @@
    "counterexamples": "Older plates still common (Brazil gray, Argentina black/white without top band)",
    "compare": "placa Mercosur <country>",
    "sources": [
-    "wikipedia:Mercosur vehicle registration plates"
+    "https://en.wikipedia.org/wiki/Mercosur_vehicle_registration_plates",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto"
    ]
   },
   {
@@ -1211,8 +1275,8 @@
    "counterexamples": "France: right band holds a regional logo and département number; Italy: year and province code. Older French plates lack the right band; Albania's standard plates (since 2011) also have blue bands at both ends",
    "compare": "targa auto / plaque d'immatriculation",
    "sources": [
-    "wikipedia:Vehicle registration plates of Italy",
-    "wikipedia:Vehicle registration plates of France"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
    ]
   },
   {
@@ -1231,7 +1295,7 @@
    "counterexamples": "Plates since 2020 dropped the yellow band",
    "compare": "matrícula Portugal",
    "sources": [
-    "wikipedia:Vehicle registration plates of Portugal"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal"
    ]
   },
   {
@@ -1253,8 +1317,8 @@
    "counterexamples": "Indonesia switched private plates to white in 2022 (black remains common); vintage cars elsewhere",
    "compare": "<country> car plate black",
    "sources": [
-    "wikipedia:Vehicle registration plates of Malaysia",
-    "wikipedia:Vehicle registration plates of Indonesia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia"
    ]
   },
   {
@@ -1273,7 +1337,8 @@
    "counterexamples": "Rare exports with plates still on",
    "compare": "Japan license plate",
    "sources": [
-    "wikipedia:Vehicle registration plates of Japan"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
+    "https://ja.wikipedia.org/wiki/%E8%87%AA%E5%8B%95%E8%BB%8A%E7%99%BB%E9%8C%B2%E7%95%AA%E5%8F%B7%E6%A8%99"
    ]
   },
   {
@@ -1292,7 +1357,8 @@
    "counterexamples": "Russian-registered cars in Belarus, Kazakhstan, Abkhazia, Crimea; Belarus has its flag at the left",
    "compare": "Russia license plate",
    "sources": [
-    "wikipedia:Vehicle registration plates of Russia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
+    "https://legalacts.ru/doc/gost-r-50577-2018-natsionalnyi-standart-rossiiskoi-federatsii-znaki-gosudarstvennye/"
    ]
   },
   {
@@ -1325,8 +1391,8 @@
    "counterexamples": "Shared by much of the Balkans and Eastern Europe; Australia (red front, grey back), Netherlands and Turkey look alike; Serbia's red rectangle sits off-center, Ukraine's is wider; Greece and Cyprus use a wedge with red front and white back too",
    "compare": "<country> road bollard",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1348,8 +1414,8 @@
    "counterexamples": "Germany and Luxembourg near identical; Latvia's posts are thinner, Estonia's cylindrical",
    "compare": "Leitpfosten <country>",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1372,8 +1438,8 @@
    "counterexamples": "Lithuania has orange front reflectors too; Chile uses a similar orange-and-white style",
    "compare": "baliza carretera España",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1393,8 +1459,8 @@
    "counterexamples": "Italy and Albania share it; check the language",
    "compare": "delineatore stradale Italia",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1414,8 +1480,8 @@
    "counterexamples": "Czech and Slovak share it; check the language",
    "compare": "směrový sloupek",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1434,8 +1500,8 @@
    "counterexamples": "Single-source detail; verify with the compare search",
    "compare": "słupek prowadzący",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1460,8 +1526,8 @@
    "counterexamples": "Used in overseas departments (Réunion, Guadeloupe, Martinique, French Guiana) and sometimes in Francophone Africa",
    "compare": "balise J6 route France",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1481,8 +1547,8 @@
    "counterexamples": "Austria's posts have a black 'hat' instead",
    "compare": "Leitpfosten Schweiz",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1501,8 +1567,8 @@
    "counterexamples": "Switzerland has curved black-and-white posts",
    "compare": "Leitpfosten Österreich",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1522,8 +1588,8 @@
    "counterexamples": "Generic description: many countries have some yellow on posts; Iceland's posts are mostly yellow with a distinct top edge, Denmark's yellow section is only on the front (single community source)",
    "compare": "<country> vejpæl / stika",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1542,8 +1608,8 @@
    "counterexamples": "Single-source detail",
    "compare": "New Zealand edge marker post",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1564,8 +1630,8 @@
    "counterexamples": "Peru also has cigarette-shaped posts (with or without black stripes)",
    "compare": "Mexico road bollard",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1588,8 +1654,8 @@
    "counterexamples": "Laos and Indonesia use similar posts; Sri Lanka has small black-and-white stones",
    "compare": "Thailand road post",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1609,8 +1675,8 @@
    "counterexamples": "Common pattern in several tropical countries",
    "compare": "<country> roadside post",
    "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
+    "https://geometas.com/metas/categories/bollards",
+    "https://geohints.com/"
    ]
   },
   {
@@ -1671,8 +1737,8 @@
    "counterexamples": "Splits large regional blocks only, so it is medium. The list aims to be complete (Americas, Caribbean, Australia/Oceania, parts of Southeast Asia, Ireland); a country missing from it is down-weighted, so report omissions. Europe and most of Africa use red-bordered triangles; Ireland is the European exception",
    "compare": "<country> warning sign",
    "sources": [
-    "wikipedia:Comparison of traffic signs in the Americas",
-    "wikipedia:Vienna Convention on Road Signs and Signals"
+    "https://en.wikipedia.org/wiki/Comparison_of_traffic_signs_in_the_Americas",
+    "https://en.wikipedia.org/wiki/Vienna_Convention_on_Road_Signs_and_Signals"
    ]
   },
   {
@@ -1699,7 +1765,7 @@
    "counterexamples": "Most of Europe fills the triangle white; some countries use yellow only for temporary roadworks",
    "compare": "<country> warning sign",
    "sources": [
-    "wikipedia:Comparison of European road signs"
+    "https://en.wikipedia.org/wiki/Comparison_of_European_road_signs"
    ]
   },
   {
@@ -1718,7 +1784,7 @@
    "counterexamples": "Taiwan and Mongolia use different borders; check the script",
    "compare": "China warning sign",
    "sources": [
-    "wikipedia:Road signs in China"
+    "https://en.wikipedia.org/wiki/Road_signs_in_China"
    ]
   },
   {
@@ -1743,7 +1809,7 @@
    "counterexamples": "Signs mixing ALTO and STOP exist; tourist props",
    "compare": "señal ALTO",
    "sources": [
-    "wikipedia:Stop sign"
+    "https://en.wikipedia.org/wiki/Stop_sign"
    ]
   },
   {
@@ -1776,7 +1842,7 @@
    "counterexamples": "Puerto Rico uses PARE; Spain and Portugal use STOP; Panama and Nicaragua use ALTO",
    "compare": "señal PARE",
    "sources": [
-    "wikipedia:Stop sign"
+    "https://en.wikipedia.org/wiki/Stop_sign"
    ]
   },
   {
@@ -1795,7 +1861,8 @@
    "counterexamples": "France uses STOP",
    "compare": "panneau ARRÊT Québec",
    "sources": [
-    "wikipedia:Stop sign"
+    "https://en.wikipedia.org/wiki/Stop_sign",
+    "https://www.quebec.ca/en/transports/traffic-road-safety/traffic-signs-and-signals/traffic-signs/regulatory-signs"
    ]
   },
   {
@@ -1814,7 +1881,8 @@
    "counterexamples": "Rare elsewhere",
    "compare": "止まれ 標識",
    "sources": [
-    "wikipedia:Road signs in Japan"
+    "https://en.wikipedia.org/wiki/Road_signs_in_Japan",
+    "https://www.city.otaru.lg.jp/docs/2020120800500/file_contents/hyousiki_kukaku-meirei.pdf"
    ]
   },
   {
@@ -1841,8 +1909,9 @@
    "counterexamples": "Liberia and US territories (Puerto Rico, Guam, US Virgin Islands, American Samoa, Northern Mariana Islands) use the same; most of the world uses a red circle",
    "compare": "speed limit sign",
    "sources": [
-    "wikipedia:Speed limits in the United States",
-    "wikipedia:Road signs in Canada"
+    "https://en.wikipedia.org/wiki/Speed_limits_in_the_United_States",
+    "https://en.wikipedia.org/wiki/Road_signs_in_Canada",
+    "https://mutcd.fhwa.dot.gov/"
    ]
   },
   {
@@ -1884,7 +1953,7 @@
    "counterexamples": "Several more European countries use green for motorways (see 'also', single-source); Germany, France, Spain and the Netherlands use blue; the UK and Ireland use green for primary (non-motorway) routes; green guide signs are normal in the Americas, Asia and Australia",
    "compare": "<country> motorway sign",
    "sources": [
-    "wikipedia:Comparison of European road signs"
+    "https://en.wikipedia.org/wiki/Comparison_of_European_road_signs"
    ]
   },
   {
@@ -1906,8 +1975,8 @@
    "counterexamples": "Taiwan and South Korea have similar dense pole wiring",
    "compare": "Japan utility pole",
    "sources": [
-    "geohints.com (community GeoGuessr reference)",
-    "wikipedia:Utility pole"
+    "https://geohints.com/",
+    "https://en.wikipedia.org/wiki/Utility_pole"
    ]
   },
   {
@@ -1934,7 +2003,7 @@
    "counterexamples": "Ladder-like perforated concrete poles are also common in Romania, Serbia, France, Poland, Spain and Portugal (single community source)",
    "compare": "Hungary concrete pole",
    "sources": [
-    "geohints.com (community GeoGuessr reference)"
+    "https://geohints.com/"
    ]
   },
   {
@@ -1957,7 +2026,7 @@
    "counterexamples": "Also seen in Slovakia and the Baltics",
    "compare": "Poland utility pole A-frame",
    "sources": [
-    "geohints.com (community GeoGuessr reference)"
+    "https://geohints.com/"
    ]
   },
   {
@@ -1980,7 +2049,7 @@
    "counterexamples": "Mexico, the Philippines and parts of Latin America use similar hardware",
    "compare": "<country> utility pole transformer",
    "sources": [
-    "wikipedia:Distribution transformer"
+    "https://en.wikipedia.org/wiki/Distribution_transformer"
    ]
   },
   {
@@ -2020,7 +2089,7 @@
    "counterexamples": "Europe uses yellow for temporary roadworks markings (Germany, Switzerland, Austria); Chile mostly uses white; Japan's yellow center means no overtaking; Finland has been repainting center lines white since 2020 (yellow remains on older roads)",
    "compare": "<country> road center line",
    "sources": [
-    "wikipedia:Road surface marking"
+    "https://en.wikipedia.org/wiki/Road_surface_marking"
    ]
   },
   {
@@ -2044,7 +2113,7 @@
    "counterexamples": "Many countries mix; roadworks paint",
    "compare": "",
    "sources": [
-    "wikipedia:Road surface marking"
+    "https://en.wikipedia.org/wiki/Road_surface_marking"
    ]
   },
   {
@@ -2074,7 +2143,7 @@
    "counterexamples": "US divided highways have yellow on the median side only, not the outer edge",
    "compare": "<country> road yellow edge line",
    "sources": [
-    "wikipedia:Road surface marking"
+    "https://en.wikipedia.org/wiki/Road_surface_marking"
    ]
   },
   {
@@ -2098,7 +2167,7 @@
    "counterexamples": "Hong Kong, Malta and Cyprus inherited British markings",
    "compare": "zebra crossing zigzag lines",
    "sources": [
-    "wikipedia:Zebra crossing"
+    "https://en.wikipedia.org/wiki/Zebra_crossing"
    ]
   },
   {
@@ -2121,7 +2190,7 @@
    "counterexamples": "Hong Kong and Malta; in the Americas double yellow is a center line, not a kerb marking",
    "compare": "double yellow lines parking",
    "sources": [
-    "wikipedia:Double yellow lines"
+    "https://en.wikipedia.org/wiki/Double_yellow_lines"
    ]
   },
   {
@@ -2141,7 +2210,7 @@
    "counterexamples": "Temporary crossings elsewhere; some crossings alternate yellow and white in other countries",
    "compare": "Fussgängerstreifen gelb",
    "sources": [
-    "wikipedia:Zebra crossing"
+    "https://en.wikipedia.org/wiki/Zebra_crossing"
    ]
   },
   {
@@ -2166,7 +2235,7 @@
    "counterexamples": "India, Sri Lanka, Malaysia and other former colonies kept them; Ireland and Hong Kong repainted theirs green",
    "compare": "pillar box",
    "sources": [
-    "wikipedia:Pillar box"
+    "https://en.wikipedia.org/wiki/Pillar_box"
    ]
   },
   {
@@ -2187,7 +2256,7 @@
    "counterexamples": "Old red boxes remain in Hong Kong",
    "compare": "<country> post box green",
    "sources": [
-    "wikipedia:Post box"
+    "https://en.wikipedia.org/wiki/Post_box"
    ]
   },
   {
@@ -2216,7 +2285,7 @@
    "counterexamples": "Many national posts use yellow branding; Cyprus kept British pillar boxes but painted them yellow; Belgian boxes are red",
    "compare": "<country> post box",
    "sources": [
-    "wikipedia:Post box"
+    "https://en.wikipedia.org/wiki/Post_box"
    ]
   },
   {
@@ -2236,7 +2305,7 @@
    "counterexamples": "Sweden has blue boxes for local mail; some Asian couriers use blue",
    "compare": "<country> mailbox",
    "sources": [
-    "wikipedia:Post box"
+    "https://en.wikipedia.org/wiki/Post_box"
    ]
   },
   {
@@ -2259,7 +2328,7 @@
    "counterexamples": "Taiwan, South Korea and Thailand use similar mirrors",
    "compare": "カーブミラー",
    "sources": [
-    "geohints.com (community GeoGuessr reference)"
+    "https://geohints.com/"
    ]
   },
   {
@@ -2287,7 +2356,7 @@
    "counterexamples": "Also common in Jordan, Lebanon, China, Tunisia and southern Spain",
    "compare": "rooftop solar water heaters <country>",
    "sources": [
-    "wikipedia:Solar water heating"
+    "https://en.wikipedia.org/wiki/Solar_water_heating"
    ]
   },
   {
@@ -2315,7 +2384,7 @@
    "counterexamples": "Widespread in the Middle East, North Africa, the Balkans and Latin America",
    "compare": "rebar on rooftops",
    "sources": [
-    "wikipedia:Rebar"
+    "https://en.wikipedia.org/wiki/Rebar"
    ]
   }
  ]

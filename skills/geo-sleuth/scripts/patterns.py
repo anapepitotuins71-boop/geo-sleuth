@@ -214,7 +214,10 @@ def cmd_show(args) -> None:
     for key, label in (("also", "Also (half weight)"), ("against", "Against")):
         if p.get(key):
             print(f"  {label}: {', '.join(f'{c} {country_name(c)}' for c in p[key])}")
-    if p.get("closed"):
+    if p.get("closed") and p["category"] == "script":
+        print("  Closed list only with --official (writing on official/public signs or repeated across the scene): then other country "
+              "candidates are down-weighted. Without it the list is open: writing travels with restaurants and diaspora shops")
+    elif p.get("closed"):
         print("  Closed list: other country candidates are down-weighted")
     if p.get("within"):
         print(f"  Within the country: {p['within']}")
