@@ -1,0 +1,706 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?![A-Z]{2}\\d{3}[A-Z]{2}$)(?:AG|AL|AN|AO|AP|AQ|AR|AT|AV|BA|BG|BI|BL|BN|BO|BR|BS|BT|BZ|CA|CB|CE|CH|CI|CL|CN|CO|CR|CS|CT|CZ|EN|FC|FE|FG|FI|FM|FR|GE|GO|GR|IM|IS|KR|LC|LE|LI|LO|LT|LU|MB|MC|ME|MI|MN|MO|MS|MT|NA|NO|NU|OG|OR|OT|PA|PC|PD|PE|PG|PI|PN|PO|PR|PT|PU|PV|PZ|RA|RC|RE|RG|RI|RM|RN|RO|SA|SI|SO|SP|SR|SS|SU|SV|TA|TE|TN|TO|TP|TR|TS|TV|UD|VA|VB|VC|VE|VI|VR|VS|VT|VV)(?=[A-Z0-9]{0,6}$)",
+  "usage": "an old provincial plate (MI 123456, TO A12345) or just its two-letter sigla (MI, TO)",
+  "note": "Province where the car was registered, not where the photo was taken. Only the provincial system 1927 to 28 Feb 1994 (two letters + up to six characters) carries a province in the registration. Since 1994 the national serial AA 000 AA carries none; since 7 Feb 1999 an optional province code and registration year can sit in the right-hand band, and in most cases it is empty. Provinces created after 1927 (for example PN, LC, LO, RN, BI, PO, VB, KR, VV) only have their own sigla from their creation, so older cars from those areas carry the parent province. OT, OG, VS, CI were the Sardinian sigle of 2005-2016, SU of 2016-2025. AO is the Aosta Valley.",
+  "miss_note": "a national plate (AB 123 CD) carries no province; EE (export), CD and CC (diplomatic and consular), EI/AM/MM (army, air force, navy, red letters) and other special series are not provincial",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy (system dates 1927, 1994, 1999; right band optional)",
+   "https://github.com/matteocontrini/comuni-json (sigla automobilistica of every province, ISTAT-based list)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia (CC BY-SA 4.0) and ISTAT data (CC BY 3.0 IT)",
+  "count": 111
+ },
+ "entries": {
+  "AG": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Agrigento"
+   }
+  ],
+  "AL": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Alessandria"
+   }
+  ],
+  "AN": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ancona"
+   }
+  ],
+  "AO": [
+   {
+    "admin1": "Valle d'Aosta"
+   }
+  ],
+  "AP": [
+   {
+    "admin1": "Marche",
+    "admin2": "Ascoli Piceno"
+   }
+  ],
+  "AQ": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "L'Aquila"
+   }
+  ],
+  "AR": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Arezzo"
+   }
+  ],
+  "AT": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Asti"
+   }
+  ],
+  "AV": [
+   {
+    "admin1": "Campania",
+    "admin2": "Avellino"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Bari"
+   }
+  ],
+  "BG": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Bergamo"
+   }
+  ],
+  "BI": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Biella"
+   }
+  ],
+  "BL": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Belluno"
+   }
+  ],
+  "BN": [
+   {
+    "admin1": "Campania",
+    "admin2": "Benevento"
+   }
+  ],
+  "BO": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Bologna"
+   }
+  ],
+  "BR": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Brindisi"
+   }
+  ],
+  "BS": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Brescia"
+   }
+  ],
+  "BT": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Barletta-Andria-Trani"
+   }
+  ],
+  "BZ": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Bolzano - Bozen"
+   }
+  ],
+  "CA": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Cagliari"
+   }
+  ],
+  "CB": [
+   {
+    "admin1": "Molise",
+    "admin2": "Campobasso"
+   }
+  ],
+  "CE": [
+   {
+    "admin1": "Campania",
+    "admin2": "Caserta"
+   }
+  ],
+  "CH": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Chieti"
+   }
+  ],
+  "CL": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Caltanissetta"
+   }
+  ],
+  "CN": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Cuneo"
+   }
+  ],
+  "CO": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Como"
+   }
+  ],
+  "CR": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Cremona"
+   }
+  ],
+  "CS": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Cosenza"
+   }
+  ],
+  "CT": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Catania"
+   }
+  ],
+  "CZ": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Catanzaro"
+   }
+  ],
+  "EN": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Enna"
+   }
+  ],
+  "FC": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Forlì-Cesena"
+   }
+  ],
+  "FE": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ferrara"
+   }
+  ],
+  "FG": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Foggia"
+   }
+  ],
+  "FI": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Firenze"
+   }
+  ],
+  "FM": [
+   {
+    "admin1": "Marche",
+    "admin2": "Fermo"
+   }
+  ],
+  "FR": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Frosinone"
+   }
+  ],
+  "GE": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Genova"
+   }
+  ],
+  "GO": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Gorizia"
+   }
+  ],
+  "GR": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Grosseto"
+   }
+  ],
+  "IM": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Provincia di Imperia"
+   }
+  ],
+  "IS": [
+   {
+    "admin1": "Molise",
+    "admin2": "Isernia"
+   }
+  ],
+  "KR": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Crotone"
+   }
+  ],
+  "LC": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lecco"
+   }
+  ],
+  "LE": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Lecce"
+   }
+  ],
+  "LI": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Livorno"
+   }
+  ],
+  "LO": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Lodi"
+   }
+  ],
+  "LT": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Latina"
+   }
+  ],
+  "LU": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Lucca"
+   }
+  ],
+  "MB": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Monza e della Brianza"
+   }
+  ],
+  "MC": [
+   {
+    "admin1": "Marche",
+    "admin2": "Macerata"
+   }
+  ],
+  "ME": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Messina"
+   }
+  ],
+  "MI": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Milano"
+   }
+  ],
+  "MN": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Mantova"
+   }
+  ],
+  "MO": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Modena"
+   }
+  ],
+  "MS": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Massa-Carrara"
+   }
+  ],
+  "MT": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Matera"
+   }
+  ],
+  "NA": [
+   {
+    "admin1": "Campania",
+    "admin2": "Napoli"
+   }
+  ],
+  "NO": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Novara"
+   }
+  ],
+  "NU": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Nuoro"
+   }
+  ],
+  "OR": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Oristano"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Palermo"
+   }
+  ],
+  "PC": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Piacenza"
+   }
+  ],
+  "PD": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Padova"
+   }
+  ],
+  "PE": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Pescara"
+   }
+  ],
+  "PG": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Perugia"
+   }
+  ],
+  "PI": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pisa"
+   }
+  ],
+  "PN": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Pordenone"
+   }
+  ],
+  "PO": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Prato"
+   }
+  ],
+  "PR": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Parma"
+   }
+  ],
+  "PT": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Pistoia"
+   }
+  ],
+  "PU": [
+   {
+    "admin1": "Marche",
+    "admin2": "Pesaro e Urbino"
+   }
+  ],
+  "PV": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Pavia"
+   }
+  ],
+  "PZ": [
+   {
+    "admin1": "Basilicata",
+    "admin2": "Potenza"
+   }
+  ],
+  "RA": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Ravenna"
+   }
+  ],
+  "RC": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Reggio Calabria"
+   }
+  ],
+  "RE": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Reggio Emilia"
+   }
+  ],
+  "RG": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Ragusa"
+   }
+  ],
+  "RI": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Rieti"
+   }
+  ],
+  "RM": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Roma Capitale"
+   }
+  ],
+  "RN": [
+   {
+    "admin1": "Emilia-Romagna",
+    "admin2": "Rimini"
+   }
+  ],
+  "RO": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Rovigo"
+   }
+  ],
+  "SA": [
+   {
+    "admin1": "Campania",
+    "admin2": "Salerno"
+   }
+  ],
+  "SI": [
+   {
+    "admin1": "Toscana",
+    "admin2": "Siena"
+   }
+  ],
+  "SO": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Sondrio"
+   }
+  ],
+  "SP": [
+   {
+    "admin1": "Liguria",
+    "admin2": "La Spezia"
+   }
+  ],
+  "SR": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Siracusa"
+   }
+  ],
+  "SS": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sassari",
+    "note": "plate SS was also issued to Olbia-Tempio (Gallura) comuni until 2005"
+   }
+  ],
+  "SU": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente",
+    "unverified": true,
+    "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Medio Campidano",
+    "unverified": true,
+    "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
+   },
+   {
+    "admin1": "Sardegna",
+    "admin2": "Cagliari",
+    "unverified": true,
+    "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
+   }
+  ],
+  "SV": [
+   {
+    "admin1": "Liguria",
+    "admin2": "Savona"
+   }
+  ],
+  "TA": [
+   {
+    "admin1": "Puglia",
+    "admin2": "Taranto"
+   }
+  ],
+  "TE": [
+   {
+    "admin1": "Abruzzo",
+    "admin2": "Teramo"
+   }
+  ],
+  "TN": [
+   {
+    "admin1": "Trentino-Alto Adige",
+    "admin2": "Provincia di Trento"
+   }
+  ],
+  "TO": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Torino"
+   }
+  ],
+  "TP": [
+   {
+    "admin1": "Sicilia",
+    "admin2": "Trapani"
+   }
+  ],
+  "TR": [
+   {
+    "admin1": "Umbria",
+    "admin2": "Terni"
+   }
+  ],
+  "TS": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Trieste"
+   }
+  ],
+  "TV": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Treviso"
+   }
+  ],
+  "UD": [
+   {
+    "admin1": "Friuli-Venezia Giulia",
+    "admin2": "Udine"
+   }
+  ],
+  "VA": [
+   {
+    "admin1": "Lombardia",
+    "admin2": "Varese"
+   }
+  ],
+  "VB": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Verbano-Cusio-Ossola"
+   }
+  ],
+  "VC": [
+   {
+    "admin1": "Piemonte",
+    "admin2": "Vercelli"
+   }
+  ],
+  "VE": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Venezia"
+   }
+  ],
+  "VI": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Vicenza"
+   }
+  ],
+  "VR": [
+   {
+    "admin1": "Veneto",
+    "admin2": "Verona"
+   }
+  ],
+  "VT": [
+   {
+    "admin1": "Lazio",
+    "admin2": "Viterbo"
+   }
+  ],
+  "VV": [
+   {
+    "admin1": "Calabria",
+    "admin2": "Vibo Valentia"
+   }
+  ],
+  "OT": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Gallura Nord-Est Sardegna",
+    "note": "Olbia-Tempio province (2005–2016): Gallura"
+   }
+  ],
+  "OG": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Ogliastra",
+    "note": "Ogliastra province, plates 2005–2016"
+   }
+  ],
+  "VS": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Medio Campidano",
+    "note": "Medio Campidano province, plates 2005–2016"
+   }
+  ],
+  "CI": [
+   {
+    "admin1": "Sardegna",
+    "admin2": "Sulcis Iglesiente",
+    "note": "Carbonia-Iglesias province, plates 2005–2016"
+   }
+  ]
+ }
+}

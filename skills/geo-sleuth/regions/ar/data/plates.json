@@ -1,0 +1,144 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^[A-Z](?=\\d{6,7}$|$)",
+  "usage": "the first letter of a plate of the 1964/1972–1994 format (a letter then six digits, e.g. C 123456, B1234567) or just that letter (X)",
+  "note": "Province where the vehicle was first registered, not where the photo was taken. Black plates with embossed white characters, one letter + six digits (a seventh digit appears above the letter for the million-plus series in Buenos Aires province and the capital). The letter is the same as the first letter of the CPA postal code and the ISO 3166-2:AR code. Plates were introduced from 1 June 1964 in the capital, 1965 in Greater Buenos Aires, 1967 in Mendoza, Neuquén and Salta, 1969 elsewhere, and this scheme was valid until 31 December 1994 (Mendoza switched on 1 December 1994).",
+  "miss_note": "the 1995–2016 plates (AAA 000, three letters then three digits) and the Mercosur plates since 2016 (AB 123 CD) carry no province: miss. Letters R–X followed by two letters and three digits (e.g. RAA 000) were 1995 plates for older cars, not provinces; a plate with one letter and six digits whose letter is I or O is a misread",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina (1964–1994 provincial letters table, dates of the rollout, 1995 format)",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:AR (the same letters as province codes)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 24
+ },
+ "entries": {
+  "B": [
+   {
+    "admin1": "Buenos Aires",
+    "note": "Buenos Aires province, which did not include the capital (that was C)"
+   }
+  ],
+  "K": [
+   {
+    "admin1": "Catamarca"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Chaco"
+   }
+  ],
+  "U": [
+   {
+    "admin1": "Chubut"
+   }
+  ],
+  "C": [
+   {
+    "admin1": "Ciudad Autónoma de Buenos Aires",
+    "note": "Capital Federal: the city, not the province"
+   }
+  ],
+  "X": [
+   {
+    "admin1": "Córdoba"
+   }
+  ],
+  "W": [
+   {
+    "admin1": "Corrientes"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "Entre Ríos"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Formosa"
+   }
+  ],
+  "Y": [
+   {
+    "admin1": "Jujuy"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "La Pampa"
+   }
+  ],
+  "F": [
+   {
+    "admin1": "La Rioja"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "Mendoza"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "Misiones"
+   }
+  ],
+  "Q": [
+   {
+    "admin1": "Neuquén"
+   }
+  ],
+  "R": [
+   {
+    "admin1": "Río Negro"
+   }
+  ],
+  "A": [
+   {
+    "admin1": "Salta"
+   }
+  ],
+  "J": [
+   {
+    "admin1": "San Juan"
+   }
+  ],
+  "D": [
+   {
+    "admin1": "San Luis"
+   }
+  ],
+  "Z": [
+   {
+    "admin1": "Santa Cruz"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Santa Fe"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Santiago del Estero"
+   }
+  ],
+  "V": [
+   {
+    "admin1": "Tierra del Fuego"
+   }
+  ],
+  "T": [
+   {
+    "admin1": "Tucumán"
+   }
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+33",
+    "0033",
+    "+262",
+    "+590",
+    "+594",
+    "+596",
+    "+508"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^(?!0508)(?:0262|0263|0269|0590|0594|0596|01|02|03|04|05)",
+  "usage": "a French landline (01 42 68 53 00, +33 1 42 68 53 00) or its first two digits (01 to 05); overseas fixed lines 0262/0263 Réunion, 0269 Mayotte, 0590 Guadeloupe, 0594 Guyane, 0596 Martinique",
+  "note": "Metropolitan numbers have no area code: the first two digits are only a zone (01 Île-de-France, 02 north-west, 03 north-east, 04 south-east, 05 south-west) since the 1996 ten-digit plan. Finer prefixes (the next two digits) once followed exchanges and départements, but number portability and operators' blocks since 2006 make them unreliable, so this table stops at the zone. Zone 04 and 05 both reach into Occitanie. Landline numbers also belong to VoIP boxes (09) that are not geographic. 0508 is Saint-Pierre-et-Miquelon. Since 1 January 2023 (Arcep) a metropolitan 01–05 number is no longer tied to its zone: a subscriber who moves keeps it, and a new subscriber may get a number from another zone, so a recent number points to a zone only weakly; overseas numbers stay specific to each territory.",
+  "miss_note": "06 and 07 mobile, 08 special and 09 non-geographic (VoIP box) numbers say nothing about location; 0508 (Saint-Pierre-et-Miquelon), 0690 to 0697 (overseas mobiles)",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_France (zones 01 to 05, overseas prefixes 0262/0263, 0269, 0590, 0594, 0596, 0508)",
+   "https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/fin-du-decoupage-geographique-des-numeros-fixes-les-nouvelles-regles-en-vigueur.html (Arcep: end of geographic zoning on 1 January 2023)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0; zone-to-région assignments for 02 to 05 marked unverified",
+  "count": 11,
+  "prefix_keys": true
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Île-de-France"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Bretagne",
+    "unverified": true,
+    "note": "zone 02 = north-west; region assignment from the numbering plan's zones, not a source page"
+   },
+   {
+    "admin1": "Normandie",
+    "unverified": true,
+    "note": "zone 02 = north-west"
+   },
+   {
+    "admin1": "Pays de la Loire",
+    "unverified": true,
+    "note": "zone 02 = north-west"
+   },
+   {
+    "admin1": "Centre-Val de Loire",
+    "unverified": true,
+    "note": "zone 02 = north-west"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Hauts-de-France",
+    "unverified": true,
+    "note": "zone 03 = north-east"
+   },
+   {
+    "admin1": "Grand Est",
+    "unverified": true,
+    "note": "zone 03 = north-east"
+   },
+   {
+    "admin1": "Bourgogne-Franche-Comté",
+    "unverified": true,
+    "note": "zone 03 = north-east"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Auvergne-Rhône-Alpes",
+    "unverified": true,
+    "note": "zone 04 = south-east"
+   },
+   {
+    "admin1": "Provence-Alpes-Côte d'Azur",
+    "unverified": true,
+    "note": "zone 04 = south-east"
+   },
+   {
+    "admin1": "Corse",
+    "unverified": true,
+    "note": "zone 04 = south-east"
+   },
+   {
+    "admin1": "Occitanie",
+    "unverified": true,
+    "note": "zone 04 = south-east: only the eastern départements (Gard, Hérault, Lozère, Aude, Pyrénées-Orientales); the rest of Occitanie is zone 05"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Nouvelle-Aquitaine",
+    "unverified": true,
+    "note": "zone 05 = south-west"
+   },
+   {
+    "admin1": "Occitanie",
+    "unverified": true,
+    "note": "zone 05 = south-west: Toulouse and the western départements; Gard, Hérault, Lozère, Aude, Pyrénées-Orientales are zone 04"
+   }
+  ],
+  "0262": [
+   {
+    "admin1": "La Réunion",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0263": [
+   {
+    "admin1": "La Réunion",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0269": [
+   {
+    "admin1": "Mayotte",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0590": [
+   {
+    "admin1": "Guadeloupe",
+    "note": "also Saint-Barthélemy and Saint-Martin (overseas collectivities, outside this table)"
+   }
+  ],
+  "0594": [
+   {
+    "admin1": "Guyane",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ],
+  "0596": [
+   {
+    "admin1": "Martinique",
+    "note": "overseas département's own fixed-line prefix"
+   }
+  ]
+ }
+}

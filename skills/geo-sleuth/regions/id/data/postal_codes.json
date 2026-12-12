@@ -1,0 +1,169 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "ID-",
+    "ID"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[1-9](?:\\d{4})?$",
+  "usage": "a 5-digit kode pos (10110, 40115, 80361) or just its first digit; the first digit is the postal zone",
+  "note": "The first digit of the 5-digit kode pos gives one of 9 zones (an island group, not a province), so a hit lists several provinces; the 2nd-3rd digits are the regency or city, the 4th the district. Jakarta codes differ: the third digit is the district (kecamatan), the fourth the village, the fifth 0. Zone 1 covers the Jakarta metropolitan area including Bekasi, Bogor, Depok and Tangerang, which lie in Jawa Barat and Banten.",
+  "miss_note": "first digit 0 does not exist; not 5 digits: a foreign code (Malaysia 5 digits too, Timor-Leste has none), a house number or a misread digit",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Indonesia (zones; the page cites kodepos.nomor.net)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 9,
+  "prefix_keys": true
+ },
+ "entries": {
+  "1": [
+   {
+    "admin1": "Daerah Khusus Ibukota Jakarta",
+    "note": "Jakarta metropolitan area"
+   },
+   {
+    "admin1": "Jawa Barat",
+    "note": "Bekasi (city, regency), Bogor (city, regency), Depok"
+   },
+   {
+    "admin1": "Banten",
+    "note": "Tangerang (city, regency), South Tangerang"
+   }
+  ],
+  "2": [
+   {
+    "admin1": "Aceh"
+   },
+   {
+    "admin1": "Sumatera Utara"
+   },
+   {
+    "admin1": "Sumatera Barat"
+   },
+   {
+    "admin1": "Riau"
+   },
+   {
+    "admin1": "Kepulauan Riau"
+   }
+  ],
+  "3": [
+   {
+    "admin1": "Bengkulu"
+   },
+   {
+    "admin1": "Jambi"
+   },
+   {
+    "admin1": "Kepulauan Bangka Belitung"
+   },
+   {
+    "admin1": "Sumatera Selatan"
+   },
+   {
+    "admin1": "Lampung"
+   }
+  ],
+  "4": [
+   {
+    "admin1": "Banten",
+    "note": "except the Jakarta metropolitan area"
+   },
+   {
+    "admin1": "Jawa Barat",
+    "note": "except the Jakarta metropolitan area"
+   }
+  ],
+  "5": [
+   {
+    "admin1": "Jawa Tengah"
+   },
+   {
+    "admin1": "Daerah Istimewa Yogyakarta"
+   }
+  ],
+  "6": [
+   {
+    "admin1": "Jawa Timur"
+   }
+  ],
+  "7": [
+   {
+    "admin1": "Kalimantan Barat"
+   },
+   {
+    "admin1": "Kalimantan Tengah"
+   },
+   {
+    "admin1": "Kalimantan Selatan"
+   },
+   {
+    "admin1": "Kalimantan Timur"
+   },
+   {
+    "admin1": "Kalimantan Utara"
+   }
+  ],
+  "8": [
+   {
+    "admin1": "Bali"
+   },
+   {
+    "admin1": "Nusa Tenggara Barat"
+   },
+   {
+    "admin1": "Nusa Tenggara Timur"
+   }
+  ],
+  "9": [
+   {
+    "admin1": "Sulawesi Utara"
+   },
+   {
+    "admin1": "Gorontalo"
+   },
+   {
+    "admin1": "Sulawesi Tengah"
+   },
+   {
+    "admin1": "Sulawesi Barat"
+   },
+   {
+    "admin1": "Sulawesi Selatan"
+   },
+   {
+    "admin1": "Sulawesi Tenggara"
+   },
+   {
+    "admin1": "Maluku"
+   },
+   {
+    "admin1": "Maluku Utara"
+   },
+   {
+    "admin1": "Papua"
+   },
+   {
+    "admin1": "Papua Barat"
+   },
+   {
+    "admin1": "Papua Barat Daya"
+   },
+   {
+    "admin1": "Papua Selatan"
+   },
+   {
+    "admin1": "Papua Tengah"
+   },
+   {
+    "admin1": "Papua Pegunungan"
+   }
+  ]
+ }
+}

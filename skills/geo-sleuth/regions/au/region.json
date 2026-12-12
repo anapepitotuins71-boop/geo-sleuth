@@ -1,0 +1,48 @@
+{
+ "code": "AU",
+ "name": "Australia",
+ "names": [
+  "Australia",
+  "AU",
+  "Commonwealth of Australia",
+  "Aussie",
+  "Straya"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "state or territory"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "au"
+  },
+  "street_view": "gsv.py",
+  "datum": "GDA2020 (since 2020; GDA94 before), within about 1.5 m of WGS84 (GDA2020 is fixed to the plate and drifts about 7 cm a year from WGS84/ITRF): report WGS84 only; maps from before 2000 may use AGD66/AGD84, with offsets of about 200 m, never mix them"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "postcode (shop signs, vans, letterhead; four digits, the first one is the state) or landline (02/03/07/08 plus the first digits of the local number on vans and shopfronts) → `clues.py lookup postal-code|area-code <value> --country au` + `board.py apply`; there is no plate lookup because plates carry no place code, but plate colours and slogans name the state (see clues.md)",
+  "livery": "city buses and trams → `revimg.py --query \"<city> bus livery\" --text-engines bingintl` per candidate city; Melbourne's tram network (yarra trams) and hook-turn signs are distinctive, read the operator and route number before the colour",
+  "municipal": "power poles (Stobie poles in South Australia), street-name plates, bin and bollard styles, house stilts (Queenslander) → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
+  "network": "route markers: alphanumeric (A1, B20, M31) and older numeric National and State Route shields differ by state → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate"
+ }
+}

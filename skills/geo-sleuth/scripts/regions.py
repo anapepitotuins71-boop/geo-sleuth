@@ -205,7 +205,7 @@ def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
     if key is None:
         return {"status": "no_match", "matches": [], "note": meta.get("miss_note", "not in the table"), **base}
     note = ""
-    if meta.get("key_pattern") and key != target:
+    if meta.get("key_pattern") and key != target and not meta.get("prefix_keys"):
         note = f"only '{key}' matched; '{target[len(key):]}' is not in the table (new series, or table out of date)"
     matches = []
     for e in entries[key]:

@@ -78,7 +78,7 @@ class BundledPacks(unittest.TestCase):
     def test_cn_lookups_keep_their_answers(self):
         m = regions.lookup("plate", "粤B·12345", "cn")["matches"]
         self.assertEqual([(x["admin1"], x.get("admin2")) for x in m], [("广东省", "深圳市")])
-        m = regions.lookup("area-code", "0817-1234567")["matches"]
+        m = [x for x in regions.lookup("area-code", "0817-1234567")["matches"] if x["country_code"] == "CN"]
         self.assertEqual([(x["country_code"], x["admin2"]) for x in m], [("CN", "南充市")])
 
     def test_descriptions_are_not_places(self):
@@ -88,7 +88,7 @@ class BundledPacks(unittest.TestCase):
         self.assertEqual({k for k in regions.MATCH_LEVELS if m[0].get(k)}, {"admin1"})
 
     def test_unknown_country_is_unsupported_not_china(self):
-        r = run("clues.py", "lookup", "area-code", "020", "--country", "India", "--json")
+        r = run("clues.py", "lookup", "area-code", "020", "--country", "Iceland", "--json")
         d = json.loads(r.stdout)
         self.assertEqual(d["status"], "unsupported")
         self.assertEqual(d["matches"], [])
@@ -98,12 +98,12 @@ class BundledPacks(unittest.TestCase):
         self.assertEqual(d["status"], "unsupported")
 
     def test_foreign_plate_format_is_not_matched_against_cn(self):
-        d = regions.lookup("plate", "KA01AB1234")
+        d = regions.lookup("plate", "12-345-67")   # Israeli layout: no installed pack takes it
         self.assertEqual(d["matches"], [])
 
     def test_foreign_plate_format_reaches_the_agent_with_each_table_usage(self):
         # QA against the bundled packs, which is what an agent runs; the status rules themselves are in MixedFormatPacks.
-        d = regions.lookup("plate", "KA01AB1234")
+        d = regions.lookup("plate", "12-345-67")
         self.assertEqual((d["status"], d["searched"]), ("not_applicable", []))
         self.assertIn("doesn't fit the CN plate format", d["note"])
         self.assertIn("whole civil plate", d["note"])          # TR usage reaches the caller too
@@ -169,7 +169,7 @@ class FixturePack(unittest.TestCase):
 
     def test_no_country_returns_every_country(self):
         d = self.lookup("area-code", "020")
-        self.assertEqual(sorted(m["country_code"] for m in d["matches"]), ["CN", "QQ"])
+        self.assertLessEqual({"CN", "QQ"}, {m["country_code"] for m in d["matches"]})
         self.assertIn("several countries", d["note"])
 
     def alias_pack(self, **alias) -> tuple[Path, dict]:
@@ -214,7 +214,7 @@ class FixturePack(unittest.TestCase):
 
     def test_removing_the_pack_leaves_cn_unchanged(self):
         with_pack = [m for m in self.lookup("area-code", "0817")["matches"] if m["country_code"] == "CN"]
-        without = json.loads(run("clues.py", "lookup", "area-code", "0817", "--json").stdout)["matches"]
+        without = [m for m in json.loads(run("clues.py", "lookup", "area-code", "0817", "--json").stdout)["matches"] if m["country_code"] == "CN"]
         self.assertEqual(with_pack, without)
 
     def test_multi_place_key_gives_one_candidate_each(self):
@@ -271,26 +271,26 @@ class FixturePack(unittest.TestCase):
         return json.loads((self.root / "board.json").read_text(encoding="utf-8"))
 
     def test_country_without_the_table_is_not_down_weighted(self):
-        # India has no pack here: an area code that isn't Chinese says nothing about India
+        # Iceland has no pack: an area code that isn't Chinese says nothing about India
         self.board("init", "--photo", "x.jpg")
-        self.board("add", "China", "India", "Testland", "--level", "country")
+        self.board("add", "China", "Iceland", "Testland", "--level", "country")
         self.board("apply", "--kind", "area-code", "--value", "0817")
         lr = {}
         for e in self.read_board()["evidence"]:
             lr.setdefault(e["candidate"], []).append(e["lr"])
         self.assertEqual(lr["China"], [20.0])
-        self.assertNotIn("India", lr)
+        self.assertNotIn("Iceland", lr)
         self.assertEqual(lr["Testland"], [0.05])   # its table was searched and had no 0817
 
     def test_country_context_doesnt_stand_in_for_unknown_countries(self):
         for how in (("init", "--photo", "x.jpg", "--country", "cn"), ("init", "--photo", "x.jpg")):
             (self.root / "board.json").unlink(missing_ok=True)
             self.board(*how)
-            self.board("add", "China", "India", "--level", "country")
+            self.board("add", "China", "Iceland", "--level", "country")
             self.board("apply", "--kind", "area-code", "--value", "0817", "--country", "cn")
             cands = {e["candidate"] for e in self.read_board()["evidence"]}
             self.assertIn("China", cands)
-            self.assertNotIn("India", cands, how)
+            self.assertNotIn("Iceland", cands, how)
 
     def test_province_and_same_stem_city_are_two_places(self):
         self.board("init", "--photo", "x.jpg")
@@ -319,15 +319,15 @@ class FixturePack(unittest.TestCase):
         bad.mkdir(parents=True)
         (bad / "region.json").write_text(json.dumps({"code": "ZZ", "name": "Brokenland", "names": ["Brokenland"], "status": "stub",
                                                      "docs": [], "lookups": {"area-code": {"file": "data/missing.json"}}}), encoding="utf-8")
-        d = self.lookup("area-code", "0817")
-        self.assertEqual([m["country_code"] for m in d["matches"]], ["CN"])
+        d = self.lookup("area-code", "0937")
+        self.assertEqual(sorted({m["country_code"] for m in d["matches"]}), ["CN"])
         self.assertIn("ZZ pack is broken", d["note"])
-        self.assertEqual(self.lookup("area-code", "0817", "--country", "zz")["status"], "error")
+        self.assertEqual(self.lookup("area-code", "0937", "--country", "zz")["status"], "error")
         # valid JSON of the wrong shape: same isolation, and lint reports it instead of crashing
         (bad / "data").mkdir()
         (bad / "data" / "missing.json").write_text("[]", encoding="utf-8")
-        d = self.lookup("area-code", "0817")
-        self.assertEqual([m["country_code"] for m in d["matches"]], ["CN"])
+        d = self.lookup("area-code", "0937")
+        self.assertEqual(sorted({m["country_code"] for m in d["matches"]}), ["CN"])
         r = run("regions.py", "lint", "zz", env=self.env)
         self.assertEqual(r.returncode, 1)
         self.assertIn("must be an object", r.stdout)

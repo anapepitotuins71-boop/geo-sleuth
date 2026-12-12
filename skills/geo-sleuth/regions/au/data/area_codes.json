@@ -1,0 +1,1286 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+610",
+    "+61",
+    "0061"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[2378]\\d*",
+  "usage": "an Australian landline (02 9xxx xxxx, (03) 9xxx xxxx, +61 7 3xxx xxxx, 08 8xxx xxxx) or its area code with the first digits of the local number (029, 0361, 08 82); the bare area code alone (02, 03, 07, 08) gives the region only",
+  "note": "Australia has only four geographic area codes (02 central east, 03 south east, 07 north east, 08 central and west) and they do not follow state borders. The first two digits of the 8-digit local number (or one digit for the capitals: 02 7/8/9 Sydney, 03 7/8/9 Melbourne, 07 2/3 Brisbane) narrow the code to a zone. Twin zones (02 6x and 02 5x, 03 4x and 03 5x, 08 7x and 08 8x) cover the same towns and were added when numbers ran out. The ACMA numbering plan added new zones in 2025, listed here as given by Wikipedia.",
+  "miss_note": "04 and 05 are mobile (no place), 13 and 1300/1800 are non-geographic, 0198 data, 014 satellite; a number that starts with the code and has an unlisted second part falls back to the two-digit region, which spans more than one state",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Australia (Geographic numbers: Central-East, South-east, North-east, Central and West regions)",
+   "https://www.acma.gov.au/telephone-numbering (ACMA numbering plan, referenced by the article)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0 (ACMA numbering plan)",
+  "count": 166,
+  "prefix_keys": true
+ },
+ "entries": {
+  "02": [
+   {
+    "admin1": "New South Wales",
+    "note": "02 region: most of NSW and the ACT; fine zone not listed"
+   },
+   {
+    "admin1": "Australian Capital Territory",
+    "note": "02 region also covers the ACT"
+   }
+  ],
+  "0230": [
+   {
+    "admin1": "New South Wales",
+    "city": "Newcastle",
+    "note": "zone covers: Newcastle, Lower Hunter"
+   }
+  ],
+  "0231": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bathurst",
+    "note": "zone covers: Bathurst, Orange"
+   }
+  ],
+  "0232": [
+   {
+    "admin1": "New South Wales",
+    "city": "Wollongong",
+    "note": "zone covers: Wollongong"
+   }
+  ],
+  "0233": [
+   {
+    "admin1": "New South Wales",
+    "city": "Gosford",
+    "note": "zone covers: Gosford, Central Coast"
+   }
+  ],
+  "0234": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bourke",
+    "note": "zone covers: Bourke, Dubbo"
+   }
+  ],
+  "0235": [
+   {
+    "admin1": "New South Wales",
+    "city": "Port Macquarie",
+    "note": "zone covers: Port Macquarie, Kempsey, Taree, Lord Howe Island, Muswellbrook"
+   }
+  ],
+  "0236": [
+   {
+    "admin1": "New South Wales",
+    "city": "Coffs Harbour",
+    "note": "zone covers: Coffs Harbour, Grafton, Lismore, Murwillumbah"
+   }
+  ],
+  "0237": [
+   {
+    "admin1": "New South Wales",
+    "city": "Armidale",
+    "note": "zone covers: Armidale, Tamworth, Northern Tablelands"
+   }
+  ],
+  "0238": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bowral",
+    "note": "zone covers: Bowral, Crookwell, Goulburn, Marulan</ref> Note, some of these numbers are now actually in use}}"
+   }
+  ],
+  "0239": [
+   {
+    "admin1": "New South Wales",
+    "city": "Griffith",
+    "note": "zone covers: Griffith, Wagga Wagga, Riverina"
+   }
+  ],
+  "0240": [
+   {
+    "admin1": "New South Wales",
+    "city": "Newcastle",
+    "note": "zone covers: Newcastle, Lower Hunter"
+   }
+  ],
+  "0241": [
+   {
+    "admin1": "New South Wales",
+    "city": "Newcastle",
+    "note": "zone covers: Newcastle, Lower Hunter"
+   }
+  ],
+  "0242": [
+   {
+    "admin1": "New South Wales",
+    "city": "Wollongong",
+    "note": "zone covers: Wollongong"
+   }
+  ],
+  "0243": [
+   {
+    "admin1": "New South Wales",
+    "city": "Gosford",
+    "note": "zone covers: Gosford, Central Coast"
+   }
+  ],
+  "0244": [
+   {
+    "admin1": "New South Wales",
+    "city": "Batemans Bay",
+    "note": "zone covers: Batemans Bay, Moruya, Nowra"
+   }
+  ],
+  "0245": [
+   {
+    "admin1": "New South Wales",
+    "city": "Windsor",
+    "note": "zone covers: Windsor, Richmond"
+   }
+  ],
+  "0246": [
+   {
+    "admin1": "New South Wales",
+    "city": "Campbelltown",
+    "note": "zone covers: Campbelltown, Camden, Narellan, Picton, Appin, others"
+   }
+  ],
+  "0247": [
+   {
+    "admin1": "New South Wales",
+    "city": "Penrith",
+    "note": "zone covers: Penrith, Blue Mountains"
+   }
+  ],
+  "0248": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bowral",
+    "note": "zone covers: Bowral, Crookwell, Goulburn, Marulan"
+   }
+  ],
+  "0249": [
+   {
+    "admin1": "New South Wales",
+    "city": "Newcastle",
+    "note": "zone covers: Newcastle, Lower Hunter"
+   }
+  ],
+  "0250": [
+   {
+    "admin1": "New South Wales",
+    "city": "Albury",
+    "note": "zone covers: Albury"
+   },
+   {
+    "admin1": "Victoria",
+    "city": "Wodonga",
+    "note": "zone covers: Wodonga, Corryong"
+   }
+  ],
+  "0251": [
+   {
+    "admin1": "Australian Capital Territory",
+    "city": "Canberra",
+    "note": "zone covers: Canberra"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Queanbeyan",
+    "note": "zone covers: Queanbeyan, Yass"
+   }
+  ],
+  "0252": [
+   {
+    "admin1": "Australian Capital Territory",
+    "city": "Canberra",
+    "note": "zone covers: Canberra"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Queanbeyan",
+    "note": "zone covers: Queanbeyan, Yass"
+   }
+  ],
+  "0253": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bathurst",
+    "note": "zone covers: Bathurst, Orange"
+   }
+  ],
+  "0254": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bega",
+    "note": "zone covers: Bega, Merimbula, Tathra, Cooma"
+   }
+  ],
+  "0255": [
+   {
+    "admin1": "New South Wales",
+    "city": "Port Macquarie",
+    "note": "zone covers: Port Macquarie, Kempsey, Taree, Lord Howe Island, Muswellbrook</ref>}}"
+   }
+  ],
+  "0256": [
+   {
+    "admin1": "New South Wales",
+    "city": "Murwillumbah",
+    "note": "zone covers: Murwillumbah, Grafton, Lismore"
+   }
+  ],
+  "0257": [
+   {
+    "admin1": "New South Wales",
+    "city": "Armidale",
+    "note": "zone covers: Armidale, Tamworth, Northern Tablelands"
+   }
+  ],
+  "0258": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bourke",
+    "note": "zone covers: Bourke, Dubbo, Far West"
+   }
+  ],
+  "0259": [
+   {
+    "admin1": "New South Wales",
+    "city": "Griffith",
+    "note": "zone covers: Griffith, Wagga Wagga, Riverina"
+   }
+  ],
+  "0260": [
+   {
+    "admin1": "New South Wales",
+    "city": "Albury",
+    "note": "zone covers: Albury"
+   },
+   {
+    "admin1": "Victoria",
+    "city": "Wodonga",
+    "note": "zone covers: Wodonga, Corryong"
+   }
+  ],
+  "0261": [
+   {
+    "admin1": "Australian Capital Territory",
+    "city": "Canberra",
+    "note": "zone covers: Canberra"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Queanbeyan",
+    "note": "zone covers: Queanbeyan, Yass"
+   }
+  ],
+  "0262": [
+   {
+    "admin1": "Australian Capital Territory",
+    "city": "Canberra",
+    "note": "zone covers: Canberra"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Queanbeyan",
+    "note": "zone covers: Queanbeyan, Yass"
+   }
+  ],
+  "0263": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bathurst",
+    "note": "zone covers: Bathurst, Orange, Cowra"
+   }
+  ],
+  "0264": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bega",
+    "note": "zone covers: Bega, Merimbula, Tathra, Cooma"
+   }
+  ],
+  "0265": [
+   {
+    "admin1": "New South Wales",
+    "city": "Port Macquarie",
+    "note": "zone covers: Port Macquarie, Kempsey, Taree, Lord Howe Island, Muswellbrook"
+   }
+  ],
+  "0266": [
+   {
+    "admin1": "New South Wales",
+    "city": "Coffs Harbour",
+    "note": "zone covers: Coffs Harbour, Grafton, Lismore, Murwillumbah"
+   }
+  ],
+  "0267": [
+   {
+    "admin1": "New South Wales",
+    "city": "Armidale",
+    "note": "zone covers: Armidale, Glen Innes, Gunnedah, Inverell, Moree, Narrabri, Tamworth"
+   }
+  ],
+  "0268": [
+   {
+    "admin1": "New South Wales",
+    "city": "Bourke",
+    "note": "zone covers: Bourke, Dubbo, Cobar"
+   }
+  ],
+  "0269": [
+   {
+    "admin1": "New South Wales",
+    "city": "Griffith",
+    "note": "zone covers: Griffith, Wagga Wagga, Riverina"
+   }
+  ],
+  "027": [
+   {
+    "admin1": "New South Wales",
+    "city": "Sydney",
+    "note": "zone covers: Sydney"
+   }
+  ],
+  "028": [
+   {
+    "admin1": "New South Wales",
+    "city": "Sydney",
+    "note": "zone covers: Sydney"
+   }
+  ],
+  "029": [
+   {
+    "admin1": "New South Wales",
+    "city": "Sydney",
+    "note": "zone covers: Sydney"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Victoria",
+    "note": "03 region: Victoria and Tasmania; fine zone not listed"
+   },
+   {
+    "admin1": "Tasmania",
+    "note": "03 region also covers Tasmania"
+   }
+  ],
+  "0330": [
+   {
+    "admin1": "Victoria",
+    "city": "Mildura",
+    "note": "zone covers: Mildura"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Balranald",
+    "note": "zone covers: Balranald"
+   }
+  ],
+  "0331": [
+   {
+    "admin1": "Victoria",
+    "city": "Traralgon",
+    "note": "zone covers: Traralgon, Bairnsdale"
+   }
+  ],
+  "0332": [
+   {
+    "admin1": "Victoria",
+    "city": "Geelong",
+    "note": "zone covers: Geelong, Colac"
+   }
+  ],
+  "0333": [
+   {
+    "admin1": "Victoria",
+    "city": "Ballarat",
+    "note": "zone covers: Ballarat"
+   }
+  ],
+  "0334": [
+   {
+    "admin1": "Victoria",
+    "city": "Bendigo",
+    "note": "zone covers: Bendigo"
+   }
+  ],
+  "0340": [
+   {
+    "admin1": "Victoria",
+    "city": "Mildura",
+    "note": "zone covers: Mildura"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Balranald",
+    "note": "zone covers: Balranald"
+   }
+  ],
+  "0341": [
+   {
+    "admin1": "Victoria",
+    "city": "Traralgon",
+    "note": "zone covers: Traralgon, Bairnsdale"
+   }
+  ],
+  "0342": [
+   {
+    "admin1": "Victoria",
+    "city": "Geelong",
+    "note": "zone covers: Geelong, Colac"
+   }
+  ],
+  "0343": [
+   {
+    "admin1": "Victoria",
+    "city": "Ballarat",
+    "note": "zone covers: Ballarat"
+   }
+  ],
+  "0344": [
+   {
+    "admin1": "Victoria",
+    "city": "Bendigo",
+    "note": "zone covers: Bendigo"
+   }
+  ],
+  "0345": [
+   {
+    "admin1": "Victoria",
+    "city": "Warrnambool",
+    "note": "zone covers: Warrnambool"
+   }
+  ],
+  "0346": [
+   {
+    "admin1": "Victoria",
+    "city": "Drouin",
+    "note": "zone covers: Drouin, Foster, Warragul, Wonthaggi"
+   }
+  ],
+  "0347": [
+   {
+    "admin1": "Victoria",
+    "city": "Wangaratta",
+    "note": "zone covers: Wangaratta"
+   }
+  ],
+  "0348": [
+   {
+    "admin1": "New South Wales",
+    "city": "Deniliquin",
+    "note": "zone covers: Deniliquin"
+   },
+   {
+    "admin1": "Victoria",
+    "city": "Numurkah",
+    "note": "zone covers: Numurkah, Shepparton"
+   }
+  ],
+  "0349": [
+   {
+    "admin1": "Victoria",
+    "city": "Mornington",
+    "note": "zone covers: Mornington"
+   }
+  ],
+  "0350": [
+   {
+    "admin1": "Victoria",
+    "city": "Mildura",
+    "note": "zone covers: Mildura"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Balranald",
+    "note": "zone covers: Balranald"
+   }
+  ],
+  "0351": [
+   {
+    "admin1": "Victoria",
+    "city": "Traralgon",
+    "note": "zone covers: Traralgon, Bairnsdale"
+   }
+  ],
+  "0352": [
+   {
+    "admin1": "Victoria",
+    "city": "Colac",
+    "note": "zone covers: Colac, Geelong"
+   }
+  ],
+  "0353": [
+   {
+    "admin1": "Victoria",
+    "city": "Ballarat",
+    "note": "zone covers: Ballarat"
+   }
+  ],
+  "0354": [
+   {
+    "admin1": "Victoria",
+    "city": "Bendigo",
+    "note": "zone covers: Bendigo"
+   }
+  ],
+  "0355": [
+   {
+    "admin1": "Victoria",
+    "city": "Warrnambool",
+    "note": "zone covers: Warrnambool, Casterton, Portland"
+   }
+  ],
+  "0356": [
+   {
+    "admin1": "Victoria",
+    "city": "Drouin",
+    "note": "zone covers: Drouin, Foster, Warragul, Wonthaggi"
+   }
+  ],
+  "0357": [
+   {
+    "admin1": "Victoria",
+    "city": "Wangaratta",
+    "note": "zone covers: Wangaratta"
+   }
+  ],
+  "0358": [
+   {
+    "admin1": "New South Wales",
+    "city": "Deniliquin",
+    "note": "zone covers: Deniliquin"
+   },
+   {
+    "admin1": "Victoria",
+    "city": "Shepparton",
+    "note": "zone covers: Shepparton"
+   }
+  ],
+  "0359": [
+   {
+    "admin1": "Victoria",
+    "city": "Mornington",
+    "note": "zone covers: Mornington, Pakenham, Rosebud, Warburton, Yarra Ranges"
+   }
+  ],
+  "0360": [
+   {
+    "admin1": "Tasmania",
+    "city": "Hobart",
+    "note": "zone covers: Hobart"
+   }
+  ],
+  "0361": [
+   {
+    "admin1": "Tasmania",
+    "city": "Hobart",
+    "note": "zone covers: Hobart"
+   }
+  ],
+  "0362": [
+   {
+    "admin1": "Tasmania",
+    "city": "Hobart",
+    "note": "zone covers: Hobart"
+   }
+  ],
+  "0363": [
+   {
+    "admin1": "Tasmania",
+    "city": "Launceston",
+    "note": "zone covers: Launceston"
+   }
+  ],
+  "0364": [
+   {
+    "admin1": "Tasmania",
+    "city": "Devonport",
+    "note": "zone covers: Devonport, Burnie, Queenstown"
+   }
+  ],
+  "0365": [
+   {
+    "admin1": "Tasmania",
+    "city": "Devonport",
+    "note": "zone covers: Devonport, Burnie, Queenstown"
+   }
+  ],
+  "0367": [
+   {
+    "admin1": "Tasmania",
+    "city": "Launceston",
+    "note": "zone covers: Launceston"
+   }
+  ],
+  "0368": [
+   {
+    "admin1": "Tasmania",
+    "city": "Launceston",
+    "note": "zone covers: Launceston"
+   }
+  ],
+  "037": [
+   {
+    "admin1": "Victoria",
+    "city": "Melbourne",
+    "note": "zone covers: Melbourne"
+   }
+  ],
+  "038": [
+   {
+    "admin1": "Victoria",
+    "city": "Melbourne",
+    "note": "zone covers: Melbourne"
+   }
+  ],
+  "039": [
+   {
+    "admin1": "Victoria",
+    "city": "Melbourne",
+    "note": "zone covers: Melbourne"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Queensland",
+    "note": "07 region: all of Queensland"
+   }
+  ],
+  "072": [
+   {
+    "admin1": "Queensland",
+    "city": "Brisbane",
+    "note": "zone covers: Brisbane, Bribie Island"
+   }
+  ],
+  "073": [
+   {
+    "admin1": "Queensland",
+    "city": "Brisbane",
+    "note": "zone covers: Brisbane, Bribie Island"
+   }
+  ],
+  "0740": [
+   {
+    "admin1": "Queensland",
+    "city": "Cairns",
+    "note": "zone covers: Cairns, Far North Queensland"
+   }
+  ],
+  "0741": [
+   {
+    "admin1": "Queensland",
+    "city": "Bundaberg",
+    "note": "zone covers: Bundaberg, Kingaroy, Maryborough"
+   }
+  ],
+  "0742": [
+   {
+    "admin1": "Queensland",
+    "city": "Cairns",
+    "note": "zone covers: Cairns"
+   }
+  ],
+  "0743": [
+   {
+    "admin1": "Queensland",
+    "city": "Bundaberg",
+    "note": "zone covers: Bundaberg, Kingaroy, Maryborough"
+   }
+  ],
+  "0744": [
+   {
+    "admin1": "Queensland",
+    "city": "Townsville",
+    "note": "zone covers: Townsville, North Queensland"
+   }
+  ],
+  "0745": [
+   {
+    "admin1": "Queensland",
+    "city": "Toowoomba",
+    "note": "zone covers: Toowoomba, Roma, south-west"
+   }
+  ],
+  "0746": [
+   {
+    "admin1": "Queensland",
+    "city": "Toowoomba",
+    "note": "zone covers: Toowoomba, Roma, South West"
+   }
+  ],
+  "0747": [
+   {
+    "admin1": "Queensland",
+    "city": "Townsville",
+    "note": "zone covers: Townsville, North Queensland"
+   }
+  ],
+  "0748": [
+   {
+    "admin1": "Queensland",
+    "city": "Rockhampton",
+    "note": "zone covers: Rockhampton, Mackay"
+   }
+  ],
+  "0749": [
+   {
+    "admin1": "Queensland",
+    "city": "Rockhampton",
+    "note": "zone covers: Rockhampton, Mackay, Gladstone"
+   }
+  ],
+  "0751": [
+   {
+    "admin1": "Queensland",
+    "city": "Sunshine Coast",
+    "note": "zone covers: Sunshine Coast, Esk, Nambour, Gatton, Caboolture"
+   }
+  ],
+  "0752": [
+   {
+    "admin1": "Queensland",
+    "city": "Sunshine Coast",
+    "note": "zone covers: Sunshine Coast, Esk, Nambour, Gatton, Caboolture"
+   }
+  ],
+  "0753": [
+   {
+    "admin1": "Queensland",
+    "city": "Sunshine Coast",
+    "note": "zone covers: Sunshine Coast, Esk, Nambour, Gatton, Caboolture"
+   }
+  ],
+  "0754": [
+   {
+    "admin1": "Queensland",
+    "city": "Sunshine Coast",
+    "note": "zone covers: Sunshine Coast, Esk, Nambour, Gatton, Caboolture"
+   }
+  ],
+  "0755": [
+   {
+    "admin1": "Queensland",
+    "city": "Gold Coast",
+    "note": "zone covers: Gold Coast, Beaudesert"
+   },
+   {
+    "admin1": "New South Wales",
+    "city": "Tweed Heads",
+    "note": "zone covers: Tweed Heads"
+   }
+  ],
+  "0756": [
+   {
+    "admin1": "Queensland",
+    "city": "Gold Coast",
+    "note": "zone covers: Gold Coast, Beaudesert"
+   }
+  ],
+  "0757": [
+   {
+    "admin1": "Queensland",
+    "city": "Gold Coast",
+    "note": "zone covers: Gold Coast, Beaudesert"
+   }
+  ],
+  "0758": [
+   {
+    "admin1": "Queensland",
+    "city": "Gold Coast",
+    "note": "zone covers: Gold Coast, Beaudesert"
+   }
+  ],
+  "0770": [
+   {
+    "admin1": "Queensland",
+    "city": "Cairns",
+    "note": "zone covers: Cairns, Far North Queensland"
+   }
+  ],
+  "0772": [
+   {
+    "admin1": "Queensland",
+    "city": "Cairns",
+    "note": "zone covers: Cairns"
+   }
+  ],
+  "0773": [
+   {
+    "admin1": "Queensland",
+    "city": "Bundaberg",
+    "note": "zone covers: Bundaberg, Kingaroy, Maryborough"
+   }
+  ],
+  "0775": [
+   {
+    "admin1": "Queensland",
+    "city": "Inglewood",
+    "note": "zone covers: Inglewood, Toowoomba"
+   }
+  ],
+  "0776": [
+   {
+    "admin1": "Queensland",
+    "city": "Inglewood",
+    "note": "zone covers: Inglewood, Toowoomba"
+   }
+  ],
+  "0777": [
+   {
+    "admin1": "Queensland",
+    "city": "Townsville",
+    "note": "zone covers: Townsville, North Queensland"
+   }
+  ],
+  "0778": [
+   {
+    "admin1": "Queensland",
+    "city": "Rockhampton",
+    "note": "zone covers: Rockhampton, Mackay, Gladstone"
+   }
+  ],
+  "0779": [
+   {
+    "admin1": "Queensland",
+    "city": "Rockhampton",
+    "note": "zone covers: Rockhampton, Mackay, Gladstone"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "South Australia",
+    "note": "08 region: South Australia, Western Australia, Northern Territory and the Broken Hill area of NSW; fine zone not listed"
+   },
+   {
+    "admin1": "Western Australia",
+    "note": "08 region also covers WA"
+   },
+   {
+    "admin1": "Northern Territory",
+    "note": "08 region also covers the NT"
+   }
+  ],
+  "0820": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0821": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0825": [
+   {
+    "admin1": "South Australia",
+    "city": "Riverland",
+    "note": "zone covers: Riverland, Murraylands"
+   }
+  ],
+  "0826": [
+   {
+    "admin1": "South Australia",
+    "city": "Ceduna",
+    "note": "zone covers: Ceduna"
+   }
+  ],
+  "0827": [
+   {
+    "admin1": "South Australia",
+    "city": "South East",
+    "note": "zone covers: South East"
+   }
+  ],
+  "0828": [
+   {
+    "admin1": "South Australia",
+    "city": "Mid North",
+    "note": "zone covers: Mid North"
+   }
+  ],
+  "0829": [
+   {
+    "admin1": "Northern Territory",
+    "city": "Darwin",
+    "note": "Northern Territory zone (Darwin and the north)"
+   },
+   {
+    "admin1": "Northern Territory",
+    "city": "Alice Springs",
+    "note": "Northern Territory zone (Alice Springs and the centre)"
+   }
+  ],
+  "0841": [
+   {
+    "admin1": "Western Australia",
+    "city": "Port Hedland",
+    "note": "zone covers: Port Hedland"
+   }
+  ],
+  "0851": [
+   {
+    "admin1": "Western Australia",
+    "city": "Port Hedland",
+    "note": "zone covers: Port Hedland"
+   }
+  ],
+  "0852": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0853": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0854": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0855": [
+   {
+    "admin1": "Western Australia",
+    "city": "Bullsbrook East",
+    "note": "zone covers: Bullsbrook East, Northam, Pinjarra"
+   }
+  ],
+  "0857": [
+   {
+    "admin1": "Western Australia",
+    "city": "Bridgetown",
+    "note": "zone covers: Bridgetown, Bunbury"
+   }
+  ],
+  "0858": [
+   {
+    "admin1": "Western Australia",
+    "city": "Albany",
+    "note": "zone covers: Albany"
+   }
+  ],
+  "0860": [
+   {
+    "admin1": "Western Australia",
+    "city": "Kalgoorlie",
+    "note": "zone covers: Kalgoorlie, Merredin, Goldfields-Esperance"
+   }
+  ],
+  "0861": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0862": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0863": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0864": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0865": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0866": [
+   {
+    "admin1": "Western Australia",
+    "city": "Moora",
+    "note": "zone covers: Moora"
+   }
+  ],
+  "0867": [
+   {
+    "admin1": "Western Australia",
+    "city": "Bridgetown",
+    "note": "zone covers: Bridgetown, Bunbury"
+   }
+  ],
+  "0868": [
+   {
+    "admin1": "Western Australia",
+    "city": "Albany",
+    "note": "zone covers: Albany"
+   }
+  ],
+  "0869": [
+   {
+    "admin1": "Western Australia",
+    "city": "Geraldton",
+    "note": "zone covers: Geraldton"
+   }
+  ],
+  "0870": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0871": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0872": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0873": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0874": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0875": [
+   {
+    "admin1": "South Australia",
+    "city": "Riverland",
+    "note": "zone covers: Riverland, Murraylands"
+   }
+  ],
+  "0876": [
+   {
+    "admin1": "South Australia",
+    "city": "Ceduna",
+    "note": "zone covers: Ceduna"
+   }
+  ],
+  "0877": [
+   {
+    "admin1": "South Australia",
+    "city": "South East",
+    "note": "zone covers: South East"
+   }
+  ],
+  "0878": [
+   {
+    "admin1": "South Australia",
+    "city": "Mid North",
+    "note": "zone covers: Mid North"
+   }
+  ],
+  "0879": [
+   {
+    "admin1": "Northern Territory",
+    "city": "Darwin",
+    "note": "Northern Territory zone (Darwin and the north)"
+   },
+   {
+    "admin1": "Northern Territory",
+    "city": "Alice Springs",
+    "note": "Northern Territory zone (Alice Springs and the centre)"
+   }
+  ],
+  "0880": [
+   {
+    "admin1": "New South Wales",
+    "city": "Broken Hill",
+    "note": "zone covers: Broken Hill"
+   }
+  ],
+  "0881": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0882": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0883": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0884": [
+   {
+    "admin1": "South Australia",
+    "city": "Adelaide",
+    "note": "zone covers: Adelaide"
+   }
+  ],
+  "0885": [
+   {
+    "admin1": "South Australia",
+    "city": "Riverland",
+    "note": "zone covers: Riverland, Murraylands, Barossa Valley"
+   }
+  ],
+  "0886": [
+   {
+    "admin1": "South Australia",
+    "city": "Ceduna",
+    "note": "zone covers: Ceduna"
+   }
+  ],
+  "0887": [
+   {
+    "admin1": "South Australia",
+    "city": "South East",
+    "note": "zone covers: South East"
+   }
+  ],
+  "0888": [
+   {
+    "admin1": "South Australia",
+    "city": "Mid North",
+    "note": "zone covers: Mid North"
+   }
+  ],
+  "0889": [
+   {
+    "admin1": "Northern Territory",
+    "city": "Darwin",
+    "note": "Northern Territory zone (Darwin and the north)"
+   },
+   {
+    "admin1": "Northern Territory",
+    "city": "Alice Springs",
+    "note": "Northern Territory zone (Alice Springs and the centre)"
+   }
+  ],
+  "0890": [
+   {
+    "admin1": "Western Australia",
+    "city": "Kalgoorlie",
+    "note": "zone covers: Kalgoorlie"
+   }
+  ],
+  "0891": [
+   {
+    "admin1": "Western Australia",
+    "city": "Derby",
+    "note": "zone covers Derby and the Kimberley"
+   },
+   {
+    "admin1": "Christmas Island",
+    "note": "zone also serves Christmas Island"
+   },
+   {
+    "admin1": "Cocos (Keeling) Islands",
+    "note": "zone also serves the Cocos (Keeling) Islands"
+   }
+  ],
+  "0892": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0893": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0894": [
+   {
+    "admin1": "Western Australia",
+    "city": "Perth",
+    "note": "zone covers: Perth"
+   }
+  ],
+  "0895": [
+   {
+    "admin1": "Western Australia",
+    "city": "Bullsbrook East",
+    "note": "zone covers: Bullsbrook East, Northam, Pinjarra"
+   }
+  ],
+  "0896": [
+   {
+    "admin1": "Western Australia",
+    "city": "Moora",
+    "note": "zone covers: Moora"
+   }
+  ],
+  "0897": [
+   {
+    "admin1": "Western Australia",
+    "city": "Bunbury",
+    "note": "zone covers: Bunbury, Busselton, Bridgetown, Collie, Harvey"
+   }
+  ],
+  "0898": [
+   {
+    "admin1": "Western Australia",
+    "city": "Albany",
+    "note": "zone covers: Albany"
+   }
+  ],
+  "0899": [
+   {
+    "admin1": "Western Australia",
+    "city": "Geraldton",
+    "note": "zone covers: Geraldton"
+   }
+  ]
+ }
+}

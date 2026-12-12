@@ -1,0 +1,5154 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": "·.,",
+   "upper": true
+  },
+  "usage": "the district letters of a German plate with their separator (M-AB 1234, B XY 123, HH AB 123E) or just the letters (M, HH, ÜB); without a space or hyphen after the letters the cut is ambiguous",
+  "note": "The 1–3 letters before the first space or hyphen are the Unterscheidungszeichen of the registering district (Zulassungsbehörde), not where the photo was taken. German plates carry it. Since the 2012 'Kennzeichenliberalisierung' (full effect 2013+) old codes have been reintroduced, so one district can have several codes and one code can be valid in several districts (those keys list every place). Cities and districts of the same name often share one code (footnote 1/2 in the KBA list). Codes of abolished districts that are no longer issued but still sit on older cars are marked 'old code'. The Stempelplakette (state coat of arms plus the name of the registering authority) between the letters and the digits names the Land and district more exactly.",
+  "miss_note": "not a district code: a hyphen/space is missing after the letters, or a special plate: Y Bundeswehr, X NATO, 0 or a diplomatic number (e.g. 0-123-4, BN/B with 0), BD/BP/BG/BW/THW federal, BWL/BYL/HEL/LSA/LSN/MVL/NL/NRW/RPL/SAL/SH/THL Land governments and parliaments, personalised plates still use their district code",
+  "source": [
+   "https://github.com/openpotato/kfz-kennzeichen (src/de/kennzeichen.csv, kennzeichen.fussnoten.csv, kennzeichen.auslaufend.csv; derived from the Kraftfahrt-Bundesamt list and Fahrzeug-Zulassungsverordnung Anlage 2; last commit 2026-12-11)",
+   "https://www.kba.de/DE/Service/Kennzeichen/kennzeichen_node.html (KBA, source of the CSV, not re-read)",
+   "https://github.com/MarkTiedemann/unterscheidungszeichen (Wikipedia 'Liste der Kfz-Kennzeichen in Deutschland' as JSON, 2023, used only to cross-check; one extra district for VIB marked unverified)",
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany (format, reintroduced codes)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ODbL 1.0 (openpotato/kfz-kennzeichen, data derived from KBA/FZV Anlage 2); cross-check against Wikipedia, CC BY-SA 4.0",
+  "key_pattern": "^(?:ABG|ABI|AIB|AIC|ALF|ALS|ALZ|ANA|ANG|ANK|APD|ARN|ART|ASD|ASL|ASZ|AUR|AZE|BAD|BAR|BBG|BCH|BED|BEI|BEL|BER|BGD|BGL|BID|BIN|BIR|BIT|BIW|BKS|BLB|BLK|BNA|BOG|BOH|BOR|BOT|BRA|BRB|BRG|BRI|BRK|BRL|BRV|BSB|BSK|BTF|BUL|BZA|BÜD|BÜR|BÜS|BÜZ|CAS|CHA|CLP|CLZ|COC|COE|CUX|DAH|DAN|DAU|DBR|DEG|DEL|DGF|DIL|DIN|DIZ|DKB|DLG|DON|DUD|DÜW|EBE|EBN|EBS|ECK|EHI|EIC|EIH|EIL|EIN|EIS|EMD|EMS|ERB|ERH|ERK|ERZ|ESA|ESB|ESW|EUT|FAL|FDB|FDS|FEU|FFB|FKB|FLÖ|FOR|FRG|FRI|FRW|FTL|FÜS|GAN|GAP|GDB|GEL|GEM|GEO|GER|GHA|GHC|GLA|GMN|GNT|GOA|GOH|GRA|GRH|GRI|GRM|GRS|GRZ|GTH|GUB|GUN|GVM|HAB|HAL|HAM|HAS|HBN|HBS|HCH|HDH|HDL|HEB|HEF|HEI|HER|HET|HGN|HGW|HHM|HIG|HIP|HMÜ|HOG|HOH|HOL|HOM|HOR|HOT|HRO|HSK|HST|HUS|HVL|HWI|HÖS|HÜN|IGB|ILL|JEV|JÜL|KAR|KEH|KEL|KEM|KIB|KLE|KLZ|KRU|KUS|KYF|KÖN|KÖT|KÖZ|KÜN|LAN|LAT|LAU|LBS|LBZ|LDK|LDS|LEO|LER|LEV|LIB|LIF|LIN|LIP|LOH|LOS|LRO|LSZ|LUK|LUP|LWL|LÖB|LÜD|LÜN|MAB|MAI|MAK|MAL|MAR|MED|MEG|MEI|MEK|MEL|MEP|MER|MES|MET|MGH|MGN|MHL|MIL|MKK|MOD|MOL|MON|MOS|MSE|MSH|MSP|MST|MTK|MTL|MUC|MYK|MZG|MÜB|MÜL|MÜN|MÜR|NAB|NAI|NAU|NDH|NEA|NEB|NEC|NEN|NES|NEU|NEW|NIB|NMB|NMS|NOH|NOL|NOM|NOR|NRÜ|NVP|NWM|OAL|OBB|OBG|OCH|OHA|OHV|OHZ|OLD|OPR|OSL|OTT|OTW|OVI|OVL|OVP|PAF|PAN|PAR|PCH|PEG|PER|PIR|PLÖ|PRÜ|QFT|QLB|RDG|REG|REH|REI|RID|RIE|ROD|ROF|ROK|ROL|ROS|ROT|ROW|RSL|RÜD|RÜG|SAB|SAD|SAN|SAW|SBG|SBK|SCZ|SDH|SDL|SDT|SEB|SEE|SEF|SEL|SFA|SFB|SFT|SGH|SHA|SHG|SHK|SHL|SIG|SIM|SLE|SLF|SLG|SLK|SLN|SLS|SLZ|SLÜ|SMÜ|SNH|SOB|SOG|SOK|SOL|SON|SPB|SPN|SPR|SRB|SRO|STA|STB|STD|STE|STH|STL|STO|SUL|SWA|SZB|SÄK|SÖM|SÜW|TBB|TDO|TET|TIR|TUT|TÖL|TÖN|UEM|UER|UFF|USI|VAI|VEC|VER|VIB|VIE|VIT|VOF|VOH|WAF|WAK|WAN|WAR|WAT|WBG|WBS|WDA|WEB|WEG|WEL|WEM|WEN|WER|WES|WHV|WIL|WIS|WIT|WIZ|WLG|WMS|WND|WOB|WOH|WOL|WOR|WOS|WRN|WSF|WST|WSW|WTL|WTM|WUG|WUN|WUR|WZL|WÜM|ZEL|ZIG|ÖHR|AA|AB|AC|AE|AH|AK|AL|AM|AN|AP|AR|AS|AT|AU|AW|AZ|AÖ|BA|BB|BC|BE|BF|BH|BI|BK|BL|BM|BN|BO|BR|BS|BT|BU|BZ|BÖ|CA|CB|CE|CO|CR|CW|DA|DD|DE|DH|DI|DL|DM|DN|DO|DS|DT|DU|DW|DZ|EA|EB|ED|EE|EF|EG|EH|EI|EL|EM|EN|ER|ES|EU|EW|FB|FD|FF|FG|FH|FI|FL|FN|FO|FR|FS|FT|FW|FZ|FÜ|GA|GC|GD|GE|GF|GG|GI|GK|GL|GM|GN|GP|GR|GS|GT|GV|GW|GZ|GÖ|GÜ|HA|HB|HC|HD|HE|HF|HG|HH|HI|HK|HL|HM|HN|HO|HP|HR|HS|HU|HV|HW|HX|HY|HZ|IK|IL|IN|IS|IZ|JB|JE|JL|KA|KB|KC|KE|KF|KG|KH|KI|KK|KL|KM|KN|KO|KR|KS|KT|KU|KW|KY|LA|LB|LC|LD|LE|LF|LG|LH|LI|LK|LL|LM|LN|LP|LR|LS|LU|LÖ|MA|MB|MC|MD|ME|MG|MH|MI|MK|ML|MM|MN|MO|MQ|MR|MS|MT|MU|MW|MY|MZ|MÜ|NB|ND|NE|NF|NH|NI|NK|NM|NP|NR|NT|NU|NW|NY|NZ|NÖ|OA|OB|OC|OD|OE|OF|OG|OH|OK|OL|OP|OR|OS|OZ|PA|PB|PE|PF|PI|PK|PL|PM|PN|PR|PS|PW|PZ|RA|RC|RD|RE|RG|RH|RI|RL|RM|RN|RO|RP|RS|RT|RU|RV|RW|RY|RZ|SB|SC|SE|SF|SG|SI|SK|SL|SM|SN|SO|SP|SR|ST|SU|SW|SY|SZ|TE|TF|TG|TO|TP|TR|TS|TT|TÜ|UE|UH|UL|UM|UN|VB|VG|VK|VL|VR|VS|WA|WB|WD|WE|WF|WG|WI|WK|WL|WM|WN|WO|WR|WS|WT|WW|WZ|WÜ|ZE|ZI|ZP|ZR|ZS|ZW|ZZ|ÜB|A|B|C|D|E|F|G|H|J|K|L|M|N|P|R|S|V|W|Z)(?=[ -]|$)",
+  "count": 769
+ },
+ "entries": {
+  "A": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Augsburg",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "AA": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ostalbkreis"
+   }
+  ],
+  "AB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Aschaffenburg",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aschaffenburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "ABG": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Altenburger Land"
+   }
+  ],
+  "ABI": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "AC": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen",
+    "note": "Aachen, now part of Städteregion Aachen"
+   }
+  ],
+  "AE": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "AH": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   }
+  ],
+  "AIB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "AIC": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aichach-Friedberg"
+   }
+  ],
+  "AK": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Altenkirchen (Westerwald)"
+   }
+  ],
+  "AL": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Altena"
+   }
+  ],
+  "ALF": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hildesheim"
+   }
+  ],
+  "ALS": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Vogelsbergkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Vogelsbergkreis in Alsfeld Oberhessen"
+   }
+  ],
+  "ALZ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aschaffenburg"
+   }
+  ],
+  "AM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Amberg"
+   }
+  ],
+  "AN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Ansbach",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach",
+    "note": "city and district share the code"
+   }
+  ],
+  "ANA": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "ANG": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "ANK": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "AP": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Weimarer Land"
+   }
+  ],
+  "APD": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Weimarer Land"
+   }
+  ],
+  "AR": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Arnsberg"
+   }
+  ],
+  "ARN": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Ilm-Kreis"
+   }
+  ],
+  "ART": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Kyffhäuserkreis"
+   }
+  ],
+  "AS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Amberg-Sulzbach"
+   }
+  ],
+  "ASD": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Aschendorf-Hümmling in Papenburg-Aschendorf"
+   }
+  ],
+  "ASL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   }
+  ],
+  "ASZ": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "AT": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "AU": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "AUR": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Aurich"
+   }
+  ],
+  "AW": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Ahrweiler"
+   }
+  ],
+  "AZ": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Alzey-Worms"
+   }
+  ],
+  "AZE": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "AÖ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Altötting"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Bamberg",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bamberg",
+    "note": "city and district share the code"
+   }
+  ],
+  "BAD": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Baden-Baden"
+   }
+  ],
+  "BAR": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Barnim"
+   }
+  ],
+  "BB": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Böblingen"
+   }
+  ],
+  "BBG": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   }
+  ],
+  "BC": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Biberach"
+   }
+  ],
+  "BCH": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Neckar-Odenwald-Kreis"
+   }
+  ],
+  "BE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   }
+  ],
+  "BED": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "BEI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Eichstätt",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Beilngries"
+   }
+  ],
+  "BEL": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "BER": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Barnim"
+   }
+  ],
+  "BF": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   }
+  ],
+  "BGD": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Berchtesgadener Land"
+   }
+  ],
+  "BGL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Berchtesgadener Land"
+   }
+  ],
+  "BH": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rastatt",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "BI": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bielefeld"
+   }
+  ],
+  "BID": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Marburg-Biedenkopf"
+   }
+  ],
+  "BIN": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mainz-Bingen"
+   }
+  ],
+  "BIR": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Birkenfeld"
+   }
+  ],
+  "BIT": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Eifelkreis Bitburg-Prüm"
+   }
+  ],
+  "BIW": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "BK": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "BKS": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bernkastel-Wittlich"
+   }
+  ],
+  "BL": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Zollernalbkreis"
+   }
+  ],
+  "BLB": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   }
+  ],
+  "BLK": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "BM": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Erft-Kreis"
+   }
+  ],
+  "BN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bonn"
+   }
+  ],
+  "BNA": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ],
+  "BO": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bochum"
+   }
+  ],
+  "BOG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Straubing-Bogen"
+   }
+  ],
+  "BOH": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   }
+  ],
+  "BOR": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   }
+  ],
+  "BOT": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bottrop"
+   }
+  ],
+  "BR": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   }
+  ],
+  "BRA": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wesermarsch"
+   }
+  ],
+  "BRB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Brandenburg an der Havel"
+   }
+  ],
+  "BRG": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Jerichower Land"
+   }
+  ],
+  "BRI": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Brilon"
+   }
+  ],
+  "BRK": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Kissingen"
+   }
+  ],
+  "BRL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Goslar"
+   }
+  ],
+  "BRV": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Rotenburg (Wümme)"
+   }
+  ],
+  "BS": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Braunschweig"
+   }
+  ],
+  "BSB": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "BSK": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   }
+  ],
+  "BT": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Bayreuth",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth",
+    "note": "city and district share the code"
+   }
+  ],
+  "BTF": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "BU": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Burgdorf"
+   }
+  ],
+  "BUL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Amberg-Sulzbach",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "BZ": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "BZA": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Südliche Weinstraße",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Bergzabern"
+   }
+  ],
+  "BÖ": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "BÜD": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wetteraukreis"
+   }
+  ],
+  "BÜR": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Paderborn"
+   }
+  ],
+  "BÜS": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz",
+    "note": "Büsingen am Hochrhein, a German exclave inside Switzerland, belongs to Landkreis Konstanz"
+   }
+  ],
+  "BÜZ": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "C": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Chemnitz"
+   }
+  ],
+  "CA": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberspreewald-Lausitz"
+   }
+  ],
+  "CAS": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "CB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Cottbus"
+   }
+  ],
+  "CE": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Celle"
+   }
+  ],
+  "CHA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham"
+   }
+  ],
+  "CLP": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cloppenburg"
+   }
+  ],
+  "CLZ": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Goslar"
+   }
+  ],
+  "CO": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Coburg",
+    "note": "joint registration office (Zweckverband) for Stadt and Landkreis Coburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Coburg",
+    "note": "joint registration office (Zweckverband) for Stadt and Landkreis Coburg"
+   }
+  ],
+  "COC": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Cochem-Zell"
+   }
+  ],
+  "COE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld"
+   }
+  ],
+  "CR": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall"
+   }
+  ],
+  "CUX": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven"
+   }
+  ],
+  "CW": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Calw"
+   }
+  ],
+  "D": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ],
+  "DA": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Darmstadt",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Darmstadt-Dieburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "DAH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dachau"
+   }
+  ],
+  "DAN": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Lüchow-Dannenberg"
+   }
+  ],
+  "DAU": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Vulkaneifel"
+   }
+  ],
+  "DBR": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "DD": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   }
+  ],
+  "DE": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Dessau-Roßlau"
+   }
+  ],
+  "DEG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Deggendorf"
+   }
+  ],
+  "DEL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Delmenhorst"
+   }
+  ],
+  "DGF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dingolfing-Landau"
+   }
+  ],
+  "DH": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   }
+  ],
+  "DI": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Darmstadt-Dieburg"
+   }
+  ],
+  "DIL": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Lahn-Dill-Kreis"
+   }
+  ],
+  "DIN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "DIZ": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   }
+  ],
+  "DKB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach"
+   }
+  ],
+  "DL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "DLG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dillingen an der Donau"
+   }
+  ],
+  "DM": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "DN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren"
+   }
+  ],
+  "DO": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Dortmund"
+   }
+  ],
+  "DON": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Donau-Ries"
+   }
+  ],
+  "DS": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Schwarzwald-Baar-Kreis"
+   }
+  ],
+  "DT": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "DU": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Duisburg"
+   }
+  ],
+  "DUD": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "DW": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Sächsische Schweiz-Osterzgebirge"
+   }
+  ],
+  "DZ": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "DÜW": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Dürkheim"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ],
+  "EA": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Wartburgkreis",
+    "note": "Eisenach, merged into Wartburgkreis in 2021"
+   }
+  ],
+  "EB": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "EBE": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ebersberg"
+   }
+  ],
+  "EBN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge"
+   }
+  ],
+  "EBS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Forchheim",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kulmbach",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "ECK": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "ED": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erding"
+   }
+  ],
+  "EE": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Elbe-Elster"
+   }
+  ],
+  "EF": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Erfurt"
+   }
+  ],
+  "EG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn"
+   }
+  ],
+  "EH": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   }
+  ],
+  "EHI": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Alb-Donau-Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Ehingen Donau"
+   }
+  ],
+  "EI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Eichstätt"
+   }
+  ],
+  "EIC": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Eichsfeld"
+   }
+  ],
+  "EIH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Eichstätt",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Eichstätt"
+   }
+  ],
+  "EIL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   }
+  ],
+  "EIN": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Northeim"
+   }
+  ],
+  "EIS": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Holzland-Kreis"
+   }
+  ],
+  "EL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   }
+  ],
+  "EM": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Emmendingen"
+   }
+  ],
+  "EMD": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Emden"
+   }
+  ],
+  "EMS": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   }
+  ],
+  "EN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Ennepe-Ruhr-Kreis"
+   }
+  ],
+  "ER": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Erlangen"
+   }
+  ],
+  "ERB": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Odenwaldkreis"
+   }
+  ],
+  "ERH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erlangen-Höchstadt"
+   }
+  ],
+  "ERK": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Heinsberg"
+   }
+  ],
+  "ERZ": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "ES": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   }
+  ],
+  "ESA": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Wartburgkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Eisenach"
+   }
+  ],
+  "ESB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Amberg-Sulzbach",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Waldnaab",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "ESW": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Werra-Meißner-Kreis"
+   }
+  ],
+  "EU": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Euskirchen"
+   }
+  ],
+  "EUT": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Ostholstein",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Eutin"
+   }
+  ],
+  "EW": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Barnim"
+   }
+  ],
+  "F": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "FAL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Heidekreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Fallingbostel"
+   }
+  ],
+  "FB": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wetteraukreis"
+   }
+  ],
+  "FD": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Fulda"
+   }
+  ],
+  "FDB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aichach-Friedberg"
+   }
+  ],
+  "FDS": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt"
+   }
+  ],
+  "FEU": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach"
+   }
+  ],
+  "FF": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Frankfurt (Oder)"
+   }
+  ],
+  "FFB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürstenfeldbruck"
+   }
+  ],
+  "FG": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "FH": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Main-Taunus-Kreis in Frankfurt Main-Höchst"
+   }
+  ],
+  "FI": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Elbe-Elster"
+   }
+  ],
+  "FKB": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   }
+  ],
+  "FL": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Flensburg"
+   }
+  ],
+  "FLÖ": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "FN": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis"
+   }
+  ],
+  "FO": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Forchheim"
+   }
+  ],
+  "FOR": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Spree-Neiße"
+   }
+  ],
+  "FR": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Freiburg im Breisgau",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "FRG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freyung-Grafenau"
+   }
+  ],
+  "FRI": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Friesland"
+   }
+  ],
+  "FRW": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   }
+  ],
+  "FS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freising"
+   }
+  ],
+  "FT": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Frankenthal (Pfalz)"
+   }
+  ],
+  "FTL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Sächsische Schweiz-Osterzgebirge"
+   }
+  ],
+  "FW": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   }
+  ],
+  "FZ": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "FÜ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Fürth",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürth",
+    "note": "city and district share the code"
+   }
+  ],
+  "FÜS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ostallgäu"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Gera"
+   }
+  ],
+  "GA": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Altmarkkreis Salzwedel"
+   }
+  ],
+  "GAN": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Northeim"
+   }
+  ],
+  "GAP": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Garmisch-Partenkirchen"
+   }
+  ],
+  "GC": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "GD": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ostalbkreis"
+   }
+  ],
+  "GDB": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   }
+  ],
+  "GE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Gelsenkirchen"
+   }
+  ],
+  "GEL": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Kleve"
+   }
+  ],
+  "GEM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Gemünden am Main"
+   }
+  ],
+  "GEO": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schweinfurt",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "GER": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Germersheim"
+   }
+  ],
+  "GF": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Gifhorn"
+   }
+  ],
+  "GG": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Groß-Gerau"
+   }
+  ],
+  "GHA": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ],
+  "GHC": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Wittenberg"
+   }
+  ],
+  "GI": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Gießen"
+   }
+  ],
+  "GK": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Heinsberg"
+   }
+  ],
+  "GL": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rheinisch-Bergischer Kreis"
+   }
+  ],
+  "GLA": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "GM": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberbergischer Kreis"
+   }
+  ],
+  "GMN": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "GN": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   }
+  ],
+  "GNT": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Jerichower Land"
+   }
+  ],
+  "GOA": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Hunsrück-Kreis"
+   }
+  ],
+  "GOH": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   }
+  ],
+  "GP": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Göppingen"
+   }
+  ],
+  "GR": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "GRA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freyung-Grafenau"
+   }
+  ],
+  "GRH": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   }
+  ],
+  "GRI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn"
+   }
+  ],
+  "GRM": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ],
+  "GRS": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberhavel",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Gransee"
+   }
+  ],
+  "GRZ": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Greiz"
+   }
+  ],
+  "GS": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Goslar"
+   }
+  ],
+  "GT": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh"
+   }
+  ],
+  "GTH": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Gotha"
+   }
+  ],
+  "GUB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Spree-Neiße"
+   }
+  ],
+  "GUN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weißenburg-Gunzenhausen"
+   }
+  ],
+  "GV": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Kreis Neuss"
+   }
+  ],
+  "GVM": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   }
+  ],
+  "GW": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "GZ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   }
+  ],
+  "GÖ": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "GÜ": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover",
+    "note": "Region Hannover includes the city of Hannover"
+   }
+  ],
+  "HA": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hagen"
+   }
+  ],
+  "HAB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Kissingen"
+   }
+  ],
+  "HAL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Halle (Saale)"
+   }
+  ],
+  "HAM": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hamm"
+   }
+  ],
+  "HAS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge"
+   }
+  ],
+  "HB": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremerhaven",
+    "note": "city and district share the code"
+   }
+  ],
+  "HBN": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Hildburghausen"
+   }
+  ],
+  "HBS": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "HC": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "HCH": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Zollernalbkreis",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "HD": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Heidelberg",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "HDH": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heidenheim"
+   }
+  ],
+  "HDL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "HE": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Helmstedt"
+   }
+  ],
+  "HEB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land"
+   }
+  ],
+  "HEF": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Hersfeld-Rotenburg"
+   }
+  ],
+  "HEI": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Dithmarschen"
+   }
+  ],
+  "HER": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Herne"
+   }
+  ],
+  "HET": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   }
+  ],
+  "HF": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Herford"
+   }
+  ],
+  "HG": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Hochtaunuskreis"
+   }
+  ],
+  "HGN": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "HGW": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald",
+    "note": "Hansestadt Greifswald, a city inside Landkreis Vorpommern-Greifswald"
+   }
+  ],
+  "HH": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "HHM": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "HI": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hildesheim"
+   }
+  ],
+  "HIG": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Eichsfeld"
+   }
+  ],
+  "HIP": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Roth"
+   }
+  ],
+  "HK": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Heidekreis"
+   }
+  ],
+  "HL": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Lübeck"
+   }
+  ],
+  "HM": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hameln-Pyrmont"
+   }
+  ],
+  "HMÜ": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "HN": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Heilbronn",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn",
+    "note": "city and district share the code"
+   }
+  ],
+  "HO": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Hof",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof",
+    "note": "city and district share the code"
+   }
+  ],
+  "HOG": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Kassel"
+   }
+  ],
+  "HOH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge"
+   }
+  ],
+  "HOL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Holzminden"
+   }
+  ],
+  "HOM": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Saarpfalz-Kreis"
+   }
+  ],
+  "HOR": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt"
+   }
+  ],
+  "HOT": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "HP": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Bergstraße"
+   }
+  ],
+  "HR": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "HRO": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Rostock"
+   }
+  ],
+  "HS": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Heinsberg"
+   }
+  ],
+  "HSK": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis"
+   }
+  ],
+  "HST": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen",
+    "note": "Hansestadt Stralsund is not kreisfrei any more; code now registered by Landkreis Vorpommern-Rügen"
+   }
+  ],
+  "HU": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis",
+    "note": "Hanau (Sonderstatusstadt) lies inside Main-Kinzig-Kreis"
+   }
+  ],
+  "HUS": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Nordfriesland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Husum"
+   }
+  ],
+  "HV": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Stendal"
+   }
+  ],
+  "HVL": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Havelland"
+   }
+  ],
+  "HW": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Halle"
+   }
+  ],
+  "HWI": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg",
+    "note": "Hansestadt Wismar, a city inside Landkreis Nordwestmecklenburg"
+   }
+  ],
+  "HX": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Höxter"
+   }
+  ],
+  "HY": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "HZ": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "HÖS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erlangen-Höchstadt"
+   }
+  ],
+  "HÜN": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Fulda",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: a former registration office"
+   }
+  ],
+  "IGB": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Saarpfalz-Kreis",
+    "note": "St. Ingbert lies inside Saarpfalz-Kreis"
+   }
+  ],
+  "IK": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Ilm-Kreis"
+   }
+  ],
+  "IL": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Ilm-Kreis"
+   }
+  ],
+  "ILL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neu-Ulm"
+   }
+  ],
+  "IN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Ingolstadt"
+   }
+  ],
+  "IS": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Iserlohn"
+   }
+  ],
+  "IZ": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Steinburg"
+   }
+  ],
+  "J": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Jena"
+   }
+  ],
+  "JB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Teltow-Fläming"
+   }
+  ],
+  "JE": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Wittenberg"
+   }
+  ],
+  "JEV": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Friesland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Friesland in Jever"
+   }
+  ],
+  "JL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Jerichower Land"
+   }
+  ],
+  "JÜL": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren"
+   }
+  ],
+  "K": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "KA": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Karlsruhe",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe",
+    "note": "city and district share the code"
+   }
+  ],
+  "KAR": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Main-Spessart in Karlstadt"
+   }
+  ],
+  "KB": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   }
+  ],
+  "KC": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kronach"
+   }
+  ],
+  "KE": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Kempten (Allgäu)"
+   }
+  ],
+  "KEH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim"
+   }
+  ],
+  "KEL": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "KEM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Tirschenreuth",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "KF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Kaufbeuren"
+   }
+  ],
+  "KG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Kissingen"
+   }
+  ],
+  "KH": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Kreuznach"
+   }
+  ],
+  "KI": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kiel"
+   }
+  ],
+  "KIB": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Donnersbergkreis"
+   }
+  ],
+  "KK": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   }
+  ],
+  "KL": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Kaiserslautern",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kaiserslautern",
+    "note": "city and district share the code"
+   }
+  ],
+  "KLE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Kleve"
+   }
+  ],
+  "KLZ": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Altmarkkreis Salzwedel"
+   }
+  ],
+  "KM": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "KN": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz"
+   }
+  ],
+  "KO": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Koblenz"
+   }
+  ],
+  "KR": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Krefeld"
+   }
+  ],
+  "KRU": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   }
+  ],
+  "KS": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kassel",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Kassel",
+    "note": "city and district share the code"
+   }
+  ],
+  "KT": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kitzingen"
+   }
+  ],
+  "KU": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kulmbach"
+   }
+  ],
+  "KUS": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kusel"
+   }
+  ],
+  "KW": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "KY": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Ostprignitz-Ruppin"
+   }
+  ],
+  "KYF": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Kyffhäuserkreis"
+   }
+  ],
+  "KÖN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rhön-Grabfeld"
+   }
+  ],
+  "KÖT": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "KÖZ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham"
+   }
+  ],
+  "KÜN": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Hohenlohekreis"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Leipzig",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig",
+    "note": "city and district share the code"
+   }
+  ],
+  "LA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landshut",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut",
+    "note": "city and district share the code"
+   }
+  ],
+  "LAN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dingolfing-Landau"
+   }
+  ],
+  "LAT": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Vogelsbergkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Vogelsbergkreis in Lauterbach Hessen"
+   }
+  ],
+  "LAU": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land"
+   }
+  ],
+  "LB": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   }
+  ],
+  "LBS": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   }
+  ],
+  "LBZ": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "LC": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "LD": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landau in der Pfalz"
+   }
+  ],
+  "LDK": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Lahn-Dill-Kreis"
+   }
+  ],
+  "LDS": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "LE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "LEO": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Böblingen"
+   }
+  ],
+  "LER": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Leer"
+   }
+  ],
+  "LEV": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Leverkusen"
+   }
+  ],
+  "LF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Altötting",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Berchtesgadener Land",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Traunstein",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "LG": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Lüneburg"
+   }
+  ],
+  "LH": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "LI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Lindau"
+   }
+  ],
+  "LIB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Elbe-Elster"
+   }
+  ],
+  "LIF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Lichtenfels"
+   }
+  ],
+  "LIN": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Lingen in Lingen (Ems)"
+   }
+  ],
+  "LIP": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "LK": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Minden-Lübbecke"
+   }
+  ],
+  "LL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landsberg am Lech"
+   }
+  ],
+  "LM": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Limburg-Weilburg"
+   }
+  ],
+  "LN": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "LOH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Lohr am Main"
+   }
+  ],
+  "LOS": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   }
+  ],
+  "LP": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Soest"
+   }
+  ],
+  "LR": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "LRO": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "LS": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Märkischer Kreis in Lüdenscheid"
+   }
+  ],
+  "LSZ": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Unstrut-Hainich-Kreis"
+   }
+  ],
+  "LU": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Ludwigshafen am Rhein"
+   }
+  ],
+  "LUK": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Teltow-Fläming"
+   }
+  ],
+  "LUP": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "LWL": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "LÖ": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Lörrach"
+   }
+  ],
+  "LÖB": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "LÜD": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Lüdenscheid"
+   }
+  ],
+  "LÜN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München",
+    "note": "city and district share the code"
+   }
+  ],
+  "MA": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Mannheim"
+   }
+  ],
+  "MAB": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "MAI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "MAK": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge"
+   }
+  ],
+  "MAL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Straubing-Bogen",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "MAR": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Marktheidenfeld"
+   }
+  ],
+  "MB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miesbach"
+   }
+  ],
+  "MC": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "MD": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Magdeburg"
+   }
+  ],
+  "ME": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Mettmann"
+   }
+  ],
+  "MED": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Dithmarschen"
+   }
+  ],
+  "MEG": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "MEI": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   }
+  ],
+  "MEK": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "MEL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "MEP": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Meppen"
+   }
+  ],
+  "MER": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Saalekreis"
+   }
+  ],
+  "MES": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Hochsauerlandkreis in Meschede"
+   }
+  ],
+  "MET": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rhön-Grabfeld"
+   }
+  ],
+  "MG": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mönchengladbach"
+   }
+  ],
+  "MGH": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Main-Tauber-Kreis"
+   }
+  ],
+  "MGN": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Schmalkalden-Meiningen"
+   }
+  ],
+  "MH": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mülheim an der Ruhr"
+   }
+  ],
+  "MHL": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Unstrut-Hainich-Kreis"
+   }
+  ],
+  "MI": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Minden-Lübbecke"
+   }
+  ],
+  "MIL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "MK": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis"
+   }
+  ],
+  "MKK": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   }
+  ],
+  "ML": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   }
+  ],
+  "MM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Memmingen"
+   }
+  ],
+  "MN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Unterallgäu"
+   }
+  ],
+  "MO": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "MOD": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ostallgäu"
+   }
+  ],
+  "MOL": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   }
+  ],
+  "MON": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "MOS": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Neckar-Odenwald-Kreis"
+   }
+  ],
+  "MQ": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Saalekreis"
+   }
+  ],
+  "MR": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Marburg-Biedenkopf"
+   }
+  ],
+  "MS": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Münster"
+   }
+  ],
+  "MSE": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "MSH": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   }
+  ],
+  "MSP": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart"
+   }
+  ],
+  "MST": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "MT": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Montabaur"
+   }
+  ],
+  "MTK": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis"
+   }
+  ],
+  "MTL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ],
+  "MU": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   }
+  ],
+  "MUC": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "MW": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "MY": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   }
+  ],
+  "MYK": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   }
+  ],
+  "MZ": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Mainz",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mainz-Bingen",
+    "note": "city and district share the code"
+   }
+  ],
+  "MZG": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Merzig-Wadern"
+   }
+  ],
+  "MÜ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Mühldorf am Inn"
+   }
+  ],
+  "MÜB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "MÜL": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   }
+  ],
+  "MÜN": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Münsingen Württemberg"
+   }
+  ],
+  "MÜR": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg",
+    "note": "city plus a neighbouring district"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land",
+    "note": "city plus a neighbouring district"
+   }
+  ],
+  "NAB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Amberg-Sulzbach",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "NAI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof"
+   }
+  ],
+  "NAU": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Havelland"
+   }
+  ],
+  "NB": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte",
+    "note": "Neubrandenburg, a city inside Landkreis Mecklenburgische Seenplatte (registered there)"
+   }
+  ],
+  "ND": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neuburg-Schrobenhausen"
+   }
+  ],
+  "NDH": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Nordhausen"
+   }
+  ],
+  "NE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Kreis Neuss"
+   }
+  ],
+  "NEA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Aisch-Bad Windsheim"
+   }
+  ],
+  "NEB": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "NEC": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Coburg",
+    "note": "joint registration office (Zweckverband) for Stadt and Landkreis Coburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Coburg",
+    "note": "joint registration office (Zweckverband) for Stadt and Landkreis Coburg"
+   }
+  ],
+  "NEN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "NES": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rhön-Grabfeld"
+   }
+  ],
+  "NEU": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   }
+  ],
+  "NEW": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Waldnaab"
+   }
+  ],
+  "NF": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Nordfriesland"
+   }
+  ],
+  "NH": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sonneberg"
+   }
+  ],
+  "NI": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Nienburg (Weser)"
+   }
+  ],
+  "NIB": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Nordfriesland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Südtondern in Niebüll Schleswig"
+   }
+  ],
+  "NK": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Neunkirchen"
+   }
+  ],
+  "NM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neumarkt in der Oberpfalz"
+   }
+  ],
+  "NMB": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "NMS": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Neumünster"
+   }
+  ],
+  "NOH": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Grafschaft Bentheim"
+   }
+  ],
+  "NOL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "NOM": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Northeim"
+   }
+  ],
+  "NOR": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Aurich"
+   }
+  ],
+  "NP": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Ostprignitz-Ruppin"
+   }
+  ],
+  "NR": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   }
+  ],
+  "NRÜ": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Neustadt am Rübenberge"
+   }
+  ],
+  "NT": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   }
+  ],
+  "NU": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neu-Ulm"
+   }
+  ],
+  "NVP": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "NW": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Neustadt an der Weinstraße"
+   }
+  ],
+  "NWM": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   }
+  ],
+  "NY": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "NZ": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "NÖ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Donau-Ries"
+   }
+  ],
+  "OA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Oberallgäu"
+   }
+  ],
+  "OAL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ostallgäu"
+   }
+  ],
+  "OB": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberhausen"
+   }
+  ],
+  "OBB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "OBG": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Stendal"
+   }
+  ],
+  "OC": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "OCH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Würzburg"
+   }
+  ],
+  "OD": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Stormarn"
+   }
+  ],
+  "OE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Olpe"
+   }
+  ],
+  "OF": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Offenbach am Main",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Offenbach",
+    "note": "city and district share the code"
+   }
+  ],
+  "OG": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "OH": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Ostholstein"
+   }
+  ],
+  "OHA": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "OHV": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberhavel"
+   }
+  ],
+  "OHZ": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osterholz"
+   }
+  ],
+  "OK": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "OL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Oldenburg",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Oldenburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "OLD": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Ostholstein",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Oldenburg/Holstein"
+   }
+  ],
+  "OP": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Leverkusen"
+   }
+  ],
+  "OPR": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Ostprignitz-Ruppin"
+   }
+  ],
+  "OR": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberhavel",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Oranienburg"
+   }
+  ],
+  "OS": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Osnabrück",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück",
+    "note": "city and district share the code"
+   }
+  ],
+  "OSL": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberspreewald-Lausitz"
+   }
+  ],
+  "OTT": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Land Hadeln in Otterndorf"
+   }
+  ],
+  "OTW": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Neunkirchen"
+   }
+  ],
+  "OVI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "OVL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "OVP": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald",
+    "note": "Landkreis Vorpommern-Greifswald without the city of Greifswald (HGW)"
+   }
+  ],
+  "OZ": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Passau",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau",
+    "note": "city and district share the code"
+   }
+  ],
+  "PAF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Pfaffenhofen an der Ilm"
+   }
+  ],
+  "PAN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn"
+   }
+  ],
+  "PAR": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neumarkt in der Oberpfalz",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "PB": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Paderborn"
+   }
+  ],
+  "PCH": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "PE": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Peine"
+   }
+  ],
+  "PEG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Forchheim",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "PER": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Prignitz",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Perleberg"
+   }
+  ],
+  "PF": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Pforzheim",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Enzkreis",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "PI": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Pinneberg"
+   }
+  ],
+  "PIR": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Sächsische Schweiz-Osterzgebirge"
+   }
+  ],
+  "PK": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Prignitz",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Pritzwalk"
+   }
+  ],
+  "PL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "PLÖ": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Plön"
+   }
+  ],
+  "PM": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "PN": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   }
+  ],
+  "PR": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Prignitz"
+   }
+  ],
+  "PRÜ": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Eifelkreis Bitburg-Prüm"
+   }
+  ],
+  "PS": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Pirmasens",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "PW": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "PZ": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "QFT": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Saalekreis"
+   }
+  ],
+  "QLB": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "R": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Regensburg",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regensburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "RA": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rastatt"
+   }
+  ],
+  "RC": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "RD": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "RDG": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "RE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "REG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regen"
+   }
+  ],
+  "REH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "REI": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Berchtesgadener Land"
+   }
+  ],
+  "RG": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   }
+  ],
+  "RH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Roth"
+   }
+  ],
+  "RI": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Schaumburg"
+   }
+  ],
+  "RID": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim"
+   }
+  ],
+  "RIE": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   }
+  ],
+  "RL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "RM": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "RN": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Havelland"
+   }
+  ],
+  "RO": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Rosenheim",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim",
+    "note": "city and district share the code"
+   }
+  ],
+  "ROD": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "ROF": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Hersfeld-Rotenburg"
+   }
+  ],
+  "ROK": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Donnersbergkreis"
+   }
+  ],
+  "ROL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "ROS": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "ROT": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach"
+   }
+  ],
+  "ROW": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Rotenburg (Wümme)"
+   }
+  ],
+  "RP": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Pfalz-Kreis"
+   }
+  ],
+  "RS": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Remscheid"
+   }
+  ],
+  "RSL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Dessau-Roßlau"
+   }
+  ],
+  "RT": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen"
+   }
+  ],
+  "RU": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Saalfeld-Rudolstadt"
+   }
+  ],
+  "RV": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg"
+   }
+  ],
+  "RW": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rottweil"
+   }
+  ],
+  "RY": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mönchengladbach",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Rheydt"
+   }
+  ],
+  "RZ": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   }
+  ],
+  "RÜD": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Rheingau-Taunus-Kreis"
+   }
+  ],
+  "RÜG": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "SAB": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Trier-Saarburg"
+   }
+  ],
+  "SAD": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "SAN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kronach",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kulmbach",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "SAW": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Altmarkkreis Salzwedel"
+   }
+  ],
+  "SB": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken"
+   }
+  ],
+  "SBG": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "SBK": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   }
+  ],
+  "SC": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Schwabach"
+   }
+  ],
+  "SCZ": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   }
+  ],
+  "SDH": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Kyffhäuserkreis"
+   }
+  ],
+  "SDL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Stendal"
+   }
+  ],
+  "SDT": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "SE": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Segeberg"
+   }
+  ],
+  "SEB": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Sächsische Schweiz-Osterzgebirge"
+   }
+  ],
+  "SEE": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   }
+  ],
+  "SEF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Aisch-Bad Windsheim"
+   }
+  ],
+  "SEL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge"
+   }
+  ],
+  "SF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Oberallgäu",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Oberallgäu"
+   }
+  ],
+  "SFA": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Heidekreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Soltau-Fallingbostel"
+   }
+  ],
+  "SFB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberspreewald-Lausitz"
+   }
+  ],
+  "SFT": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   }
+  ],
+  "SG": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Solingen"
+   }
+  ],
+  "SGH": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   }
+  ],
+  "SHA": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall"
+   }
+  ],
+  "SHG": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Schaumburg"
+   }
+  ],
+  "SHK": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Holzland-Kreis"
+   }
+  ],
+  "SHL": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Suhl"
+   }
+  ],
+  "SI": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   }
+  ],
+  "SIG": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   }
+  ],
+  "SIM": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Hunsrück-Kreis"
+   }
+  ],
+  "SK": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Saalekreis"
+   }
+  ],
+  "SL": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Schleswig-Flensburg"
+   }
+  ],
+  "SLE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Euskirchen",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "SLF": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Saalfeld-Rudolstadt"
+   }
+  ],
+  "SLG": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "SLK": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   }
+  ],
+  "SLN": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Altenburger Land"
+   }
+  ],
+  "SLS": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Saarlouis"
+   }
+  ],
+  "SLZ": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Wartburgkreis"
+   }
+  ],
+  "SLÜ": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   }
+  ],
+  "SM": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Schmalkalden-Meiningen"
+   }
+  ],
+  "SMÜ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg"
+   }
+  ],
+  "SN": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Schwerin"
+   }
+  ],
+  "SNH": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   }
+  ],
+  "SO": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Soest"
+   }
+  ],
+  "SOB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neuburg-Schrobenhausen"
+   }
+  ],
+  "SOG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weilheim-Schongau"
+   }
+  ],
+  "SOK": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   }
+  ],
+  "SOL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Heidekreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Soltau"
+   }
+  ],
+  "SON": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sonneberg"
+   }
+  ],
+  "SP": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Speyer"
+   }
+  ],
+  "SPB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Spree-Neiße"
+   }
+  ],
+  "SPN": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Spree-Neiße"
+   }
+  ],
+  "SPR": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Springe"
+   }
+  ],
+  "SR": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Straubing",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Straubing-Bogen",
+    "note": "city and district share the code"
+   }
+  ],
+  "SRB": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   }
+  ],
+  "SRO": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Holzland-Kreis"
+   }
+  ],
+  "ST": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   }
+  ],
+  "STA": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg"
+   }
+  ],
+  "STB": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "STD": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Stade"
+   }
+  ],
+  "STE": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Lichtenfels"
+   }
+  ],
+  "STH": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Schaumburg",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Schaumburg-Lippe in Stadthagen"
+   }
+  ],
+  "STL": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "STO": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "SU": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Sieg-Kreis"
+   }
+  ],
+  "SUL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Amberg-Sulzbach"
+   }
+  ],
+  "SW": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Schweinfurt",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schweinfurt",
+    "note": "city and district share the code"
+   }
+  ],
+  "SWA": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Rheingau-Taunus-Kreis"
+   }
+  ],
+  "SY": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   }
+  ],
+  "SZ": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Salzgitter"
+   }
+  ],
+  "SZB": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "SÄK": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Waldshut"
+   }
+  ],
+  "SÖM": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sömmerda"
+   }
+  ],
+  "SÜW": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Südliche Weinstraße"
+   }
+  ],
+  "TBB": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Main-Tauber-Kreis"
+   }
+  ],
+  "TDO": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "TE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   }
+  ],
+  "TET": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "TF": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Teltow-Fläming"
+   }
+  ],
+  "TG": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "TIR": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Tirschenreuth"
+   }
+  ],
+  "TO": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "TP": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "TR": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Trier",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Trier-Saarburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "TS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Traunstein"
+   }
+  ],
+  "TT": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis"
+   }
+  ],
+  "TUT": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tuttlingen"
+   }
+  ],
+  "TÖL": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Tölz-Wolfratshausen"
+   }
+  ],
+  "TÖN": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Nordfriesland",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Eiderstedt in Tönning Nordseebad"
+   }
+  ],
+  "TÜ": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tübingen"
+   }
+  ],
+  "UE": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Uelzen"
+   }
+  ],
+  "UEM": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "UER": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald",
+    "note": "Landkreis Vorpommern-Greifswald without the city of Greifswald (HGW)"
+   }
+  ],
+  "UFF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Aisch-Bad Windsheim"
+   }
+  ],
+  "UH": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Unstrut-Hainich-Kreis"
+   }
+  ],
+  "UL": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ulm",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Alb-Donau-Kreis",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "UM": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "UN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "USI": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Hochtaunuskreis"
+   }
+  ],
+  "V": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "VAI": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   }
+  ],
+  "VB": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Vogelsbergkreis"
+   }
+  ],
+  "VEC": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Vechta"
+   }
+  ],
+  "VER": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Verden"
+   }
+  ],
+  "VG": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "VIB": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Mühldorf am Inn",
+    "note": "named in Wikipedia's list of codes, not in the KBA-derived CSV",
+    "unverified": true
+   }
+  ],
+  "VIE": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   }
+  ],
+  "VIT": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regen"
+   }
+  ],
+  "VK": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken",
+    "note": "Völklingen lies inside Regionalverband Saarbrücken"
+   }
+  ],
+  "VL": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Schwarzwald-Baar-Kreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Villingen Schwarzwald"
+   }
+  ],
+  "VOF": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Vilshofen"
+   }
+  ],
+  "VOH": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Waldnaab"
+   }
+  ],
+  "VR": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "VS": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Schwarzwald-Baar-Kreis"
+   }
+  ],
+  "W": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Wuppertal"
+   }
+  ],
+  "WA": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   }
+  ],
+  "WAF": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   }
+  ],
+  "WAK": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Wartburgkreis"
+   }
+  ],
+  "WAN": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Herne"
+   }
+  ],
+  "WAR": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Höxter"
+   }
+  ],
+  "WAT": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bochum"
+   }
+  ],
+  "WB": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Wittenberg"
+   }
+  ],
+  "WBG": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wolfsburg"
+   }
+  ],
+  "WBS": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Eichsfeld"
+   }
+  ],
+  "WD": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Wiedenbrück"
+   }
+  ],
+  "WDA": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "WE": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Weimar"
+   }
+  ],
+  "WEB": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Oberwesterwaldkreis in Westerburg Westerwald"
+   }
+  ],
+  "WEG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Wegscheid"
+   }
+  ],
+  "WEL": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Limburg-Weilburg"
+   }
+  ],
+  "WEM": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven",
+    "note": "old code, no longer issued (phasing out, still on older cars); former district/office: Wesermünde in Bremerhaven"
+   }
+  ],
+  "WEN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Weiden in der Oberpfalz"
+   }
+  ],
+  "WER": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dillingen an der Donau",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "WES": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "WF": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wolfenbüttel"
+   }
+  ],
+  "WG": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg"
+   }
+  ],
+  "WHV": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wilhelmshaven"
+   }
+  ],
+  "WI": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wiesbaden"
+   }
+  ],
+  "WIL": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bernkastel-Wittlich"
+   }
+  ],
+  "WIS": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   }
+  ],
+  "WIT": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Ennepe-Ruhr-Kreis"
+   }
+  ],
+  "WIZ": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Werra-Meißner-Kreis"
+   }
+  ],
+  "WK": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Ostprignitz-Ruppin"
+   }
+  ],
+  "WL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Harburg"
+   }
+  ],
+  "WLG": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "WM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weilheim-Schongau"
+   }
+  ],
+  "WMS": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "WN": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   }
+  ],
+  "WND": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis St. Wendel"
+   }
+  ],
+  "WO": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Worms"
+   }
+  ],
+  "WOB": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wolfsburg"
+   }
+  ],
+  "WOH": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Kassel"
+   }
+  ],
+  "WOL": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "WOR": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Tölz-Wolfratshausen",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "WOS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freyung-Grafenau"
+   }
+  ],
+  "WR": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "WRN": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "WS": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Mühldorf am Inn",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "WSF": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "WST": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Ammerland"
+   }
+  ],
+  "WSW": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "WT": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Waldshut"
+   }
+  ],
+  "WTL": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "WTM": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wittmund"
+   }
+  ],
+  "WUG": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weißenburg-Gunzenhausen"
+   }
+  ],
+  "WUN": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge"
+   }
+  ],
+  "WUR": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ],
+  "WW": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis"
+   }
+  ],
+  "WZ": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Lahn-Dill-Kreis"
+   }
+  ],
+  "WZL": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "WÜ": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Würzburg",
+    "note": "city and district share the code"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Würzburg",
+    "note": "city and district share the code"
+   }
+  ],
+  "WÜM": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham"
+   }
+  ],
+  "Z": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "ZE": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "ZEL": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Cochem-Zell"
+   }
+  ],
+  "ZI": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "ZIG": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "ZP": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "ZR": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Greiz"
+   }
+  ],
+  "ZS": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Teltow-Fläming"
+   }
+  ],
+  "ZW": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Zweibrücken",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ],
+  "ZZ": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "ÖHR": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Hohenlohekreis"
+   }
+  ],
+  "ÜB": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis",
+    "note": "reactivated/shared code, issued in several districts"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen",
+    "note": "reactivated/shared code, issued in several districts"
+   }
+  ]
+ }
+}

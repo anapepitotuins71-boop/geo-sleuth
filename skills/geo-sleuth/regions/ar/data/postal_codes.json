@@ -1,0 +1,147 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "CPA",
+    "cpa"
+   ],
+   "upper": true
+  },
+  "key_pattern": "^[A-Z](?=\\d{4}(?:[A-Z]{3})?$|$)",
+  "usage": "a CPA (Código Postal Argentino: letter + 4 digits, optionally + 3 letters: C1425ABC, B1900, X5000) or just its first letter",
+  "note": "The CPA's first letter is the province (the same letters as the pre-1995 plates and ISO 3166-2:AR); the four digits are the old postal code and show the town; the last three letters name a block side. Digit zones: 1 Buenos Aires city and northern Buenos Aires province; 2 Santa Fe; 3 north-east (Santa Fe, Entre Ríos, Chaco, Corrientes, Formosa, Misiones); 4 north-west (Jujuy, Salta, Tucumán, Catamarca, Santiago del Estero); 5 centre-west (Córdoba, La Rioja, San Juan, San Luis, Mendoza); 6 western Buenos Aires and La Pampa; 7 eastern, central and southern Buenos Aires; 8 southern Buenos Aires, Río Negro, Neuquén; 9 Chubut, Santa Cruz, Tierra del Fuego. The CPA is not mandatory and many signs and vans still print the old 4-digit code alone.",
+  "miss_note": "a bare 4-digit code (the old postal code, 1958 system) carries no letter and does not map to a province in this table; the first digit still gives the zone above. Only the 24 letters listed are valid (I and O are not used): a letter outside them is a misread or a foreign code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Argentina (CPA structure, first-letter rule, digit zones)",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:AR (letters per province)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 24,
+  "prefix_keys": true
+ },
+ "entries": {
+  "B": [
+   {
+    "admin1": "Buenos Aires"
+   }
+  ],
+  "K": [
+   {
+    "admin1": "Catamarca"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Chaco"
+   }
+  ],
+  "U": [
+   {
+    "admin1": "Chubut"
+   }
+  ],
+  "C": [
+   {
+    "admin1": "Ciudad Autónoma de Buenos Aires"
+   }
+  ],
+  "X": [
+   {
+    "admin1": "Córdoba"
+   }
+  ],
+  "W": [
+   {
+    "admin1": "Corrientes"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "Entre Ríos"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Formosa"
+   }
+  ],
+  "Y": [
+   {
+    "admin1": "Jujuy"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "La Pampa"
+   }
+  ],
+  "F": [
+   {
+    "admin1": "La Rioja"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "Mendoza"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "Misiones"
+   }
+  ],
+  "Q": [
+   {
+    "admin1": "Neuquén"
+   }
+  ],
+  "R": [
+   {
+    "admin1": "Río Negro"
+   }
+  ],
+  "A": [
+   {
+    "admin1": "Salta"
+   }
+  ],
+  "J": [
+   {
+    "admin1": "San Juan"
+   }
+  ],
+  "D": [
+   {
+    "admin1": "San Luis"
+   }
+  ],
+  "Z": [
+   {
+    "admin1": "Santa Cruz"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Santa Fe"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Santiago del Estero"
+   }
+  ],
+  "V": [
+   {
+    "admin1": "Tierra del Fuego"
+   }
+  ],
+  "T": [
+   {
+    "admin1": "Tucumán"
+   }
+  ]
+ }
+}

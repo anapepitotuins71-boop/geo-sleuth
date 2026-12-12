@@ -1,0 +1,4062 @@
+{
+ "_meta": {
+  "source": [
+   "https://github.com/gdr-aislop/polskie-tablice-rejestracyjne (list of the 380 powiats: 314 land, 66 cities with powiat rights)",
+   "https://nominatim.openstreetmap.org (OSM boundary=administrative place_rank 8 and 12; `name` spelling checked 2026-12-12)",
+   "https://github.com/zauberware/postal-codes-json-xml-csv (GeoNames data/PL.zip; TERYT codes used as `code`)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "ODbL (OpenStreetMap names) / CC BY 4.0 (GeoNames codes)",
+  "count": 396
+ },
+ "items": [
+  {
+   "name": "województwo dolnośląskie",
+   "code": "02",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "dolnośląskie",
+    "Lower Silesian Voivodeship",
+    "Lower Silesia",
+    "Dolnośląskie"
+   ]
+  },
+  {
+   "name": "województwo kujawsko-pomorskie",
+   "code": "04",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "kujawsko-pomorskie",
+    "Kuyavian-Pomeranian Voivodeship",
+    "Kuyavia-Pomerania"
+   ]
+  },
+  {
+   "name": "województwo lubelskie",
+   "code": "06",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "lubelskie",
+    "Lublin Voivodeship"
+   ]
+  },
+  {
+   "name": "województwo lubuskie",
+   "code": "08",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "lubuskie",
+    "Lubusz Voivodeship"
+   ]
+  },
+  {
+   "name": "województwo łódzkie",
+   "code": "10",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "łódzkie",
+    "Łódź Voivodeship"
+   ]
+  },
+  {
+   "name": "województwo małopolskie",
+   "code": "12",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "małopolskie",
+    "Lesser Poland Voivodeship",
+    "Lesser Poland",
+    "Małopolska"
+   ]
+  },
+  {
+   "name": "województwo mazowieckie",
+   "code": "14",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "mazowieckie",
+    "Masovian Voivodeship",
+    "Masovia",
+    "Mazowsze"
+   ]
+  },
+  {
+   "name": "województwo opolskie",
+   "code": "16",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "opolskie",
+    "Opole Voivodeship"
+   ]
+  },
+  {
+   "name": "województwo podkarpackie",
+   "code": "18",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "podkarpackie",
+    "Subcarpathian Voivodeship",
+    "Subcarpathia",
+    "Podkarpacie"
+   ]
+  },
+  {
+   "name": "województwo podlaskie",
+   "code": "20",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "podlaskie",
+    "Podlaskie Voivodeship",
+    "Podlasie"
+   ]
+  },
+  {
+   "name": "województwo pomorskie",
+   "code": "22",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "pomorskie",
+    "Pomeranian Voivodeship",
+    "Pomerania",
+    "Pomorze"
+   ]
+  },
+  {
+   "name": "województwo śląskie",
+   "code": "24",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "śląskie",
+    "Silesian Voivodeship",
+    "Silesia",
+    "Śląsk"
+   ]
+  },
+  {
+   "name": "województwo świętokrzyskie",
+   "code": "26",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "świętokrzyskie",
+    "Świętokrzyskie Voivodeship",
+    "Holy Cross Voivodeship"
+   ]
+  },
+  {
+   "name": "województwo warmińsko-mazurskie",
+   "code": "28",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "warmińsko-mazurskie",
+    "Warmian-Masurian Voivodeship",
+    "Warmia-Masuria",
+    "Warmia and Masuria"
+   ]
+  },
+  {
+   "name": "województwo wielkopolskie",
+   "code": "30",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "wielkopolskie",
+    "Greater Poland Voivodeship",
+    "Greater Poland",
+    "Wielkopolska"
+   ]
+  },
+  {
+   "name": "województwo zachodniopomorskie",
+   "code": "32",
+   "level": 4,
+   "parent": "",
+   "aliases": [
+    "zachodniopomorskie",
+    "West Pomeranian Voivodeship",
+    "West Pomerania"
+   ]
+  },
+  {
+   "name": "Jelenia Góra",
+   "code": "0261",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "powiat Jelenia Góra",
+    "Powiat Jelenia Góra",
+    "miasto Jelenia Góra"
+   ]
+  },
+  {
+   "name": "Legnica",
+   "code": "0262",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "powiat Legnica",
+    "Powiat Legnica",
+    "miasto Legnica"
+   ]
+  },
+  {
+   "name": "Wałbrzych",
+   "code": "0265",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "powiat Wałbrzych",
+    "Powiat Wałbrzych",
+    "miasto Wałbrzych"
+   ]
+  },
+  {
+   "name": "Wrocław",
+   "code": "0264",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "powiat Wrocław",
+    "Powiat Wrocław",
+    "miasto Wrocław"
+   ]
+  },
+  {
+   "name": "powiat bolesławiecki",
+   "code": "0201",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "bolesławiecki",
+    "Powiat bolesławiecki"
+   ]
+  },
+  {
+   "name": "powiat dzierżoniowski",
+   "code": "0202",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "dzierżoniowski",
+    "Powiat dzierżoniowski"
+   ]
+  },
+  {
+   "name": "powiat głogowski",
+   "code": "0203",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "głogowski",
+    "Powiat głogowski"
+   ]
+  },
+  {
+   "name": "powiat górowski",
+   "code": "0204",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "górowski",
+    "Powiat górowski"
+   ]
+  },
+  {
+   "name": "powiat jaworski",
+   "code": "0205",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "jaworski",
+    "Powiat jaworski"
+   ]
+  },
+  {
+   "name": "powiat karkonoski",
+   "code": "0206",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "karkonoski",
+    "Powiat karkonoski"
+   ]
+  },
+  {
+   "name": "powiat kamiennogórski",
+   "code": "0207",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "kamiennogórski",
+    "Powiat kamiennogórski"
+   ]
+  },
+  {
+   "name": "powiat kłodzki",
+   "code": "0208",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "kłodzki",
+    "Powiat kłodzki"
+   ]
+  },
+  {
+   "name": "powiat legnicki",
+   "code": "0209",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "legnicki",
+    "Powiat legnicki"
+   ]
+  },
+  {
+   "name": "powiat lubański",
+   "code": "0210",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "lubański",
+    "Powiat lubański"
+   ]
+  },
+  {
+   "name": "powiat lubiński",
+   "code": "0211",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "lubiński",
+    "Powiat lubiński"
+   ]
+  },
+  {
+   "name": "powiat lwówecki",
+   "code": "0212",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "lwówecki",
+    "Powiat lwówecki"
+   ]
+  },
+  {
+   "name": "powiat milicki",
+   "code": "0213",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "milicki",
+    "Powiat milicki"
+   ]
+  },
+  {
+   "name": "powiat oleśnicki",
+   "code": "0214",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "oleśnicki",
+    "Powiat oleśnicki"
+   ]
+  },
+  {
+   "name": "powiat oławski",
+   "code": "0215",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "oławski",
+    "Powiat oławski"
+   ]
+  },
+  {
+   "name": "powiat polkowicki",
+   "code": "0216",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "polkowicki",
+    "Powiat polkowicki"
+   ]
+  },
+  {
+   "name": "powiat strzeliński",
+   "code": "0217",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "strzeliński",
+    "Powiat strzeliński"
+   ]
+  },
+  {
+   "name": "powiat średzki",
+   "code": "0218",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "średzki",
+    "Powiat średzki"
+   ]
+  },
+  {
+   "name": "powiat świdnicki",
+   "code": "0219",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "świdnicki",
+    "Powiat świdnicki"
+   ]
+  },
+  {
+   "name": "powiat trzebnicki",
+   "code": "0220",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "trzebnicki",
+    "Powiat trzebnicki"
+   ]
+  },
+  {
+   "name": "powiat wałbrzyski",
+   "code": "0221",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "wałbrzyski",
+    "Powiat wałbrzyski"
+   ]
+  },
+  {
+   "name": "powiat wołowski",
+   "code": "0222",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "wołowski",
+    "Powiat wołowski"
+   ]
+  },
+  {
+   "name": "powiat wrocławski",
+   "code": "0223",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "wrocławski",
+    "Powiat wrocławski"
+   ]
+  },
+  {
+   "name": "powiat ząbkowicki",
+   "code": "0224",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "ząbkowicki",
+    "Powiat ząbkowicki"
+   ]
+  },
+  {
+   "name": "powiat zgorzelecki",
+   "code": "0225",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "zgorzelecki",
+    "Powiat zgorzelecki"
+   ]
+  },
+  {
+   "name": "powiat złotoryjski",
+   "code": "0226",
+   "level": 6,
+   "parent": "województwo dolnośląskie",
+   "aliases": [
+    "złotoryjski",
+    "Powiat złotoryjski"
+   ]
+  },
+  {
+   "name": "Bydgoszcz",
+   "code": "0461",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "powiat Bydgoszcz",
+    "Powiat Bydgoszcz",
+    "miasto Bydgoszcz"
+   ]
+  },
+  {
+   "name": "Grudziądz",
+   "code": "0462",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "powiat Grudziądz",
+    "Powiat Grudziądz",
+    "miasto Grudziądz"
+   ]
+  },
+  {
+   "name": "Toruń",
+   "code": "0463",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "powiat Toruń",
+    "Powiat Toruń",
+    "miasto Toruń"
+   ]
+  },
+  {
+   "name": "Włocławek",
+   "code": "0464",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "powiat Włocławek",
+    "Powiat Włocławek",
+    "miasto Włocławek"
+   ]
+  },
+  {
+   "name": "powiat aleksandrowski",
+   "code": "0401",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "aleksandrowski",
+    "Powiat aleksandrowski"
+   ]
+  },
+  {
+   "name": "powiat brodnicki",
+   "code": "0402",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "brodnicki",
+    "Powiat brodnicki"
+   ]
+  },
+  {
+   "name": "powiat bydgoski",
+   "code": "0403",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "bydgoski",
+    "Powiat bydgoski"
+   ]
+  },
+  {
+   "name": "powiat chełmiński",
+   "code": "0404",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "chełmiński",
+    "Powiat chełmiński"
+   ]
+  },
+  {
+   "name": "powiat golubsko-dobrzyński",
+   "code": "0405",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "golubsko-dobrzyński",
+    "Powiat golubsko-dobrzyński"
+   ]
+  },
+  {
+   "name": "powiat grudziądzki",
+   "code": "0406",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "grudziądzki",
+    "Powiat grudziądzki"
+   ]
+  },
+  {
+   "name": "powiat inowrocławski",
+   "code": "0407",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "inowrocławski",
+    "Powiat inowrocławski"
+   ]
+  },
+  {
+   "name": "powiat lipnowski",
+   "code": "0408",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "lipnowski",
+    "Powiat lipnowski"
+   ]
+  },
+  {
+   "name": "powiat mogileński",
+   "code": "0409",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "mogileński",
+    "Powiat mogileński"
+   ]
+  },
+  {
+   "name": "powiat nakielski",
+   "code": "0410",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "nakielski",
+    "Powiat nakielski"
+   ]
+  },
+  {
+   "name": "powiat radziejowski",
+   "code": "0411",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "radziejowski",
+    "Powiat radziejowski"
+   ]
+  },
+  {
+   "name": "powiat rypiński",
+   "code": "0412",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "rypiński",
+    "Powiat rypiński"
+   ]
+  },
+  {
+   "name": "powiat sępoleński",
+   "code": "0413",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "sępoleński",
+    "Powiat sępoleński"
+   ]
+  },
+  {
+   "name": "powiat świecki",
+   "code": "0414",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "świecki",
+    "Powiat świecki"
+   ]
+  },
+  {
+   "name": "powiat toruński",
+   "code": "0415",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "toruński",
+    "Powiat toruński"
+   ]
+  },
+  {
+   "name": "powiat tucholski",
+   "code": "0416",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "tucholski",
+    "Powiat tucholski"
+   ]
+  },
+  {
+   "name": "powiat wąbrzeski",
+   "code": "0417",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "wąbrzeski",
+    "Powiat wąbrzeski"
+   ]
+  },
+  {
+   "name": "powiat włocławski",
+   "code": "0418",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "włocławski",
+    "Powiat włocławski"
+   ]
+  },
+  {
+   "name": "powiat żniński",
+   "code": "0419",
+   "level": 6,
+   "parent": "województwo kujawsko-pomorskie",
+   "aliases": [
+    "żniński",
+    "Powiat żniński"
+   ]
+  },
+  {
+   "name": "Biała Podlaska",
+   "code": "0661",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "powiat Biała Podlaska",
+    "Powiat Biała Podlaska",
+    "miasto Biała Podlaska"
+   ]
+  },
+  {
+   "name": "Chełm",
+   "code": "0662",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "powiat Chełm",
+    "Powiat Chełm",
+    "miasto Chełm"
+   ]
+  },
+  {
+   "name": "Lublin",
+   "code": "0663",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "powiat Lublin",
+    "Powiat Lublin",
+    "miasto Lublin"
+   ]
+  },
+  {
+   "name": "Zamość",
+   "code": "0664",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "powiat Zamość",
+    "Powiat Zamość",
+    "miasto Zamość"
+   ]
+  },
+  {
+   "name": "powiat bialski",
+   "code": "0601",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "bialski",
+    "Powiat bialski"
+   ]
+  },
+  {
+   "name": "powiat biłgorajski",
+   "code": "0602",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "biłgorajski",
+    "Powiat biłgorajski"
+   ]
+  },
+  {
+   "name": "powiat chełmski",
+   "code": "0603",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "chełmski",
+    "Powiat chełmski"
+   ]
+  },
+  {
+   "name": "powiat hrubieszowski",
+   "code": "0604",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "hrubieszowski",
+    "Powiat hrubieszowski"
+   ]
+  },
+  {
+   "name": "powiat janowski",
+   "code": "0605",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "janowski",
+    "Powiat janowski"
+   ]
+  },
+  {
+   "name": "powiat krasnostawski",
+   "code": "0606",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "krasnostawski",
+    "Powiat krasnostawski"
+   ]
+  },
+  {
+   "name": "powiat kraśnicki",
+   "code": "0607",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "kraśnicki",
+    "Powiat kraśnicki"
+   ]
+  },
+  {
+   "name": "powiat lubartowski",
+   "code": "0608",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "lubartowski",
+    "Powiat lubartowski"
+   ]
+  },
+  {
+   "name": "powiat lubelski",
+   "code": "0609",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "lubelski",
+    "Powiat lubelski"
+   ]
+  },
+  {
+   "name": "powiat łęczyński",
+   "code": "0610",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "łęczyński",
+    "Powiat łęczyński"
+   ]
+  },
+  {
+   "name": "powiat łukowski",
+   "code": "0611",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "łukowski",
+    "Powiat łukowski"
+   ]
+  },
+  {
+   "name": "powiat opolski",
+   "code": "0612",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "opolski",
+    "Powiat opolski"
+   ]
+  },
+  {
+   "name": "powiat parczewski",
+   "code": "0613",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "parczewski",
+    "Powiat parczewski"
+   ]
+  },
+  {
+   "name": "powiat puławski",
+   "code": "0614",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "puławski",
+    "Powiat puławski"
+   ]
+  },
+  {
+   "name": "powiat radzyński",
+   "code": "0615",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "radzyński",
+    "Powiat radzyński"
+   ]
+  },
+  {
+   "name": "powiat rycki",
+   "code": "0616",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "rycki",
+    "Powiat rycki"
+   ]
+  },
+  {
+   "name": "powiat świdnicki",
+   "code": "0617",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "świdnicki",
+    "Powiat świdnicki"
+   ]
+  },
+  {
+   "name": "powiat tomaszowski",
+   "code": "0618",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "tomaszowski",
+    "Powiat tomaszowski"
+   ]
+  },
+  {
+   "name": "powiat włodawski",
+   "code": "0619",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "włodawski",
+    "Powiat włodawski"
+   ]
+  },
+  {
+   "name": "powiat zamojski",
+   "code": "0620",
+   "level": 6,
+   "parent": "województwo lubelskie",
+   "aliases": [
+    "zamojski",
+    "Powiat zamojski"
+   ]
+  },
+  {
+   "name": "Gorzów Wielkopolski",
+   "code": "0861",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "powiat Gorzów Wielkopolski",
+    "Powiat Gorzów Wielkopolski",
+    "miasto Gorzów Wielkopolski"
+   ]
+  },
+  {
+   "name": "Zielona Góra",
+   "code": "0862",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "powiat Zielona Góra",
+    "Powiat Zielona Góra",
+    "miasto Zielona Góra"
+   ]
+  },
+  {
+   "name": "powiat gorzowski",
+   "code": "0801",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "gorzowski",
+    "Powiat gorzowski"
+   ]
+  },
+  {
+   "name": "powiat krośnieński",
+   "code": "0802",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "krośnieński",
+    "Powiat krośnieński"
+   ]
+  },
+  {
+   "name": "powiat międzyrzecki",
+   "code": "0803",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "międzyrzecki",
+    "Powiat międzyrzecki"
+   ]
+  },
+  {
+   "name": "powiat nowosolski",
+   "code": "0804",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "nowosolski",
+    "Powiat nowosolski"
+   ]
+  },
+  {
+   "name": "powiat słubicki",
+   "code": "0805",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "słubicki",
+    "Powiat słubicki"
+   ]
+  },
+  {
+   "name": "powiat strzelecko-drezdenecki",
+   "code": "0806",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "strzelecko-drezdenecki",
+    "Powiat strzelecko-drezdenecki"
+   ]
+  },
+  {
+   "name": "powiat sulęciński",
+   "code": "0807",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "sulęciński",
+    "Powiat sulęciński"
+   ]
+  },
+  {
+   "name": "powiat świebodziński",
+   "code": "0808",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "świebodziński",
+    "Powiat świebodziński"
+   ]
+  },
+  {
+   "name": "powiat wschowski",
+   "code": "0812",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "wschowski",
+    "Powiat wschowski"
+   ]
+  },
+  {
+   "name": "powiat zielonogórski",
+   "code": "0809",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "zielonogórski",
+    "Powiat zielonogórski"
+   ]
+  },
+  {
+   "name": "powiat żagański",
+   "code": "0810",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "żagański",
+    "Powiat żagański"
+   ]
+  },
+  {
+   "name": "powiat żarski",
+   "code": "0811",
+   "level": 6,
+   "parent": "województwo lubuskie",
+   "aliases": [
+    "żarski",
+    "Powiat żarski"
+   ]
+  },
+  {
+   "name": "Łódź",
+   "code": "1061",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "powiat Łódź",
+    "Powiat Łódź",
+    "miasto Łódź"
+   ]
+  },
+  {
+   "name": "Piotrków Trybunalski",
+   "code": "1062",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "powiat Piotrków Trybunalski",
+    "Powiat Piotrków Trybunalski",
+    "miasto Piotrków Trybunalski"
+   ]
+  },
+  {
+   "name": "Skierniewice",
+   "code": "1063",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "powiat Skierniewice",
+    "Powiat Skierniewice",
+    "miasto Skierniewice"
+   ]
+  },
+  {
+   "name": "powiat brzeziński",
+   "code": "1021",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "brzeziński",
+    "Powiat brzeziński"
+   ]
+  },
+  {
+   "name": "powiat bełchatowski",
+   "code": "1001",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "bełchatowski",
+    "Powiat bełchatowski"
+   ]
+  },
+  {
+   "name": "powiat kutnowski",
+   "code": "1002",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "kutnowski",
+    "Powiat kutnowski"
+   ]
+  },
+  {
+   "name": "powiat łaski",
+   "code": "1003",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "łaski",
+    "Powiat łaski"
+   ]
+  },
+  {
+   "name": "powiat łęczycki",
+   "code": "1004",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "łęczycki",
+    "Powiat łęczycki"
+   ]
+  },
+  {
+   "name": "powiat łowicki",
+   "code": "1005",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "łowicki",
+    "Powiat łowicki"
+   ]
+  },
+  {
+   "name": "powiat łódzki wschodni",
+   "code": "1006",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "łódzki wschodni",
+    "Powiat łódzki wschodni"
+   ]
+  },
+  {
+   "name": "powiat opoczyński",
+   "code": "1007",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "opoczyński",
+    "Powiat opoczyński"
+   ]
+  },
+  {
+   "name": "powiat pabianicki",
+   "code": "1008",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "pabianicki",
+    "Powiat pabianicki"
+   ]
+  },
+  {
+   "name": "powiat pajęczański",
+   "code": "1009",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "pajęczański",
+    "Powiat pajęczański"
+   ]
+  },
+  {
+   "name": "powiat piotrkowski",
+   "code": "1010",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "piotrkowski",
+    "Powiat piotrkowski"
+   ]
+  },
+  {
+   "name": "powiat poddębicki",
+   "code": "1011",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "poddębicki",
+    "Powiat poddębicki"
+   ]
+  },
+  {
+   "name": "powiat radomszczański",
+   "code": "1012",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "radomszczański",
+    "Powiat radomszczański"
+   ]
+  },
+  {
+   "name": "powiat rawski",
+   "code": "1013",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "rawski",
+    "Powiat rawski"
+   ]
+  },
+  {
+   "name": "powiat sieradzki",
+   "code": "1014",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "sieradzki",
+    "Powiat sieradzki"
+   ]
+  },
+  {
+   "name": "powiat skierniewicki",
+   "code": "1015",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "skierniewicki",
+    "Powiat skierniewicki"
+   ]
+  },
+  {
+   "name": "powiat tomaszowski",
+   "code": "1016",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "tomaszowski",
+    "Powiat tomaszowski"
+   ]
+  },
+  {
+   "name": "powiat wieluński",
+   "code": "1017",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "wieluński",
+    "Powiat wieluński"
+   ]
+  },
+  {
+   "name": "powiat wieruszowski",
+   "code": "1018",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "wieruszowski",
+    "Powiat wieruszowski"
+   ]
+  },
+  {
+   "name": "powiat zduńskowolski",
+   "code": "1019",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "zduńskowolski",
+    "Powiat zduńskowolski"
+   ]
+  },
+  {
+   "name": "powiat zgierski",
+   "code": "1020",
+   "level": 6,
+   "parent": "województwo łódzkie",
+   "aliases": [
+    "zgierski",
+    "Powiat zgierski"
+   ]
+  },
+  {
+   "name": "Kraków",
+   "code": "1261",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "powiat Kraków",
+    "Powiat Kraków",
+    "miasto Kraków"
+   ]
+  },
+  {
+   "name": "Nowy Sącz",
+   "code": "1262",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "powiat Nowy Sącz",
+    "Powiat Nowy Sącz",
+    "miasto Nowy Sącz"
+   ]
+  },
+  {
+   "name": "Tarnów",
+   "code": "1263",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "powiat Tarnów",
+    "Powiat Tarnów",
+    "miasto Tarnów"
+   ]
+  },
+  {
+   "name": "powiat bocheński",
+   "code": "1201",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "bocheński",
+    "Powiat bocheński"
+   ]
+  },
+  {
+   "name": "powiat brzeski",
+   "code": "1202",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "brzeski",
+    "Powiat brzeski"
+   ]
+  },
+  {
+   "name": "powiat chrzanowski",
+   "code": "1203",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "chrzanowski",
+    "Powiat chrzanowski"
+   ]
+  },
+  {
+   "name": "powiat dąbrowski",
+   "code": "1204",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "dąbrowski",
+    "Powiat dąbrowski"
+   ]
+  },
+  {
+   "name": "powiat gorlicki",
+   "code": "1205",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "gorlicki",
+    "Powiat gorlicki"
+   ]
+  },
+  {
+   "name": "powiat krakowski",
+   "code": "1206",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "krakowski",
+    "Powiat krakowski"
+   ]
+  },
+  {
+   "name": "powiat limanowski",
+   "code": "1207",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "limanowski",
+    "Powiat limanowski"
+   ]
+  },
+  {
+   "name": "powiat miechowski",
+   "code": "1208",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "miechowski",
+    "Powiat miechowski"
+   ]
+  },
+  {
+   "name": "powiat myślenicki",
+   "code": "1209",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "myślenicki",
+    "Powiat myślenicki"
+   ]
+  },
+  {
+   "name": "powiat nowosądecki",
+   "code": "1210",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "nowosądecki",
+    "Powiat nowosądecki"
+   ]
+  },
+  {
+   "name": "powiat nowotarski",
+   "code": "1211",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "nowotarski",
+    "Powiat nowotarski"
+   ]
+  },
+  {
+   "name": "powiat olkuski",
+   "code": "1212",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "olkuski",
+    "Powiat olkuski"
+   ]
+  },
+  {
+   "name": "powiat oświęcimski",
+   "code": "1213",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "oświęcimski",
+    "Powiat oświęcimski"
+   ]
+  },
+  {
+   "name": "powiat proszowicki",
+   "code": "1214",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "proszowicki",
+    "Powiat proszowicki"
+   ]
+  },
+  {
+   "name": "powiat suski",
+   "code": "1215",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "suski",
+    "Powiat suski"
+   ]
+  },
+  {
+   "name": "powiat tarnowski",
+   "code": "1216",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "tarnowski",
+    "Powiat tarnowski"
+   ]
+  },
+  {
+   "name": "powiat tatrzański",
+   "code": "1217",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "tatrzański",
+    "Powiat tatrzański"
+   ]
+  },
+  {
+   "name": "powiat wadowicki",
+   "code": "1218",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "wadowicki",
+    "Powiat wadowicki"
+   ]
+  },
+  {
+   "name": "powiat wielicki",
+   "code": "1219",
+   "level": 6,
+   "parent": "województwo małopolskie",
+   "aliases": [
+    "wielicki",
+    "Powiat wielicki"
+   ]
+  },
+  {
+   "name": "Ostrołęka",
+   "code": "1461",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "powiat Ostrołęka",
+    "Powiat Ostrołęka",
+    "miasto Ostrołęka"
+   ]
+  },
+  {
+   "name": "Płock",
+   "code": "1462",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "powiat Płock",
+    "Powiat Płock",
+    "miasto Płock"
+   ]
+  },
+  {
+   "name": "Radom",
+   "code": "1463",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "powiat Radom",
+    "Powiat Radom",
+    "miasto Radom"
+   ]
+  },
+  {
+   "name": "Siedlce",
+   "code": "1464",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "powiat Siedlce",
+    "Powiat Siedlce",
+    "miasto Siedlce"
+   ]
+  },
+  {
+   "name": "powiat białobrzeski",
+   "code": "1401",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "białobrzeski",
+    "Powiat białobrzeski"
+   ]
+  },
+  {
+   "name": "powiat ciechanowski",
+   "code": "1402",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "ciechanowski",
+    "Powiat ciechanowski"
+   ]
+  },
+  {
+   "name": "powiat garwoliński",
+   "code": "1403",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "garwoliński",
+    "Powiat garwoliński"
+   ]
+  },
+  {
+   "name": "powiat gostyniński",
+   "code": "1404",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "gostyniński",
+    "Powiat gostyniński"
+   ]
+  },
+  {
+   "name": "powiat grodziski",
+   "code": "1405",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "grodziski",
+    "Powiat grodziski"
+   ]
+  },
+  {
+   "name": "powiat grójecki",
+   "code": "1406",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "grójecki",
+    "Powiat grójecki"
+   ]
+  },
+  {
+   "name": "powiat kozienicki",
+   "code": "1407",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "kozienicki",
+    "Powiat kozienicki"
+   ]
+  },
+  {
+   "name": "powiat legionowski",
+   "code": "1408",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "legionowski",
+    "Powiat legionowski"
+   ]
+  },
+  {
+   "name": "powiat lipski",
+   "code": "1409",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "lipski",
+    "Powiat lipski"
+   ]
+  },
+  {
+   "name": "powiat łosicki",
+   "code": "1410",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "łosicki",
+    "Powiat łosicki"
+   ]
+  },
+  {
+   "name": "powiat makowski",
+   "code": "1411",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "makowski",
+    "Powiat makowski"
+   ]
+  },
+  {
+   "name": "powiat miński",
+   "code": "1412",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "miński",
+    "Powiat miński"
+   ]
+  },
+  {
+   "name": "powiat mławski",
+   "code": "1413",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "mławski",
+    "Powiat mławski"
+   ]
+  },
+  {
+   "name": "powiat nowodworski",
+   "code": "1414",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "nowodworski",
+    "Powiat nowodworski"
+   ]
+  },
+  {
+   "name": "powiat ostrołęcki",
+   "code": "1415",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "ostrołęcki",
+    "Powiat ostrołęcki"
+   ]
+  },
+  {
+   "name": "powiat ostrowski",
+   "code": "1416",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "ostrowski",
+    "Powiat ostrowski"
+   ]
+  },
+  {
+   "name": "powiat otwocki",
+   "code": "1417",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "otwocki",
+    "Powiat otwocki"
+   ]
+  },
+  {
+   "name": "powiat piaseczyński",
+   "code": "1418",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "piaseczyński",
+    "Powiat piaseczyński"
+   ]
+  },
+  {
+   "name": "powiat płocki",
+   "code": "1419",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "płocki",
+    "Powiat płocki"
+   ]
+  },
+  {
+   "name": "powiat płoński",
+   "code": "1420",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "płoński",
+    "Powiat płoński"
+   ]
+  },
+  {
+   "name": "powiat pruszkowski",
+   "code": "1421",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "pruszkowski",
+    "Powiat pruszkowski"
+   ]
+  },
+  {
+   "name": "powiat przasnyski",
+   "code": "1422",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "przasnyski",
+    "Powiat przasnyski"
+   ]
+  },
+  {
+   "name": "powiat przysuski",
+   "code": "1423",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "przysuski",
+    "Powiat przysuski"
+   ]
+  },
+  {
+   "name": "powiat pułtuski",
+   "code": "1424",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "pułtuski",
+    "Powiat pułtuski"
+   ]
+  },
+  {
+   "name": "powiat radomski",
+   "code": "1425",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "radomski",
+    "Powiat radomski"
+   ]
+  },
+  {
+   "name": "powiat siedlecki",
+   "code": "1426",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "siedlecki",
+    "Powiat siedlecki"
+   ]
+  },
+  {
+   "name": "powiat sierpecki",
+   "code": "1427",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "sierpecki",
+    "Powiat sierpecki"
+   ]
+  },
+  {
+   "name": "powiat sochaczewski",
+   "code": "1428",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "sochaczewski",
+    "Powiat sochaczewski"
+   ]
+  },
+  {
+   "name": "powiat sokołowski",
+   "code": "1429",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "sokołowski",
+    "Powiat sokołowski"
+   ]
+  },
+  {
+   "name": "powiat szydłowiecki",
+   "code": "1430",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "szydłowiecki",
+    "Powiat szydłowiecki"
+   ]
+  },
+  {
+   "name": "Warszawa",
+   "code": "1465",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "powiat m.st. Warszawa",
+    "Powiat m.st. Warszawa",
+    "miasto m.st. Warszawa",
+    "Warsaw",
+    "miasto stołeczne Warszawa"
+   ]
+  },
+  {
+   "name": "powiat warszawski zachodni",
+   "code": "1432",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "warszawski zachodni",
+    "Powiat warszawski zachodni"
+   ]
+  },
+  {
+   "name": "powiat węgrowski",
+   "code": "1433",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "węgrowski",
+    "Powiat węgrowski"
+   ]
+  },
+  {
+   "name": "powiat wołomiński",
+   "code": "1434",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "wołomiński",
+    "Powiat wołomiński"
+   ]
+  },
+  {
+   "name": "powiat wyszkowski",
+   "code": "1435",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "wyszkowski",
+    "Powiat wyszkowski"
+   ]
+  },
+  {
+   "name": "powiat zwoleński",
+   "code": "1436",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "zwoleński",
+    "Powiat zwoleński"
+   ]
+  },
+  {
+   "name": "powiat żuromiński",
+   "code": "1437",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "żuromiński",
+    "Powiat żuromiński"
+   ]
+  },
+  {
+   "name": "powiat żyrardowski",
+   "code": "1438",
+   "level": 6,
+   "parent": "województwo mazowieckie",
+   "aliases": [
+    "żyrardowski",
+    "Powiat żyrardowski"
+   ]
+  },
+  {
+   "name": "Opole",
+   "code": "1661",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "powiat Opole",
+    "Powiat Opole",
+    "miasto Opole"
+   ]
+  },
+  {
+   "name": "powiat brzeski",
+   "code": "1601",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "brzeski",
+    "Powiat brzeski"
+   ]
+  },
+  {
+   "name": "powiat głubczycki",
+   "code": "1602",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "głubczycki",
+    "Powiat głubczycki"
+   ]
+  },
+  {
+   "name": "powiat kędzierzyńsko-kozielski",
+   "code": "1603",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "kędzierzyńsko-kozielski",
+    "Powiat kędzierzyńsko-kozielski"
+   ]
+  },
+  {
+   "name": "powiat kluczborski",
+   "code": "1604",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "kluczborski",
+    "Powiat kluczborski"
+   ]
+  },
+  {
+   "name": "powiat krapkowicki",
+   "code": "1605",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "krapkowicki",
+    "Powiat krapkowicki"
+   ]
+  },
+  {
+   "name": "powiat namysłowski",
+   "code": "1606",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "namysłowski",
+    "Powiat namysłowski"
+   ]
+  },
+  {
+   "name": "powiat nyski",
+   "code": "1607",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "nyski",
+    "Powiat nyski"
+   ]
+  },
+  {
+   "name": "powiat oleski",
+   "code": "1608",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "oleski",
+    "Powiat oleski"
+   ]
+  },
+  {
+   "name": "powiat opolski",
+   "code": "1609",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "opolski",
+    "Powiat opolski"
+   ]
+  },
+  {
+   "name": "powiat prudnicki",
+   "code": "1610",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "prudnicki",
+    "Powiat prudnicki"
+   ]
+  },
+  {
+   "name": "powiat strzelecki",
+   "code": "1611",
+   "level": 6,
+   "parent": "województwo opolskie",
+   "aliases": [
+    "strzelecki",
+    "Powiat strzelecki"
+   ]
+  },
+  {
+   "name": "Krosno",
+   "code": "1861",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "powiat Krosno",
+    "Powiat Krosno",
+    "miasto Krosno"
+   ]
+  },
+  {
+   "name": "Przemyśl",
+   "code": "1862",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "powiat Przemyśl",
+    "Powiat Przemyśl",
+    "miasto Przemyśl"
+   ]
+  },
+  {
+   "name": "Rzeszów",
+   "code": "1863",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "powiat Rzeszów",
+    "Powiat Rzeszów",
+    "miasto Rzeszów"
+   ]
+  },
+  {
+   "name": "Tarnobrzeg",
+   "code": "1864",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "powiat Tarnobrzeg",
+    "Powiat Tarnobrzeg",
+    "miasto Tarnobrzeg"
+   ]
+  },
+  {
+   "name": "powiat bieszczadzki",
+   "code": "1801",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "bieszczadzki",
+    "Powiat bieszczadzki"
+   ]
+  },
+  {
+   "name": "powiat brzozowski",
+   "code": "1802",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "brzozowski",
+    "Powiat brzozowski"
+   ]
+  },
+  {
+   "name": "powiat dębicki",
+   "code": "1803",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "dębicki",
+    "Powiat dębicki"
+   ]
+  },
+  {
+   "name": "powiat jarosławski",
+   "code": "1804",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "jarosławski",
+    "Powiat jarosławski"
+   ]
+  },
+  {
+   "name": "powiat jasielski",
+   "code": "1805",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "jasielski",
+    "Powiat jasielski"
+   ]
+  },
+  {
+   "name": "powiat kolbuszowski",
+   "code": "1806",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "kolbuszowski",
+    "Powiat kolbuszowski"
+   ]
+  },
+  {
+   "name": "powiat krośnieński",
+   "code": "1807",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "krośnieński",
+    "Powiat krośnieński"
+   ]
+  },
+  {
+   "name": "powiat leski",
+   "code": "1821",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "leski",
+    "Powiat leski"
+   ]
+  },
+  {
+   "name": "powiat leżajski",
+   "code": "1808",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "leżajski",
+    "Powiat leżajski"
+   ]
+  },
+  {
+   "name": "powiat lubaczowski",
+   "code": "1809",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "lubaczowski",
+    "Powiat lubaczowski"
+   ]
+  },
+  {
+   "name": "powiat łańcucki",
+   "code": "1810",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "łańcucki",
+    "Powiat łańcucki"
+   ]
+  },
+  {
+   "name": "powiat mielecki",
+   "code": "1811",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "mielecki",
+    "Powiat mielecki"
+   ]
+  },
+  {
+   "name": "powiat niżański",
+   "code": "1812",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "niżański",
+    "Powiat niżański"
+   ]
+  },
+  {
+   "name": "powiat przemyski",
+   "code": "1813",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "przemyski",
+    "Powiat przemyski"
+   ]
+  },
+  {
+   "name": "powiat przeworski",
+   "code": "1814",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "przeworski",
+    "Powiat przeworski"
+   ]
+  },
+  {
+   "name": "powiat ropczycko-sędziszowski",
+   "code": "1815",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "ropczycko-sędziszowski",
+    "Powiat ropczycko-sędziszowski"
+   ]
+  },
+  {
+   "name": "powiat rzeszowski",
+   "code": "1816",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "rzeszowski",
+    "Powiat rzeszowski"
+   ]
+  },
+  {
+   "name": "powiat sanocki",
+   "code": "1817",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "sanocki",
+    "Powiat sanocki"
+   ]
+  },
+  {
+   "name": "powiat stalowowolski",
+   "code": "1818",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "stalowowolski",
+    "Powiat stalowowolski"
+   ]
+  },
+  {
+   "name": "powiat strzyżowski",
+   "code": "1819",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "strzyżowski",
+    "Powiat strzyżowski"
+   ]
+  },
+  {
+   "name": "powiat tarnobrzeski",
+   "code": "1820",
+   "level": 6,
+   "parent": "województwo podkarpackie",
+   "aliases": [
+    "tarnobrzeski",
+    "Powiat tarnobrzeski"
+   ]
+  },
+  {
+   "name": "Białystok",
+   "code": "2061",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "powiat Białystok",
+    "Powiat Białystok",
+    "miasto Białystok"
+   ]
+  },
+  {
+   "name": "Łomża",
+   "code": "2062",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "powiat Łomża",
+    "Powiat Łomża",
+    "miasto Łomża"
+   ]
+  },
+  {
+   "name": "Suwałki",
+   "code": "2063",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "powiat Suwałki",
+    "Powiat Suwałki",
+    "miasto Suwałki"
+   ]
+  },
+  {
+   "name": "powiat augustowski",
+   "code": "2001",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "augustowski",
+    "Powiat augustowski"
+   ]
+  },
+  {
+   "name": "powiat białostocki",
+   "code": "2002",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "białostocki",
+    "Powiat białostocki"
+   ]
+  },
+  {
+   "name": "powiat bielski",
+   "code": "2003",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "bielski",
+    "Powiat bielski"
+   ]
+  },
+  {
+   "name": "powiat grajewski",
+   "code": "2004",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "grajewski",
+    "Powiat grajewski"
+   ]
+  },
+  {
+   "name": "powiat hajnowski",
+   "code": "2005",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "hajnowski",
+    "Powiat hajnowski"
+   ]
+  },
+  {
+   "name": "powiat kolneński",
+   "code": "2006",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "kolneński",
+    "Powiat kolneński"
+   ]
+  },
+  {
+   "name": "powiat łomżyński",
+   "code": "2007",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "łomżyński",
+    "Powiat łomżyński"
+   ]
+  },
+  {
+   "name": "powiat moniecki",
+   "code": "2008",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "moniecki",
+    "Powiat moniecki"
+   ]
+  },
+  {
+   "name": "powiat sejneński",
+   "code": "2009",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "sejneński",
+    "Powiat sejneński"
+   ]
+  },
+  {
+   "name": "powiat siemiatycki",
+   "code": "2010",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "siemiatycki",
+    "Powiat siemiatycki"
+   ]
+  },
+  {
+   "name": "powiat sokólski",
+   "code": "2011",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "sokólski",
+    "Powiat sokólski"
+   ]
+  },
+  {
+   "name": "powiat suwalski",
+   "code": "2012",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "suwalski",
+    "Powiat suwalski"
+   ]
+  },
+  {
+   "name": "powiat wysokomazowiecki",
+   "code": "2013",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "wysokomazowiecki",
+    "Powiat wysokomazowiecki"
+   ]
+  },
+  {
+   "name": "powiat zambrowski",
+   "code": "2014",
+   "level": 6,
+   "parent": "województwo podlaskie",
+   "aliases": [
+    "zambrowski",
+    "Powiat zambrowski"
+   ]
+  },
+  {
+   "name": "Gdańsk",
+   "code": "2261",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "powiat Gdańsk",
+    "Powiat Gdańsk",
+    "miasto Gdańsk"
+   ]
+  },
+  {
+   "name": "Gdynia",
+   "code": "2262",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "powiat Gdynia",
+    "Powiat Gdynia",
+    "miasto Gdynia"
+   ]
+  },
+  {
+   "name": "Słupsk",
+   "code": "2263",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "powiat Słupsk",
+    "Powiat Słupsk",
+    "miasto Słupsk"
+   ]
+  },
+  {
+   "name": "Sopot",
+   "code": "2264",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "powiat Sopot",
+    "Powiat Sopot",
+    "miasto Sopot"
+   ]
+  },
+  {
+   "name": "powiat bytowski",
+   "code": "2201",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "bytowski",
+    "Powiat bytowski"
+   ]
+  },
+  {
+   "name": "powiat chojnicki",
+   "code": "2202",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "chojnicki",
+    "Powiat chojnicki"
+   ]
+  },
+  {
+   "name": "powiat człuchowski",
+   "code": "2203",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "człuchowski",
+    "Powiat człuchowski"
+   ]
+  },
+  {
+   "name": "powiat gdański",
+   "code": "2204",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "gdański",
+    "Powiat gdański"
+   ]
+  },
+  {
+   "name": "powiat kartuski",
+   "code": "2205",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "kartuski",
+    "Powiat kartuski"
+   ]
+  },
+  {
+   "name": "powiat kościerski",
+   "code": "2206",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "kościerski",
+    "Powiat kościerski"
+   ]
+  },
+  {
+   "name": "powiat kwidzyński",
+   "code": "2207",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "kwidzyński",
+    "Powiat kwidzyński"
+   ]
+  },
+  {
+   "name": "powiat lęborski",
+   "code": "2208",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "lęborski",
+    "Powiat lęborski"
+   ]
+  },
+  {
+   "name": "powiat malborski",
+   "code": "2209",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "malborski",
+    "Powiat malborski"
+   ]
+  },
+  {
+   "name": "powiat nowodworski",
+   "code": "2210",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "nowodworski",
+    "Powiat nowodworski"
+   ]
+  },
+  {
+   "name": "powiat pucki",
+   "code": "2211",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "pucki",
+    "Powiat pucki"
+   ]
+  },
+  {
+   "name": "powiat słupski",
+   "code": "2212",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "słupski",
+    "Powiat słupski"
+   ]
+  },
+  {
+   "name": "powiat starogardzki",
+   "code": "2213",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "starogardzki",
+    "Powiat starogardzki"
+   ]
+  },
+  {
+   "name": "powiat sztumski",
+   "code": "2216",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "sztumski",
+    "Powiat sztumski"
+   ]
+  },
+  {
+   "name": "powiat tczewski",
+   "code": "2214",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "tczewski",
+    "Powiat tczewski"
+   ]
+  },
+  {
+   "name": "powiat wejherowski",
+   "code": "2215",
+   "level": 6,
+   "parent": "województwo pomorskie",
+   "aliases": [
+    "wejherowski",
+    "Powiat wejherowski"
+   ]
+  },
+  {
+   "name": "Bielsko-Biała",
+   "code": "2461",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Bielsko-Biała",
+    "Powiat Bielsko-Biała",
+    "miasto Bielsko-Biała"
+   ]
+  },
+  {
+   "name": "Bytom",
+   "code": "2462",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Bytom",
+    "Powiat Bytom",
+    "miasto Bytom"
+   ]
+  },
+  {
+   "name": "Chorzów",
+   "code": "2463",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Chorzów",
+    "Powiat Chorzów",
+    "miasto Chorzów"
+   ]
+  },
+  {
+   "name": "Częstochowa",
+   "code": "2464",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Częstochowa",
+    "Powiat Częstochowa",
+    "miasto Częstochowa"
+   ]
+  },
+  {
+   "name": "Dąbrowa Górnicza",
+   "code": "2465",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Dąbrowa Górnicza",
+    "Powiat Dąbrowa Górnicza",
+    "miasto Dąbrowa Górnicza"
+   ]
+  },
+  {
+   "name": "Gliwice",
+   "code": "2466",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Gliwice",
+    "Powiat Gliwice",
+    "miasto Gliwice"
+   ]
+  },
+  {
+   "name": "Jastrzębie-Zdrój",
+   "code": "2467",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Jastrzębie-Zdrój",
+    "Powiat Jastrzębie-Zdrój",
+    "miasto Jastrzębie-Zdrój"
+   ]
+  },
+  {
+   "name": "Jaworzno",
+   "code": "2468",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Jaworzno",
+    "Powiat Jaworzno",
+    "miasto Jaworzno"
+   ]
+  },
+  {
+   "name": "Katowice",
+   "code": "2469",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Katowice",
+    "Powiat Katowice",
+    "miasto Katowice"
+   ]
+  },
+  {
+   "name": "Mysłowice",
+   "code": "2470",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Mysłowice",
+    "Powiat Mysłowice",
+    "miasto Mysłowice"
+   ]
+  },
+  {
+   "name": "Piekary Śląskie",
+   "code": "2471",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Piekary Śląskie",
+    "Powiat Piekary Śląskie",
+    "miasto Piekary Śląskie"
+   ]
+  },
+  {
+   "name": "Ruda Śląska",
+   "code": "2472",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Ruda Śląska",
+    "Powiat Ruda Śląska",
+    "miasto Ruda Śląska"
+   ]
+  },
+  {
+   "name": "Rybnik",
+   "code": "2473",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Rybnik",
+    "Powiat Rybnik",
+    "miasto Rybnik"
+   ]
+  },
+  {
+   "name": "Siemianowice Śląskie",
+   "code": "2474",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Siemianowice Śląskie",
+    "Powiat Siemianowice Śląskie",
+    "miasto Siemianowice Śląskie"
+   ]
+  },
+  {
+   "name": "Sosnowiec",
+   "code": "2475",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Sosnowiec",
+    "Powiat Sosnowiec",
+    "miasto Sosnowiec"
+   ]
+  },
+  {
+   "name": "Świętochłowice",
+   "code": "2476",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Świętochłowice",
+    "Powiat Świętochłowice",
+    "miasto Świętochłowice"
+   ]
+  },
+  {
+   "name": "Tychy",
+   "code": "2477",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Tychy",
+    "Powiat Tychy",
+    "miasto Tychy"
+   ]
+  },
+  {
+   "name": "Zabrze",
+   "code": "2478",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Zabrze",
+    "Powiat Zabrze",
+    "miasto Zabrze"
+   ]
+  },
+  {
+   "name": "Żory",
+   "code": "2479",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "powiat Żory",
+    "Powiat Żory",
+    "miasto Żory"
+   ]
+  },
+  {
+   "name": "powiat będziński",
+   "code": "2401",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "będziński",
+    "Powiat będziński"
+   ]
+  },
+  {
+   "name": "powiat bielski",
+   "code": "2402",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "bielski",
+    "Powiat bielski"
+   ]
+  },
+  {
+   "name": "powiat cieszyński",
+   "code": "2403",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "cieszyński",
+    "Powiat cieszyński"
+   ]
+  },
+  {
+   "name": "powiat częstochowski",
+   "code": "2404",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "częstochowski",
+    "Powiat częstochowski"
+   ]
+  },
+  {
+   "name": "powiat gliwicki",
+   "code": "2405",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "gliwicki",
+    "Powiat gliwicki"
+   ]
+  },
+  {
+   "name": "powiat kłobucki",
+   "code": "2406",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "kłobucki",
+    "Powiat kłobucki"
+   ]
+  },
+  {
+   "name": "powiat lubliniecki",
+   "code": "2407",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "lubliniecki",
+    "Powiat lubliniecki"
+   ]
+  },
+  {
+   "name": "powiat mikołowski",
+   "code": "2408",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "mikołowski",
+    "Powiat mikołowski"
+   ]
+  },
+  {
+   "name": "powiat myszkowski",
+   "code": "2409",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "myszkowski",
+    "Powiat myszkowski"
+   ]
+  },
+  {
+   "name": "powiat pszczyński",
+   "code": "2410",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "pszczyński",
+    "Powiat pszczyński"
+   ]
+  },
+  {
+   "name": "powiat raciborski",
+   "code": "2411",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "raciborski",
+    "Powiat raciborski"
+   ]
+  },
+  {
+   "name": "powiat rybnicki",
+   "code": "2412",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "rybnicki",
+    "Powiat rybnicki"
+   ]
+  },
+  {
+   "name": "powiat tarnogórski",
+   "code": "2413",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "tarnogórski",
+    "Powiat tarnogórski"
+   ]
+  },
+  {
+   "name": "powiat bieruńsko-lędziński",
+   "code": "2414",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "bieruńsko-lędziński",
+    "Powiat bieruńsko-lędziński"
+   ]
+  },
+  {
+   "name": "powiat wodzisławski",
+   "code": "2415",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "wodzisławski",
+    "Powiat wodzisławski"
+   ]
+  },
+  {
+   "name": "powiat zawierciański",
+   "code": "2416",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "zawierciański",
+    "Powiat zawierciański"
+   ]
+  },
+  {
+   "name": "powiat żywiecki",
+   "code": "2417",
+   "level": 6,
+   "parent": "województwo śląskie",
+   "aliases": [
+    "żywiecki",
+    "Powiat żywiecki"
+   ]
+  },
+  {
+   "name": "Kielce",
+   "code": "2661",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "powiat Kielce",
+    "Powiat Kielce",
+    "miasto Kielce"
+   ]
+  },
+  {
+   "name": "powiat buski",
+   "code": "2601",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "buski",
+    "Powiat buski"
+   ]
+  },
+  {
+   "name": "powiat jędrzejowski",
+   "code": "2602",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "jędrzejowski",
+    "Powiat jędrzejowski"
+   ]
+  },
+  {
+   "name": "powiat kazimierski",
+   "code": "2603",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "kazimierski",
+    "Powiat kazimierski"
+   ]
+  },
+  {
+   "name": "powiat kielecki",
+   "code": "2604",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "kielecki",
+    "Powiat kielecki"
+   ]
+  },
+  {
+   "name": "powiat konecki",
+   "code": "2605",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "konecki",
+    "Powiat konecki"
+   ]
+  },
+  {
+   "name": "powiat opatowski",
+   "code": "2606",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "opatowski",
+    "Powiat opatowski"
+   ]
+  },
+  {
+   "name": "powiat ostrowiecki",
+   "code": "2607",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "ostrowiecki",
+    "Powiat ostrowiecki"
+   ]
+  },
+  {
+   "name": "powiat pińczowski",
+   "code": "2608",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "pińczowski",
+    "Powiat pińczowski"
+   ]
+  },
+  {
+   "name": "powiat sandomierski",
+   "code": "2609",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "sandomierski",
+    "Powiat sandomierski"
+   ]
+  },
+  {
+   "name": "powiat skarżyski",
+   "code": "2610",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "skarżyski",
+    "Powiat skarżyski"
+   ]
+  },
+  {
+   "name": "powiat starachowicki",
+   "code": "2611",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "starachowicki",
+    "Powiat starachowicki"
+   ]
+  },
+  {
+   "name": "powiat staszowski",
+   "code": "2612",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "staszowski",
+    "Powiat staszowski"
+   ]
+  },
+  {
+   "name": "powiat włoszczowski",
+   "code": "2613",
+   "level": 6,
+   "parent": "województwo świętokrzyskie",
+   "aliases": [
+    "włoszczowski",
+    "Powiat włoszczowski"
+   ]
+  },
+  {
+   "name": "Elbląg",
+   "code": "2861",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "powiat Elbląg",
+    "Powiat Elbląg",
+    "miasto Elbląg"
+   ]
+  },
+  {
+   "name": "Olsztyn",
+   "code": "2862",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "powiat Olsztyn",
+    "Powiat Olsztyn",
+    "miasto Olsztyn"
+   ]
+  },
+  {
+   "name": "powiat bartoszycki",
+   "code": "2801",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "bartoszycki",
+    "Powiat bartoszycki"
+   ]
+  },
+  {
+   "name": "powiat braniewski",
+   "code": "2802",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "braniewski",
+    "Powiat braniewski"
+   ]
+  },
+  {
+   "name": "powiat działdowski",
+   "code": "2803",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "działdowski",
+    "Powiat działdowski"
+   ]
+  },
+  {
+   "name": "powiat elbląski",
+   "code": "2804",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "elbląski",
+    "Powiat elbląski"
+   ]
+  },
+  {
+   "name": "powiat ełcki",
+   "code": "2805",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "ełcki",
+    "Powiat ełcki"
+   ]
+  },
+  {
+   "name": "powiat giżycki",
+   "code": "2806",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "giżycki",
+    "Powiat giżycki"
+   ]
+  },
+  {
+   "name": "powiat iławski",
+   "code": "2807",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "iławski",
+    "Powiat iławski"
+   ]
+  },
+  {
+   "name": "powiat kętrzyński",
+   "code": "2808",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "kętrzyński",
+    "Powiat kętrzyński"
+   ]
+  },
+  {
+   "name": "powiat lidzbarski",
+   "code": "2809",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "lidzbarski",
+    "Powiat lidzbarski"
+   ]
+  },
+  {
+   "name": "powiat mrągowski",
+   "code": "2810",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "mrągowski",
+    "Powiat mrągowski"
+   ]
+  },
+  {
+   "name": "powiat nidzicki",
+   "code": "2811",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "nidzicki",
+    "Powiat nidzicki"
+   ]
+  },
+  {
+   "name": "powiat nowomiejski",
+   "code": "2812",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "nowomiejski",
+    "Powiat nowomiejski"
+   ]
+  },
+  {
+   "name": "powiat olecki",
+   "code": "2813",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "olecki",
+    "Powiat olecki"
+   ]
+  },
+  {
+   "name": "powiat gołdapski",
+   "code": "2818",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "gołdapski",
+    "Powiat gołdapski"
+   ]
+  },
+  {
+   "name": "powiat olsztyński",
+   "code": "2814",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "olsztyński",
+    "Powiat olsztyński"
+   ]
+  },
+  {
+   "name": "powiat ostródzki",
+   "code": "2815",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "ostródzki",
+    "Powiat ostródzki"
+   ]
+  },
+  {
+   "name": "powiat piski",
+   "code": "2816",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "piski",
+    "Powiat piski"
+   ]
+  },
+  {
+   "name": "powiat szczycieński",
+   "code": "2817",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "szczycieński",
+    "Powiat szczycieński"
+   ]
+  },
+  {
+   "name": "powiat węgorzewski",
+   "code": "2819",
+   "level": 6,
+   "parent": "województwo warmińsko-mazurskie",
+   "aliases": [
+    "węgorzewski",
+    "Powiat węgorzewski"
+   ]
+  },
+  {
+   "name": "Kalisz",
+   "code": "3061",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "powiat Kalisz",
+    "Powiat Kalisz",
+    "miasto Kalisz"
+   ]
+  },
+  {
+   "name": "Konin",
+   "code": "3062",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "powiat Konin",
+    "Powiat Konin",
+    "miasto Konin"
+   ]
+  },
+  {
+   "name": "Leszno",
+   "code": "3063",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "powiat Leszno",
+    "Powiat Leszno",
+    "miasto Leszno"
+   ]
+  },
+  {
+   "name": "Poznań",
+   "code": "3064",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "powiat Poznań",
+    "Powiat Poznań",
+    "miasto Poznań"
+   ]
+  },
+  {
+   "name": "powiat chodzieski",
+   "code": "3001",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "chodzieski",
+    "Powiat chodzieski"
+   ]
+  },
+  {
+   "name": "powiat czarnkowsko-trzcianecki",
+   "code": "3002",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "czarnkowsko-trzcianecki",
+    "Powiat czarnkowsko-trzcianecki"
+   ]
+  },
+  {
+   "name": "powiat gnieźnieński",
+   "code": "3003",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "gnieźnieński",
+    "Powiat gnieźnieński"
+   ]
+  },
+  {
+   "name": "powiat gostyński",
+   "code": "3004",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "gostyński",
+    "Powiat gostyński"
+   ]
+  },
+  {
+   "name": "powiat grodziski",
+   "code": "3005",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "grodziski",
+    "Powiat grodziski"
+   ]
+  },
+  {
+   "name": "powiat jarociński",
+   "code": "3006",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "jarociński",
+    "Powiat jarociński"
+   ]
+  },
+  {
+   "name": "powiat kaliski",
+   "code": "3007",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "kaliski",
+    "Powiat kaliski"
+   ]
+  },
+  {
+   "name": "powiat kępiński",
+   "code": "3008",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "kępiński",
+    "Powiat kępiński"
+   ]
+  },
+  {
+   "name": "powiat kolski",
+   "code": "3009",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "kolski",
+    "Powiat kolski"
+   ]
+  },
+  {
+   "name": "powiat koniński",
+   "code": "3010",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "koniński",
+    "Powiat koniński"
+   ]
+  },
+  {
+   "name": "powiat kościański",
+   "code": "3011",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "kościański",
+    "Powiat kościański"
+   ]
+  },
+  {
+   "name": "powiat krotoszyński",
+   "code": "3012",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "krotoszyński",
+    "Powiat krotoszyński"
+   ]
+  },
+  {
+   "name": "powiat leszczyński",
+   "code": "3013",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "leszczyński",
+    "Powiat leszczyński"
+   ]
+  },
+  {
+   "name": "powiat międzychodzki",
+   "code": "3014",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "międzychodzki",
+    "Powiat międzychodzki"
+   ]
+  },
+  {
+   "name": "powiat nowotomyski",
+   "code": "3015",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "nowotomyski",
+    "Powiat nowotomyski"
+   ]
+  },
+  {
+   "name": "powiat obornicki",
+   "code": "3016",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "obornicki",
+    "Powiat obornicki"
+   ]
+  },
+  {
+   "name": "powiat ostrowski",
+   "code": "3017",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "ostrowski",
+    "Powiat ostrowski"
+   ]
+  },
+  {
+   "name": "powiat ostrzeszowski",
+   "code": "3018",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "ostrzeszowski",
+    "Powiat ostrzeszowski"
+   ]
+  },
+  {
+   "name": "powiat pilski",
+   "code": "3019",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "pilski",
+    "Powiat pilski"
+   ]
+  },
+  {
+   "name": "powiat pleszewski",
+   "code": "3020",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "pleszewski",
+    "Powiat pleszewski"
+   ]
+  },
+  {
+   "name": "powiat poznański",
+   "code": "3021",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "poznański",
+    "Powiat poznański"
+   ]
+  },
+  {
+   "name": "powiat rawicki",
+   "code": "3022",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "rawicki",
+    "Powiat rawicki"
+   ]
+  },
+  {
+   "name": "powiat słupecki",
+   "code": "3023",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "słupecki",
+    "Powiat słupecki"
+   ]
+  },
+  {
+   "name": "powiat szamotulski",
+   "code": "3024",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "szamotulski",
+    "Powiat szamotulski"
+   ]
+  },
+  {
+   "name": "powiat średzki",
+   "code": "3025",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "średzki",
+    "Powiat średzki"
+   ]
+  },
+  {
+   "name": "powiat śremski",
+   "code": "3026",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "śremski",
+    "Powiat śremski"
+   ]
+  },
+  {
+   "name": "powiat turecki",
+   "code": "3027",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "turecki",
+    "Powiat turecki"
+   ]
+  },
+  {
+   "name": "powiat wągrowiecki",
+   "code": "3028",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "wągrowiecki",
+    "Powiat wągrowiecki"
+   ]
+  },
+  {
+   "name": "powiat wolsztyński",
+   "code": "3029",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "wolsztyński",
+    "Powiat wolsztyński"
+   ]
+  },
+  {
+   "name": "powiat wrzesiński",
+   "code": "3030",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "wrzesiński",
+    "Powiat wrzesiński"
+   ]
+  },
+  {
+   "name": "powiat złotowski",
+   "code": "3031",
+   "level": 6,
+   "parent": "województwo wielkopolskie",
+   "aliases": [
+    "złotowski",
+    "Powiat złotowski"
+   ]
+  },
+  {
+   "name": "Koszalin",
+   "code": "3261",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "powiat Koszalin",
+    "Powiat Koszalin",
+    "miasto Koszalin"
+   ]
+  },
+  {
+   "name": "Szczecin",
+   "code": "3262",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "powiat Szczecin",
+    "Powiat Szczecin",
+    "miasto Szczecin"
+   ]
+  },
+  {
+   "name": "Świnoujście",
+   "code": "3263",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "powiat Świnoujście",
+    "Powiat Świnoujście",
+    "miasto Świnoujście"
+   ]
+  },
+  {
+   "name": "powiat białogardzki",
+   "code": "3201",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "białogardzki",
+    "Powiat białogardzki"
+   ]
+  },
+  {
+   "name": "powiat choszczeński",
+   "code": "3202",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "choszczeński",
+    "Powiat choszczeński"
+   ]
+  },
+  {
+   "name": "powiat drawski",
+   "code": "3203",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "drawski",
+    "Powiat drawski"
+   ]
+  },
+  {
+   "name": "powiat goleniowski",
+   "code": "3204",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "goleniowski",
+    "Powiat goleniowski"
+   ]
+  },
+  {
+   "name": "powiat gryficki",
+   "code": "3205",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "gryficki",
+    "Powiat gryficki"
+   ]
+  },
+  {
+   "name": "powiat gryfiński",
+   "code": "3206",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "gryfiński",
+    "Powiat gryfiński"
+   ]
+  },
+  {
+   "name": "powiat kamieński",
+   "code": "3207",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "kamieński",
+    "Powiat kamieński"
+   ]
+  },
+  {
+   "name": "powiat kołobrzeski",
+   "code": "3208",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "kołobrzeski",
+    "Powiat kołobrzeski"
+   ]
+  },
+  {
+   "name": "powiat koszaliński",
+   "code": "3209",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "koszaliński",
+    "Powiat koszaliński"
+   ]
+  },
+  {
+   "name": "powiat łobeski",
+   "code": "3218",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "łobeski",
+    "Powiat łobeski"
+   ]
+  },
+  {
+   "name": "powiat myśliborski",
+   "code": "3210",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "myśliborski",
+    "Powiat myśliborski"
+   ]
+  },
+  {
+   "name": "powiat policki",
+   "code": "3211",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "policki",
+    "Powiat policki"
+   ]
+  },
+  {
+   "name": "powiat pyrzycki",
+   "code": "3212",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "pyrzycki",
+    "Powiat pyrzycki"
+   ]
+  },
+  {
+   "name": "powiat sławieński",
+   "code": "3213",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "sławieński",
+    "Powiat sławieński"
+   ]
+  },
+  {
+   "name": "powiat stargardzki",
+   "code": "3214",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "stargardzki",
+    "Powiat stargardzki"
+   ]
+  },
+  {
+   "name": "powiat szczecinecki",
+   "code": "3215",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "szczecinecki",
+    "Powiat szczecinecki"
+   ]
+  },
+  {
+   "name": "powiat świdwiński",
+   "code": "3216",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "świdwiński",
+    "Powiat świdwiński"
+   ]
+  },
+  {
+   "name": "powiat wałecki",
+   "code": "3217",
+   "level": 6,
+   "parent": "województwo zachodniopomorskie",
+   "aliases": [
+    "wałecki",
+    "Powiat wałecki"
+   ]
+  }
+ ]
+}

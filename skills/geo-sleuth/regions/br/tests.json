@@ -1,0 +1,314 @@
+[
+ {
+  "kind": "plate",
+  "value": "ABC-1234",
+  "expect": [
+   {
+    "admin1": "Paraná"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "BFA 1234",
+  "expect": [
+   {
+    "admin1": "São Paulo"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "BRA2E19",
+  "expect": [
+   {
+    "admin1": "São Paulo"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "PUA-0000",
+  "expect": [
+   {
+    "admin1": "Minas Gerais"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "RIO2A18",
+  "expect": [
+   {
+    "admin1": "Rio de Janeiro"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "QKM",
+  "expect": [
+   {
+    "admin1": "Tocantins"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "SAV 0A01",
+  "expect": [
+   {
+    "admin1": "São Paulo"
+   },
+   {
+    "admin1": "Ceará"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "MOX-1234",
+  "expect": [
+   {
+    "admin1": "Espírito Santo"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "NEI1234",
+  "expect": [
+   {
+    "admin1": "Amapá"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "UKR1234",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "TQG1234",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "1234",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "CD 1234",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "(11) 98765-4321",
+  "expect": [
+   {
+    "admin1": "São Paulo"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+55 21 2345-6789",
+  "expect": [
+   {
+    "admin1": "Rio de Janeiro"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "051 3333-1234",
+  "expect": [
+   {
+    "admin1": "Rio Grande do Sul"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "61",
+  "expect": [
+   {
+    "admin1": "Distrito Federal"
+   },
+   {
+    "admin1": "Goiás"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "42 3522-0000",
+  "expect": [
+   {
+    "admin1": "Paraná"
+   },
+   {
+    "admin1": "Santa Catarina"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "24 2222-3333",
+  "expect": [
+   {
+    "admin1": "Rio de Janeiro"
+   },
+   {
+    "admin1": "Minas Gerais"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "89",
+  "expect": [
+   {
+    "admin1": "Piauí"
+   },
+   {
+    "admin1": "Maranhão"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "55",
+  "expect": [
+   {
+    "admin1": "Rio Grande do Sul"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0800 123 4567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "+55 36 3333-4444",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "10",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "29145-586",
+  "expect": [
+   {
+    "admin1": "Espírito Santo"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "CEP 01310-100",
+  "expect": [
+   {
+    "admin1": "São Paulo"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "20040-020",
+  "expect": [
+   {
+    "admin1": "Rio de Janeiro"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "70040-010",
+  "expect": [
+   {
+    "admin1": "Distrito Federal"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "72900-000",
+  "expect": [
+   {
+    "admin1": "Goiás"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "76801-000",
+  "expect": [
+   {
+    "admin1": "Rondônia"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "78910000",
+  "expect": [
+   {
+    "admin1": "Rondônia"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "69310-000",
+  "expect": [
+   {
+    "admin1": "Roraima"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "69010-000",
+  "expect": [
+   {
+    "admin1": "Amazonas"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "90010",
+  "expect": [
+   {
+    "admin1": "Rio Grande do Sul"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "80",
+  "expect": [
+   {
+    "admin1": "Paraná"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "00100-000",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "1234",
+  "expect": []
+ }
+]

@@ -1,0 +1,225 @@
+[
+ {
+  "kind": "plate",
+  "value": "C 123456",
+  "expect": [
+   {
+    "admin1": "Ciudad Autónoma de Buenos Aires"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "B1234567",
+  "expect": [
+   {
+    "admin1": "Buenos Aires"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "X-123456",
+  "expect": [
+   {
+    "admin1": "Córdoba"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "A 000123",
+  "expect": [
+   {
+    "admin1": "Salta"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "Q",
+  "expect": [
+   {
+    "admin1": "Neuquén"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "V 098765",
+  "expect": [
+   {
+    "admin1": "Tierra del Fuego"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "AB 123 CD",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "AAA 123",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "RAA 123",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "I 123456",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "011 4321-0987",
+  "expect": [
+   {
+    "admin1": "Ciudad Autónoma de Buenos Aires"
+   },
+   {
+    "admin1": "Buenos Aires"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(0221) 456-7890",
+  "expect": [
+   {
+    "admin1": "Buenos Aires"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+54 9 351 456 7890",
+  "expect": [
+   {
+    "admin1": "Córdoba"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0261 15 456-7890",
+  "expect": [
+   {
+    "admin1": "Mendoza"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "3834",
+  "expect": [
+   {
+    "admin1": "Catamarca"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "2944 41 2345",
+  "expect": [
+   {
+    "admin1": "Río Negro"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0054 2302 123456",
+  "expect": [
+   {
+    "admin1": "La Pampa"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "2336",
+  "expect": [
+   {
+    "admin1": "Córdoba"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0800 123 4567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "4321 0987",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "C1425ABC",
+  "expect": [
+   {
+    "admin1": "Ciudad Autónoma de Buenos Aires"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "B1900",
+  "expect": [
+   {
+    "admin1": "Buenos Aires"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "X5000",
+  "expect": [
+   {
+    "admin1": "Córdoba"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "CPA Z9400",
+  "expect": [
+   {
+    "admin1": "Santa Cruz"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "V 9410",
+  "expect": [
+   {
+    "admin1": "Tierra del Fuego"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "S",
+  "expect": [
+   {
+    "admin1": "Santa Fe"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "1425",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "I1234",
+  "expect": []
+ }
+]

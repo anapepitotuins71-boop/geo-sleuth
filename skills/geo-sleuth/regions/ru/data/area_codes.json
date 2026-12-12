@@ -1,0 +1,521 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -().",
+   "drop_prefix": [
+    "+7",
+    "007",
+    "7"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[348]\\d{2}(?=\\d?$|\\d{7}$)",
+  "usage": "the 3-digit code with or without the country code: +7 495 123-45-67, 7 495 …, or just 495 (also 4 digits where the code has them, 8692). A number written with the domestic trunk 8 (8 495 123-45-67) is refused because 8 also starts valid codes: drop the leading 8",
+  "note": "ABC codes of landlines (3xx, 4xx, 8xx). Three digits; longer codes exist in some regions, but this table uses the first three digits, which name the federal subject. 9xx are mobile (not geographic). Numbers can be ported or belong to a company's head office.",
+  "miss_note": "9xx mobile or another non-geographic number, or the code is not in the table (a misread digit). Abkhazia (+7 840/940) and South Ossetia (+7 850/929) are not in this pack",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Russia (geographic area-code table incl. 2014 and 2022 additions)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 95,
+  "prefix_keys": true
+ },
+ "entries": {
+  "301": [
+   {
+    "admin1": "Республика Бурятия"
+   }
+  ],
+  "302": [
+   {
+    "admin1": "Забайкальский край"
+   }
+  ],
+  "341": [
+   {
+    "admin1": "Удмуртия"
+   }
+  ],
+  "342": [
+   {
+    "admin1": "Пермский край"
+   }
+  ],
+  "343": [
+   {
+    "admin1": "Свердловская область"
+   }
+  ],
+  "345": [
+   {
+    "admin1": "Тюменская область"
+   }
+  ],
+  "346": [
+   {
+    "admin1": "Ханты-Мансийский автономный округ — Югра"
+   }
+  ],
+  "347": [
+   {
+    "admin1": "Башкортостан"
+   }
+  ],
+  "349": [
+   {
+    "admin1": "Ямало-Ненецкий автономный округ"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "Челябинская область"
+   }
+  ],
+  "352": [
+   {
+    "admin1": "Курганская область"
+   }
+  ],
+  "353": [
+   {
+    "admin1": "Оренбургская область"
+   }
+  ],
+  "365": [
+   {
+    "admin1": "Республика Крым",
+    "note": "administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+   }
+  ],
+  "381": [
+   {
+    "admin1": "Омская область"
+   }
+  ],
+  "382": [
+   {
+    "admin1": "Томская область"
+   }
+  ],
+  "383": [
+   {
+    "admin1": "Новосибирская область"
+   }
+  ],
+  "384": [
+   {
+    "admin1": "Кемеровская область"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Алтайский край"
+   }
+  ],
+  "388": [
+   {
+    "admin1": "Республика Алтай"
+   }
+  ],
+  "390": [
+   {
+    "admin1": "Республика Хакасия"
+   }
+  ],
+  "391": [
+   {
+    "admin1": "Красноярский край"
+   }
+  ],
+  "394": [
+   {
+    "admin1": "Республика Тыва"
+   }
+  ],
+  "395": [
+   {
+    "admin1": "Иркутская область"
+   }
+  ],
+  "401": [
+   {
+    "admin1": "Калининградская область"
+   }
+  ],
+  "411": [
+   {
+    "admin1": "Республика Саха (Якутия)"
+   }
+  ],
+  "413": [
+   {
+    "admin1": "Магаданская область"
+   }
+  ],
+  "415": [
+   {
+    "admin1": "Камчатский край"
+   }
+  ],
+  "416": [
+   {
+    "admin1": "Амурская область"
+   }
+  ],
+  "421": [
+   {
+    "admin1": "Хабаровский край"
+   }
+  ],
+  "423": [
+   {
+    "admin1": "Приморский край"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "Сахалинская область"
+   }
+  ],
+  "426": [
+   {
+    "admin1": "Еврейская автономная область"
+   }
+  ],
+  "427": [
+   {
+    "admin1": "Чукотский автономный округ"
+   }
+  ],
+  "471": [
+   {
+    "admin1": "Курская область"
+   }
+  ],
+  "472": [
+   {
+    "admin1": "Белгородская область"
+   }
+  ],
+  "473": [
+   {
+    "admin1": "Воронежская область"
+   }
+  ],
+  "474": [
+   {
+    "admin1": "Липецкая область"
+   }
+  ],
+  "475": [
+   {
+    "admin1": "Тамбовская область"
+   }
+  ],
+  "481": [
+   {
+    "admin1": "Смоленская область"
+   }
+  ],
+  "482": [
+   {
+    "admin1": "Тверская область"
+   }
+  ],
+  "483": [
+   {
+    "admin1": "Брянская область"
+   }
+  ],
+  "484": [
+   {
+    "admin1": "Калужская область"
+   }
+  ],
+  "485": [
+   {
+    "admin1": "Ярославская область"
+   }
+  ],
+  "486": [
+   {
+    "admin1": "Орловская область"
+   }
+  ],
+  "487": [
+   {
+    "admin1": "Тульская область"
+   }
+  ],
+  "491": [
+   {
+    "admin1": "Рязанская область"
+   }
+  ],
+  "492": [
+   {
+    "admin1": "Владимирская область"
+   }
+  ],
+  "493": [
+   {
+    "admin1": "Ивановская область"
+   }
+  ],
+  "494": [
+   {
+    "admin1": "Костромская область"
+   }
+  ],
+  "495": [
+   {
+    "admin1": "Москва"
+   },
+   {
+    "admin1": "Московская область",
+    "note": "495 is also used by some towns of the Moscow Oblast near the city (single source: Wikipedia lists it for Moscow City)",
+    "unverified": true
+   }
+  ],
+  "496": [
+   {
+    "admin1": "Московская область",
+    "note": "Moscow Oblast; 495 also reaches parts of the oblast near Moscow"
+   }
+  ],
+  "498": [
+   {
+    "admin1": "Московская область",
+    "note": "Moscow Oblast; 495 also reaches parts of the oblast near Moscow"
+   }
+  ],
+  "499": [
+   {
+    "admin1": "Москва",
+    "note": "499 was added for Moscow numbers in the 2000s; both 495 and 499 are Moscow"
+   }
+  ],
+  "810": [
+   {
+    "admin1": "Запорізька область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast"
+   }
+  ],
+  "811": [
+   {
+    "admin1": "Псковская область"
+   }
+  ],
+  "812": [
+   {
+    "admin1": "Санкт-Петербург"
+   }
+  ],
+  "813": [
+   {
+    "admin1": "Ленинградская область"
+   }
+  ],
+  "814": [
+   {
+    "admin1": "Карелия"
+   }
+  ],
+  "815": [
+   {
+    "admin1": "Мурманская область"
+   }
+  ],
+  "816": [
+   {
+    "admin1": "Новгородская область"
+   }
+  ],
+  "817": [
+   {
+    "admin1": "Вологодская область"
+   }
+  ],
+  "818": [
+   {
+    "admin1": "Архангельская область",
+    "note": "Arkhangelsk Oblast; the Nenets Autonomous Okrug shares this code"
+   },
+   {
+    "admin1": "Ненецкий автономный округ",
+    "note": "the okrug shares 818 with Arkhangelsk Oblast"
+   }
+  ],
+  "820": [
+   {
+    "admin1": "Вологодская область"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "Республика Коми"
+   }
+  ],
+  "831": [
+   {
+    "admin1": "Нижегородская область"
+   }
+  ],
+  "833": [
+   {
+    "admin1": "Кировская область"
+   }
+  ],
+  "834": [
+   {
+    "admin1": "Мордовия"
+   }
+  ],
+  "835": [
+   {
+    "admin1": "Чувашия"
+   }
+  ],
+  "836": [
+   {
+    "admin1": "Марий Эл"
+   }
+  ],
+  "841": [
+   {
+    "admin1": "Пензенская область"
+   }
+  ],
+  "842": [
+   {
+    "admin1": "Ульяновская область"
+   }
+  ],
+  "843": [
+   {
+    "admin1": "Татарстан"
+   }
+  ],
+  "844": [
+   {
+    "admin1": "Волгоградская область"
+   }
+  ],
+  "845": [
+   {
+    "admin1": "Саратовская область"
+   }
+  ],
+  "846": [
+   {
+    "admin1": "Самарская область"
+   }
+  ],
+  "847": [
+   {
+    "admin1": "Калмыкия"
+   }
+  ],
+  "848": [
+   {
+    "admin1": "Самарская область"
+   }
+  ],
+  "851": [
+   {
+    "admin1": "Астраханская область"
+   }
+  ],
+  "855": [
+   {
+    "admin1": "Татарстан"
+   }
+  ],
+  "856": [
+   {
+    "admin1": "Донецька область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast"
+   }
+  ],
+  "857": [
+   {
+    "admin1": "Луганська область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast"
+   }
+  ],
+  "860": [
+   {
+    "admin1": "Херсонська область",
+    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast"
+   }
+  ],
+  "861": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "862": [
+   {
+    "admin1": "Краснодарский край"
+   }
+  ],
+  "863": [
+   {
+    "admin1": "Ростовская область"
+   }
+  ],
+  "865": [
+   {
+    "admin1": "Ставропольский край"
+   }
+  ],
+  "866": [
+   {
+    "admin1": "Кабардино-Балкария"
+   }
+  ],
+  "867": [
+   {
+    "admin1": "Республика Северная Осетия — Алания"
+   }
+  ],
+  "869": [
+   {
+    "admin1": "Севастополь",
+    "note": "the Russian code is 8692 (4 digits); administered by Russia since 2014; internationally recognised as part of Ukraine"
+   }
+  ],
+  "871": [
+   {
+    "admin1": "Чечня"
+   }
+  ],
+  "872": [
+   {
+    "admin1": "Дагестан"
+   }
+  ],
+  "873": [
+   {
+    "admin1": "Ингушетия"
+   }
+  ],
+  "877": [
+   {
+    "admin1": "Адыгея"
+   }
+  ],
+  "878": [
+   {
+    "admin1": "Карачаево-Черкесия"
+   }
+  ],
+  "879": [
+   {
+    "admin1": "Ставропольский край"
+   }
+  ]
+ }
+}

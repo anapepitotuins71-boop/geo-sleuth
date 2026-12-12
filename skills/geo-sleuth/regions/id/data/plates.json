@@ -1,0 +1,372 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:AA|AB|AD|AE|AG|BA|BB|BD|BE|BG|BH|BK|BL|BM|BN|BP|DA|DB|DC|DD|DE|DG|DH|DK|DL|DM|DN|DP|DR|DT|DW|EA|EB|ED|KB|KH|KT|KU|PA|PB|PG|PS|PT|PY|A|B|D|E|F|G|H|K|L|M|N|P|R|S|T|W|Z)(?=\\d{1,4}[A-Z]{0,3}$|$)",
+  "usage": "an Indonesian plate (B 1234 ABC, AB 1234 CD, DK 1 A) or just its leading letters (B, AB, DK); the 1-2 letters before the digits name the police registration area",
+  "note": "Prefix = the area where the vehicle was first registered, which follows the Dutch colonial residency borders, not today's provinces: one province has several prefixes (West Java: F, T, E, D, Z; East Java: AE, AG, S, W, L, M, N, P; South Sulawesi: DP, DW, DD), and B covers Jakarta plus Depok, Bekasi and Tangerang. Notes name the area each prefix covers. The suffix letters (1-3) are a registration series within the prefix (they do not carry place). Since the 2022 Papua splits the four new provinces got PG, PS, PT and PY (2024); older Papua cars keep PA/PB. Plate colour: black on white private since mid-2022 (earlier white on black), black on yellow public transport, white on red government, black on green free-trade zone Batam.",
+  "miss_note": "CD/CC (diplomatic/consular), police (POLRI), military (TNI) and government plates (red, numeric ministries) carry no location; non-motorised vehicle plates (SB, YB, YK, KS) are a different system; a prefix not in the table is a misread or a foreign plate (Malaysia, Timor-Leste)",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia",
+   "https://www.samsatkeliling.info/kode-plat-nomor-kendaraan-yang-berlaku-di-indonesia.html (cited by the Wikipedia article)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 61
+ },
+ "entries": {
+  "A": [
+   {
+    "admin1": "Banten",
+    "note": "Banten except the Tangerang areas"
+   }
+  ],
+  "AA": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "ex Kedu residency: Magelang, Purworejo, Kebumen, Temanggung, Wonosobo"
+   }
+  ],
+  "AB": [
+   {
+    "admin1": "Daerah Istimewa Yogyakarta"
+   }
+  ],
+  "AD": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "ex Surakarta: Surakarta (Solo), Sukoharjo, Boyolali, Sragen, Karanganyar, Wonogiri, Klaten"
+   }
+  ],
+  "AE": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "ex Madiun residency: Madiun, Ngawi, Magetan, Ponorogo, Pacitan"
+   }
+  ],
+  "AG": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "ex Kediri residency: Kediri, Blitar, Tulungagung, Nganjuk, Trenggalek"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "Daerah Khusus Ibukota Jakarta",
+    "note": "Greater Jakarta (ex Jakarta residency): all of Jakarta"
+   },
+   {
+    "admin1": "Jawa Barat",
+    "note": "Depok and the Bekasi areas (city and regency)"
+   },
+   {
+    "admin1": "Banten",
+    "note": "Tangerang city, Tangerang regency and South Tangerang"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "Sumatera Barat"
+   }
+  ],
+  "BB": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "western region: Dairi, Samosir, Toba, Tapanuli, Sibolga, Nias, Mandailing Natal and others"
+   }
+  ],
+  "BD": [
+   {
+    "admin1": "Bengkulu"
+   }
+  ],
+  "BE": [
+   {
+    "admin1": "Lampung"
+   }
+  ],
+  "BG": [
+   {
+    "admin1": "Sumatera Selatan"
+   }
+  ],
+  "BH": [
+   {
+    "admin1": "Jambi"
+   }
+  ],
+  "BK": [
+   {
+    "admin1": "Sumatera Utara",
+    "note": "eastern region: Medan, Binjai, Deli Serdang, Langkat, Karo, Simalungun, Asahan, Labuhanbatu"
+   }
+  ],
+  "BL": [
+   {
+    "admin1": "Aceh"
+   }
+  ],
+  "BM": [
+   {
+    "admin1": "Riau"
+   }
+  ],
+  "BN": [
+   {
+    "admin1": "Kepulauan Bangka Belitung"
+   }
+  ],
+  "BP": [
+   {
+    "admin1": "Kepulauan Riau"
+   }
+  ],
+  "D": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Bandung (city and regency), Cimahi, West Bandung"
+   }
+  ],
+  "DA": [
+   {
+    "admin1": "Kalimantan Selatan"
+   }
+  ],
+  "DB": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "mainland: Manado, Bitung, Tomohon, Kotamobagu, Minahasa, Bolaang Mongondow"
+   }
+  ],
+  "DC": [
+   {
+    "admin1": "Sulawesi Barat"
+   }
+  ],
+  "DD": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "southern region: Makassar, Gowa, Maros, Pangkajene, Takalar, Jeneponto, Bulukumba, Bantaeng, Selayar"
+   }
+  ],
+  "DE": [
+   {
+    "admin1": "Maluku"
+   }
+  ],
+  "DG": [
+   {
+    "admin1": "Maluku Utara"
+   }
+  ],
+  "DH": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Timor"
+   }
+  ],
+  "DK": [
+   {
+    "admin1": "Bali"
+   }
+  ],
+  "DL": [
+   {
+    "admin1": "Sulawesi Utara",
+    "note": "island regencies: Sangihe, Talaud, Sitaro"
+   }
+  ],
+  "DM": [
+   {
+    "admin1": "Gorontalo"
+   }
+  ],
+  "DN": [
+   {
+    "admin1": "Sulawesi Tengah"
+   }
+  ],
+  "DP": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "northern region: Barru, Parepare, Pinrang, Sidenreng Rappang, Enrekang, Toraja, Palopo, Luwu"
+   }
+  ],
+  "DR": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "Lombok"
+   }
+  ],
+  "DT": [
+   {
+    "admin1": "Sulawesi Tenggara"
+   }
+  ],
+  "DW": [
+   {
+    "admin1": "Sulawesi Selatan",
+    "note": "central region: Bone, Soppeng, Wajo, Sinjai"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Cirebon (city and regency), Indramayu, Majalengka, Kuningan"
+   }
+  ],
+  "EA": [
+   {
+    "admin1": "Nusa Tenggara Barat",
+    "note": "Sumbawa"
+   }
+  ],
+  "EB": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Flores, Alor, Lembata"
+   }
+  ],
+  "ED": [
+   {
+    "admin1": "Nusa Tenggara Timur",
+    "note": "Sumba"
+   }
+  ],
+  "F": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Bogor (city and regency), Cianjur, Sukabumi (city and regency)"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "ex Pekalongan residency: Pekalongan, Tegal, Brebes, Batang, Pemalang"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "ex Semarang residency: Semarang, Salatiga, Kendal, Demak"
+   }
+  ],
+  "K": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "ex Pati residency: Pati, Kudus, Jepara, Rembang, Blora, Grobogan"
+   }
+  ],
+  "KB": [
+   {
+    "admin1": "Kalimantan Barat"
+   }
+  ],
+  "KH": [
+   {
+    "admin1": "Kalimantan Tengah"
+   }
+  ],
+  "KT": [
+   {
+    "admin1": "Kalimantan Timur"
+   }
+  ],
+  "KU": [
+   {
+    "admin1": "Kalimantan Utara"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Surabaya"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Madura Island"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "ex Malang residency: Malang, Probolinggo, Pasuruan, Lumajang, Batu"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "ex Besuki residency: Bondowoso, Situbondo, Jember, Banyuwangi"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Papua"
+   }
+  ],
+  "PB": [
+   {
+    "admin1": "Papua Barat"
+   }
+  ],
+  "PG": [
+   {
+    "admin1": "Papua Pegunungan",
+    "note": "code introduced 2024"
+   }
+  ],
+  "PS": [
+   {
+    "admin1": "Papua Selatan",
+    "note": "code introduced 2024"
+   }
+  ],
+  "PT": [
+   {
+    "admin1": "Papua Tengah",
+    "note": "code introduced 2024"
+   }
+  ],
+  "PY": [
+   {
+    "admin1": "Papua Barat Daya",
+    "note": "code introduced 2024"
+   }
+  ],
+  "R": [
+   {
+    "admin1": "Jawa Tengah",
+    "note": "ex Banyumas residency: Banyumas, Cilacap, Purbalingga, Banjarnegara"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "ex Bojonegoro residency: Bojonegoro, Mojokerto, Tuban, Lamongan, Jombang"
+   }
+  ],
+  "T": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Purwakarta, Karawang, Subang"
+   }
+  ],
+  "W": [
+   {
+    "admin1": "Jawa Timur",
+    "note": "Sidoarjo, Gresik"
+   }
+  ],
+  "Z": [
+   {
+    "admin1": "Jawa Barat",
+    "note": "Garut, Tasikmalaya, Sumedang, Ciamis, Pangandaran, Banjar"
+   }
+  ]
+ }
+}

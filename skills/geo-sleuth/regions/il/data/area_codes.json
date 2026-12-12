@@ -2,6 +2,7 @@
  "_meta": {
   "kind": "area-code",
   "normalize": {
+   "drop_prefix": ["+972", "00972"],
    "digits_only": true,
    "ensure_prefix": "0"
   },

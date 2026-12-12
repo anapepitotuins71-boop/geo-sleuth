@@ -1,0 +1,6503 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "D",
+    "DE"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(?:\\d{5}|\\d{2,3})$",
+  "usage": "a 5-digit Postleitzahl (80331, D-80331, DE 80331) or its first 2–3 digits",
+  "note": "Two digits give the Leitregion and name one or more Länder (a Leitregion often crosses a Land border, then all Länder with at least two postcodes are listed); three digits also name the districts (Kreise) where several postcodes fall, up to six districts. Derived from GeoNames postcode places (place → district); Berlin and Hamburg are city-states without a second level. Big customers (mail-order firms, ministries) hold their own codes that name the firm's address.",
+  "miss_note": "not 5 digits: a foreign postal code (Austria 4 digits, Switzerland 4, Poland 2+3 with a dash), a phone number, or a house number",
+  "source": [
+   "https://github.com/zauberware/postal-codes-json-xml-csv (data/DE.zip, GeoNames postal codes, last update 2026-11-10)",
+   "https://download.geonames.org/export/zip/ (original GeoNames data)",
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Germany (structure: zones and Leitregionen)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY 4.0 (GeoNames postal codes via zauberware/postal-codes-json-xml-csv); district names mapped by hand",
+  "count": 813,
+  "prefix_keys": true
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Sachsen",
+    "note": "112 postcodes in this region"
+   },
+   {
+    "admin1": "Brandenburg",
+    "note": "10 postcodes in this region"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Sachsen"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Brandenburg"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Sachsen",
+    "note": "120 postcodes in this region"
+   },
+   {
+    "admin1": "Brandenburg",
+    "note": "10 postcodes in this region"
+   },
+   {
+    "admin1": "Thüringen",
+    "note": "8 postcodes in this region"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "note": "158 postcodes in this region"
+   },
+   {
+    "admin1": "Thüringen",
+    "note": "6 postcodes in this region"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Thüringen"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Sachsen"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Sachsen"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "Berlin",
+    "note": "154 postcodes in this region"
+   },
+   {
+    "admin1": "Brandenburg",
+    "note": "4 postcodes in this region"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Brandenburg",
+    "note": "69 postcodes in this region"
+   },
+   {
+    "admin1": "Berlin",
+    "note": "26 postcodes in this region"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Brandenburg"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Brandenburg"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "note": "80 postcodes in this region"
+   },
+   {
+    "admin1": "Brandenburg",
+    "note": "5 postcodes in this region"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "Mecklenburg-Vorpommern"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "note": "50 postcodes in this region"
+   },
+   {
+    "admin1": "Brandenburg",
+    "note": "7 postcodes in this region"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Niedersachsen",
+    "note": "113 postcodes in this region"
+   },
+   {
+    "admin1": "Hamburg",
+    "note": "20 postcodes in this region"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "note": "16 postcodes in this region"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Hamburg",
+    "note": "130 postcodes in this region"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "note": "39 postcodes in this region"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "note": "90 postcodes in this region"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "note": "16 postcodes in this region"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Schleswig-Holstein"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Schleswig-Holstein"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "Niedersachsen"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Niedersachsen",
+    "note": "79 postcodes in this region"
+   },
+   {
+    "admin1": "Bremen",
+    "note": "8 postcodes in this region"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Bremen",
+    "note": "65 postcodes in this region"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "note": "14 postcodes in this region"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "Niedersachsen"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Niedersachsen"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Niedersachsen"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Hessen",
+    "note": "98 postcodes in this region"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "note": "4 postcodes in this region"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Hessen"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Hessen",
+    "note": "80 postcodes in this region"
+   },
+   {
+    "admin1": "Thüringen",
+    "note": "11 postcodes in this region"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Niedersachsen",
+    "note": "66 postcodes in this region"
+   },
+   {
+    "admin1": "Hessen",
+    "note": "21 postcodes in this region"
+   },
+   {
+    "admin1": "Thüringen",
+    "note": "8 postcodes in this region"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "note": "4 postcodes in this region"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Niedersachsen",
+    "note": "147 postcodes in this region"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "note": "20 postcodes in this region"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Sachsen-Anhalt"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "note": "89 postcodes in this region"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "note": "10 postcodes in this region"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Niedersachsen",
+    "note": "105 postcodes in this region"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "note": "14 postcodes in this region"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "note": "101 postcodes in this region"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "note": "30 postcodes in this region"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Rheinland-Pfalz"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Rheinland-Pfalz"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Rheinland-Pfalz"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "note": "37 postcodes in this region"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "note": "29 postcodes in this region"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "Nordrhein-Westfalen"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "Hessen"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Hessen"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Hessen",
+    "note": "89 postcodes in this region"
+   },
+   {
+    "admin1": "Bayern",
+    "note": "64 postcodes in this region"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Hessen"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Hessen",
+    "note": "126 postcodes in this region"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "note": "8 postcodes in this region"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Saarland",
+    "note": "90 postcodes in this region"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "note": "47 postcodes in this region"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Rheinland-Pfalz"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Baden-Württemberg",
+    "note": "66 postcodes in this region"
+   },
+   {
+    "admin1": "Hessen",
+    "note": "7 postcodes in this region"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Baden-Württemberg",
+    "note": "47 postcodes in this region"
+   },
+   {
+    "admin1": "Hessen",
+    "note": "7 postcodes in this region"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "Baden-Württemberg",
+    "note": "115 postcodes in this region"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "note": "38 postcodes in this region"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "Baden-Württemberg"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "Baden-Württemberg",
+    "note": "125 postcodes in this region"
+   },
+   {
+    "admin1": "Bayern",
+    "note": "13 postcodes in this region"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "Baden-Württemberg",
+    "note": "67 postcodes in this region"
+   },
+   {
+    "admin1": "Bayern",
+    "note": "63 postcodes in this region"
+   }
+  ],
+  "90": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "Bayern"
+   }
+  ],
+  "96": [
+   {
+    "admin1": "Bayern",
+    "note": "113 postcodes in this region"
+   },
+   {
+    "admin1": "Thüringen",
+    "note": "4 postcodes in this region"
+   }
+  ],
+  "97": [
+   {
+    "admin1": "Bayern",
+    "note": "219 postcodes in this region"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "note": "17 postcodes in this region"
+   }
+  ],
+  "98": [
+   {
+    "admin1": "Thüringen"
+   }
+  ],
+  "99": [
+   {
+    "admin1": "Thüringen"
+   }
+  ],
+  "010": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   }
+  ],
+  "011": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   }
+  ],
+  "012": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   }
+  ],
+  "013": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "014": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "015": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   }
+  ],
+  "016": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Meißen"
+   }
+  ],
+  "017": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Sächsische Schweiz-Osterzgebirge"
+   }
+  ],
+  "018": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Sächsische Schweiz-Osterzgebirge"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "019": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberspreewald-Lausitz"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "026": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "027": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "028": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   }
+  ],
+  "029": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Görlitz"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Bautzen"
+   }
+  ],
+  "030": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Cottbus"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Spree-Neiße"
+   }
+  ],
+  "031": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Spree-Neiße"
+   }
+  ],
+  "032": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberspreewald-Lausitz"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Elbe-Elster"
+   }
+  ],
+  "040": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Leipzig"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Dresden"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "041": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Leipzig"
+   }
+  ],
+  "042": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Leipzig"
+   }
+  ],
+  "043": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Leipzig"
+   }
+  ],
+  "044": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "045": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "046": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Altenburger Land"
+   }
+  ],
+  "047": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   }
+  ],
+  "048": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Nordsachsen"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Landkreis Leipzig"
+   }
+  ],
+  "049": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Elbe-Elster"
+   }
+  ],
+  "060": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Halle (Saale)"
+   }
+  ],
+  "061": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Halle (Saale)"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Saalekreis"
+   }
+  ],
+  "062": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Saalekreis"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   }
+  ],
+  "063": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "064": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "065": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Mansfeld-Südharz"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Kyffhäuserkreis"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "066": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   }
+  ],
+  "067": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Burgenlandkreis"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Wittenberg"
+   }
+  ],
+  "068": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Dessau-Roßlau"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Wittenberg"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "069": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Wittenberg"
+   }
+  ],
+  "073": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Saalfeld-Rudolstadt"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   }
+  ],
+  "074": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Saalfeld-Rudolstadt"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Gera"
+   }
+  ],
+  "075": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Gera"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Greiz"
+   }
+  ],
+  "076": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Holzland-Kreis"
+   }
+  ],
+  "077": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Jena"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Holzland-Kreis"
+   }
+  ],
+  "078": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   }
+  ],
+  "079": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Greiz"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Saale-Orla-Kreis"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "080": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "081": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "082": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "083": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   }
+  ],
+  "084": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "085": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "086": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Vogtlandkreis"
+   }
+  ],
+  "090": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Chemnitz"
+   }
+  ],
+  "091": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Chemnitz"
+   }
+  ],
+  "092": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Chemnitz"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "093": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Zwickau"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "094": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "095": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   },
+   {
+    "admin1": "Sachsen",
+    "admin2": "Erzgebirgskreis"
+   }
+  ],
+  "096": [
+   {
+    "admin1": "Sachsen",
+    "admin2": "Mittelsachsen"
+   }
+  ],
+  "100": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "101": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "102": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "103": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "104": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "105": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "106": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "107": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "108": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "109": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "110": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "115": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "120": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "121": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "122": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "123": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "124": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "125": [
+   {
+    "admin1": "Berlin"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "126": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "127": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "130": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "131": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "133": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "134": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "135": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "136": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "140": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "141": [
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "143": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "144": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam"
+   }
+  ],
+  "145": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "146": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Havelland"
+   }
+  ],
+  "147": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Brandenburg an der Havel"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Havelland"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "148": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "149": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Teltow-Fläming"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Potsdam-Mittelmark"
+   }
+  ],
+  "152": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Frankfurt (Oder)"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   }
+  ],
+  "153": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   }
+  ],
+  "155": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   }
+  ],
+  "157": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "158": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oder-Spree"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Teltow-Fläming"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "159": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Dahme-Spreewald"
+   }
+  ],
+  "162": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Barnim"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Märkisch-Oderland"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "163": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Barnim"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "165": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberhavel"
+   }
+  ],
+  "167": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Oberhavel"
+   }
+  ],
+  "168": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Ostprignitz-Ruppin"
+   }
+  ],
+  "169": [
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Prignitz"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Ostprignitz-Ruppin"
+   }
+  ],
+  "170": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "171": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "172": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Uckermark"
+   }
+  ],
+  "173": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Mecklenburgische Seenplatte"
+   }
+  ],
+  "174": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "175": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Greifswald"
+   }
+  ],
+  "180": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Rostock"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "181": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Rostock"
+   }
+  ],
+  "182": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Landkreis Rostock"
+   }
+  ],
+  "183": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "184": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "185": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "186": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Vorpommern-Rügen"
+   }
+  ],
+  "190": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Schwerin"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   }
+  ],
+  "191": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Schwerin"
+   }
+  ],
+  "192": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   },
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   }
+  ],
+  "193": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   },
+   {
+    "admin1": "Brandenburg",
+    "admin2": "Prignitz"
+   }
+  ],
+  "194": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Ludwigslust-Parchim"
+   }
+  ],
+  "200": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "201": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "202": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "203": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "204": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "205": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "209": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "210": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "211": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "212": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Harburg"
+   }
+  ],
+  "213": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Lüneburg"
+   }
+  ],
+  "214": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Harburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Lüneburg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Stormarn"
+   }
+  ],
+  "215": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   }
+  ],
+  "216": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Stade"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Harburg"
+   }
+  ],
+  "217": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Stade"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven"
+   }
+  ],
+  "220": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "221": [
+   {
+    "admin1": "Hamburg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Stormarn"
+   }
+  ],
+  "222": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "223": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "224": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "225": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "226": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "227": [
+   {
+    "admin1": "Hamburg"
+   }
+  ],
+  "228": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Segeberg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Pinneberg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Stormarn"
+   }
+  ],
+  "229": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Stormarn"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   }
+  ],
+  "235": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Lübeck"
+   }
+  ],
+  "236": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Ostholstein"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   }
+  ],
+  "237": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Ostholstein"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Segeberg"
+   }
+  ],
+  "238": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Segeberg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Stormarn"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   }
+  ],
+  "239": [
+   {
+    "admin1": "Mecklenburg-Vorpommern",
+    "admin2": "Nordwestmecklenburg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Herzogtum Lauenburg"
+   }
+  ],
+  "240": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kiel"
+   }
+  ],
+  "241": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kiel"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "242": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Plön"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "243": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Plön"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Schleswig-Flensburg"
+   }
+  ],
+  "244": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Schleswig-Flensburg"
+   }
+  ],
+  "245": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Neumünster"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Segeberg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "246": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Segeberg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Plön"
+   }
+  ],
+  "247": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "248": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Schleswig-Flensburg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Rendsburg-Eckernförde"
+   }
+  ],
+  "249": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Schleswig-Flensburg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Flensburg"
+   }
+  ],
+  "253": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Pinneberg"
+   },
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Steinburg"
+   }
+  ],
+  "254": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Pinneberg"
+   }
+  ],
+  "255": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Steinburg"
+   }
+  ],
+  "256": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Dithmarschen"
+   }
+  ],
+  "257": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Dithmarschen"
+   }
+  ],
+  "258": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Nordfriesland"
+   }
+  ],
+  "259": [
+   {
+    "admin1": "Schleswig-Holstein",
+    "admin2": "Kreis Nordfriesland"
+   }
+  ],
+  "260": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "261": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Oldenburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Oldenburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Ammerland"
+   }
+  ],
+  "262": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Oldenburg"
+   }
+  ],
+  "263": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wilhelmshaven"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Friesland"
+   }
+  ],
+  "264": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wittmund"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Friesland"
+   }
+  ],
+  "265": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Aurich"
+   }
+  ],
+  "266": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Aurich"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Ammerland"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cloppenburg"
+   }
+  ],
+  "267": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Leer"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Emden"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Aurich"
+   }
+  ],
+  "268": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Leer"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   }
+  ],
+  "269": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wesermarsch"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   }
+  ],
+  "272": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Verden"
+   }
+  ],
+  "273": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Rotenburg (Wümme)"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Verden"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Nienburg (Weser)"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   }
+  ],
+  "274": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Rotenburg (Wümme)"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven"
+   }
+  ],
+  "275": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremerhaven"
+   }
+  ],
+  "276": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cuxhaven"
+   }
+  ],
+  "277": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osterholz"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Delmenhorst"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Oldenburg"
+   }
+  ],
+  "278": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wesermarsch"
+   }
+  ],
+  "281": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen"
+   }
+  ],
+  "282": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen"
+   }
+  ],
+  "283": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen"
+   }
+  ],
+  "287": [
+   {
+    "admin1": "Bremen",
+    "admin2": "Bremen"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osterholz"
+   }
+  ],
+  "288": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Verden"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osterholz"
+   }
+  ],
+  "292": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Celle"
+   }
+  ],
+  "293": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Celle"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Gifhorn"
+   }
+  ],
+  "294": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Lüchow-Dannenberg"
+   }
+  ],
+  "295": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Uelzen"
+   }
+  ],
+  "296": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Heidekreis"
+   }
+  ],
+  "301": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "304": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "305": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "306": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "307": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "308": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "309": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "310": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hildesheim"
+   }
+  ],
+  "311": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hildesheim"
+   }
+  ],
+  "312": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Peine"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "313": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "315": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Schaumburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Nienburg (Weser)"
+   }
+  ],
+  "316": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Nienburg (Weser)"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Schaumburg"
+   }
+  ],
+  "317": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Schaumburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hameln-Pyrmont"
+   }
+  ],
+  "318": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Hameln-Pyrmont"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Region Hannover"
+   }
+  ],
+  "320": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Herford"
+   }
+  ],
+  "321": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Herford"
+   }
+  ],
+  "322": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Herford"
+   }
+  ],
+  "323": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Minden-Lübbecke"
+   }
+  ],
+  "324": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Minden-Lübbecke"
+   }
+  ],
+  "325": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Minden-Lübbecke"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Herford"
+   }
+  ],
+  "326": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "327": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "328": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "330": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Paderborn"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Höxter"
+   }
+  ],
+  "331": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Paderborn"
+   }
+  ],
+  "333": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh"
+   }
+  ],
+  "334": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh"
+   }
+  ],
+  "335": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bielefeld"
+   }
+  ],
+  "336": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bielefeld"
+   }
+  ],
+  "337": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bielefeld"
+   }
+  ],
+  "338": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Gütersloh"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Lippe"
+   }
+  ],
+  "341": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kassel"
+   }
+  ],
+  "342": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Kassel"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "343": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Kassel"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "344": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Höxter"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Kassel"
+   }
+  ],
+  "345": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   }
+  ],
+  "346": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Schwalm-Eder-Kreis"
+   }
+  ],
+  "350": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Marburg-Biedenkopf"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Waldeck-Frankenberg"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Marburg-Biedenkopf"
+   }
+  ],
+  "352": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Marburg-Biedenkopf"
+   }
+  ],
+  "353": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Gießen"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Vogelsbergkreis"
+   }
+  ],
+  "354": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Gießen"
+   }
+  ],
+  "355": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Lahn-Dill-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Wetteraukreis"
+   }
+  ],
+  "356": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Lahn-Dill-Kreis"
+   }
+  ],
+  "357": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Lahn-Dill-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Limburg-Weilburg"
+   }
+  ],
+  "360": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Fulda"
+   }
+  ],
+  "361": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Fulda"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Hersfeld-Rotenburg"
+   }
+  ],
+  "362": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Hersfeld-Rotenburg"
+   }
+  ],
+  "363": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Vogelsbergkreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   }
+  ],
+  "364": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Wartburgkreis"
+   }
+  ],
+  "370": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "371": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Northeim"
+   }
+  ],
+  "372": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Werra-Meißner-Kreis"
+   }
+  ],
+  "373": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Eichsfeld"
+   }
+  ],
+  "374": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "375": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Northeim"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Göttingen"
+   }
+  ],
+  "376": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Holzminden"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Höxter"
+   }
+  ],
+  "380": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Braunschweig"
+   }
+  ],
+  "381": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Braunschweig"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wolfenbüttel"
+   }
+  ],
+  "382": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wolfenbüttel"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Salzgitter"
+   }
+  ],
+  "383": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Helmstedt"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Wolfenbüttel"
+   }
+  ],
+  "384": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Wolfsburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Gifhorn"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Helmstedt"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Altmarkkreis Salzwedel"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Gifhorn"
+   }
+  ],
+  "386": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Goslar"
+   }
+  ],
+  "387": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Goslar"
+   }
+  ],
+  "388": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Landkreis Harz"
+   }
+  ],
+  "389": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Braunschweig"
+   }
+  ],
+  "390": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Magdeburg"
+   }
+  ],
+  "391": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Magdeburg"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "392": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Jerichower Land"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Anhalt-Bitterfeld"
+   }
+  ],
+  "393": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Jerichower Land"
+   }
+  ],
+  "394": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Salzlandkreis"
+   }
+  ],
+  "395": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Stendal"
+   }
+  ],
+  "396": [
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Altmarkkreis Salzwedel"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Stendal"
+   },
+   {
+    "admin1": "Sachsen-Anhalt",
+    "admin2": "Börde"
+   }
+  ],
+  "401": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ],
+  "402": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Mettmann"
+   }
+  ],
+  "403": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ],
+  "404": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ],
+  "405": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   }
+  ],
+  "406": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Düsseldorf"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Kreis Neuss"
+   }
+  ],
+  "407": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Mettmann"
+   }
+  ],
+  "408": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Mettmann"
+   }
+  ],
+  "410": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mönchengladbach"
+   }
+  ],
+  "411": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mönchengladbach"
+   }
+  ],
+  "412": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mönchengladbach"
+   }
+  ],
+  "413": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Kreis Neuss"
+   }
+  ],
+  "414": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Kreis Neuss"
+   }
+  ],
+  "415": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Kreis Neuss"
+   }
+  ],
+  "417": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   }
+  ],
+  "418": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Heinsberg"
+   }
+  ],
+  "420": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Wuppertal"
+   }
+  ],
+  "421": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Wuppertal"
+   }
+  ],
+  "422": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Wuppertal"
+   }
+  ],
+  "423": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Wuppertal"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberbergischer Kreis"
+   }
+  ],
+  "425": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Mettmann"
+   }
+  ],
+  "426": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Solingen"
+   }
+  ],
+  "427": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Solingen"
+   }
+  ],
+  "428": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Remscheid"
+   }
+  ],
+  "429": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rheinisch-Bergischer Kreis"
+   }
+  ],
+  "441": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Dortmund"
+   }
+  ],
+  "442": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Dortmund"
+   }
+  ],
+  "443": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Dortmund"
+   }
+  ],
+  "444": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Dortmund"
+   }
+  ],
+  "445": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "446": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Herne"
+   }
+  ],
+  "447": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bochum"
+   }
+  ],
+  "448": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bochum"
+   }
+  ],
+  "450": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ],
+  "451": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ],
+  "452": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ],
+  "453": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Essen"
+   }
+  ],
+  "454": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Mülheim an der Ruhr"
+   }
+  ],
+  "455": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Ennepe-Ruhr-Kreis"
+   }
+  ],
+  "456": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "457": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "458": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Gelsenkirchen"
+   }
+  ],
+  "459": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "460": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberhausen"
+   }
+  ],
+  "461": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberhausen"
+   }
+  ],
+  "462": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bottrop"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Recklinghausen"
+   }
+  ],
+  "463": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   }
+  ],
+  "464": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Kleve"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   }
+  ],
+  "465": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "470": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Duisburg"
+   }
+  ],
+  "471": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Duisburg"
+   }
+  ],
+  "472": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Duisburg"
+   }
+  ],
+  "473": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Duisburg"
+   }
+  ],
+  "474": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "475": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Kleve"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Wesel"
+   }
+  ],
+  "476": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Kleve"
+   }
+  ],
+  "477": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Krefeld"
+   }
+  ],
+  "478": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Krefeld"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   }
+  ],
+  "479": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Viersen"
+   }
+  ],
+  "480": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Münster"
+   }
+  ],
+  "481": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Münster"
+   }
+  ],
+  "482": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   }
+  ],
+  "483": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld"
+   }
+  ],
+  "484": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Grafschaft Bentheim"
+   }
+  ],
+  "485": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Grafschaft Bentheim"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   }
+  ],
+  "486": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld"
+   }
+  ],
+  "487": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Borken"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld"
+   }
+  ],
+  "490": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Osnabrück"
+   }
+  ],
+  "491": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "492": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "493": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Vechta"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "494": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Vechta"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Diepholz"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   }
+  ],
+  "495": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Steinfurt"
+   }
+  ],
+  "496": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Cloppenburg"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Osnabrück"
+   }
+  ],
+  "497": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   }
+  ],
+  "498": [
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Emsland"
+   },
+   {
+    "admin1": "Niedersachsen",
+    "admin2": "Landkreis Grafschaft Bentheim"
+   }
+  ],
+  "501": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Erft-Kreis"
+   }
+  ],
+  "502": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Erft-Kreis"
+   }
+  ],
+  "503": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Erft-Kreis"
+   }
+  ],
+  "504": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Erft-Kreis"
+   }
+  ],
+  "505": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "506": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "507": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "508": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "509": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "510": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "511": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "512": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Köln"
+   }
+  ],
+  "513": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Leverkusen"
+   }
+  ],
+  "514": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rheinisch-Bergischer Kreis"
+   }
+  ],
+  "515": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberbergischer Kreis"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rheinisch-Bergischer Kreis"
+   }
+  ],
+  "516": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberbergischer Kreis"
+   }
+  ],
+  "517": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Oberbergischer Kreis"
+   }
+  ],
+  "520": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen"
+   }
+  ],
+  "521": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen"
+   }
+  ],
+  "522": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen"
+   }
+  ],
+  "523": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren"
+   }
+  ],
+  "524": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Düren"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Städteregion Aachen"
+   }
+  ],
+  "525": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Heinsberg"
+   }
+  ],
+  "530": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bonn"
+   }
+  ],
+  "531": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bonn"
+   }
+  ],
+  "532": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Bonn"
+   }
+  ],
+  "533": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Sieg-Kreis"
+   }
+  ],
+  "534": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Ahrweiler"
+   }
+  ],
+  "535": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Ahrweiler"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Vulkaneifel"
+   }
+  ],
+  "536": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Sieg-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   }
+  ],
+  "537": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Sieg-Kreis"
+   }
+  ],
+  "538": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Rhein-Sieg-Kreis"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Euskirchen"
+   }
+  ],
+  "539": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Euskirchen"
+   }
+  ],
+  "541": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Trier"
+   }
+  ],
+  "542": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Trier"
+   }
+  ],
+  "543": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Trier-Saarburg"
+   }
+  ],
+  "544": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Trier-Saarburg"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bernkastel-Wittlich"
+   }
+  ],
+  "545": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Vulkaneifel"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bernkastel-Wittlich"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Eifelkreis Bitburg-Prüm"
+   }
+  ],
+  "546": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Eifelkreis Bitburg-Prüm"
+   }
+  ],
+  "550": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Mainz"
+   }
+  ],
+  "551": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Mainz"
+   }
+  ],
+  "552": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mainz-Bingen"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Alzey-Worms"
+   }
+  ],
+  "554": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Hunsrück-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mainz-Bingen"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Kreuznach"
+   }
+  ],
+  "555": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Kreuznach"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Alzey-Worms"
+   }
+  ],
+  "556": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Kreuznach"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Birkenfeld"
+   }
+  ],
+  "557": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Birkenfeld"
+   }
+  ],
+  "560": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Koblenz"
+   }
+  ],
+  "561": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   }
+  ],
+  "562": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Hunsrück-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Cochem-Zell"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   }
+  ],
+  "563": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis"
+   }
+  ],
+  "564": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis"
+   }
+  ],
+  "565": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   }
+  ],
+  "566": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Ahrweiler"
+   }
+  ],
+  "567": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mayen-Koblenz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Vulkaneifel"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Cochem-Zell"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Ahrweiler"
+   }
+  ],
+  "568": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Cochem-Zell"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bernkastel-Wittlich"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Hunsrück-Kreis"
+   }
+  ],
+  "570": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   }
+  ],
+  "571": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   }
+  ],
+  "572": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   }
+  ],
+  "573": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Siegen-Wittgenstein"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Olpe"
+   }
+  ],
+  "574": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Olpe"
+   }
+  ],
+  "575": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Altenkirchen (Westerwald)"
+   }
+  ],
+  "576": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Westerwaldkreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Altenkirchen (Westerwald)"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Neuwied"
+   }
+  ],
+  "580": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hagen"
+   }
+  ],
+  "581": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hagen"
+   }
+  ],
+  "582": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Ennepe-Ruhr-Kreis"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "583": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Ennepe-Ruhr-Kreis"
+   }
+  ],
+  "584": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Ennepe-Ruhr-Kreis"
+   }
+  ],
+  "585": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis"
+   }
+  ],
+  "586": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis"
+   }
+  ],
+  "587": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis"
+   }
+  ],
+  "588": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Märkischer Kreis"
+   }
+  ],
+  "590": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hamm"
+   }
+  ],
+  "591": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "592": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   }
+  ],
+  "593": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Coesfeld"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Warendorf"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "594": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Soest"
+   },
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Unna"
+   }
+  ],
+  "595": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Soest"
+   }
+  ],
+  "596": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Kreis Soest"
+   }
+  ],
+  "597": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis"
+   }
+  ],
+  "598": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis"
+   }
+  ],
+  "599": [
+   {
+    "admin1": "Nordrhein-Westfalen",
+    "admin2": "Hochsauerlandkreis"
+   }
+  ],
+  "600": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "601": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "602": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "603": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "604": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "605": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "606": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "611": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wetteraukreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   }
+  ],
+  "612": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wetteraukreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Hochtaunuskreis"
+   }
+  ],
+  "613": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Hochtaunuskreis"
+   }
+  ],
+  "614": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Hochtaunuskreis"
+   }
+  ],
+  "630": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Offenbach am Main"
+   }
+  ],
+  "631": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Offenbach"
+   }
+  ],
+  "632": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Offenbach"
+   }
+  ],
+  "633": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Offenbach"
+   }
+  ],
+  "634": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "635": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Offenbach"
+   }
+  ],
+  "636": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wetteraukreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Kinzig-Kreis"
+   }
+  ],
+  "637": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aschaffenburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Aschaffenburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "638": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aschaffenburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "639": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "642": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Darmstadt"
+   }
+  ],
+  "643": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Darmstadt-Dieburg"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Darmstadt"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Odenwaldkreis"
+   }
+  ],
+  "644": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Darmstadt-Dieburg"
+   }
+  ],
+  "645": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Groß-Gerau"
+   }
+  ],
+  "646": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Bergstraße"
+   }
+  ],
+  "647": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Odenwaldkreis"
+   }
+  ],
+  "648": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Darmstadt-Dieburg"
+   }
+  ],
+  "651": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Wiesbaden"
+   }
+  ],
+  "652": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Rheingau-Taunus-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Wiesbaden"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis"
+   }
+  ],
+  "653": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Rheingau-Taunus-Kreis"
+   }
+  ],
+  "654": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Groß-Gerau"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis"
+   }
+  ],
+  "655": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Limburg-Weilburg"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Rheingau-Taunus-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   }
+  ],
+  "656": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Landkreis Limburg-Weilburg"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Lahn-Kreis"
+   }
+  ],
+  "657": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis"
+   }
+  ],
+  "658": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Main-Taunus-Kreis"
+   }
+  ],
+  "659": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Frankfurt am Main"
+   }
+  ],
+  "660": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken"
+   }
+  ],
+  "661": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken"
+   }
+  ],
+  "662": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken"
+   }
+  ],
+  "663": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Regionalverband Saarbrücken"
+   },
+   {
+    "admin1": "Saarland",
+    "admin2": "Saarpfalz-Kreis"
+   }
+  ],
+  "664": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Saarpfalz-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz"
+   }
+  ],
+  "665": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Neunkirchen"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz"
+   }
+  ],
+  "666": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis St. Wendel"
+   },
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Merzig-Wadern"
+   }
+  ],
+  "667": [
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Saarlouis"
+   },
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Merzig-Wadern"
+   }
+  ],
+  "668": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kaiserslautern"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kusel"
+   },
+   {
+    "admin1": "Saarland",
+    "admin2": "Landkreis Saarlouis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz"
+   }
+  ],
+  "669": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kusel"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Pirmasens"
+   }
+  ],
+  "670": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Ludwigshafen am Rhein"
+   }
+  ],
+  "671": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Pfalz-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Dürkheim"
+   }
+  ],
+  "672": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Dürkheim"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Pfalz-Kreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Donnersbergkreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Frankenthal (Pfalz)"
+   }
+  ],
+  "673": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Germersheim"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Dürkheim"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Donnersbergkreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Speyer"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Rhein-Pfalz-Kreis"
+   }
+  ],
+  "674": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Dürkheim"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Südliche Weinstraße"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Neustadt an der Weinstraße"
+   }
+  ],
+  "675": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Alzey-Worms"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Worms"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Mainz-Bingen"
+   }
+  ],
+  "676": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kaiserslautern"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Kaiserslautern"
+   }
+  ],
+  "677": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kusel"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Kaiserslautern"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Donnersbergkreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz"
+   }
+  ],
+  "678": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Donnersbergkreis"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Bad Kreuznach"
+   }
+  ],
+  "680": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Mannheim"
+   }
+  ],
+  "681": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Mannheim"
+   }
+  ],
+  "682": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Mannheim"
+   }
+  ],
+  "683": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Mannheim"
+   }
+  ],
+  "685": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Bergstraße"
+   }
+  ],
+  "686": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Bergstraße"
+   }
+  ],
+  "687": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   }
+  ],
+  "688": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   }
+  ],
+  "691": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Heidelberg"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   }
+  ],
+  "692": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   }
+  ],
+  "694": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Neckar-Odenwald-Kreis"
+   },
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Bergstraße"
+   }
+  ],
+  "695": [
+   {
+    "admin1": "Hessen",
+    "admin2": "Kreis Bergstraße"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   }
+  ],
+  "701": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "703": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "704": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "705": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "706": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Stuttgart"
+   }
+  ],
+  "707": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   }
+  ],
+  "708": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   }
+  ],
+  "710": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Böblingen"
+   }
+  ],
+  "711": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Böblingen"
+   }
+  ],
+  "712": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Böblingen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Enzkreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   }
+  ],
+  "713": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   }
+  ],
+  "714": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   }
+  ],
+  "715": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   }
+  ],
+  "716": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   }
+  ],
+  "717": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "720": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tübingen"
+   }
+  ],
+  "721": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tübingen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rottweil"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen"
+   }
+  ],
+  "722": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Freudenstadt"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Calw"
+   }
+  ],
+  "723": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Zollernalbkreis"
+   }
+  ],
+  "724": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Zollernalbkreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   }
+  ],
+  "725": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Alb-Donau-Kreis"
+   }
+  ],
+  "726": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   }
+  ],
+  "727": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen"
+   }
+  ],
+  "728": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Reutlingen"
+   }
+  ],
+  "730": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Göppingen"
+   }
+  ],
+  "731": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Göppingen"
+   }
+  ],
+  "732": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   }
+  ],
+  "733": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Göppingen"
+   }
+  ],
+  "734": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ostalbkreis"
+   }
+  ],
+  "735": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ostalbkreis"
+   }
+  ],
+  "736": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rems-Murr-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   }
+  ],
+  "737": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Esslingen"
+   }
+  ],
+  "740": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Heilbronn"
+   }
+  ],
+  "741": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "742": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "743": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ludwigsburg"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "744": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall"
+   }
+  ],
+  "745": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Schwäbisch Hall"
+   }
+  ],
+  "746": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Hohenlohekreis"
+   }
+  ],
+  "747": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Neckar-Odenwald-Kreis"
+   }
+  ],
+  "748": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Neckar-Odenwald-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "749": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Rhein-Neckar-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "750": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heilbronn"
+   }
+  ],
+  "751": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Pforzheim"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Enzkreis"
+   }
+  ],
+  "752": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Enzkreis"
+   }
+  ],
+  "753": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Calw"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Enzkreis"
+   }
+  ],
+  "754": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Enzkreis"
+   }
+  ],
+  "760": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Karlsruhe"
+   }
+  ],
+  "761": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Karlsruhe"
+   }
+  ],
+  "762": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Karlsruhe"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   }
+  ],
+  "763": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   }
+  ],
+  "764": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rastatt"
+   }
+  ],
+  "765": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Baden-Baden"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rastatt"
+   }
+  ],
+  "766": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   }
+  ],
+  "767": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Germersheim"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Karlsruhe"
+   }
+  ],
+  "768": [
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Südliche Weinstraße"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landau in der Pfalz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Südwestpfalz"
+   },
+   {
+    "admin1": "Rheinland-Pfalz",
+    "admin2": "Landkreis Germersheim"
+   }
+  ],
+  "776": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "777": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "778": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rastatt"
+   }
+  ],
+  "779": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ortenaukreis"
+   }
+  ],
+  "780": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Schwarzwald-Baar-Kreis"
+   }
+  ],
+  "781": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Schwarzwald-Baar-Kreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tuttlingen"
+   }
+  ],
+  "782": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz"
+   }
+  ],
+  "783": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz"
+   }
+  ],
+  "784": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Konstanz"
+   }
+  ],
+  "785": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tuttlingen"
+   }
+  ],
+  "786": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rottweil"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Tuttlingen"
+   }
+  ],
+  "787": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Rottweil"
+   }
+  ],
+  "790": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Freiburg im Breisgau"
+   }
+  ],
+  "791": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Freiburg im Breisgau"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   }
+  ],
+  "792": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Emmendingen"
+   }
+  ],
+  "793": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Emmendingen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   }
+  ],
+  "794": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Lörrach"
+   }
+  ],
+  "795": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Lörrach"
+   }
+  ],
+  "796": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Lörrach"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Waldshut"
+   }
+  ],
+  "797": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Waldshut"
+   }
+  ],
+  "798": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Waldshut"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Breisgau-Hochschwarzwald"
+   }
+  ],
+  "800": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "802": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "803": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "804": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "805": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "806": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "807": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "808": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "809": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "812": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "813": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "814": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "815": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "816": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "817": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "818": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "819": [
+   {
+    "admin1": "Bayern",
+    "admin2": "München"
+   }
+  ],
+  "820": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürstenfeldbruck"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   }
+  ],
+  "822": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürstenfeldbruck"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg"
+   }
+  ],
+  "823": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weilheim-Schongau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Starnberg"
+   }
+  ],
+  "824": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Garmisch-Partenkirchen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weilheim-Schongau"
+   }
+  ],
+  "825": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Tölz-Wolfratshausen"
+   }
+  ],
+  "830": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Rosenheim"
+   }
+  ],
+  "831": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim"
+   }
+  ],
+  "832": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Traunstein"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim"
+   }
+  ],
+  "833": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Traunstein"
+   }
+  ],
+  "834": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Berchtesgadener Land"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Traunstein"
+   }
+  ],
+  "835": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rosenheim"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Mühldorf am Inn"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ebersberg"
+   }
+  ],
+  "836": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Tölz-Wolfratshausen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miesbach"
+   }
+  ],
+  "837": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miesbach"
+   }
+  ],
+  "840": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landshut"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Straubing-Bogen"
+   }
+  ],
+  "841": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landshut"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dingolfing-Landau"
+   }
+  ],
+  "843": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn"
+   }
+  ],
+  "844": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erding"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Mühldorf am Inn"
+   }
+  ],
+  "845": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Altötting"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Mühldorf am Inn"
+   }
+  ],
+  "850": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Ingolstadt"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Eichstätt"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Pfaffenhofen an der Ilm"
+   }
+  ],
+  "851": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Eichstätt"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Pfaffenhofen an der Ilm"
+   }
+  ],
+  "852": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dachau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Pfaffenhofen an der Ilm"
+   }
+  ],
+  "853": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freising"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Pfaffenhofen an der Ilm"
+   }
+  ],
+  "854": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erding"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freising"
+   }
+  ],
+  "855": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ebersberg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   }
+  ],
+  "856": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ebersberg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erding"
+   }
+  ],
+  "857": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis München"
+   }
+  ],
+  "858": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freising"
+   }
+  ],
+  "861": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Augsburg"
+   }
+  ],
+  "862": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Augsburg"
+   }
+  ],
+  "863": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aichach-Friedberg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   }
+  ],
+  "864": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aichach-Friedberg"
+   }
+  ],
+  "865": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Aichach-Friedberg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neuburg-Schrobenhausen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   }
+  ],
+  "866": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Donau-Ries"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neuburg-Schrobenhausen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dillingen an der Donau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg"
+   }
+  ],
+  "867": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Donau-Ries"
+   }
+  ],
+  "868": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Augsburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Unterallgäu"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landsberg am Lech"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ostallgäu"
+   }
+  ],
+  "869": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Landsberg am Lech"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weilheim-Schongau"
+   }
+  ],
+  "874": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Oberallgäu"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Kempten (Allgäu)"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ostallgäu"
+   }
+  ],
+  "875": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Oberallgäu"
+   }
+  ],
+  "876": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ostallgäu"
+   }
+  ],
+  "877": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Unterallgäu"
+   }
+  ],
+  "880": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis"
+   }
+  ],
+  "881": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Lindau"
+   }
+  ],
+  "882": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg"
+   }
+  ],
+  "883": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Ravensburg"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Biberach"
+   }
+  ],
+  "884": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Biberach"
+   }
+  ],
+  "885": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Biberach"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   }
+  ],
+  "886": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Sigmaringen"
+   }
+  ],
+  "887": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Bodenseekreis"
+   }
+  ],
+  "890": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Ulm"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neu-Ulm"
+   }
+  ],
+  "891": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Alb-Donau-Kreis"
+   }
+  ],
+  "892": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neu-Ulm"
+   }
+  ],
+  "893": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Günzburg"
+   }
+  ],
+  "894": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dillingen an der Donau"
+   }
+  ],
+  "895": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Landkreis Heidenheim"
+   },
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Alb-Donau-Kreis"
+   }
+  ],
+  "896": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Alb-Donau-Kreis"
+   }
+  ],
+  "900": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg"
+   }
+  ],
+  "902": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg"
+   }
+  ],
+  "903": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg"
+   }
+  ],
+  "904": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg"
+   }
+  ],
+  "905": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Roth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erlangen-Höchstadt"
+   }
+  ],
+  "906": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Fürth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Aisch-Bad Windsheim"
+   }
+  ],
+  "907": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Fürth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Nürnberg"
+   }
+  ],
+  "910": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erlangen-Höchstadt"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Erlangen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Forchheim"
+   }
+  ],
+  "911": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Roth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Schwabach"
+   }
+  ],
+  "912": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Nürnberger Land"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth"
+   }
+  ],
+  "913": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Forchheim"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Erlangen-Höchstadt"
+   }
+  ],
+  "914": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Aisch-Bad Windsheim"
+   }
+  ],
+  "915": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Ansbach"
+   }
+  ],
+  "916": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach"
+   }
+  ],
+  "917": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weißenburg-Gunzenhausen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Ansbach"
+   }
+  ],
+  "918": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Weißenburg-Gunzenhausen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Eichstätt"
+   }
+  ],
+  "922": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Amberg-Sulzbach"
+   }
+  ],
+  "923": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neumarkt in der Oberpfalz"
+   }
+  ],
+  "924": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "925": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "926": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Waldnaab"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Weiden in der Oberpfalz"
+   }
+  ],
+  "927": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Waldnaab"
+   }
+  ],
+  "930": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Regensburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regensburg"
+   }
+  ],
+  "931": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regensburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schwandorf"
+   }
+  ],
+  "933": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kelheim"
+   }
+  ],
+  "934": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Cham"
+   }
+  ],
+  "940": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Passau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freyung-Grafenau"
+   }
+  ],
+  "941": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freyung-Grafenau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn"
+   }
+  ],
+  "942": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Regen"
+   }
+  ],
+  "943": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Straubing-Bogen"
+   }
+  ],
+  "944": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Dingolfing-Landau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Deggendorf"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rottal-Inn"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau"
+   }
+  ],
+  "945": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Deggendorf"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Freyung-Grafenau"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Passau"
+   }
+  ],
+  "950": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Hof"
+   }
+  ],
+  "951": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge"
+   }
+  ],
+  "952": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Hof"
+   }
+  ],
+  "953": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kulmbach"
+   }
+  ],
+  "954": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Bayreuth"
+   }
+  ],
+  "955": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bayreuth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Tirschenreuth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kulmbach"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Neustadt an der Waldnaab"
+   }
+  ],
+  "956": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Tirschenreuth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge"
+   }
+  ],
+  "957": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Tirschenreuth"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Wunsiedel im Fichtelgebirge"
+   }
+  ],
+  "960": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Bamberg"
+   },
+   {
+    "admin1": "Berlin"
+   }
+  ],
+  "961": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bamberg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge"
+   }
+  ],
+  "962": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Lichtenfels"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Coburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kronach"
+   }
+  ],
+  "963": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kronach"
+   }
+  ],
+  "964": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Coburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Coburg"
+   }
+  ],
+  "965": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sonneberg"
+   }
+  ],
+  "970": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Würzburg"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Würzburg"
+   }
+  ],
+  "971": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Würzburg"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Würzburg"
+   }
+  ],
+  "973": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Kitzingen"
+   }
+  ],
+  "974": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schweinfurt"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Schweinfurt"
+   }
+  ],
+  "975": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Schweinfurt"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Haßberge"
+   }
+  ],
+  "976": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Rhön-Grabfeld"
+   }
+  ],
+  "977": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Bad Kissingen"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart"
+   }
+  ],
+  "978": [
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Main-Spessart"
+   }
+  ],
+  "979": [
+   {
+    "admin1": "Baden-Württemberg",
+    "admin2": "Main-Tauber-Kreis"
+   },
+   {
+    "admin1": "Bayern",
+    "admin2": "Landkreis Miltenberg"
+   }
+  ],
+  "984": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Suhl"
+   }
+  ],
+  "985": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Schmalkalden-Meiningen"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Suhl"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Hildburghausen"
+   }
+  ],
+  "986": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Hildburghausen"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Schmalkalden-Meiningen"
+   }
+  ],
+  "987": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Ilm-Kreis"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sonneberg"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Saalfeld-Rudolstadt"
+   }
+  ],
+  "990": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Erfurt"
+   }
+  ],
+  "991": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Erfurt"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sömmerda"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Gotha"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Weimarer Land"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Ilm-Kreis"
+   }
+  ],
+  "993": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Ilm-Kreis"
+   }
+  ],
+  "994": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Weimarer Land"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Weimar"
+   }
+  ],
+  "995": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Weimarer Land"
+   }
+  ],
+  "996": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Sömmerda"
+   }
+  ],
+  "997": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Nordhausen"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Kyffhäuserkreis"
+   }
+  ],
+  "998": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Wartburgkreis"
+   },
+   {
+    "admin1": "Thüringen",
+    "admin2": "Landkreis Gotha"
+   }
+  ],
+  "999": [
+   {
+    "admin1": "Thüringen",
+    "admin2": "Unstrut-Hainich-Kreis"
+   }
+  ]
+ }
+}

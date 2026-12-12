@@ -1,0 +1,532 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "IN-",
+    "IN"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[1-9]\\d(?:\\d(?:\\d{3})?)?$",
+  "usage": "a 6-digit PIN (411001, 560 001) or its first 2 or 3 digits (41, 396); the first digit is the zone, the first two the sorting-district group = state(s)",
+  "note": "First two digits of the PIN select a state or group of states (a postal circle, not always a state boundary); 3-digit keys are exceptions inside a circle (396 Dadra and Nagar Haveli and Daman and Diu, 403 Goa, 605 Puducherry, 682 Lakshadweep, 737 Sikkim, 744 Andaman and Nicobar Islands, 790-799 North-east states). Shared prefixes list every state (18-19 Jammu and Kashmir/Ladakh, 20-28 Uttar Pradesh/Uttarakhand, 80-85 Bihar/Jharkhand). Enclaves exist: Puducherry's Mahe, Yanam and Karaikal enclaves use the PIN of the neighbouring circle (e.g. Karaikal 609xxx, Mahe 673xxx, Yanam 533xxx).",
+  "miss_note": "first digit 9 (90-99) is the Army Postal Service / field post offices, not a place; 10, 29, 35, 54, 55 and 86-89 are unused; not 6 digits: a foreign or fake code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_Index_Number"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 87,
+  "prefix_keys": true
+ },
+ "entries": {
+  "11": [
+   {
+    "admin1": "Delhi"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Haryana"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Haryana"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Punjab"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Punjab"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Chandigarh"
+   },
+   {
+    "admin1": "Punjab",
+    "note": "Mohali area (160xxx)",
+    "unverified": true
+   }
+  ],
+  "17": [
+   {
+    "admin1": "Himachal Pradesh"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "Jammu and Kashmir"
+   },
+   {
+    "admin1": "Ladakh"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "Jammu and Kashmir"
+   },
+   {
+    "admin1": "Ladakh"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Uttar Pradesh"
+   },
+   {
+    "admin1": "Uttarakhand"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Rajasthan"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Rajasthan"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Rajasthan"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Rajasthan"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Rajasthan"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Gujarat"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Gujarat"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Gujarat"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Gujarat"
+   }
+  ],
+  "396": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ],
+  "403": [
+   {
+    "admin1": "Goa"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Maharashtra"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Madhya Pradesh"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Madhya Pradesh"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Madhya Pradesh"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Madhya Pradesh"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Chhattisgarh"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Telangana"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Andhra Pradesh"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Andhra Pradesh"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Andhra Pradesh"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Karnataka"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Karnataka"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "Karnataka"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "Karnataka"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "605": [
+   {
+    "admin1": "Puducherry"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Tamil Nadu"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Kerala"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Kerala"
+   }
+  ],
+  "682": [
+   {
+    "admin1": "Lakshadweep"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Kerala"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "West Bengal"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "West Bengal"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "West Bengal"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "West Bengal"
+   }
+  ],
+  "737": [
+   {
+    "admin1": "Sikkim"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "West Bengal"
+   }
+  ],
+  "744": [
+   {
+    "admin1": "Andaman and Nicobar Islands"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Odisha"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "Odisha"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Odisha"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "Assam"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "Arunachal Pradesh"
+   },
+   {
+    "admin1": "Meghalaya"
+   },
+   {
+    "admin1": "Manipur"
+   },
+   {
+    "admin1": "Mizoram"
+   },
+   {
+    "admin1": "Nagaland"
+   },
+   {
+    "admin1": "Tripura"
+   }
+  ],
+  "790": [
+   {
+    "admin1": "Arunachal Pradesh"
+   }
+  ],
+  "791": [
+   {
+    "admin1": "Arunachal Pradesh"
+   }
+  ],
+  "792": [
+   {
+    "admin1": "Arunachal Pradesh"
+   }
+  ],
+  "793": [
+   {
+    "admin1": "Meghalaya"
+   }
+  ],
+  "794": [
+   {
+    "admin1": "Meghalaya"
+   }
+  ],
+  "795": [
+   {
+    "admin1": "Manipur"
+   }
+  ],
+  "796": [
+   {
+    "admin1": "Mizoram"
+   }
+  ],
+  "797": [
+   {
+    "admin1": "Nagaland"
+   }
+  ],
+  "798": [
+   {
+    "admin1": "Nagaland"
+   }
+  ],
+  "799": [
+   {
+    "admin1": "Tripura"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "Bihar"
+   },
+   {
+    "admin1": "Jharkhand"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Bihar"
+   },
+   {
+    "admin1": "Jharkhand"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Bihar"
+   },
+   {
+    "admin1": "Jharkhand"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Bihar"
+   },
+   {
+    "admin1": "Jharkhand"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Bihar"
+   },
+   {
+    "admin1": "Jharkhand"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Bihar"
+   },
+   {
+    "admin1": "Jharkhand"
+   }
+  ]
+ }
+}

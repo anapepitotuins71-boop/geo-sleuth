@@ -1,0 +1,906 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " -",
+   "upper": true
+  },
+  "key_pattern": "^[A-Z]{1,2}(?=\\d|$)",
+  "usage": "a UK postcode (SW1A 1AA, M1 1AE, BT1 5GS) or just its leading letters, the postcode area (SW, M, BT)",
+  "note": "The letters before the first digit are the postcode area (121 areas), a mnemonic for a post town (AB Aberdeen, CF Cardiff, EH Edinburgh), not a county or a nation boundary. Areas that straddle a border list every nation they touch (CH, DG, GL, HR, LD, LL, NP, SY, TD). The Crown Dependencies GY (Guernsey), JE (Jersey) and IM (Isle of Man) use the same format but are not part of the UK. The digits and the inward code (e.g. 1AA) are ignored here.",
+  "miss_note": "letters not among the 121 UK postcode areas: GY, JE and IM are Crown Dependencies (not UK); BFPO is the forces mail; a foreign postcode (Irish Eircode like D02 X285 has the form letter+2 digits), or a misread letter",
+  "source": [
+   "https://en.wikipedia.org/wiki/List_of_postcode_areas_in_the_United_Kingdom",
+   "https://en.wikipedia.org/wiki/<AREA>_postcode_area (one page per area, e.g. https://en.wikipedia.org/wiki/CH_postcode_area, for the cross-border notes; coverage text hand-condensed)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 121,
+  "prefix_keys": true
+ },
+ "entries": {
+  "AB": [
+   {
+    "admin1": "Scotland",
+    "city": "Aberdeen",
+    "note": "post town Aberdeen; Aberdeen, Aberdeenshire"
+   }
+  ],
+  "AL": [
+   {
+    "admin1": "England",
+    "city": "St Albans",
+    "note": "post town St Albans; central Hertfordshire"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "England",
+    "city": "Birmingham",
+    "note": "post town Birmingham; Birmingham and central West Midlands"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "England",
+    "city": "Bath",
+    "note": "post town Bath; east Somerset and part of Wiltshire (Bath, Yeovil, Frome)"
+   }
+  ],
+  "BB": [
+   {
+    "admin1": "England",
+    "city": "Blackburn",
+    "note": "post town Blackburn; east Lancashire (Blackburn, Burnley, Clitheroe)"
+   }
+  ],
+  "BD": [
+   {
+    "admin1": "England",
+    "city": "Bradford",
+    "note": "post town Bradford; north-west West Yorkshire (Bradford, Keighley)"
+   }
+  ],
+  "BH": [
+   {
+    "admin1": "England",
+    "city": "Bournemouth",
+    "note": "post town Bournemouth; east Dorset and south-west Hampshire (Bournemouth, Poole)"
+   }
+  ],
+  "BL": [
+   {
+    "admin1": "England",
+    "city": "Bolton",
+    "note": "post town Bolton; Bolton and Bury area, Greater Manchester"
+   }
+  ],
+  "BN": [
+   {
+    "admin1": "England",
+    "city": "Brighton",
+    "note": "post town Brighton; south-west East Sussex and West Sussex (Brighton, Eastbourne)"
+   }
+  ],
+  "BR": [
+   {
+    "admin1": "England",
+    "city": "Bromley",
+    "note": "post town Bromley; south-east Greater London, part of north-west Kent"
+   }
+  ],
+  "BS": [
+   {
+    "admin1": "England",
+    "city": "Bristol",
+    "note": "post town Bristol; Bristol, north Somerset, south Gloucestershire"
+   }
+  ],
+  "BT": [
+   {
+    "admin1": "Northern Ireland",
+    "city": "Belfast",
+    "note": "post town Belfast; all of Northern Ireland"
+   }
+  ],
+  "CA": [
+   {
+    "admin1": "England",
+    "city": "Carlisle",
+    "note": "post town Carlisle; northern Cumbria (Carlisle, Penrith, Workington)"
+   }
+  ],
+  "CB": [
+   {
+    "admin1": "England",
+    "city": "Cambridge",
+    "note": "post town Cambridge; south and east Cambridgeshire, west Suffolk"
+   }
+  ],
+  "CF": [
+   {
+    "admin1": "Wales",
+    "city": "Cardiff",
+    "note": "post town Cardiff; Cardiff, Vale of Glamorgan, Bridgend, Merthyr Tydfil"
+   }
+  ],
+  "CH": [
+   {
+    "admin1": "England",
+    "city": "Chester",
+    "note": "post town Chester; west Cheshire, Wirral"
+   },
+   {
+    "admin1": "Wales",
+    "note": "partly: east Flintshire"
+   }
+  ],
+  "CM": [
+   {
+    "admin1": "England",
+    "city": "Chelmsford",
+    "note": "post town Chelmsford; central Essex (Chelmsford, Harlow)"
+   }
+  ],
+  "CO": [
+   {
+    "admin1": "England",
+    "city": "Colchester",
+    "note": "post town Colchester; north-east Essex (Colchester, Clacton)"
+   }
+  ],
+  "CR": [
+   {
+    "admin1": "England",
+    "city": "Croydon",
+    "note": "post town Croydon; south London (Croydon), north-east Surrey"
+   }
+  ],
+  "CT": [
+   {
+    "admin1": "England",
+    "city": "Canterbury",
+    "note": "post town Canterbury; east Kent (Canterbury, Dover, Folkestone)"
+   }
+  ],
+  "CV": [
+   {
+    "admin1": "England",
+    "city": "Coventry",
+    "note": "post town Coventry; Coventry, Warwickshire"
+   }
+  ],
+  "CW": [
+   {
+    "admin1": "England",
+    "city": "Crewe",
+    "note": "post town Crewe; Cheshire (Crewe, Northwich)"
+   }
+  ],
+  "DA": [
+   {
+    "admin1": "England",
+    "city": "Dartford",
+    "note": "post town Dartford; south-east London, north-west Kent"
+   }
+  ],
+  "DD": [
+   {
+    "admin1": "Scotland",
+    "city": "Dundee",
+    "note": "post town Dundee; Dundee, Angus"
+   }
+  ],
+  "DE": [
+   {
+    "admin1": "England",
+    "city": "Derby",
+    "note": "post town Derby; south and central Derbyshire"
+   }
+  ],
+  "DG": [
+   {
+    "admin1": "Scotland",
+    "city": "Dumfries",
+    "note": "post town Dumfries; Dumfries and Galloway"
+   },
+   {
+    "admin1": "England",
+    "note": "partly: DG16 extends into Cumbria"
+   }
+  ],
+  "DH": [
+   {
+    "admin1": "England",
+    "city": "Durham",
+    "note": "post town Durham; northern County Durham"
+   }
+  ],
+  "DL": [
+   {
+    "admin1": "England",
+    "city": "Darlington",
+    "note": "post town Darlington; central County Durham, North Yorkshire (Darlington, Richmond)"
+   }
+  ],
+  "DN": [
+   {
+    "admin1": "England",
+    "city": "Doncaster",
+    "note": "post town Doncaster; eastern South Yorkshire, north Lincolnshire (Doncaster, Scunthorpe, Grimsby)"
+   }
+  ],
+  "DT": [
+   {
+    "admin1": "England",
+    "city": "Dorchester",
+    "note": "post town Dorchester; Dorset (Dorchester, Weymouth)"
+   }
+  ],
+  "DY": [
+   {
+    "admin1": "England",
+    "city": "Dudley",
+    "note": "post town Dudley; south-west West Midlands (Dudley, Stourbridge)"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "East London"
+   }
+  ],
+  "EC": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "East Central London (the City)"
+   }
+  ],
+  "EH": [
+   {
+    "admin1": "Scotland",
+    "city": "Edinburgh",
+    "note": "post town Edinburgh; Edinburgh, Lothians, part of Scottish Borders"
+   }
+  ],
+  "EN": [
+   {
+    "admin1": "England",
+    "city": "Enfield",
+    "note": "post town Enfield; north London, south Hertfordshire"
+   }
+  ],
+  "EX": [
+   {
+    "admin1": "England",
+    "city": "Exeter",
+    "note": "post town Exeter; north and east Devon"
+   }
+  ],
+  "FK": [
+   {
+    "admin1": "Scotland",
+    "city": "Falkirk",
+    "note": "post town Falkirk; Falkirk, Stirling area, Clackmannanshire"
+   }
+  ],
+  "FY": [
+   {
+    "admin1": "England",
+    "city": "Blackpool",
+    "note": "post town Blackpool; Blackpool, Fylde coast, Lancashire"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Scotland",
+    "city": "Glasgow",
+    "note": "post town Glasgow; Glasgow and surroundings"
+   }
+  ],
+  "GL": [
+   {
+    "admin1": "England",
+    "city": "Gloucester",
+    "note": "post town Gloucester; Gloucestershire (Gloucester, Cheltenham)"
+   },
+   {
+    "admin1": "Wales",
+    "note": "partly: GL16 extends into Monmouthshire"
+   }
+  ],
+  "GU": [
+   {
+    "admin1": "England",
+    "city": "Guildford",
+    "note": "post town Guildford; west Surrey, north-east Hampshire"
+   }
+  ],
+  "HA": [
+   {
+    "admin1": "England",
+    "city": "Harrow",
+    "note": "post town Harrow; north-west London"
+   }
+  ],
+  "HD": [
+   {
+    "admin1": "England",
+    "city": "Huddersfield",
+    "note": "post town Huddersfield; southern West Yorkshire"
+   }
+  ],
+  "HG": [
+   {
+    "admin1": "England",
+    "city": "Harrogate",
+    "note": "post town Harrogate; Harrogate, Ripon, Knaresborough (North Yorkshire)"
+   }
+  ],
+  "HP": [
+   {
+    "admin1": "England",
+    "city": "Hemel Hempstead",
+    "note": "post town Hemel Hempstead; south-west Hertfordshire, central Buckinghamshire"
+   }
+  ],
+  "HR": [
+   {
+    "admin1": "England",
+    "city": "Hereford",
+    "note": "post town Hereford; Herefordshire"
+   },
+   {
+    "admin1": "Wales",
+    "note": "partly: HR2, HR3 and HR5 extend into Powys"
+   }
+  ],
+  "HS": [
+   {
+    "admin1": "Scotland",
+    "city": "Hebrides",
+    "note": "post town Hebrides; Outer Hebrides"
+   }
+  ],
+  "HU": [
+   {
+    "admin1": "England",
+    "city": "Hull",
+    "note": "post town Hull; Hull, south of the East Riding of Yorkshire"
+   }
+  ],
+  "HX": [
+   {
+    "admin1": "England",
+    "city": "Halifax",
+    "note": "post town Halifax; Calderdale, West Yorkshire"
+   }
+  ],
+  "IG": [
+   {
+    "admin1": "England",
+    "city": "Ilford",
+    "note": "post town Ilford; east London, south-west Essex"
+   }
+  ],
+  "IP": [
+   {
+    "admin1": "England",
+    "city": "Ipswich",
+    "note": "post town Ipswich; Suffolk"
+   }
+  ],
+  "IV": [
+   {
+    "admin1": "Scotland",
+    "city": "Inverness",
+    "note": "post town Inverness; Highlands, Moray"
+   }
+  ],
+  "KA": [
+   {
+    "admin1": "Scotland",
+    "city": "Kilmarnock",
+    "note": "post town Kilmarnock; Ayrshire, Isle of Arran"
+   }
+  ],
+  "KT": [
+   {
+    "admin1": "England",
+    "city": "Kingston upon Thames",
+    "note": "post town Kingston upon Thames; south-west London, north-east Surrey"
+   }
+  ],
+  "KW": [
+   {
+    "admin1": "Scotland",
+    "city": "Kirkwall",
+    "note": "post town Kirkwall; Caithness, east Sutherland, Orkney"
+   }
+  ],
+  "KY": [
+   {
+    "admin1": "Scotland",
+    "city": "Kirkcaldy",
+    "note": "post town Kirkcaldy; Fife"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "England",
+    "city": "Liverpool",
+    "note": "post town Liverpool; Liverpool, Merseyside"
+   }
+  ],
+  "LA": [
+   {
+    "admin1": "England",
+    "city": "Lancaster",
+    "note": "post town Lancaster; north Lancashire, southern Cumbria"
+   }
+  ],
+  "LD": [
+   {
+    "admin1": "Wales",
+    "city": "Llandrindod Wells",
+    "note": "post town Llandrindod Wells; south Powys"
+   },
+   {
+    "admin1": "England",
+    "note": "partly: LD7 and LD8 extend into Shropshire and Herefordshire"
+   }
+  ],
+  "LE": [
+   {
+    "admin1": "England",
+    "city": "Leicester",
+    "note": "post town Leicester; Leicestershire"
+   }
+  ],
+  "LL": [
+   {
+    "admin1": "Wales",
+    "city": "Llandudno",
+    "note": "post town Llandudno; north and north-west Wales"
+   },
+   {
+    "admin1": "England",
+    "note": "partly: a very small part of Shropshire"
+   }
+  ],
+  "LN": [
+   {
+    "admin1": "England",
+    "city": "Lincoln",
+    "note": "post town Lincoln; central Lincolnshire"
+   }
+  ],
+  "LS": [
+   {
+    "admin1": "England",
+    "city": "Leeds",
+    "note": "post town Leeds; Leeds, northern West Yorkshire"
+   }
+  ],
+  "LU": [
+   {
+    "admin1": "England",
+    "city": "Luton",
+    "note": "post town Luton; south Bedfordshire (Luton, Dunstable)"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "England",
+    "city": "Manchester",
+    "note": "post town Manchester; Manchester, Greater Manchester"
+   }
+  ],
+  "ME": [
+   {
+    "admin1": "England",
+    "city": "Rochester",
+    "note": "post town Rochester; north central Kent (Medway, Swale)"
+   }
+  ],
+  "MK": [
+   {
+    "admin1": "England",
+    "city": "Milton Keynes",
+    "note": "post town Milton Keynes; north Buckinghamshire, Bedfordshire"
+   }
+  ],
+  "ML": [
+   {
+    "admin1": "Scotland",
+    "city": "Motherwell",
+    "note": "post town Motherwell; North and South Lanarkshire"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "North London"
+   }
+  ],
+  "NE": [
+   {
+    "admin1": "England",
+    "city": "Newcastle upon Tyne",
+    "note": "post town Newcastle upon Tyne; Tyne and Wear, Northumberland"
+   }
+  ],
+  "NG": [
+   {
+    "admin1": "England",
+    "city": "Nottingham",
+    "note": "post town Nottingham; southern and central Nottinghamshire"
+   }
+  ],
+  "NN": [
+   {
+    "admin1": "England",
+    "city": "Northampton",
+    "note": "post town Northampton; Northamptonshire"
+   }
+  ],
+  "NP": [
+   {
+    "admin1": "Wales",
+    "city": "Newport",
+    "note": "post town Newport; south-east Wales (Newport, Pontypool, Abergavenny)"
+   },
+   {
+    "admin1": "England",
+    "note": "partly: a small part of Gloucestershire and Herefordshire"
+   }
+  ],
+  "NR": [
+   {
+    "admin1": "England",
+    "city": "Norwich",
+    "note": "post town Norwich; central, north and east Norfolk"
+   }
+  ],
+  "NW": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "North West London"
+   }
+  ],
+  "OL": [
+   {
+    "admin1": "England",
+    "city": "Oldham",
+    "note": "post town Oldham; north-east Greater Manchester (Oldham, Rochdale)"
+   }
+  ],
+  "OX": [
+   {
+    "admin1": "England",
+    "city": "Oxford",
+    "note": "post town Oxford; Oxfordshire"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Scotland",
+    "city": "Paisley",
+    "note": "post town Paisley; Renfrewshire, Inverclyde, Argyll and Bute"
+   }
+  ],
+  "PE": [
+   {
+    "admin1": "England",
+    "city": "Peterborough",
+    "note": "post town Peterborough; north and west Cambridgeshire, south Lincolnshire"
+   }
+  ],
+  "PH": [
+   {
+    "admin1": "Scotland",
+    "city": "Perth",
+    "note": "post town Perth; Perth and Kinross, Highland Perthshire (Aviemore, Pitlochry area)"
+   }
+  ],
+  "PL": [
+   {
+    "admin1": "England",
+    "city": "Plymouth",
+    "note": "post town Plymouth; west Devon, east Cornwall"
+   }
+  ],
+  "PO": [
+   {
+    "admin1": "England",
+    "city": "Portsmouth",
+    "note": "post town Portsmouth; south-east Hampshire, Isle of Wight"
+   }
+  ],
+  "PR": [
+   {
+    "admin1": "England",
+    "city": "Preston",
+    "note": "post town Preston; central Lancashire, Southport"
+   }
+  ],
+  "RG": [
+   {
+    "admin1": "England",
+    "city": "Reading",
+    "note": "post town Reading; west and central Berkshire, north Hampshire"
+   }
+  ],
+  "RH": [
+   {
+    "admin1": "England",
+    "city": "Redhill",
+    "note": "post town Redhill; east Surrey, north West Sussex"
+   }
+  ],
+  "RM": [
+   {
+    "admin1": "England",
+    "city": "Romford",
+    "note": "post town Romford; east London, south-west Essex"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "England",
+    "city": "Sheffield",
+    "note": "post town Sheffield; South Yorkshire, north Derbyshire"
+   }
+  ],
+  "SA": [
+   {
+    "admin1": "Wales",
+    "city": "Swansea",
+    "note": "post town Swansea; south-west and west Wales (Swansea, Carmarthen)"
+   }
+  ],
+  "SE": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "South East London"
+   }
+  ],
+  "SG": [
+   {
+    "admin1": "England",
+    "city": "Stevenage",
+    "note": "post town Stevenage; eastern Hertfordshire (Stevenage, Hitchin)"
+   }
+  ],
+  "SK": [
+   {
+    "admin1": "England",
+    "city": "Stockport",
+    "note": "post town Stockport; south-east Greater Manchester, north-east Cheshire, north Derbyshire"
+   }
+  ],
+  "SL": [
+   {
+    "admin1": "England",
+    "city": "Slough",
+    "note": "post town Slough; east Berkshire, south Buckinghamshire"
+   }
+  ],
+  "SM": [
+   {
+    "admin1": "England",
+    "city": "Sutton",
+    "note": "post town Sutton; south London (Sutton, Morden)"
+   }
+  ],
+  "SN": [
+   {
+    "admin1": "England",
+    "city": "Swindon",
+    "note": "post town Swindon; north Wiltshire"
+   }
+  ],
+  "SO": [
+   {
+    "admin1": "England",
+    "city": "Southampton",
+    "note": "post town Southampton; south and central Hampshire"
+   }
+  ],
+  "SP": [
+   {
+    "admin1": "England",
+    "city": "Salisbury",
+    "note": "post town Salisbury; south Wiltshire, north Dorset"
+   }
+  ],
+  "SR": [
+   {
+    "admin1": "England",
+    "city": "Sunderland",
+    "note": "post town Sunderland; Sunderland, north-east County Durham"
+   }
+  ],
+  "SS": [
+   {
+    "admin1": "England",
+    "city": "Southend-on-Sea",
+    "note": "post town Southend-on-Sea; south-east Essex"
+   }
+  ],
+  "ST": [
+   {
+    "admin1": "England",
+    "city": "Stoke-on-Trent",
+    "note": "post town Stoke-on-Trent; north and central Staffordshire"
+   }
+  ],
+  "SW": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "South West London"
+   }
+  ],
+  "SY": [
+   {
+    "admin1": "England",
+    "city": "Shrewsbury",
+    "note": "post town Shrewsbury; Shropshire, part of south Cheshire, north Herefordshire"
+   },
+   {
+    "admin1": "Wales",
+    "note": "partly: north Powys, north Ceredigion, small parts of Gwynedd and Wrexham"
+   }
+  ],
+  "TA": [
+   {
+    "admin1": "England",
+    "city": "Taunton",
+    "note": "post town Taunton; western Somerset"
+   }
+  ],
+  "TD": [
+   {
+    "admin1": "Scotland",
+    "city": "Galashiels",
+    "note": "post town Galashiels; Scottish Borders, part of East Lothian"
+   },
+   {
+    "admin1": "England",
+    "note": "partly: northernmost Northumberland (Berwick-upon-Tweed), a very small part of Cumbria"
+   }
+  ],
+  "TF": [
+   {
+    "admin1": "England",
+    "city": "Telford",
+    "note": "post town Telford; north-east Shropshire (Telford, Market Drayton)"
+   }
+  ],
+  "TN": [
+   {
+    "admin1": "England",
+    "city": "Tunbridge Wells",
+    "note": "post town Tunbridge Wells; south and west Kent, north-east East Sussex"
+   }
+  ],
+  "TQ": [
+   {
+    "admin1": "England",
+    "city": "Torquay",
+    "note": "post town Torquay; south Devon"
+   }
+  ],
+  "TR": [
+   {
+    "admin1": "England",
+    "city": "Truro",
+    "note": "post town Truro; west Cornwall"
+   }
+  ],
+  "TS": [
+   {
+    "admin1": "England",
+    "city": "Cleveland",
+    "note": "post town Cleveland; Teesside (Middlesbrough, Stockton, Redcar)"
+   }
+  ],
+  "TW": [
+   {
+    "admin1": "England",
+    "city": "Twickenham",
+    "note": "post town Twickenham; south-west London, north-west Surrey"
+   }
+  ],
+  "UB": [
+   {
+    "admin1": "England",
+    "city": "Southall",
+    "note": "post town Southall; west and north-west London"
+   }
+  ],
+  "W": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "West London"
+   }
+  ],
+  "WA": [
+   {
+    "admin1": "England",
+    "city": "Warrington",
+    "note": "post town Warrington; north Cheshire, eastern Merseyside (Warrington, Widnes)"
+   }
+  ],
+  "WC": [
+   {
+    "admin1": "England",
+    "city": "London",
+    "note": "West Central London"
+   }
+  ],
+  "WD": [
+   {
+    "admin1": "England",
+    "city": "Watford",
+    "note": "post town Watford; south-west Hertfordshire"
+   }
+  ],
+  "WF": [
+   {
+    "admin1": "England",
+    "city": "Wakefield",
+    "note": "post town Wakefield; southern and eastern West Yorkshire"
+   }
+  ],
+  "WN": [
+   {
+    "admin1": "England",
+    "city": "Wigan",
+    "note": "post town Wigan; Wigan, Greater Manchester"
+   }
+  ],
+  "WR": [
+   {
+    "admin1": "England",
+    "city": "Worcester",
+    "note": "post town Worcester; central and southern Worcestershire"
+   }
+  ],
+  "WS": [
+   {
+    "admin1": "England",
+    "city": "Walsall",
+    "note": "post town Walsall; north West Midlands, south-east Staffordshire"
+   }
+  ],
+  "WV": [
+   {
+    "admin1": "England",
+    "city": "Wolverhampton",
+    "note": "post town Wolverhampton; north-west West Midlands, south Staffordshire"
+   }
+  ],
+  "YO": [
+   {
+    "admin1": "England",
+    "city": "York",
+    "note": "post town York; central and east North Yorkshire (York, Scarborough)"
+   }
+  ],
+  "ZE": [
+   {
+    "admin1": "Scotland",
+    "city": "Lerwick",
+    "note": "post town Lerwick; Shetland"
+   }
+  ]
+ }
+}
