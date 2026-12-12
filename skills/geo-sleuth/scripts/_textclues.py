@@ -126,14 +126,21 @@ CURRENCIES = [
     (rf"₾|{_code('GEL')}", "lari", ["GE"]), (rf"₪|{_code('ILS')}|{_code('NIS')}", "shekel", ["IL", "PS"]), (rf"\d\s?zł|{_code('PLN')}", "złoty", ["PL"]),
     (rf"\d\s?Kč|{_code('CZK')}", "koruna", ["CZ"]), (rf"\d\s?Ft\b|{_code('HUF')}", "forint", ["HU"]), (r"R\$\s?\d", "real", ["BR"]),
     (r"\bS/\.?\s?\d", "sol", ["PE"]), (rf"\d\s?лв\.?|{_code('BGN')}", "lev", ["BG"]),
-    (r"\d\s?円|円\b", "yen", ["JP"]), (rf"(?:\d|[一二三四五六七八九十百千万])\s?元|人民币|{_code('RMB')}|{_code('CNY')}", "yuan", ["CN"]),
+    (r"\d\s?円|円\b", "yen", ["JP"]), (rf"人民币|{_code('RMB')}|{_code('CNY')}", "yuan", ["CN"]),
     (r"NT\$\s?\d|新台幣", "New Taiwan dollar", ["TW"]), (r"HK\$\s?\d|港[币幣]", "Hong Kong dollar", ["HK"]), (r"\bMOP\$?\s?\d|澳門元", "pataca", ["MO"]),
+    # a bare 元 is the unit of the yuan, the New Taiwan, Hong Kong dollar and the pataca alike (Taiwanese menus say 100元)
+    (r"(?:\d|[一二三四五六七八九十百千万])\s?元", "元 (yuan/dollar)", ["CN", "TW", "HK", "MO"]),
     (r"\bRM\s?\d[\d,]*(?:\.\d\d)\b", "ringgit", ["MY"]), (r"\bRp\.?\s?\d", "rupiah", ["ID"]), (r"₦", "naira", ["NG"]), (r"₵|\bGH₵", "cedi", ["GH"]),
     (r"₲", "guaraní", ["PY"]), (r"₡", "colón", ["CR", "SV"]), (r"₭", "kip", ["LA"]), (r"៛", "riel", ["KH"]), (r"₮", "tögrög", ["MN"]),
     (rf"{_code('CHF')}|\bFr\.\s?\d+[.,](?:\d\d|–|-)(?![.\d])", "Swiss franc", ["CH", "LI"]),
     (rf"\d\s?kr\b|{_code('SEK')}|{_code('NOK')}|{_code('DKK')}|{_code('ISK')}", "krona/krone", ["SE", "NO", "DK", "IS", "FO", "GL"]),
 ]
 _CUR_RX = [(re.compile(rx), n, c) for rx, n, c in CURRENCIES]
+# a named currency on the same line says which 元 it is: the bare 元 adds nothing then
+_YUAN_NAMED = {"yuan", "New Taiwan dollar", "Hong Kong dollar", "pataca"}
+# German opening hours write Freitag as "Fr." and times with dots ("Mo.-Fr. 9.00 - 18.00 Uhr"): not a Swiss franc price
+_HOURS_RX = re.compile(r"\bUhr\b|\b(?:Mo|Di|Mi|Do|Sa|So|Mon|Tue|Wed|Thu|Sat|Sun)\b\.?\s?[-–.,]|"
+                       r"\bFr\.\s?\d{1,2}[.:]\d\d\s?[-–]\s?\d{1,2}[.:]\d\d")
 # ccTLDs sold for generic use: they say nothing about the country
 GENERIC_CCTLD = {"io", "co", "tv", "me", "ai", "ly", "fm", "am", "gg", "to", "cc", "ws", "nu", "tk", "ml", "ga", "cf", "gq", "sh", "ac",
                  "so", "vc", "la", "bz", "is", "im", "app", "sx", "st", "gl", "pw", "md", "fo"}
@@ -314,8 +321,14 @@ def from_ocr(items: list[dict]) -> list[dict]:
                     c.update(countries=countries, lr=5 if len(countries) == 1 else 3, seed=True)
                 add(c)
         # currency
+        named = set()
         for rx, name, countries in _CUR_RX:
             if rx.search(t):
+                if name == "元 (yuan/dollar)" and named & _YUAN_NAMED:
+                    continue
+                if name == "Swiss franc" and not re.search(_code("CHF"), t) and _HOURS_RX.search(t):
+                    continue
+                named.add(name)
                 add({"kind": "currency", "value": name, "text": f"price in {name} ({rx.search(t).group(0).strip()})", "status": st,
                      "source": src, "countries": countries, "lr": 3 if len(countries) <= 3 else 2})
         m = JP_POSTAL_RX.search(t)

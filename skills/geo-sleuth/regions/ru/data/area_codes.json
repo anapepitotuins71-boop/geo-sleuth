@@ -10,9 +10,9 @@
    ],
    "digits_only": true
   },
-  "key_pattern": "^[348]\\d{2}(?=\\d?$|\\d{7}$)",
-  "usage": "the 3-digit code with or without the country code: +7 495 123-45-67, 7 495 …, or just 495 (also 4 digits where the code has them, 8692). A number written with the domestic trunk 8 (8 495 123-45-67) is refused because 8 also starts valid codes: drop the leading 8",
-  "note": "ABC codes of landlines (3xx, 4xx, 8xx). Three digits; longer codes exist in some regions, but this table uses the first three digits, which name the federal subject. 9xx are mobile (not geographic). Numbers can be ported or belong to a company's head office.",
+  "key_pattern": "^(?:[34]\\d{2}(?=\\d?$|\\d{7}$)|8\\d{2}(?=\\d{7}$|$)|869(?=2$))",
+  "usage": "the 3-digit code with or without the country code: +7 495 123-45-67, 7 495 …, or just 495 (a 4th digit is accepted after a 3xx or 4xx code, and 8692). A number written with the domestic trunk 8 (8 495 123-45-67, 8 (343)) is refused: 8 also starts valid codes, so a 4-digit value starting with 8 (8343 = trunk 8 + 343, or code 834 + a digit) cannot be told apart and is not guessed; drop the leading 8 and type the 3-digit code (343)",
+  "note": "ABC codes of landlines (3xx, 4xx, 8xx). Three digits; longer codes exist in some regions, but this table uses the first three digits, which name the federal subject. 9xx are mobile (not geographic). Numbers can be ported or belong to a company's head office. A leading 8 is the domestic trunk prefix as often as the first digit of a code (8 (343) is Yekaterinburg's 343, not Mordovia's 834), so a bare 4-digit value starting with 8 is refused except Sevastopol's 8692, and an 11-digit value starting with 8 is refused too.",
   "miss_note": "9xx mobile or another non-geographic number, or the code is not in the table (a misread digit). Abkhazia (+7 840/940) and South Ossetia (+7 850/929) are not in this pack",
   "source": [
    "https://en.wikipedia.org/wiki/Telephone_numbers_in_Russia (geographic area-code table incl. 2014 and 2022 additions)"

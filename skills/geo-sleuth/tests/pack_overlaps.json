@@ -3,7 +3,8 @@
   "Reviewed cross-country matches of each pack's own test values when looked up without --country (tests/test_pack_overlaps.py).",
   "Kept because the formats genuinely collide, and the board keeps every country as a hypothesis: bare numeric postcodes (5 digits fit FR, DE, IT, ES, PL, UA, ID, BR), bare 2-digit plate region codes (FR, RU, TR, KZ, KG, TJ, UZ), area codes typed with a leading 0, short letter codes typed on their own (AB, SS, KK).",
   "Do not add a row without checking that the other country's table really accepts that format.",
-  "Regenerated at v2.2 integration (us/ca/mx/pt/th/ph/vn/za added; foreign +CC values no longer match any table, checked)."
+  "Regenerated at v2.2 integration (us/ca/mx/pt/th/ph/vn/za added; foreign +CC values no longer match any table, checked).",
+  "Reviewed at the data-review fix pass: ES plate CAS-1234 no longer matches ZA (ZA plate key_pattern now accepts only listed prefixes); IN 396/362 PINs (Valsad, Silvassa, Daman, Diu) fit RU's 6-digit postal format, UA 49000/69001 and IT 47900 are 5-digit postcodes shared with FR, DE, ES, PL and others."
  ],
  "overlaps": {
   "AR area-code (0221) 456-7890": [
@@ -367,8 +368,7 @@
   "ES plate CAS-1234": [
    "BR",
    "IT",
-   "PH",
-   "ZA"
+   "PH"
   ],
   "ES plate M-6814-ZX": [
    "ID"
@@ -701,6 +701,18 @@
   "IN postal-code 180001": [
    "RU"
   ],
+  "IN postal-code 362520": [
+   "RU"
+  ],
+  "IN postal-code 396001": [
+   "RU"
+  ],
+  "IN postal-code 396210": [
+   "RU"
+  ],
+  "IN postal-code 396230": [
+   "RU"
+  ],
   "IN postal-code 403001": [
    "RU"
   ],
@@ -805,6 +817,18 @@
    "US"
   ],
   "IT postal-code 23800": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "UA",
+   "US"
+  ],
+  "IT postal-code 47900": [
    "BR",
    "DE",
    "ES",
@@ -1654,12 +1678,32 @@
    "PL",
    "US"
   ],
+  "UA postal-code 49000": [
+   "BR",
+   "DE",
+   "ES",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "TH",
+   "US"
+  ],
   "UA postal-code 69": [
    "DE",
    "FR",
    "IN",
    "MX",
    "PL"
+  ],
+  "UA postal-code 69001": [
+   "BR",
+   "DE",
+   "FR",
+   "ID",
+   "MX",
+   "PL",
+   "US"
   ],
   "UA postal-code 99011": [
    "BR",

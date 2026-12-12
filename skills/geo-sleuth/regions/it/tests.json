@@ -29,5 +29,9 @@
  {"kind": "postal-code", "value": "09100", "expect": [{"admin1": "Sardegna", "admin2": "Cagliari"}, {"admin1": "Sardegna", "admin2": "Oristano"}]},
  {"kind": "postal-code", "value": "11100", "expect": [{"admin1": "Valle d'Aosta"}]},
  {"kind": "postal-code", "value": "09", "expect": [{"admin1": "Sardegna", "admin2": "Cagliari"}, {"admin1": "Sardegna", "admin2": "Oristano"}]},
+ {"kind": "postal-code", "value": "00120", "expect": []},
+ {"kind": "postal-code", "value": "IT-47890", "expect": []},
+ {"kind": "postal-code", "value": "47899", "expect": []},
+ {"kind": "postal-code", "value": "47900", "expect": [{"admin1": "Emilia-Romagna", "admin2": "Rimini"}]},
  {"kind": "postal-code", "value": "99999", "expect": []}
 ]

@@ -45,7 +45,7 @@ Tests: `tests/test_intake_clues.py` (33 offline tests, including the false posit
 - `board.py pattern <id> ...`: one observed clue per pattern plus country evidence (observed cap 5, also per category, so related patterns don't stack; closed lists down-weight other country candidates; never excludes; re-running a pattern updates its clue; repeated ids count once; 'also' countries are created too; script patterns down-weight other countries only with `--official` (official/public signage); warns when the board's country isn't listed or is argued against).
 - `references/observe.md` section 7b and a Step 1 bullet in SKILL.md.
 
-### Fixes (critical-bug audit, each with a regression test; 231 → 328 tests)
+### Fixes (critical-bug audit, each with a regression test; 231 → 409 tests at release)
 - `board.py`: the main answer could be a fine candidate inside a lower-ranked or excluded parent. `next`, `check` and `report` now walk levels coarse to fine.
 - `board.py evidence`: `--against A:4` was recorded as support (and `--for A:0.3` as opposition); wrong-direction ratios are now rejected.
 - `board.py apply`: ratio clamped to the clue status's cap (hard rule 9); `--lr` must be > 1; running the same lookup twice no longer counts twice; parents typed without their suffix now receive their children's support (old boards too).
@@ -64,6 +64,14 @@ Tests: `tests/test_intake_clues.py` (33 offline tests, including the false posit
 - `poi.py`: unnamed results swallowed named ones in dedupe; error JSON objects crashed.
 - `match.py`: failed renders (grey placeholders) were ranked as candidates; an empty `--items` crashed.
 - `imgprep.py`: boxes past the edge were padded with black (read as content by OCR); now clamped. `ocr.py` keeps the first pass label for identical text, and `--draw` works on palette/CMYK photos.
+- `board.py`: candidates whose stored parent isn't on the board (a lookup's "Madrid" with only Spain listed) skipped the coarse-to-fine ranking and became the main answer inside a trailing country; they now sit under their country's candidate, rows of a country that isn't leading leave the running pool, and `apply` adds the match's country (with its ISO code) when countries are being compared (`AK1234BC` no longer answers "województwo mazowieckie" on a Ukraine board).
+- `board.py apply`: re-running a lookup kept the evidence of places it no longer names (Polish matches at ×20 after `country ua`); a re-run now replaces that lookup's evidence.
+- `board.py pattern` / `ingest`: intake's script and letter clues and script patterns are one observation of the writing; together they stay within the ×5 category cap (Thailand was at ×15).
+- `board.py apply`: calling-code matches find a country candidate by ISO code ("España" no longer gets a duplicate "Spain").
+- `board.py check`: an admin row created by `apply` with no parent was flagged as sitting "under None" with a `--parent 'None'` hint; level gaps now use the resolved parents.
+- `_textclues.py`: a bare 元 counts for CN, TW, HK and MO (×2) instead of China only (人民币/RMB/CNY stay CN); German opening hours with dotted times (`Mo.-Fr. 9.00 - 18.00 Uhr`, `Fr. 9.00-18.00`) are no longer read as Swiss francs.
+- KZ pack: area codes written with `+7` or `007` (`+7 727 123 4567`) are looked up instead of answering "another country's international prefix".
+- Region data from the final cross-review: IN 682xxx/396xxx no longer read as Lakshadweep/DNH&DD outside their small ranges; UA 49/69 name one oblast each; GB Guernsey/Jersey/Isle of Man postcodes no longer fall back to G/I; ZA plate prefixes NT/NJ corrected and unknown prefixes refused; RU "8 (343)" no longer read as 834 Mordovia; IT Vatican (00120) and San Marino (4789x) postcodes miss; KZ accepts +7.
 
 ## v2.1 (2026-12-12)
 

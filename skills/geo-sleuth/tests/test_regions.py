@@ -646,6 +646,13 @@ class InternationalNumbers(unittest.TestCase):
         self.assertEqual([m["admin1"] for m in regions.lookup("area-code", "+998 66 233 45 67", "uz")["matches"]], ["Samarqand"])
         self.assertEqual([m["admin2"] for m in regions.lookup("area-code", "0817-1234567", "cn")["matches"]], ["南充市"])
 
+    def test_kazakh_number_written_with_plus_seven(self):
+        for value in ("+7 727 123 4567", "+7 (7172) 12-34-56", "007 727 123 4567"):
+            with self.subTest(value=value):
+                self.assertEqual([m["admin1"] for m in regions.lookup("area-code", value, "kz")["matches"]][:1],
+                                 ["Алматы" if "727" in value else "Астана"])
+        self.assertEqual(regions.lookup("area-code", "+7 495 123 4567", "kz")["matches"], [])   # a Moscow number stays out
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

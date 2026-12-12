@@ -78,6 +78,7 @@ COVERS_MIN = 0.5  # --covers must cover at least this fraction of the candidate'
 STATUS = ["observed", "read", "inferred", "computed"]
 # Likelihood ratio caps: inferences can only rank; only text read and computed results can move the score a lot
 LR_CAP = {"inferred": 3.0, "observed": 5.0, "read": 50.0, "computed": 50.0}
+INGEST_SCRIPT_KINDS = ("script", "language", "letters")   # ingest clue kinds that read the writing system, as script patterns do
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")   # clues.py tables in data/, not region packs
 CHEAP_OPS = [
     ("plate/area-code/calling-code", "plate, area code or calling code readable → `clues.py lookup` + `board.py apply`"),
@@ -169,17 +170,20 @@ def _resolve_parent(b: dict, parent: str | None, level: str | None = None) -> st
 
 def _parents(b: dict) -> dict[str, str]:
     """Candidate → the candidate it sits under. The stored parent is resolved like `_resolve_parent` (boards from v2.1
-    stored it as typed, so 南山区 under "深圳" never reached 深圳市); a candidate without a parent that carries a country
-    code sits under that country's country-level candidate."""
+    stored it as typed, so 南山区 under "深圳" never reached 深圳市); a candidate without a parent on the board (none stored,
+    or one that isn't a candidate: a lookup's "Madrid" when only Spain is on the board) that carries a country code sits
+    under that country's country-level candidate."""
     out: dict[str, str] = {}
     countries = {}
     for k, c in b["candidates"].items():
         if c["level"] == "country":
-            code = c.get("country") or (regions.resolve(k.split(" (")[0]) or {}).get("code")
+            code = _cand_code(k, c)
             if code:
                 countries.setdefault(code, []).append(k)
     for k, c in b["candidates"].items():
         par = _resolve_parent(b, c.get("parent"), c["level"])
+        if par not in b["candidates"]:
+            par = None
         if not par and c["level"] != "country" and len(countries.get(c.get("country"), [])) == 1:
             par = countries[c["country"]][0]
         if par in b["candidates"] and par != k:
@@ -270,13 +274,22 @@ def _frontier_rows(b: dict, prior_by: str) -> tuple[str | None, list[dict], list
         return out
 
     tops: dict[str, set[str]] = {}
+
+    def foreign(name: str) -> bool:
+        """A row with no country above it on the board, whose country code isn't one of the leading countries."""
+        code = cand[name].get("country")
+        if cand[name]["level"] == "country" or not code or not tops.get("country") \
+                or any(cand[a]["level"] == "country" for a in ancestors(name)):
+            return False
+        return code not in {_cand_code(k, cand[k]) for k in tops["country"]}
+
     running: dict[str, list[dict]] = {}
     alive: dict[str, list[dict]] = {}
     for l in LEVELS[: LEVELS.index(lv) + 1]:
         rows = [r for r in _scores(b, l, prior_by) if not r["excluded"]]
         alive[l] = [r for r in rows if not any(cand[a].get("status") == "excluded" for a in ancestors(r["name"]))]
         running[l] = [r for r in alive[l] if all(cand[a]["level"] not in tops or a in tops[cand[a]["level"]]
-                                                 for a in ancestors(r["name"]))]
+                                                 for a in ancestors(r["name"])) and not foreign(r["name"])]
         best = running[l][0]["share"] if running[l] else 0.0
         tops[l] = {r["name"] for r in running[l] if r["share"] >= best * (1 - 1e-9)}
     for l in reversed(LEVELS[: LEVELS.index(lv) + 1]):
@@ -888,12 +901,16 @@ def _inside(c: dict, lat: float, lon: float, pad_m: float = 30) -> bool | None:
 def _skipped_level(b: dict, name: str) -> tuple[str, list[str], str | None] | None:
     """A candidate that skips a level its siblings use: a point added under a city that also has road candidates.
     Its evidence then never reaches that level's ranking, which goes on ranking the other roads.
-    Returns (skipped level, the siblings at that level, the one whose bbox contains it or None)."""
+    Returns (skipped level, the siblings at that level, the one whose bbox contains it or None).
+    Parents are compared as the ranking resolves them (`_parents`): an admin row a lookup created with no parent sits
+    under its country's candidate, and a raw None or a spelling variant is not a shared parent."""
     c = b["candidates"][name]
     li = LEVELS.index(c["level"])
+    parents = _parents(b)
+    par = parents.get(name)
     for lv in reversed(LEVELS[:li]):
-        sibs = [n for n, s in b["candidates"].items() if s["level"] == lv and s.get("parent") == c.get("parent")
-                and n != c.get("parent") and s.get("status") != "excluded"]
+        sibs = [n for n, s in b["candidates"].items() if s["level"] == lv and parents.get(n) == par
+                and n != par and s.get("status") != "excluded"]
         if not sibs:
             continue
         at = _center_of(c)
@@ -908,10 +925,13 @@ def _skip_hint(b: dict, name: str) -> str | None:
         return None
     lv, sibs, home = gap
     c = b["candidates"][name]
+    par = _parents(b).get(name)
     where = (f"it lies inside {home} → `board.py move '{name}' --parent '{home}'`" if home else
-             f"none of them contains it, so that ranking leaves the answer out → `board.py add <its {lv}> --level {lv} --parent '{c.get('parent')}' --bbox s,w,n,e`, "
+             f"none of them contains it, so that ranking leaves the answer out → `board.py add <its {lv}> --level {lv}"
+             + (f" --parent '{par}'" if par else "") + " --bbox s,w,n,e`, "
              f"then `board.py move '{name}' --parent <it>`")
-    return (f"{name} ({c['level']}) sits directly under {c.get('parent')}, which also has {len(sibs)} {lv} candidates; "
+    at = f"sits directly under {par}, which also has" if par else "has no parent on the board, like"
+    return (f"{name} ({c['level']}) {at} {len(sibs)} {lv} candidates; "
             f"its evidence never reaches the {lv} ranking: {where}")
 
 
@@ -1126,6 +1146,16 @@ def _country_key(b: dict, m: dict) -> str | None:
     return None
 
 
+def _drop_lookup_evidence(b: dict, kid: str, why: str, keep: set[str]) -> int:
+    """Remove the evidence an earlier run of this lookup (same clue, the why `apply` writes) gave to candidates not in keep.
+    Evidence recorded by hand under the same clue is left alone. Returns how many were removed."""
+    def stale(e: dict) -> bool:
+        return e["clue"] == kid and e["candidate"] not in keep and e.get("why") in (why, f"{why} doesn't point here")
+    n = sum(1 for e in b["evidence"] if stale(e))
+    b["evidence"] = [e for e in b["evidence"] if not stale(e)]
+    return n
+
+
 def cmd_apply(args, p: Path) -> str:
     """Look a value up and add the evidence. Returns the lookup status (ok, not_applicable, unsupported, error, none)."""
     b = _load(p)
@@ -1149,6 +1179,7 @@ def cmd_apply(args, p: Path) -> str:
     matches = d.get("matches") or []
     kid = args.clue
     text = f"{args.kind} {args.value}"
+    why_of = f"lookup {args.kind}={args.value}"
     if not kid:
         # Re-running the same lookup is the same clue: a second clue would multiply its likelihood ratio in again
         kid = next((k for k, c in b["clues"].items() if c.get("text") == text and c.get("kind") == args.kind
@@ -1165,7 +1196,9 @@ def cmd_apply(args, p: Path) -> str:
         what = {"unsupported": "Lookup not supported",
                 "not_applicable": "Value doesn't fit the table's format",
                 "error": "Lookup error"}.get(d.get("status"), "Lookup returned nothing")
-        print(f"{what}: {d.get('note', '')}. Clue {kid} recorded, no evidence added.")
+        stale = _drop_lookup_evidence(b, kid, why_of, set())
+        print(f"{what}: {d.get('note', '')}. Clue {kid} recorded, no evidence added."
+              + (f" Removed {stale} earlier pieces of evidence of this lookup." if stale else ""))
         _save(p, b)
         return d.get("status") or "none"
     # Hard rule 9: the clue's status caps the ratio, also when apply scores an observed or inferred clue given with --clue
@@ -1174,7 +1207,8 @@ def cmd_apply(args, p: Path) -> str:
     if lr < args.lr:
         print(f"Clue {kid} is \"{b['clues'][kid]['status']}\": likelihood ratio clamped {args.lr:g}→{lr:g} (others 1/{lr:g}).")
     touched: dict[tuple[str, str], None] = {}
-    why = f"lookup {args.kind}={args.value}"
+    why = why_of
+    had_countries = any(c["level"] == "country" for c in b["candidates"].values())
 
     def hit(lv: str, cname: str) -> None:
         lv = b["candidates"][cname]["level"]   # an existing candidate keeps its level (children may have recorded a prefecture as district)
@@ -1188,9 +1222,17 @@ def cmd_apply(args, p: Path) -> str:
         code = m.get("country_code")
         if not code:   # global tables: country level only
             if m.get("country"):
-                hit("country", _ensure(b, "country", m["country"], None, None, None, f"from lookup {args.kind}"))
+                # by ISO code first: a hand-added "España" is the table's "Spain", not a second candidate next to it
+                import patterns
+                iso = patterns.country_code(m["country"]) or (regions.resolve(m["country"]) or {}).get("code")
+                hit("country", (_country_cand(b, iso) if iso else None)
+                    or _ensure(b, "country", m["country"], None, iso, None, f"from lookup {args.kind}"))
             continue
-        ck = _country_key(b, m)
+        ck = _country_key(b, m) or _country_cand(b, code)
+        if not ck and had_countries:
+            # countries are being compared: the match's country joins them, so its admin rows sit under it in the
+            # coarse-to-fine ranking instead of competing as orphans with the leading country's rows
+            ck = _ensure(b, "country", m.get("country") or code, None, code, None, f"from lookup {args.kind}")
         if ck:   # only when countries are already being compared; a single-country board isn't given a country row
             hit("country", ck)
         parent = None
@@ -1221,12 +1263,17 @@ def cmd_apply(args, p: Path) -> str:
         # Hand-added candidate of unknown country: covered if a searched pack's admin table knows the name
         return any(pk["code"] in searched for pk, _ in regions.admin_find(k.split(" (")[0]))
 
+    against: set[str] = set()
     for lv in {lv for lv, _ in touched}:
         for k, c in b["candidates"].items():
             if c["level"] == lv and (lv, k) not in touched and c.get("status") != "excluded" and _norm(c.get("parent") or "") not in leaves \
                     and covered(k, c):
                 _put_evidence(b, {"clue": kid, "candidate": k, "lr": 1 / lr,
                                   "why": f"lookup {args.kind}={args.value} doesn't point here", "file": "", "cmd": ""})
+                against.add(k)
+    # Re-applying the same lookup (after `country`, or with a newer table) replaces its evidence: places it named last
+    # time and no longer names keep no ratio from it
+    _drop_lookup_evidence(b, kid, why_of, {k for _, k in touched} | against)
     b["clues"][kid]["used"] = True
     _log(b, f"apply {args.kind}={args.value} → {[n for _, n in touched]}")
     _save(p, b)
@@ -1286,6 +1333,9 @@ def cmd_pattern(args, p: Path) -> None:
         # Other patterns of this category already on the board, per candidate: their product counts against the category cap
         same_cat = {k for k, c in b["clues"].items() if k != kid and c.get("kind") == "pattern"
                     and (patterns.get_or_none(c["text"].split(":")[0][len("pattern "):]) or {}).get("category") == pt["category"]}
+        if pt["category"] == "script":
+            # intake's writing-system and letter clues (ingest) are the same observation of the writing: one cap for all
+            same_cat |= {k for k, c in b["clues"].items() if k != kid and c.get("kind") in INGEST_SCRIPT_KINDS}
         touched = []
         for code, lr in patterns.weights(pt, universe, args.official).items():
             k = _country_cand(b, code)
@@ -1349,7 +1399,15 @@ def _iso_of(b: dict, key: str) -> str | None:
     return None
 
 
-def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int, closed: bool = False) -> list[str]:
+def _script_pattern_clues(b: dict) -> set[str]:
+    """Clues of `board.py pattern` in the script category (Thai script, Turkish letters…)."""
+    import patterns
+    return {k for k, c in b["clues"].items() if c.get("kind") == "pattern"
+            and (patterns.get_or_none(c["text"].split(":")[0][len("pattern "):]) or {}).get("category") == "script"}
+
+
+def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int, closed: bool = False,
+                          cap_with: set[str] | None = None) -> list[str]:
     """A clue that points to a set of countries: lr for country candidates in the set; 1/lr for the others only when the clue
     marks the hint closed (a predominant writing system, the 〒 mark: outside the list it really argues against), never an
     exclusion. Lists of languages and domains cross borders or leave countries out, so by default a hint only raises its list. With no country candidates yet and a set of at most
@@ -1368,9 +1426,15 @@ def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, wh
         inside = iso in want
         if not inside and not closed:
             continue
-        _put_evidence(b, {"clue": kid, "candidate": k, "lr": lr if inside else 1 / lr,
+        x = lr if inside else 1 / lr
+        if cap_with:
+            # the same observation already scored by script patterns: together they stay within the observed cap
+            cap = LR_CAP["observed"]
+            prior = math.prod(e["lr"] for e in b["evidence"] if e["candidate"] == k and e["clue"] in cap_with)
+            x = round(min(max(x * prior, 1 / cap), cap) / prior, 3)
+        _put_evidence(b, {"clue": kid, "candidate": k, "lr": x,
                           "why": why if inside else f"{why}: not one of them", "file": "", "cmd": "board.py ingest"})
-        touched.append(f"{k}:{lr if inside else 1 / lr:.2g}")
+        touched.append(f"{k}:{x:.2g}")
     return touched
 
 
@@ -1507,7 +1571,9 @@ def cmd_ingest(args, p: Path) -> None:
             # Only strong kinds read cleanly (a predominant writing system, country-code domain, postal mark) may create the
             # country candidates; only closed hints lower the countries outside their list
             seed = 3 if status in ("read", "computed") and c.get("seed") else 0
-            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed, closed=bool(c.get("closed")))
+            cap_with = _script_pattern_clues(b) if c.get("kind") in INGEST_SCRIPT_KINDS else None
+            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed, closed=bool(c.get("closed")),
+                                      cap_with=cap_with)
             if t:
                 b["clues"][kid]["used"] = True
                 hints.append(f"{kid} {c.get('kind')} {c.get('value')} → {', '.join(t[:8])}{' …' if len(t) > 8 else ''}")

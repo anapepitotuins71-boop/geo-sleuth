@@ -188,9 +188,27 @@ class TextClueTests(unittest.TestCase):
         # Prices, times, dates, English words and abbreviations that earlier versions read as phones, domains, streets or money
         for text in ("Menu 10.00 12.50 13.75", "09:30-18:00 2023.12.01", "12.03.2024 14:30", "Tel 12/03/2024 08:30", "Gate B12", "Navigate",
                      "SORTIE DE SECOURS", "Pay via app", "CHECK.IN", "Sign.in here", "Stand.By", "Tel.no 123", "Room RM 101", "GEL hair",
-                     "PHP developer", "pâtisserie", "Investigate now", "Mo.-Fr. 08:00-18:00", "Fr. 15.08.", "2024 р."):
+                     "PHP developer", "pâtisserie", "Investigate now", "Mo.-Fr. 08:00-18:00", "Fr. 15.08.", "2024 р.",
+                     "Mo.-Fr. 9.00 - 18.00 Uhr", "Fr. 9.00-18.00", "Do. 10.00 Fr. 10.00", "Sa. 9.00 Fr. 9.30"):
             with self.subTest(text=text):
                 self.assertEqual(txc.from_ocr([item(text)]), [])
+
+    def test_swiss_franc_prices_still_read(self):
+        for text in ("Kaffee Fr. 4.50", "Menü Fr. 18.-", "CHF 12.50"):
+            with self.subTest(text=text):
+                self.assertEqual(self.kinds([item(text)])[("currency", "Swiss franc")]["countries"], ["CH", "LI"])
+
+    def test_bare_yuan_sign_is_shared_by_chinese_speaking_currencies(self):
+        cur = [c for c in txc.from_ocr([item("牛肉面 25元")]) if c["kind"] == "currency"]
+        self.assertEqual(len(cur), 1)
+        self.assertEqual(sorted(cur[0]["countries"]), ["CN", "HK", "MO", "TW"])
+        self.assertEqual(cur[0]["lr"], 2)
+        for text in ("人民币 25", "RMB 25", "25 CNY", "人民币 25元"):
+            with self.subTest(text=text):
+                cur = [c for c in txc.from_ocr([item(text)]) if c["kind"] == "currency"]
+                self.assertEqual([c["countries"] for c in cur], [["CN"]])     # one observation, one clue
+        cur = [c for c in txc.from_ocr([item("NT$100元")]) if c["kind"] == "currency"]
+        self.assertEqual([c["countries"] for c in cur], [["TW"]])
 
     def test_dashed_numbers_are_phones_not_dates(self):
         k = self.kinds([item("Tel. +7 495 123-45-67"), item("тел. 8 (495) 123-45-67")])

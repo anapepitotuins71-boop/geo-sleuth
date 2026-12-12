@@ -151,6 +151,60 @@
  },
  {
   "kind": "postal-code",
+  "value": "682001",
+  "expect": [
+   {
+    "admin1": "Kerala"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "682555",
+  "expect": [
+   {
+    "admin1": "Lakshadweep"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "396001",
+  "expect": [
+   {
+    "admin1": "Gujarat"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "396210",
+  "expect": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "396230",
+  "expect": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "362520",
+  "expect": [
+   {
+    "admin1": "Dadra and Nagar Haveli and Daman and Diu"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
   "value": "900001",
   "expect": []
  },

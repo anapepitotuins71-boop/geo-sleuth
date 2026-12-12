@@ -10,6 +10,7 @@
  {"kind": "plate", "value": "123 ABC 02", "expect": []},
  {"kind": "area-code", "value": "8 (7172) 12-34-56", "expect": [{"admin1": "Астана"}]},
  {"kind": "area-code", "value": "(727) 250 12 34", "expect": [{"admin1": "Алматы"}]},
+ {"kind": "area-code", "value": "+7 727 250 12 34", "expect": [{"admin1": "Алматы"}]},
  {"kind": "area-code", "value": "8 72772 1 23 45", "expect": [{"admin1": "Алматы облысы"}]},
  {"kind": "area-code", "value": "727", "expect": []},
  {"kind": "area-code", "value": "7252 53 12 34", "expect": [{"admin1": "Шымкент"}]},

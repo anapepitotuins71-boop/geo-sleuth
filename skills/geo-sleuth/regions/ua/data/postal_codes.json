@@ -10,10 +10,11 @@
   },
   "key_pattern": "^\\d{2}(?=\\d{3}$|$)",
   "usage": "a 5-digit Ukrainian postal index (01001, 79000) or its first two digits",
-  "note": "First two digits = oblast. Ranges follow the Wikipedia table; two prefixes (49, 69) appear under two oblasts there, so they list both. Crimea and occupied parts of Donetsk and Luhansk remain in the Ukrainian index as offices temporarily out of service; Russia uses 6-digit codes 295-299 for Crimea and Sevastopol (see the RU pack).",
+  "note": "First two digits = oblast: Ternopil 46-48, Dnipropetrovsk 49-53, Odesa 65-68, Zaporizhzhia 69-72 (each prefix belongs to exactly one oblast; the Wikipedia table prints 49 and 69 as the shared end of two ranges, but Ukrposhta's own indexes put 49000 Dnipro and 69001 Zaporizhzhia, and the oblast prefix lists of postcode.com.ua give Ternopil 46-48, Odesa 65-68). Crimea and occupied parts of Donetsk and Luhansk remain in the Ukrainian index as offices temporarily out of service; Russia uses 6-digit codes 295-299 for Crimea and Sevastopol (see the RU pack).",
   "miss_note": "not 01-99 or not 5 digits: a 6-digit code (Russia, Belarus), a misread digit, or an internal reference",
   "source": [
-   "https://en.wikipedia.org/wiki/Postal_codes_in_Ukraine (table of 2-digit ranges per oblast)"
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Ukraine (table of 2-digit ranges per oblast)",
+   "https://www.ukrposhta.ua/doc/happy-hours/%D0%92%D0%9F%D0%97_%D0%A9%D0%93_2020.pdf (Ukrposhta office list: Ternopil 46001, Dnipro 49000, Odesa 65015, Zaporizhzhia 69001), https://postcode.com.ua/postcodes (prefixes per oblast), checked 2026-12-12 to settle the 49 and 69 overlaps"
   ],
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
@@ -263,12 +264,7 @@
   ],
   "49": [
    {
-    "admin1": "Тернопільська область",
-    "note": "the source lists this prefix under two oblasts (46-49 Ternopil and 49-53 Dnipropetrovsk; 65-69 Odesa and 69-72 Zaporizhzhia); check the 5-digit code"
-   },
-   {
-    "admin1": "Дніпропетровська область",
-    "note": "the source lists this prefix under two oblasts (46-49 Ternopil and 49-53 Dnipropetrovsk; 65-69 Odesa and 69-72 Zaporizhzhia); check the 5-digit code"
+    "admin1": "Дніпропетровська область"
    }
   ],
   "50": [
@@ -368,12 +364,7 @@
   ],
   "69": [
    {
-    "admin1": "Одеська область",
-    "note": "the source lists this prefix under two oblasts (46-49 Ternopil and 49-53 Dnipropetrovsk; 65-69 Odesa and 69-72 Zaporizhzhia); check the 5-digit code"
-   },
-   {
-    "admin1": "Запорізька область",
-    "note": "the source lists this prefix under two oblasts (46-49 Ternopil and 49-53 Dnipropetrovsk; 65-69 Odesa and 69-72 Zaporizhzhia); check the 5-digit code"
+    "admin1": "Запорізька область"
    }
   ],
   "70": [

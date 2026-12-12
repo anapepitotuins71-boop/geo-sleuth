@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -238,6 +239,29 @@ class BoardTests(unittest.TestCase):
         self.board("pattern", "lat-portuguese", "plate-mercosur")
         ev = [e["lr"] for e in self.read()["evidence"] if e["candidate"] == "Brazil"]
         self.assertAlmostEqual(ev[0] * ev[1], 15.0, places=2)
+
+    def test_category_cap_counts_the_ingested_script_clue(self):
+        # intake's "Thai script" clue and `pattern script-thai` are one observation of the writing: together at most x5
+        self.board("add", "Thailand", "Laos", "Cambodia", "--level", "country")
+        intake = Path(self.tmp.name) / "intake.json"
+        intake.write_text(json.dumps({"clues": [{"id": "C1", "kind": "script", "status": "read", "text": "Thai script", "value": "Thai",
+                                                 "countries": ["TH"], "lr": 3, "seed": True, "closed": True}]}), encoding="utf-8")
+        self.board("ingest", str(intake))
+        self.board("pattern", "script-thai", "--official")
+        ev = self.read()["evidence"]
+        self.assertAlmostEqual(math.prod(e["lr"] for e in ev if e["candidate"] == "Thailand"), 5.0, places=2)
+        self.assertAlmostEqual(math.prod(e["lr"] for e in ev if e["candidate"] == "Laos"), 1 / 5, places=2)
+
+    def test_category_cap_holds_when_the_pattern_comes_first(self):
+        self.board("add", "Thailand", "Laos", "Cambodia", "--level", "country")
+        self.board("pattern", "script-thai", "--official")
+        intake = Path(self.tmp.name) / "intake.json"
+        intake.write_text(json.dumps({"clues": [{"id": "C1", "kind": "script", "status": "read", "text": "Thai script", "value": "Thai",
+                                                 "countries": ["TH"], "lr": 3, "seed": True, "closed": True}]}), encoding="utf-8")
+        self.board("ingest", str(intake))
+        ev = self.read()["evidence"]
+        self.assertAlmostEqual(math.prod(e["lr"] for e in ev if e["candidate"] == "Thailand"), 5.0, places=2)
+        self.assertAlmostEqual(math.prod(e["lr"] for e in ev if e["candidate"] == "Laos"), 1 / 5, places=2)
 
     def test_region_pack_name_is_in_the_closed_universe(self):
         self.board("add", "España", "--level", "country")

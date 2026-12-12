@@ -454,5 +454,78 @@ class V22CriticalFixes(unittest.TestCase):
         self.assertIn("FAIL main answer A", self.run_board("check").stdout)
 
 
+class CrossReviewFixes(unittest.TestCase):
+    """v2.2 cross-review: orphan candidates outside the coarse-to-fine ranking, stale lookup evidence, duplicate countries."""
+
+    setUp = V22CriticalFixes.setUp
+    read_board = V22CriticalFixes.read_board
+    lr = V22CriticalFixes.lr
+    report_main = V22CriticalFixes.report_main
+    computed = V22CriticalFixes.computed
+
+    def districts(self, parent, code, names=("Centro", "Retiro")):
+        b = self.read_board()
+        for n in names:
+            b["candidates"][n] = {"level": "district", "parent": parent, "bbox": None, "scan_bbox": None, "prior": 1.0,
+                                  "status": "open", "note": "from lookup", "country": code, "cid": None}
+        self.path.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+
+    def test_a_parent_missing_from_the_board_falls_back_to_the_country(self):
+        self.run_board("add", "Spain", "Portugal", "--level", "country")
+        k = self.computed("coastline")
+        self.run_board("evidence", "--clue", k, "--for", "Portugal:20", "--file", str(self.out))
+        self.districts("Madrid", "ES")
+        self.assertEqual(board._parents(self.read_board())["Centro"], "Spain")
+        main = self.report_main()
+        self.assertEqual((main["level"], main["name"]), ("country", "Portugal"))
+
+    def test_rows_of_a_country_that_is_not_leading_are_not_the_main_answer(self):
+        self.run_board("add", "Portugal", "France", "--level", "country")
+        k = self.computed("coastline")
+        self.run_board("evidence", "--clue", k, "--for", "Portugal:20", "--file", str(self.out))
+        self.districts("Madrid", "ES")          # Spain itself is not on the board
+        self.assertNotIn(self.report_main()["name"], ("Centro", "Retiro"))
+
+    def test_apply_gives_admin_rows_their_country_when_countries_are_compared(self):
+        self.run_board("add", "Ukraine", "Russia", "--level", "country")
+        k = self.computed("road markings")
+        self.run_board("evidence", "--clue", k, "--for", "Ukraine:10", "--file", str(self.out))
+        self.run_board("apply", "--kind", "plate", "--value", "AK1234BC")
+        b = self.read_board()
+        pl = board._country_cand(b, "PL")
+        self.assertIsNotNone(pl)
+        self.assertEqual(b["candidates"][pl]["country"], "PL")
+        self.assertEqual(board._parents(b)["województwo mazowieckie"], pl)
+        self.assertNotIn(self.report_main()["name"], ("województwo mazowieckie", "Warszawa", "Республика Крым"))
+        check = self.run_board("check").stdout
+        self.assertNotIn("under None", check)
+        self.assertNotIn("'None'", check)
+
+    def test_reapplying_a_lookup_drops_places_it_no_longer_names(self):
+        self.run_board("add", "Ukraine", "Russia", "--level", "country")
+        self.run_board("apply", "--kind", "plate", "--value", "AK1234BC")
+        self.assertEqual(self.lr("K1")["województwo mazowieckie"], 20)
+        self.run_board("country", "ua")
+        self.run_board("apply", "--kind", "plate", "--value", "AK1234BC")
+        lr = self.lr("K1")
+        for gone in ("województwo mazowieckie", "Warszawa", board._country_cand(self.read_board(), "PL")):
+            self.assertNotIn(gone, lr)
+        self.assertEqual(lr["Ukraine"], 20)
+        self.assertEqual(len(self.read_board()["clues"]), 1)
+
+    def test_calling_code_finds_a_hand_added_country_by_its_code(self):
+        self.run_board("add", "España", "Portugal", "--level", "country")
+        self.run_board("apply", "--kind", "calling-code", "--value", "+34")
+        b = self.read_board()
+        self.assertNotIn("Spain", b["candidates"])
+        self.assertEqual(self.lr("K1"), {"España": 20.0, "Portugal": 1 / 20})
+
+    def test_level_gap_of_a_parentless_row_names_no_none_parent(self):
+        self.run_board("add", "Spain", "Portugal", "--level", "country")
+        self.run_board("add", "Comunidad de Madrid", "--level", "admin1")
+        hint = board._skip_hint(self.read_board(), "Comunidad de Madrid") or ""
+        self.assertNotIn("None", hint)
+
+
 if __name__ == "__main__":
     unittest.main()
