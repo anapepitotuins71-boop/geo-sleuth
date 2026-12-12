@@ -1,0 +1,24 @@
+{
+  "policy": "Only visible garments, footwear and uniforms may be used. Never identify people or infer location from faces, race or religion. Clothing indicates where an item may be worn, not a wearer's identity or origin.",
+  "strength_lr": {"medium": 2.0, "weak": 1.3, "none": 1.0},
+  "items": [
+    {"id": "kimono", "name": "kimono", "kind": "traditional", "countries": ["JP"], "zones": ["Japan"], "strength": "medium", "misleads": "tourism, festivals, costume, diaspora or fashion"},
+    {"id": "hanbok", "name": "hanbok", "kind": "traditional", "countries": ["KR", "KP"], "zones": ["Korean peninsula"], "strength": "medium", "misleads": "tourism, celebrations, costume or diaspora"},
+    {"id": "sari", "name": "sari", "kind": "traditional", "countries": ["IN", "BD", "NP", "LK"], "zones": ["South Asia"], "strength": "weak", "misleads": "diaspora, weddings, tourism or fashion"},
+    {"id": "ao-dai", "name": "áo dài", "kind": "traditional", "countries": ["VN"], "zones": ["Vietnam"], "strength": "medium", "misleads": "ceremonies, tourism, costume or diaspora"},
+    {"id": "deel", "name": "deel", "kind": "traditional", "countries": ["MN"], "zones": ["Mongolia"], "strength": "medium", "misleads": "festivals, tourism, costume or neighboring regions"},
+    {"id": "dirndl", "name": "dirndl", "kind": "traditional", "countries": ["AT", "DE", "CH"], "zones": ["Alpine region"], "strength": "weak", "misleads": "Oktoberfest, tourism, costume or fashion"},
+    {"id": "school-sailor", "name": "sailor-style school uniform", "kind": "school", "countries": ["JP", "KR"], "zones": ["East Asia"], "strength": "weak", "misleads": "costume, anime fashion and schools elsewhere"},
+    {"id": "school-blazer", "name": "school blazer and tie", "kind": "school", "countries": ["GB", "AU", "NZ", "IN", "ZA"], "zones": ["many countries"], "strength": "none", "misleads": "international schools and globally shared uniform design"},
+    {"id": "school-white-shirt", "name": "white-shirt school uniform", "kind": "school", "countries": ["IN", "TH", "ID", "PH"], "zones": ["South and Southeast Asia, and elsewhere"], "strength": "none", "misleads": "generic school uniform worldwide"},
+    {"id": "work-coveralls", "name": "industrial work coveralls", "kind": "work", "countries": [], "zones": ["worldwide"], "strength": "none", "misleads": "global workwear; branding may travel"},
+    {"id": "work-chef", "name": "chef jacket", "kind": "work", "countries": [], "zones": ["worldwide"], "strength": "none", "misleads": "global work uniform"},
+    {"id": "hi-vis-vest", "name": "reflective safety vest", "kind": "work", "countries": [], "zones": ["worldwide"], "strength": "none", "misleads": "shared safety standards and temporary visitors"},
+    {"id": "motorcycle-helmet", "name": "motorcycle helmet", "kind": "equipment", "countries": [], "zones": ["worldwide"], "strength": "none", "misleads": "common worldwide; local laws and compliance vary"},
+    {"id": "head-veil", "name": "head veil as a garment", "kind": "cultural", "countries": [], "zones": ["many regions worldwide"], "strength": "none", "misleads": "many cultural and secular uses; never infer religion"},
+    {"id": "turban", "name": "turban as a garment", "kind": "cultural", "countries": [], "zones": ["many regions worldwide"], "strength": "none", "misleads": "many cultural and practical uses; never infer religion"},
+    {"id": "heavy-parka", "name": "heavy insulated parka and snow boots", "kind": "climate", "countries": [], "zones": ["cold climates and high elevations worldwide"], "strength": "none", "misleads": "season, altitude, travel and indoor staging"},
+    {"id": "rainwear", "name": "rain jacket and waterproof boots", "kind": "climate", "countries": [], "zones": ["wet weather worldwide"], "strength": "none", "misleads": "weather changes and travel"}
+  ],
+  "look_for": ["Garment cut, seams and layering visible without examining faces", "Footwear and protective equipment", "School or work uniform design and readable institution name on the garment", "Several independent wearers with similar clothing versus one visitor", "Weather, season and setting that could explain the clothing", "Tourist, festival, costume or fashion context"]
+}
