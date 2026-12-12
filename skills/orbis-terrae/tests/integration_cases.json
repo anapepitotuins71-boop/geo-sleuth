@@ -1,0 +1,414 @@
+[
+  {
+    "id": 1,
+    "country": "ES",
+    "observation": "Calle de pueblo al atardecer, tejas curvas, ladrillo y cal, Berlingo y Sportage, placas blancas con banda UE y circulación por la derecha.",
+    "minimal_or_misleading": false,
+    "features": {
+      "architecture": [
+        "curved-clay",
+        "brick-lime"
+      ],
+      "vehicles": [
+        "eu-band",
+        "right",
+        "global-cars"
+      ],
+      "sun": [
+        "dusk"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "country": "ES",
+    "observation": "Gravilla de pizarra en el campo y sierra nublada al fondo.",
+    "minimal_or_misleading": false,
+    "features": {
+      "ground": [
+        "slate"
+      ],
+      "relief": [
+        "cloudy-ridge"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "country": "ES",
+    "observation": "Carretera de meseta al atardecer, parque eólico y quitamiedos metálico ondulado.",
+    "minimal_or_misleading": false,
+    "features": {
+      "relief": [
+        "plateau"
+      ],
+      "infrastructure": [
+        "wind-farm"
+      ],
+      "road": [
+        "w-beam"
+      ],
+      "sun": [
+        "dusk"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "country": "PT",
+    "observation": "Placa larga con franja amarilla lateral y casas revestidas de azulejo.",
+    "minimal_or_misleading": false,
+    "features": {
+      "vehicles": [
+        "plate-portugal-yellow-band"
+      ],
+      "architecture": [
+        "tile-facade"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "country": "JP",
+    "observation": "Placas compactas de dos líneas y espejos sobre postes naranjas.",
+    "minimal_or_misleading": false,
+    "features": {
+      "vehicles": [
+        "plate-japan"
+      ],
+      "infrastructure": [
+        "mirror-orange-pole"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "country": "CH",
+    "observation": "Baliza curva blanca y negra, paso de peatones amarillo.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-swiss",
+        "marking-yellow-zebra"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "country": "GB",
+    "observation": "Buzón cilíndrico rojo y zigzags blancos antes del paso.",
+    "minimal_or_misleading": false,
+    "features": {
+      "infrastructure": [
+        "postbox-red-pillar"
+      ],
+      "road": [
+        "marking-zigzag"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "country": "MX",
+    "observation": "Baliza cilíndrica con sección amarilla y base negra, señal amarilla en rombo.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-mexico",
+        "sign-warning-diamond"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "country": "FR",
+    "observation": "Hito blanco de cabeza inclinada con banda roja, placa azul a ambos extremos.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-france"
+      ],
+      "vehicles": [
+        "plate-blue-both-ends"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "country": "AT",
+    "observation": "Hitos blancos de sombrerete negro y reflector oscuro.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-austria-hat"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "country": "NZ",
+    "observation": "Balizas blancas con anillo rojo, se conduce por la izquierda.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-nz-red-band"
+      ],
+      "vehicles": [
+        "left"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "country": "US",
+    "observation": "Postes de madera con transformador cilíndrico, placas de velocidad rectangulares y línea central amarilla.",
+    "minimal_or_misleading": false,
+    "features": {
+      "infrastructure": [
+        "pole-wood-can-transformer"
+      ],
+      "road": [
+        "sign-speed-rectangle",
+        "marking-yellow-center"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "country": "IT",
+    "observation": "Baliza con diagonal negra y reflector rojo, placa larga con dos bandas azules.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-black-diagonal-red"
+      ],
+      "vehicles": [
+        "plate-blue-both-ends"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "country": "PL",
+    "observation": "Postes de hormigón en A y balizas cruzadas por una diagonal roja.",
+    "minimal_or_misleading": false,
+    "features": {
+      "infrastructure": [
+        "pole-a-frame"
+      ],
+      "road": [
+        "bollard-red-diagonal-wrap"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "country": "RU",
+    "observation": "Placa blanca con casilla de región y banderita a la derecha.",
+    "minimal_or_misleading": false,
+    "features": {
+      "vehicles": [
+        "plate-russia-region-box"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "country": "CN",
+    "observation": "Señal triangular amarilla con orla negra, buzones verdes.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "sign-warning-triangle-black-border"
+      ],
+      "infrastructure": [
+        "postbox-green"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "country": "IE",
+    "observation": "Buzones verdes, borde amarillo y circulación por la izquierda.",
+    "minimal_or_misleading": false,
+    "features": {
+      "infrastructure": [
+        "postbox-green"
+      ],
+      "road": [
+        "marking-yellow-edge"
+      ],
+      "vehicles": [
+        "left"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "country": "BR",
+    "observation": "Placa blanca de banda superior azul y bandera; línea central amarilla.",
+    "minimal_or_misleading": false,
+    "features": {
+      "vehicles": [
+        "plate-mercosur"
+      ],
+      "road": [
+        "marking-yellow-center"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "country": "DE",
+    "observation": "Baliza con franja vertical delante y dos círculos detrás; buzón amarillo.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-rect-front-two-dots-back"
+      ],
+      "infrastructure": [
+        "postbox-yellow"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "country": "TH",
+    "observation": "Hitos cuadrados a rayas blancas y negras; tráfico por la izquierda.",
+    "minimal_or_misleading": false,
+    "features": {
+      "road": [
+        "bollard-black-white-square"
+      ],
+      "vehicles": [
+        "left"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "country": "CA",
+    "observation": "Solo se ve vallado junto a una rejilla para ganado.",
+    "minimal_or_misleading": true,
+    "features": {
+      "infrastructure": [
+        "wire-fence"
+      ],
+      "road": [
+        "cattle-grid"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "country": "GR",
+    "observation": "Salón privado con sofá gris, una camiseta y luz de ventana.",
+    "minimal_or_misleading": true,
+    "features": {
+      "indoor": [
+        "private-room"
+      ],
+      "attire": [
+        "t-shirt"
+      ],
+      "sun": [
+        "daylight"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "country": "ZA",
+    "observation": "Panel solar en un tejado, sin horizonte.",
+    "minimal_or_misleading": true,
+    "features": {
+      "infrastructure": [
+        "solar-array"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "country": "NO",
+    "observation": "Una línea central amarilla entre coníferas.",
+    "minimal_or_misleading": true,
+    "features": {
+      "road": [
+        "marking-yellow-center"
+      ],
+      "vegetation": [
+        "conifers"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "country": "AR",
+    "observation": "Una única camioneta importada y grava clara.",
+    "minimal_or_misleading": true,
+    "features": {
+      "vehicles": [
+        "global-cars"
+      ],
+      "ground": [
+        "gravel"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "country": "NL",
+    "observation": "Una placa trasera amarilla en un coche con placa delantera también amarilla.",
+    "minimal_or_misleading": true,
+    "features": {
+      "vehicles": [
+        "plate-yellow-both"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "country": "CL",
+    "observation": "Una montaña lejana con cresta dentada, sin escala.",
+    "minimal_or_misleading": true,
+    "features": {
+      "relief": [
+        "jagged-ridge"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "country": "MA",
+    "observation": "Palmeras decorativas junto a una fachada de hotel.",
+    "minimal_or_misleading": true,
+    "features": {
+      "vegetation": [
+        "ornamental-palms"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "country": "FI",
+    "observation": "Quitamiedos de cable y marca de borde blanca discontinua.",
+    "minimal_or_misleading": true,
+    "features": {
+      "road": [
+        "cable-barrier",
+        "broken-white-edge"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "country": "AU",
+    "observation": "Sombra de un poste vertical tan larga como su altura sobre suelo horizontal, sin hora ni orientación.",
+    "minimal_or_misleading": true,
+    "features": {
+      "sun": [
+        "ratio=1"
+      ]
+    }
+  }
+]
