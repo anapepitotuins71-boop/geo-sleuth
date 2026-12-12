@@ -1,0 +1,41 @@
+name: Dato de región incorrecto / Incorrect region data
+description: Un dato de un paquete de región (matrículas, códigos postales, prefijos…) es erróneo. / A region pack entry is wrong.
+title: "[región] "
+labels: ["region-data"]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: País / Country
+      description: Código ISO 3166-1 alfa-2 (p. ej. PT, TH). / ISO 3166-1 alpha-2 code.
+      placeholder: PT
+    validations:
+      required: true
+  - type: input
+    id: row
+    attributes:
+      label: Fila o entrada / Row or entry
+      description: Archivo y fila o clave, p. ej. `regions/pt/data/plates.json` → clave `AB`. / File and row or key.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Qué está mal / What is wrong
+      description: Valor actual y valor que debería tener. / Current value and expected value.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Fuente / Source
+      description: Enlace a una fuente verificable (oficial, OSM, Wikipedia con cita…). / Link to a verifiable source.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Notas adicionales / Additional notes
+    validations:
+      required: false
