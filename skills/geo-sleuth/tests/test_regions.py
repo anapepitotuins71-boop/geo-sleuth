@@ -630,9 +630,10 @@ class InternationalNumbers(unittest.TestCase):
         self.assertNotIn("ES", self.countries("+86 10 6512 3456"))
 
     def test_with_country_the_table_says_what_it_takes(self):
-        d = regions.lookup("area-code", "+90 212 555 1234", "tr")
+        d = regions.lookup("area-code", "+44 20 7946 0000", "tr")                       # another country's +CC
         self.assertEqual((d["status"], d["matches"]), ("not_applicable", []))
         self.assertIn("+90", d["note"])
+        self.assertEqual([m["admin1"] for m in regions.lookup("area-code", "+90 212 555 1234", "tr")["matches"]], ["İstanbul"])  # own +CC (drop_prefix)
 
     def test_own_international_forms_still_work(self):
         self.assertEqual(self.countries("+34 91 555 12 34"), {"ES"})                   # drop_prefix
