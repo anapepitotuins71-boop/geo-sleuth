@@ -1,0 +1,4745 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "source": [
+   "https://github.com/zauberware/postal-codes-json-xml-csv (data/US.zip, GeoNames postal codes, CC BY 4.0; ZIP 5 → state, collapsed to the first three digits)",
+   "https://github.com/midwire/free_zipcode_data (all_us_zipcodes.csv, also GeoNames; supplies prefixes 419 and 872 missing from the first file)",
+   "https://www.angloinfo.com/blog/us-zip-code-prefixes-by-state-and-territory (territory prefixes 006/007/009 PR, 008 VI, 967 AS, 969 GU/MP/FM/MH/PW; state ranges used to cross-check the data)",
+   "https://about.usps.com/postal-bulletin/2026/pb22700/html/apo.htm (APO/FPO/DPO ZIP blocks 09002-09984, 34000-34095, 96201-96698)",
+   "https://en.wikipedia.org/wiki/ZIP_Code (first digit regions)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY 4.0 (GeoNames) with facts from USPS; CC BY-SA 4.0 (Wikipedia)",
+  "normalize": {
+   "strip": " -",
+   "drop_prefix": [
+    "US",
+    "ZIP",
+    "zip",
+    "Zip"
+   ]
+  },
+  "key_pattern": "^\\d{3}(?=(\\d{2}(\\d{4})?)?$)",
+  "prefix_keys": true,
+  "usage": "a ZIP code (90210, 90210-1234) or just its first three digits (902)",
+  "note": "The 3-digit ZIP prefix names a USPS sectional center, which follows state lines closely but not exactly: 063 (CT plus Fishers Island NY), 834 (ID plus Alta WY) and 739 (OK plus Texhoma TX) cross a border, and sectional centers such as 739 (Oklahoma panhandle) are not where their number suggests. The first digit is a region counted from the north-east (0 New England/NJ/PR, 1 NY/PA/DE, 2 DC/VA/MD/WV/NC/SC, 3 the south-east, 4 KY/OH/IN/MI, 5 the upper Midwest, 6 IL/MO/KS/NE, 7 the south-central states, 8 the Mountain West, 9 the Pacific). Military ZIPs (AA 340, AE 090-099, AP 962-966) name a unit, not a place.",
+  "miss_note": "a 3-digit prefix with no ZIP in the dataset (unassigned prefixes such as 000-004, 213 or 343, or a prefix with only PO-box/unique ZIPs), or not a ZIP at all: US ZIPs have 5 digits (or 9 with -nnnn), and 5-digit Mexican, French, Spanish, German, Italian codes look alike: add --country us only when the shop, plate or phone points to the US",
+  "count": 934
+ },
+ "entries": {
+  "005": [
+   {
+    "admin1": "New York",
+    "note": "Holtsville IRS campus ZIPs (00501, 00544), the lowest ZIP codes in the system"
+   }
+  ],
+  "006": [
+   {
+    "admin1": "Puerto Rico"
+   }
+  ],
+  "007": [
+   {
+    "admin1": "Puerto Rico"
+   }
+  ],
+  "008": [
+   {
+    "admin1": "United States Virgin Islands"
+   }
+  ],
+  "009": [
+   {
+    "admin1": "Puerto Rico"
+   }
+  ],
+  "010": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "011": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "012": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "013": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "014": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "015": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "016": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "017": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "018": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "019": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "020": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "021": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "022": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "023": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "024": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "025": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "026": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "027": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "028": [
+   {
+    "admin1": "Rhode Island"
+   }
+  ],
+  "029": [
+   {
+    "admin1": "Rhode Island"
+   }
+  ],
+  "030": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "031": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "032": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "033": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "034": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "035": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "036": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "037": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "038": [
+   {
+    "admin1": "New Hampshire"
+   }
+  ],
+  "039": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "040": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "041": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "042": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "043": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "044": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "045": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "046": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "047": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "048": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "049": [
+   {
+    "admin1": "Maine"
+   }
+  ],
+  "050": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "051": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "052": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "053": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "054": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "055": [
+   {
+    "admin1": "Massachusetts"
+   }
+  ],
+  "056": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "057": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "058": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "059": [
+   {
+    "admin1": "Vermont"
+   }
+  ],
+  "060": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "061": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "062": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "063": [
+   {
+    "admin1": "Connecticut"
+   },
+   {
+    "admin1": "New York",
+    "note": "Fishers Island (06390) only"
+   }
+  ],
+  "064": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "065": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "066": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "067": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "068": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "069": [
+   {
+    "admin1": "Connecticut"
+   }
+  ],
+  "070": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "071": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "072": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "073": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "074": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "075": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "076": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "077": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "078": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "079": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "080": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "081": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "082": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "083": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "084": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "085": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "086": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "087": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "088": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "089": [
+   {
+    "admin1": "New Jersey"
+   }
+  ],
+  "090": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "091": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "092": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "093": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "094": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "095": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "096": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "097": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "098": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "099": [
+   {
+    "admin1": "Armed Forces Europe",
+    "note": "AE military mail (APO/FPO/DPO): the address is a unit, not a place; the post can be anywhere in Europe, Africa, the Middle East or Canada"
+   }
+  ],
+  "100": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "101": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "102": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "103": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "104": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "105": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "106": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "107": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "108": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "109": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "110": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "111": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "112": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "113": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "114": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "115": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "116": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "117": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "118": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "119": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "120": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "121": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "122": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "123": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "124": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "125": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "126": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "127": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "128": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "129": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "130": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "131": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "132": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "133": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "134": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "135": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "136": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "137": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "138": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "139": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "140": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "141": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "142": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "143": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "144": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "145": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "146": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "147": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "148": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "149": [
+   {
+    "admin1": "New York"
+   }
+  ],
+  "150": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "151": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "152": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "153": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "154": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "155": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "156": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "157": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "158": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "159": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "160": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "161": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "162": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "163": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "164": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "165": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "166": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "167": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "168": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "169": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "170": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "171": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "172": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "173": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "174": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "175": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "176": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "177": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "178": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "179": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "180": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "181": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "182": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "183": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "184": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "185": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "186": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "187": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "188": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "189": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "190": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "191": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "192": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "193": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "194": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "195": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "196": [
+   {
+    "admin1": "Pennsylvania"
+   }
+  ],
+  "197": [
+   {
+    "admin1": "Delaware"
+   }
+  ],
+  "198": [
+   {
+    "admin1": "Delaware"
+   }
+  ],
+  "199": [
+   {
+    "admin1": "Delaware"
+   }
+  ],
+  "200": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "201": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "202": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "203": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "204": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "205": [
+   {
+    "admin1": "District of Columbia",
+    "note": "a few unique-ZIP federal addresses under this prefix carry MD (20588) or VA (20598) in the dataset"
+   }
+  ],
+  "206": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "207": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "208": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "209": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "210": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "211": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "212": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "214": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "215": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "216": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "217": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "218": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "219": [
+   {
+    "admin1": "Maryland"
+   }
+  ],
+  "220": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "221": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "222": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "223": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "224": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "225": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "226": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "227": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "228": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "229": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "230": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "231": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "232": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "233": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "234": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "235": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "236": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "237": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "238": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "239": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "240": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "241": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "242": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "243": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "244": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "245": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "246": [
+   {
+    "admin1": "Virginia"
+   }
+  ],
+  "247": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "248": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "249": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "250": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "251": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "252": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "253": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "254": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "255": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "256": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "257": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "258": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "259": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "260": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "261": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "262": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "263": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "264": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "265": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "266": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "267": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "268": [
+   {
+    "admin1": "West Virginia"
+   }
+  ],
+  "270": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "271": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "272": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "273": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "274": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "275": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "276": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "277": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "278": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "279": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "280": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "281": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "282": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "283": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "284": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "285": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "286": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "287": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "288": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "289": [
+   {
+    "admin1": "North Carolina"
+   }
+  ],
+  "290": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "291": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "292": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "293": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "294": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "295": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "296": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "297": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "298": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "299": [
+   {
+    "admin1": "South Carolina"
+   }
+  ],
+  "300": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "301": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "302": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "303": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "304": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "305": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "306": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "307": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "308": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "309": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "310": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "311": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "312": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "313": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "314": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "315": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "316": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "317": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "318": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "319": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "320": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "321": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "322": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "323": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "324": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "325": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "326": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "327": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "328": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "329": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "330": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "331": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "332": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "333": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "334": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "335": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "336": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "337": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "338": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "339": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "340": [
+   {
+    "admin1": "Armed Forces Americas",
+    "note": "AA military mail (APO/FPO/DPO): a unit, not a place; Americas except Canada"
+   }
+  ],
+  "341": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "342": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "344": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "346": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "347": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "349": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "350": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "352": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "354": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "355": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "356": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "357": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "358": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "359": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "360": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "361": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "362": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "363": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "364": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "365": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "366": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "367": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "368": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "369": [
+   {
+    "admin1": "Alabama"
+   }
+  ],
+  "370": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "371": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "372": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "373": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "374": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "375": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "376": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "377": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "378": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "379": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "380": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "381": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "382": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "383": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "384": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Tennessee"
+   }
+  ],
+  "386": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "387": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "388": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "389": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "390": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "391": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "392": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "393": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "394": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "395": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "396": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "397": [
+   {
+    "admin1": "Mississippi"
+   }
+  ],
+  "398": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "399": [
+   {
+    "admin1": "Georgia"
+   }
+  ],
+  "400": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "401": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "402": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "403": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "404": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "405": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "406": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "407": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "408": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "409": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "410": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "411": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "412": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "413": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "414": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "415": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "416": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "417": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "418": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "419": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "420": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "421": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "422": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "423": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "425": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "426": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "427": [
+   {
+    "admin1": "Kentucky"
+   }
+  ],
+  "430": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "431": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "432": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "433": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "434": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "435": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "436": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "437": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "438": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "439": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "440": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "441": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "442": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "443": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "444": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "445": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "446": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "447": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "448": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "449": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "450": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "451": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "452": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "453": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "454": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "455": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "456": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "457": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "458": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "459": [
+   {
+    "admin1": "Ohio"
+   }
+  ],
+  "460": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "461": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "462": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "463": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "464": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "465": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "466": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "467": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "468": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "469": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "470": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "471": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "472": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "473": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "474": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "475": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "476": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "477": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "478": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "479": [
+   {
+    "admin1": "Indiana"
+   }
+  ],
+  "480": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "481": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "482": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "483": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "484": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "485": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "486": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "487": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "488": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "489": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "490": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "491": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "492": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "493": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "494": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "495": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "496": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "497": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "498": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "499": [
+   {
+    "admin1": "Michigan"
+   }
+  ],
+  "500": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "501": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "502": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "503": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "504": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "505": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "506": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "507": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "508": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "509": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "510": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "511": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "512": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "513": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "514": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "515": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "516": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "520": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "521": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "522": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "523": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "524": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "525": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "526": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "527": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "528": [
+   {
+    "admin1": "Iowa"
+   }
+  ],
+  "530": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "531": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "532": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "534": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "535": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "537": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "538": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "539": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "540": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "541": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "542": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "543": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "544": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "545": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "546": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "547": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "548": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "549": [
+   {
+    "admin1": "Wisconsin"
+   }
+  ],
+  "550": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "551": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "553": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "554": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "555": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "556": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "557": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "558": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "559": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "560": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "561": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "562": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "563": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "564": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "565": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "566": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "567": [
+   {
+    "admin1": "Minnesota"
+   }
+  ],
+  "569": [
+   {
+    "admin1": "District of Columbia"
+   }
+  ],
+  "570": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "571": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "572": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "573": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "574": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "575": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "576": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "577": [
+   {
+    "admin1": "South Dakota"
+   }
+  ],
+  "580": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "581": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "582": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "583": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "584": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "585": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "586": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "587": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "588": [
+   {
+    "admin1": "North Dakota"
+   }
+  ],
+  "590": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "591": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "592": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "593": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "594": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "595": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "596": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "597": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "598": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "599": [
+   {
+    "admin1": "Montana"
+   }
+  ],
+  "600": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "601": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "602": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "603": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "604": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "605": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "606": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "607": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "608": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "609": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "610": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "611": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "612": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "613": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "614": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "615": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "616": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "617": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "618": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "619": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "620": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "622": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "623": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "624": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "625": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "626": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "627": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "628": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "629": [
+   {
+    "admin1": "Illinois"
+   }
+  ],
+  "630": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "631": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "633": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "634": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "635": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "636": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "637": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "638": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "639": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "640": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "641": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "644": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "645": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "646": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "647": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "648": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "649": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "650": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "651": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "652": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "653": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "654": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "655": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "656": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "657": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "658": [
+   {
+    "admin1": "Missouri"
+   }
+  ],
+  "660": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "661": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "662": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "664": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "665": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "666": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "667": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "668": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "669": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "670": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "671": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "672": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "673": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "674": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "675": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "676": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "677": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "678": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "679": [
+   {
+    "admin1": "Kansas"
+   }
+  ],
+  "680": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "681": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "683": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "684": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "685": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "686": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "687": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "688": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "689": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "690": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "691": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "692": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "693": [
+   {
+    "admin1": "Nebraska"
+   }
+  ],
+  "700": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "701": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "703": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "704": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "705": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "706": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "707": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "708": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "710": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "711": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "712": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "713": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "714": [
+   {
+    "admin1": "Louisiana"
+   }
+  ],
+  "716": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "717": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "718": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "719": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "720": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "721": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "722": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "723": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "724": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "725": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "726": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "727": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "728": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "729": [
+   {
+    "admin1": "Arkansas"
+   }
+  ],
+  "730": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "731": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "733": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "734": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "735": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "736": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "737": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "738": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "739": [
+   {
+    "admin1": "Oklahoma"
+   },
+   {
+    "admin1": "Texas",
+    "note": "Texhoma (73960) only"
+   }
+  ],
+  "740": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "741": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "743": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "744": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "745": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "746": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "747": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "748": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "749": [
+   {
+    "admin1": "Oklahoma"
+   }
+  ],
+  "750": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "751": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "752": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "753": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "754": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "755": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "756": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "757": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "758": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "759": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "760": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "761": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "762": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "763": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "764": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "765": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "766": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "767": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "768": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "769": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "770": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "772": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "773": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "774": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "775": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "776": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "777": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "778": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "779": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "780": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "781": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "782": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "783": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "784": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "785": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "786": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "787": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "788": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "789": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "790": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "791": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "792": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "793": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "794": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "795": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "796": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "797": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "798": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "799": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "800": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "801": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "802": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "803": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "804": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "805": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "806": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "807": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "808": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "809": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "810": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "811": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "812": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "813": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "814": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "815": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "816": [
+   {
+    "admin1": "Colorado"
+   }
+  ],
+  "820": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "822": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "823": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "824": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "825": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "826": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "827": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "828": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "829": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "830": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "831": [
+   {
+    "admin1": "Wyoming"
+   }
+  ],
+  "832": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "833": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "834": [
+   {
+    "admin1": "Idaho"
+   },
+   {
+    "admin1": "Wyoming",
+    "note": "Alta (83414) only"
+   }
+  ],
+  "835": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "836": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "837": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "838": [
+   {
+    "admin1": "Idaho"
+   }
+  ],
+  "840": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "841": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "842": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "843": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "844": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "845": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "846": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "847": [
+   {
+    "admin1": "Utah"
+   }
+  ],
+  "850": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "851": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "852": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "853": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "855": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "856": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "857": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "859": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "860": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "863": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "864": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "865": [
+   {
+    "admin1": "Arizona"
+   }
+  ],
+  "870": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "871": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "872": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "873": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "874": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "875": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "876": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "877": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "878": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "879": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "880": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "881": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "882": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "883": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "884": [
+   {
+    "admin1": "New Mexico"
+   }
+  ],
+  "885": [
+   {
+    "admin1": "Texas"
+   }
+  ],
+  "889": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "890": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "891": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "893": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "894": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "895": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "897": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "898": [
+   {
+    "admin1": "Nevada"
+   }
+  ],
+  "900": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "901": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "902": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "903": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "904": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "905": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "906": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "907": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "908": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "910": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "911": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "912": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "913": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "914": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "915": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "916": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "917": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "918": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "919": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "920": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "921": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "922": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "923": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "924": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "925": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "926": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "927": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "928": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "930": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "931": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "932": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "933": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "934": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "935": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "936": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "937": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "938": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "939": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "940": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "941": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "942": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "943": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "944": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "945": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "946": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "947": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "948": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "949": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "950": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "951": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "952": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "953": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "954": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "955": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "956": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "957": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "958": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "959": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "960": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "961": [
+   {
+    "admin1": "California"
+   }
+  ],
+  "962": [
+   {
+    "admin1": "Armed Forces Pacific",
+    "note": "AP military mail (APO/FPO/DPO): a unit, not a place; Pacific and East Asia"
+   }
+  ],
+  "963": [
+   {
+    "admin1": "Armed Forces Pacific",
+    "note": "AP military mail (APO/FPO/DPO): a unit, not a place; Pacific and East Asia"
+   }
+  ],
+  "964": [
+   {
+    "admin1": "Armed Forces Pacific",
+    "note": "AP military mail (APO/FPO/DPO): a unit, not a place; Pacific and East Asia"
+   }
+  ],
+  "965": [
+   {
+    "admin1": "Armed Forces Pacific",
+    "note": "AP military mail (APO/FPO/DPO): a unit, not a place; Pacific and East Asia"
+   }
+  ],
+  "966": [
+   {
+    "admin1": "Armed Forces Pacific",
+    "note": "AP military mail (APO/FPO/DPO): a unit, not a place; Pacific and East Asia"
+   }
+  ],
+  "967": [
+   {
+    "admin1": "Hawaii"
+   },
+   {
+    "admin1": "American Samoa",
+    "note": "ZIP 96799 only"
+   }
+  ],
+  "968": [
+   {
+    "admin1": "Hawaii",
+    "note": "96860 and 96863 are FPO (military) ZIPs at Pearl Harbor, not civilian addresses"
+   }
+  ],
+  "969": [
+   {
+    "admin1": "Guam",
+    "note": "ZIP 96910-96932"
+   },
+   {
+    "admin1": "Northern Mariana Islands",
+    "note": "ZIP 96950-96952"
+   },
+   {
+    "admin1": "Federated States of Micronesia",
+    "note": "US ZIPs also serve FM (96941-96944), Marshall Islands (96960, 96970) and Palau (96939); independent countries, listed because the prefix is shared"
+   }
+  ],
+  "970": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "971": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "973": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "974": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "975": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "976": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "977": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "978": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "979": [
+   {
+    "admin1": "Oregon"
+   }
+  ],
+  "980": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "981": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "982": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "983": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "984": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "985": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "986": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "988": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "989": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "990": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "991": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "992": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "993": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "994": [
+   {
+    "admin1": "Washington"
+   }
+  ],
+  "995": [
+   {
+    "admin1": "Alaska"
+   }
+  ],
+  "996": [
+   {
+    "admin1": "Alaska"
+   }
+  ],
+  "997": [
+   {
+    "admin1": "Alaska"
+   }
+  ],
+  "998": [
+   {
+    "admin1": "Alaska"
+   }
+  ],
+  "999": [
+   {
+    "admin1": "Alaska"
+   }
+  ]
+ }
+}

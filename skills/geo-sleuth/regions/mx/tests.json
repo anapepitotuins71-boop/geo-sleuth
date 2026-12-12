@@ -1,0 +1,138 @@
+[
+ {
+  "kind": "area-code",
+  "value": "55 1234 5678",
+  "expect": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+52 1 33 1234 5678",
+  "expect": [
+   {
+    "admin1": "Jalisco",
+    "city": "Guadalajara"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+52 81 1234 5678",
+  "expect": [
+   {
+    "admin1": "Nuevo León",
+    "city": "Monterrey"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "(222) 123-4567",
+  "expect": [
+   {
+    "admin1": "Puebla",
+    "city": "Puebla"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "01 998 123 4567",
+  "expect": [
+   {
+    "admin1": "Quintana Roo",
+    "city": "Cancún"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "044 55 1234 5678",
+  "expect": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "322 123 4567",
+  "expect": [
+   {
+    "admin1": "Jalisco"
+   },
+   {
+    "admin1": "Nayarit"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "999",
+  "expect": [
+   {
+    "admin1": "Yucatán",
+    "city": "Mérida"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "800 123 4567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "1234567",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "06600",
+  "expect": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "C.P. 44100",
+  "expect": [
+   {
+    "admin1": "Jalisco"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "97000",
+  "expect": [
+   {
+    "admin1": "Yucatán"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "64",
+  "expect": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ]
+ },
+ {
+  "kind": "postal-code",
+  "value": "17000",
+  "expect": []
+ },
+ {
+  "kind": "postal-code",
+  "value": "K1A 0B1",
+  "expect": []
+ }
+]

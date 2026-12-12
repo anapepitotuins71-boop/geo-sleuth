@@ -4,11 +4,45 @@
  "names": [
   "Canada",
   "加拿大",
-  "CA"
+  "CA",
+  "Canadá",
+  "Kanada"
  ],
- "status": "stub",
- "maintainers": [],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
  "docs": [
   "clues.md"
- ]
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "province or territory (OSM admin_level 4)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "ca"
+  },
+  "street_view": "gsv.py",
+  "datum": "NAD83 (CSRS) is the Canadian reference frame, within about 1-2 m of WGS84; older NAD27 maps shift by tens of metres: report WGS84 only"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "postal code (FSA: letter-digit-letter on shop signs, vans, ads; the first letter names the province) or area code on a van or shopfront (+1 416 …) → `clues.py lookup postal-code|area-code <value> --country ca` + `board.py apply`; plate slogans (\"Je me souviens\", \"Yours to Discover\", \"Wild Rose Country\") name the province but plate numbers carry no code",
+  "livery": "city buses → `revimg.py --query \"<city> transit bus livery\" --text-engines bingintl`; agencies are local (TTC red-and-white in Toronto, STM in Montréal, TransLink in Vancouver, OC Transpo in Ottawa, ETS in Edmonton): read the agency name before the colour",
+  "municipal": "bilingual signs (Québec French only, New Brunswick and Ottawa bilingual), Hydro/utility names on poles, and provincial route shields (Ontario crown, Québec fleur-de-lis, Alberta Range/Township Road signs) → `gsv.py sheet --points` per candidate",
+  "network": "highway numbers are provincial: Ontario 400-series freeways with km-based exits, Québec Autoroutes (A-20, A-40), Alberta/Saskatchewan grid roads; the Trans-Canada shield (maple leaf) crosses every province → `osm.py route --ref <ID>`"
+ }
 }

@@ -1,0 +1,2291 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://skipcall.io/es/blog/ladas-de-mexico (directory table of claves LADA 220-757 with the states of the localities, derived from the IFT/Telmex directory; the states in the first column here)",
+   "https://infolada.com.mx/ladas/ (claves LADA 222-999 with one state per code; used for 758-999 and to cross-check; where the page adds 'y otros' the note says other states appear too)",
+   "https://github.com/google/libphonenumber (resources/geocoding/en/52.txt, ITU numbering data; Apache-2.0; used only to cross-check the states of 758-999)",
+   "https://www.tusbuenasnoticias.com/amp/noticias/mexico/2025/09/02/49859-claves-lada-en-mexico-por-estado-actualizada-2025 (state-capital codes: 220/221, 440, 446, 720, 990)",
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Mexico (10-digit numbers since 2019, two-digit 33/55/56/81, overlay pairs, city examples)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Facts from public numbering directories; Apache-2.0 (libphonenumber); CC BY-SA 4.0 (Wikipedia). Compiled by hand from several web pages: see unverified flags",
+  "normalize": {
+   "strip": " ()-.",
+   "drop_prefix": [
+    "+521",
+    "00521",
+    "+52",
+    "0052",
+    "045",
+    "044",
+    "01"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(?:(?:33|55|56|81)(?=\\d{8}$|$)|[2-9]\\d\\d(?=\\d{7}$|$))",
+  "prefix_keys": true,
+  "usage": "a Mexican phone number with its clave LADA (55 1234 5678, (33) 1234-5678, 222 123 4567, +52 1 81 …, +52 81 …, 01-998-…) or just the 2- or 3-digit LADA (55, 33, 81 are the two-digit ones)",
+  "note": "Since August 2019 every number has 10 digits (a 2-digit LADA + 8 digits, or a 3-digit LADA + 7 digits); the old 01 long-distance and 044/045 mobile prefixes and the '1' after +52 are accepted and dropped. The LADA names a metro area or region, not an address; one code can cover localities of two or three states (listed as several places) and big cities have overlay pairs (55/56, 221/222, 663/664, 477/479, 722/729). Cell numbers keep the LADA of where they were activated and can be ported, so they are weaker evidence than a landline. Rows with unverified: true come from sources that disagree on the state.",
+  "miss_note": "800 and 900 are toll-free/premium, 01 800 and 01 900 likewise; 044/045 mobile prefixes are not places; a LADA that none of the sources lists (many 3-digit values are unassigned), a code new since 2026-12, or a foreign number",
+  "count": 405
+ },
+ "entries": {
+  "220": [
+   {
+    "admin1": "Puebla",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "221": [
+   {
+    "admin1": "Puebla",
+    "city": "Puebla",
+    "note": "overlay pair 221/222 for Puebla"
+   }
+  ],
+  "222": [
+   {
+    "admin1": "Puebla",
+    "city": "Puebla"
+   }
+  ],
+  "223": [
+   {
+    "admin1": "Puebla"
+   },
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "224": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "225": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "226": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "227": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "228": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "229": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "231": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "232": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "233": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "235": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "236": [
+   {
+    "admin1": "Puebla"
+   },
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "237": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "238": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "241": [
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "243": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "244": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "245": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "246": [
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "247": [
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "248": [
+   {
+    "admin1": "Tlaxcala"
+   },
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "249": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "271": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "272": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "273": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "274": [
+   {
+    "admin1": "Oaxaca"
+   },
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "275": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "276": [
+   {
+    "admin1": "Puebla"
+   },
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "278": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "279": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "281": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "282": [
+   {
+    "admin1": "Puebla"
+   },
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "283": [
+   {
+    "admin1": "Veracruz"
+   },
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "284": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "285": [
+   {
+    "admin1": "Veracruz"
+   },
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "287": [
+   {
+    "admin1": "Veracruz"
+   },
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "288": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "294": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "296": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "297": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "311": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "312": [
+   {
+    "admin1": "Colima"
+   }
+  ],
+  "313": [
+   {
+    "admin1": "Colima"
+   },
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "314": [
+   {
+    "admin1": "Colima"
+   }
+  ],
+  "315": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "316": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "317": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "319": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "321": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "322": [
+   {
+    "admin1": "Jalisco"
+   },
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "323": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "324": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "325": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "326": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "327": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "328": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "329": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Jalisco",
+    "city": "Guadalajara",
+    "note": "Guadalajara and its metropolitan area"
+   }
+  ],
+  "341": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "342": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "343": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "344": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "345": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "346": [
+   {
+    "admin1": "Zacatecas"
+   },
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "347": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "348": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "349": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "351": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "352": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "353": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "354": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "355": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "356": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "357": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "358": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "359": [
+   {
+    "admin1": "Michoacán",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "371": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "372": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "373": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "374": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "375": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "376": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "377": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "378": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "381": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "382": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "383": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "384": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "385": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "386": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "387": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "388": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "389": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "391": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "392": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "393": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "394": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "395": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "411": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "412": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "413": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "414": [
+   {
+    "admin1": "Querétaro"
+   }
+  ],
+  "415": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "417": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "418": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "419": [
+   {
+    "admin1": "Querétaro"
+   },
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "421": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "422": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "423": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "424": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "425": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "426": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "427": [
+   {
+    "admin1": "Estado de México"
+   },
+   {
+    "admin1": "Querétaro"
+   }
+  ],
+  "428": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "429": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "431": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "432": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "433": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "434": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "435": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "436": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "437": [
+   {
+    "admin1": "Jalisco"
+   },
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "438": [
+   {
+    "admin1": "Guanajuato"
+   },
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "440": [
+   {
+    "admin1": "San Luis Potosí",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "441": [
+   {
+    "admin1": "Querétaro"
+   }
+  ],
+  "442": [
+   {
+    "admin1": "Querétaro",
+    "city": "Querétaro"
+   }
+  ],
+  "443": [
+   {
+    "admin1": "Michoacán",
+    "city": "Morelia"
+   }
+  ],
+  "444": [
+   {
+    "admin1": "San Luis Potosí",
+    "city": "San Luis Potosí"
+   }
+  ],
+  "445": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "446": [
+   {
+    "admin1": "Querétaro",
+    "city": "Querétaro",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "447": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "448": [
+   {
+    "admin1": "Querétaro"
+   }
+  ],
+  "449": [
+   {
+    "admin1": "Aguascalientes",
+    "city": "Aguascalientes"
+   }
+  ],
+  "451": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "452": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "453": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "454": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "455": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "456": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "457": [
+   {
+    "admin1": "Zacatecas"
+   },
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "458": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "459": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "461": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "462": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "463": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "464": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "465": [
+   {
+    "admin1": "Aguascalientes"
+   }
+  ],
+  "466": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "467": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "468": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "469": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "471": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "472": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "473": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "474": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "475": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "476": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "477": [
+   {
+    "admin1": "Guanajuato",
+    "city": "León"
+   }
+  ],
+  "478": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "479": [
+   {
+    "admin1": "Guanajuato",
+    "city": "León",
+    "note": "overlay pair 477/479 for León"
+   }
+  ],
+  "481": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "482": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "483": [
+   {
+    "admin1": "San Luis Potosí"
+   },
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "485": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "486": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "487": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "488": [
+   {
+    "admin1": "San Luis Potosí"
+   },
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "489": [
+   {
+    "admin1": "San Luis Potosí"
+   },
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "492": [
+   {
+    "admin1": "Zacatecas",
+    "city": "Zacatecas"
+   }
+  ],
+  "493": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "494": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "495": [
+   {
+    "admin1": "Aguascalientes"
+   },
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "496": [
+   {
+    "admin1": "Zacatecas"
+   },
+   {
+    "admin1": "Jalisco"
+   },
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "498": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "499": [
+   {
+    "admin1": "Jalisco"
+   },
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Ciudad de México",
+    "note": "Ciudad de México and its metropolitan area (the directory also lists localities in other states, mainly the Estado de México conurbation); 55 and 56 are an overlay pair"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Ciudad de México",
+    "note": "overlay of 55 (Mexico City)"
+   }
+  ],
+  "588": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "591": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "592": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "593": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "594": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "595": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "596": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "599": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "612": [
+   {
+    "admin1": "Baja California Sur"
+   }
+  ],
+  "613": [
+   {
+    "admin1": "Baja California Sur"
+   }
+  ],
+  "614": [
+   {
+    "admin1": "Chihuahua",
+    "city": "Chihuahua"
+   }
+  ],
+  "615": [
+   {
+    "admin1": "Baja California Sur"
+   }
+  ],
+  "616": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "618": [
+   {
+    "admin1": "Durango",
+    "city": "Durango"
+   }
+  ],
+  "621": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "622": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "623": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "624": [
+   {
+    "admin1": "Baja California Sur"
+   }
+  ],
+  "625": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "626": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "627": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "628": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "629": [
+   {
+    "admin1": "Durango"
+   },
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "631": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "632": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "633": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "634": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "635": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "636": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "637": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "638": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "639": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "641": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "642": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "643": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "644": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "645": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "646": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "647": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "648": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "649": [
+   {
+    "admin1": "Chihuahua"
+   },
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "651": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "652": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "653": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "656": [
+   {
+    "admin1": "Chihuahua",
+    "city": "Ciudad Juárez"
+   }
+  ],
+  "657": [
+   {
+    "admin1": "Chihuahua",
+    "city": "Ciudad Juárez",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "659": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "661": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "662": [
+   {
+    "admin1": "Sonora",
+    "city": "Hermosillo"
+   }
+  ],
+  "663": [
+   {
+    "admin1": "Baja California",
+    "city": "Tijuana",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "664": [
+   {
+    "admin1": "Baja California",
+    "city": "Tijuana",
+    "note": "overlay pair 663/664 for Tijuana"
+   }
+  ],
+  "665": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "667": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "668": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "669": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "671": [
+   {
+    "admin1": "Durango"
+   },
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "672": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "673": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "674": [
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "675": [
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "676": [
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "677": [
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "686": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "687": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "694": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "695": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "696": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "697": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "698": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "711": [
+   {
+    "admin1": "Estado de México"
+   },
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "712": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "713": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "714": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "715": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "716": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "717": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "718": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "719": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "720": [
+   {
+    "admin1": "Estado de México",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "721": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "722": [
+   {
+    "admin1": "Estado de México",
+    "city": "Toluca"
+   }
+  ],
+  "723": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "724": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "725": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "726": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "727": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "728": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "729": [
+   {
+    "admin1": "Estado de México",
+    "city": "Toluca",
+    "note": "overlay pair 722/729 (and 720) for Toluca"
+   }
+  ],
+  "731": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "732": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "733": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "734": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "735": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "736": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "737": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "738": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "739": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "741": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "742": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "743": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "744": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "745": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "746": [
+   {
+    "admin1": "Veracruz"
+   },
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "747": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "748": [
+   {
+    "admin1": "Hidalgo"
+   },
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "749": [
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "751": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "753": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "754": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "755": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "756": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "758": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "759": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "761": [
+   {
+    "admin1": "Hidalgo",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Estado de México",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "762": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "763": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "764": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "765": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "766": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "767": [
+   {
+    "admin1": "Guerrero",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Estado de México",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "768": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "769": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "771": [
+   {
+    "admin1": "Hidalgo",
+    "city": "Pachuca"
+   }
+  ],
+  "772": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "773": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "774": [
+   {
+    "admin1": "Hidalgo",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "775": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "776": [
+   {
+    "admin1": "Puebla",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Hidalgo",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "777": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "778": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "779": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "781": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "782": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "783": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "784": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "785": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "786": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "789": [
+   {
+    "admin1": "Veracruz",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Hidalgo",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "791": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "797": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Nuevo León",
+    "city": "Monterrey",
+    "note": "Monterrey and its metropolitan area"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "823": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "824": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "825": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "826": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "828": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "829": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "831": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "832": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "833": [
+   {
+    "admin1": "Tamaulipas",
+    "note": "the directory also lists localities in other states under this code",
+    "city": "Tampico"
+   }
+  ],
+  "834": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "835": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "836": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "841": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "842": [
+   {
+    "admin1": "Coahuila",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "844": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "845": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "846": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "861": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "862": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "864": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "866": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "867": [
+   {
+    "admin1": "Tamaulipas",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Coahuila",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "868": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "869": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "871": [
+   {
+    "admin1": "Coahuila",
+    "note": "the directory also lists localities in other states under this code",
+    "city": "Torreón"
+   }
+  ],
+  "872": [
+   {
+    "admin1": "Coahuila",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "873": [
+   {
+    "admin1": "Nuevo León",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Coahuila",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "877": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "878": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "891": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "892": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "894": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "897": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "899": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "913": [
+   {
+    "admin1": "Tabasco",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Campeche",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "914": [
+   {
+    "admin1": "Tabasco"
+   }
+  ],
+  "916": [
+   {
+    "admin1": "Chiapas",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "917": [
+   {
+    "admin1": "Tabasco",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Chiapas",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "918": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "919": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "921": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "922": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "923": [
+   {
+    "admin1": "Tabasco",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "924": [
+   {
+    "admin1": "Veracruz",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Oaxaca",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "932": [
+   {
+    "admin1": "Chiapas",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "933": [
+   {
+    "admin1": "Tabasco"
+   }
+  ],
+  "934": [
+   {
+    "admin1": "Tabasco",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Chiapas",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "936": [
+   {
+    "admin1": "Tabasco"
+   }
+  ],
+  "937": [
+   {
+    "admin1": "Tabasco"
+   }
+  ],
+  "938": [
+   {
+    "admin1": "Campeche"
+   }
+  ],
+  "951": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "953": [
+   {
+    "admin1": "Oaxaca",
+    "note": "the directory also lists localities in other states under this code"
+   }
+  ],
+  "954": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "958": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "961": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "962": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "963": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "964": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "965": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "966": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "967": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "968": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "969": [
+   {
+    "admin1": "Yucatán"
+   }
+  ],
+  "971": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "981": [
+   {
+    "admin1": "Campeche"
+   }
+  ],
+  "982": [
+   {
+    "admin1": "Campeche"
+   }
+  ],
+  "983": [
+   {
+    "admin1": "Quintana Roo"
+   },
+   {
+    "admin1": "Campeche",
+    "note": "the directory also lists localities in Campeche under this code"
+   }
+  ],
+  "984": [
+   {
+    "admin1": "Quintana Roo"
+   }
+  ],
+  "985": [
+   {
+    "admin1": "Yucatán"
+   }
+  ],
+  "986": [
+   {
+    "admin1": "Yucatán"
+   }
+  ],
+  "987": [
+   {
+    "admin1": "Quintana Roo",
+    "city": "Cozumel"
+   }
+  ],
+  "988": [
+   {
+    "admin1": "Yucatán"
+   }
+  ],
+  "990": [
+   {
+    "admin1": "Yucatán",
+    "city": "Mérida",
+    "note": "code listed by one secondary source only (see _meta.source)"
+   }
+  ],
+  "991": [
+   {
+    "admin1": "Yucatán"
+   }
+  ],
+  "992": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "993": [
+   {
+    "admin1": "Tabasco"
+   }
+  ],
+  "994": [
+   {
+    "admin1": "Oaxaca",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Chiapas",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "995": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "996": [
+   {
+    "admin1": "Campeche"
+   }
+  ],
+  "997": [
+   {
+    "admin1": "Yucatán",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   },
+   {
+    "admin1": "Quintana Roo",
+    "unverified": true,
+    "note": "two directory sources name different states for this code"
+   }
+  ],
+  "998": [
+   {
+    "admin1": "Quintana Roo",
+    "city": "Cancún"
+   }
+  ],
+  "999": [
+   {
+    "admin1": "Yucatán",
+    "city": "Mérida"
+   }
+  ]
+ }
+}

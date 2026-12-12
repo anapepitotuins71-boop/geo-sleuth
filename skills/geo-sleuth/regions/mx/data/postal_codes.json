@@ -1,0 +1,507 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "source": [
+   "https://github.com/zauberware/postal-codes-json-xml-csv (data/MX.zip, GeoNames postal codes of Mexico, 144,655 codes; CP → state by INEGI code, collapsed to the first two digits; CC BY 4.0)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY 4.0 (GeoNames)",
+  "normalize": {
+   "strip": " .-",
+   "drop_prefix": [
+    "MX",
+    "CP",
+    "cp",
+    "Cp"
+   ]
+  },
+  "key_pattern": "^\\d{2}(?=\\d{3}$|$)",
+  "prefix_keys": true,
+  "usage": "a 5-digit código postal (06600, C.P. 44100) or just its first two digits (06); keep the leading zero of 01000-09999",
+  "note": "The first two digits of the CP name a state (in the dataset every prefix belongs to exactly one state). Mexico City is 01-16 and the Estado de México 50-57; Jalisco 44-49; Nuevo León 64-67; Yucatán 97. The CP is assigned by postal zone, so a colonia near a state line can sit in the neighbouring state's range.",
+  "miss_note": "a prefix not in the table (17, 18 and 19 are unused; Mexican CPs run 01000-99999), a 4-digit value that lost its leading zero, or another country's 5-digit code; add --country mx when the sign, plate or phone points to Mexico",
+  "count": 96
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Ciudad de México"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "Aguascalientes"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Baja California"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Baja California Sur"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Campeche"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Coahuila"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Colima"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Chiapas"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Chihuahua"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Durango"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Guanajuato"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Guerrero"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Hidalgo"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Jalisco"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "53": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "54": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "55": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "56": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "57": [
+   {
+    "admin1": "Estado de México"
+   }
+  ],
+  "58": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "59": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "60": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "61": [
+   {
+    "admin1": "Michoacán"
+   }
+  ],
+  "62": [
+   {
+    "admin1": "Morelos"
+   }
+  ],
+  "63": [
+   {
+    "admin1": "Nayarit"
+   }
+  ],
+  "64": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "65": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "66": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "67": [
+   {
+    "admin1": "Nuevo León"
+   }
+  ],
+  "68": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "69": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "70": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "71": [
+   {
+    "admin1": "Oaxaca"
+   }
+  ],
+  "72": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "73": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "74": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "75": [
+   {
+    "admin1": "Puebla"
+   }
+  ],
+  "76": [
+   {
+    "admin1": "Querétaro"
+   }
+  ],
+  "77": [
+   {
+    "admin1": "Quintana Roo"
+   }
+  ],
+  "78": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "79": [
+   {
+    "admin1": "San Luis Potosí"
+   }
+  ],
+  "80": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "81": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "82": [
+   {
+    "admin1": "Sinaloa"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "84": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "85": [
+   {
+    "admin1": "Sonora"
+   }
+  ],
+  "86": [
+   {
+    "admin1": "Tabasco"
+   }
+  ],
+  "87": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "88": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "89": [
+   {
+    "admin1": "Tamaulipas"
+   }
+  ],
+  "90": [
+   {
+    "admin1": "Tlaxcala"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "92": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "94": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "95": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "96": [
+   {
+    "admin1": "Veracruz"
+   }
+  ],
+  "97": [
+   {
+    "admin1": "Yucatán"
+   }
+  ],
+  "98": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ],
+  "99": [
+   {
+    "admin1": "Zacatecas"
+   }
+  ]
+ }
+}
