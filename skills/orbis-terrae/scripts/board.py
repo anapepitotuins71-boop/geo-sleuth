@@ -33,6 +33,8 @@ Rules are written as code, not left to self-discipline:
   move       put a candidate under another candidate (a point under its road) so its supporting evidence counts there
   country    set the country context: apply restricts region-pack lookups to it, next uses its pack's tips
   ingest     record the clues intake.py found (intake.json); calling codes are looked up, country hints (script, ccTLD, currency, UTC offset) become capped evidence
+  envmatch   import visual-environment map matches (envmatch.py) as bounded-weight hints (never excludes zones)
+  render     render a standalone SVG/PNG reasoning diagram directly from board.json (render_reasoning.py)
   log        print the ledger
 
 Examples:
@@ -81,6 +83,8 @@ COVERS_MIN = 0.5  # --covers must cover at least this fraction of the candidate'
 STATUS = ["observed", "read", "inferred", "computed"]
 # Likelihood ratio caps: inferences can only rank; only text read and computed results can move the score a lot
 LR_CAP = {"inferred": 3.0, "observed": 5.0, "read": 50.0, "computed": 50.0}
+# Visual-environment OSM matching is always bounded and never excludes zones (OSM coverage can be incomplete)
+ENVMATCH_LR_CAP = 3.0
 INGEST_SCRIPT_KINDS = ("script", "language", "letters")   # ingest clue kinds that read the writing system, as script patterns do
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")   # clues.py tables in data/, not region packs
 CHEAP_OPS = [
@@ -99,7 +103,20 @@ def _norm(s: str) -> str:
 
 def _clue_kind(kind: str) -> str:
     # Accept the long spelling in new clues and in boards written by older versions.
-    return "infra" if kind.strip().lower() in ("infra", "infrastructure") else kind
+    low = (kind or "").strip().lower()
+    if low in ("infra", "infrastructure"):
+        return "infra"
+    if low in ("envmatch", "env-match", "env_match"):
+        return "envmatch"
+    return kind
+
+
+def _clue_cap(cl: dict) -> float:
+    """Maximum likelihood ratio allowed for a clue; envmatch is always bounded to ENVMATCH_LR_CAP."""
+    cap = LR_CAP[cl["status"]]
+    if _clue_kind(cl.get("kind", "")) == "envmatch":
+        return min(cap, ENVMATCH_LR_CAP)
+    return cap
 
 
 def _load(p: Path) -> dict:
@@ -571,8 +588,9 @@ def cmd_clue(args, p: Path) -> None:
         b["clues"][kid]["resolves"] = resolves
     _log(b, f"clue {kid} [{kind}/{args.status}] {args.text}" + (f"; resolves {', '.join(resolves)}" if resolves else ""))
     _save(p, b)
-    cap = LR_CAP[args.status]
-    print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if args.status in ("inferred", "observed") else ", usable for exclude (still needs a computed file)"))
+    cap = _clue_cap(b["clues"][kid])
+    no_excl = args.status in ("inferred", "observed") or kind == "envmatch"
+    print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if no_excl else ", usable for exclude (still needs a computed file)"))
 
 
 def _parse_lr(items: list[str] | None, default: float | None) -> list[tuple[str, float]]:
@@ -610,7 +628,7 @@ def cmd_evidence(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}; run `board.py clue` first")
     cl = b["clues"][args.clue]
-    cap = LR_CAP[cl["status"]]
+    cap = _clue_cap(cl)
     fors, againsts = _parse_lr(args.for_, 3.0), _parse_lr(args.against, 1 / 3)
     # The direction is in the flag: --against X:4 used to be recorded as support ×4, --for X:0.3 as opposition
     wrong = [f"--for {n}:{v:g}" for n, v in fors if v < 1] + [f"--against {n}:{v:g}" for n, v in againsts if v > 1]
@@ -655,6 +673,9 @@ def cmd_exclude(args, p: Path) -> None:
     if cl["status"] not in ("read", "computed"):
         sys.exit(f"Clue {args.clue} is \"{cl['status']}\" (inferred/observed): it can't exclude, only `evidence --against {cname}:0.34`. "
                  f"Hard rule 9: exclusion and confirmation use the same standard.")
+    if _clue_kind(cl.get("kind", "")) == "envmatch":
+        sys.exit(f"Clue {args.clue} is \"envmatch\" (visual map environment match): OSM data can be incomplete, so it carries bounded weight "
+                 f"(cap {ENVMATCH_LR_CAP:g}) and can never exclude candidates or zones. Use `board.py evidence` instead.")
     if not args.computed or not Path(args.computed).exists():
         sys.exit("Exclusion must attach a computed file (--computed, e.g. geo.py frame output or a terrain.py comparison image), and the file must actually exist")
     c = b["candidates"][cname]
@@ -1205,7 +1226,7 @@ def cmd_apply(args, p: Path) -> str:
         _save(p, b)
         return d.get("status") or "none"
     # Hard rule 9: the clue's status caps the ratio, also when apply scores an observed or inferred clue given with --clue
-    cap = LR_CAP.get(b["clues"][kid]["status"], 50.0)
+    cap = _clue_cap(b["clues"][kid])
     lr = min(args.lr, cap)
     if lr < args.lr:
         print(f"Clue {kid} is \"{b['clues'][kid]['status']}\": likelihood ratio clamped {args.lr:g}→{lr:g} (others 1/{lr:g}).")
@@ -1599,6 +1620,190 @@ def cmd_ingest(args, p: Path) -> None:
             print(f"  - {f}")
 
 
+def cmd_envmatch(args, p: Path) -> None:
+    """Import envmatch.py results as a single bounded-weight clue that never excludes zones."""
+    src = Path(args.result)
+    if not src.exists():
+        sys.exit(f"No {src}: run `envmatch.py ... --out {src}` first")
+    data = json.loads(src.read_text(encoding="utf-8"))
+    cands = data.get("candidates")
+    query = data.get("query") or {}
+    if not isinstance(cands, list):
+        sys.exit(f"{src} is not an envmatch.py JSON result (missing 'candidates' list)")
+    if args.level not in LEVELS:
+        sys.exit(f"--level must be one of {LEVELS}")
+
+    b = _load(p)
+    parent = _resolve_parent(b, args.parent, args.level)
+    resolved = str(src.resolve())
+    feats = query.get("features") or {}
+    feat_names = []
+    for k, v in feats.items():
+        if isinstance(v, list):
+            feat_names.extend(f"{k}:{x}" for x in v)
+        elif v is True:
+            feat_names.append(k)
+        else:
+            feat_names.append(f"{k}:{v}")
+    summary = ", ".join(feat_names[:8]) + (" …" if len(feat_names) > 8 else "")
+    lat_q, lon_q, rad_q = query.get("lat"), query.get("lon"), query.get("radius_m")
+    clue_text = (f"envmatch ({summary}) within {rad_q:.0f} m of {lat_q:.4f},{lon_q:.4f}"
+                 if isinstance(lat_q, (int, float)) and isinstance(lon_q, (int, float)) and isinstance(rad_q, (int, float))
+                 else f"envmatch ({summary})")
+
+    kid = args.clue
+    if kid:
+        if kid not in b["clues"]:
+            sys.exit(f"No clue {kid}; omit --clue to create a new envmatch clue")
+    else:
+        kid = next((k for k, c in b["clues"].items()
+                    if _clue_kind(c.get("kind", "")) == "envmatch" and c.get("file") == resolved), None)
+    if kid:
+        b["clues"][kid].update({"text": clue_text, "kind": "envmatch", "status": "observed", "file": resolved,
+                                "source": "envmatch.py"})
+    else:
+        kid = f"K{len(b['clues']) + 1}"
+        while kid in b["clues"]:
+            kid = f"K{int(kid[1:]) + 1}"
+        b["clues"][kid] = {"text": clue_text, "kind": "envmatch", "status": "observed", "file": resolved,
+                           "source": "envmatch.py", "used": False}
+
+    # Keep structured search + feature match metadata on the clue so render_reasoning.py can display it directly
+    b["clues"][kid]["envmatch"] = {
+        "query": query,
+        "feature_count": data.get("feature_count", len(feat_names)),
+        "top_candidates": [
+            {
+                "rank": h.get("rank"),
+                "name": h.get("name"),
+                "lat": h.get("lat"),
+                "lon": h.get("lon"),
+                "score": h.get("score"),
+                "matched_count": h.get("matched_count"),
+                "total_features": h.get("total_features"),
+                "matched_features": h.get("matched_features") or [],
+                "unmatched_features": h.get("unmatched_features") or [],
+            }
+            for h in cands[: max(args.top, 5)]
+        ],
+    }
+
+    lr_cap = min(max(1.0, float(args.max_lr)), ENVMATCH_LR_CAP)
+    if args.max_lr > ENVMATCH_LR_CAP:
+        print(f"Note: envmatch weight is capped at {ENVMATCH_LR_CAP:g} (requested {args.max_lr:g}); OSM matches never exclude zones.")
+
+    hits = cands[: max(0, int(args.top))]
+    if not hits:
+        _log(b, f"envmatch {kid} ({src.name}): 0 matching spots; no candidates excluded")
+        _save(p, b)
+        print(f"{kid} recorded (0 matching positions in {src}; no candidates added or excluded).")
+        return
+
+    match_dist_m = max(float(args.radius), 80.0)
+    scored_names: list[str] = []
+    added_names: list[str] = []
+
+    def _find_existing_near(lat: float, lon: float) -> str | None:
+        best_name, best_d = None, match_dist_m + 1.0
+        for cname, c in b["candidates"].items():
+            if c.get("status") == "excluded" or c["level"] != args.level:
+                continue
+            if parent and c.get("parent") and _norm(c["parent"]) != _norm(parent):
+                continue
+            ctr = _center_of(c)
+            if ctr:
+                d = _cov_span_m(ctr, (lat, lon))
+                if d <= match_dist_m and d < best_d:
+                    best_name, best_d = cname, d
+            elif _inside(c, lat, lon, pad_m=30):
+                return cname
+        return best_name
+
+    for h in hits:
+        hlat, hlon = float(h["lat"]), float(h["lon"])
+        score = max(0.0, min(1.0, float(h.get("score", 0.0))))
+        lr = round(min(lr_cap, max(1.0, 1.0 + (lr_cap - 1.0) * score)), 3)
+        cname = _find_existing_near(hlat, hlon)
+        if not cname:
+            if args.no_add:
+                continue
+            raw_name = str(h.get("name") or f"envmatch #{h.get('rank', 1)}")
+            cname = _slot(b, raw_name, parent, None, args.level) or raw_name
+            if cname not in b["candidates"]:
+                b["candidates"][cname] = {
+                    "level": args.level,
+                    "parent": parent,
+                    "bbox": _bbox_around(hlat, hlon, args.radius),
+                    "scan_bbox": None,
+                    "center": [round(hlat, 6), round(hlon, 6)],
+                    "prior": 1.0,
+                    "status": "open",
+                    "note": f"envmatch {h.get('matched_count', 0)}/{h.get('total_features', 0)} features (score {score:.2f})",
+                    "from": str(src),
+                }
+                added_names.append(cname)
+        # Attach matched features on the candidate so render_reasoning.py and inspection show why it matched
+        b["candidates"][cname]["envmatch"] = {
+            "score": score,
+            "matched_count": h.get("matched_count", 0),
+            "total_features": h.get("total_features", 0),
+            "matched_features": h.get("matched_features") or [],
+            "unmatched_features": h.get("unmatched_features") or [],
+        }
+        mf_lbls = [m.get("feature", "") for m in (h.get("matched_features") or []) if m.get("feature")]
+        why = f"envmatch {h.get('matched_count', 0)}/{h.get('total_features', 0)} features (score {score:.2f}): {', '.join(mf_lbls[:5])}"
+        _put_evidence(b, {
+            "clue": kid,
+            "candidate": cname,
+            "lr": lr,
+            "why": why,
+            "file": str(src),
+            "cmd": f"board.py envmatch {src.name}",
+        })
+        scored_names.append(f"{cname} ×{lr:.2g}")
+
+    if scored_names:
+        b["clues"][kid]["used"] = True
+    _log(b, f"envmatch {kid} ({src.name}) → {', '.join(scored_names) or 'none'} (cap {lr_cap:g}, no exclusions)")
+    _save(p, b)
+
+    hints = [h for k in added_names for h in [_skip_hint(b, k)] if h]
+    if hints:
+        print(f"NOTE {hints[0]}" + (f" (and {len(hints) - 1} more)" if len(hints) > 1 else ""))
+    print(f"{kid} (envmatch, bounded cap {lr_cap:g}, never excludes): {', '.join(scored_names) or 'no candidates touched'}")
+
+
+def cmd_render(args, p: Path) -> None:
+    """Render a code-generated SVG or PNG visual explanation directly from the board state."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import render_reasoning
+    b = _load(p)
+    out = Path(args.out)
+    sun_override = None
+    if args.sun_az is not None or args.shadow_bearing is not None:
+        sun_override = {}
+        if args.sun_az is not None:
+            sun_override["sun_azimuth"] = float(args.sun_az)
+        if args.sun_elev is not None:
+            sun_override["sun_elevation"] = float(args.sun_elev)
+        if args.shadow_bearing is not None:
+            sun_override["shadow_bearing"] = float(args.shadow_bearing)
+        if args.shadow_ratio is not None:
+            sun_override["shadow_ratio"] = float(args.shadow_ratio)
+    result_path = render_reasoning.render_board(
+        b,
+        out,
+        board_dir=p.parent,
+        prior_by=args.prior_by,
+        title=args.title,
+        width=args.width,
+        fmt=args.format,
+        sun_override=sun_override,
+    )
+    print(f"Rendered reasoning diagram -> {result_path}")
+
+
 def cmd_log(args, p: Path) -> None:
     b = _load(p)
     print("\n".join(b.get("log", [])[-args.n:]))
@@ -1727,6 +1932,27 @@ def main() -> None:
     ig.add_argument("--lr", type=float, default=10.0, help="likelihood ratio for calling-code lookups from text read (default 10)")
     ig.add_argument("--max-text", type=int, default=8, help="at most this many place-name clues from OCR")
 
+    em = sub.add_parser("envmatch", help="import envmatch.py visual-environment hits as a bounded-weight clue (never excludes zones)")
+    em.add_argument("result", help="JSON output from `envmatch.py --out env.json`")
+    em.add_argument("--level", default="point", help=f"candidate level for imported spots (default point; one of {'/'.join(LEVELS)})")
+    em.add_argument("--parent", help="parent candidate on the board")
+    em.add_argument("--top", type=int, default=5, help="maximum top envmatch positions to score/import (default 5)")
+    em.add_argument("--radius", type=float, default=120.0, help="extent radius in meters for newly added point candidates (default 120)")
+    em.add_argument("--max-lr", type=float, default=ENVMATCH_LR_CAP, help=f"maximum likelihood ratio (clamped to <= {ENVMATCH_LR_CAP:g})")
+    em.add_argument("--clue", help="reuse an existing clue id instead of creating a new one")
+    em.add_argument("--no-add", action="store_true", help="only score matching existing candidates, do not create new point candidates")
+
+    rd = sub.add_parser("render", help="generate a code-only SVG or PNG diagram explaining the board's reasoning")
+    rd.add_argument("--out", default="reasoning.svg", help="output image path (.svg or .png; default reasoning.svg)")
+    rd.add_argument("--format", choices=["svg", "png"], help="force output format (inferred from --out extension if omitted)")
+    rd.add_argument("--title", help="optional title override")
+    rd.add_argument("--prior-by", choices=["none", "area"], default="none")
+    rd.add_argument("--width", type=int, default=1400, help="image width in pixels (default 1400)")
+    rd.add_argument("--sun-az", type=float, help="optional sun azimuth in degrees (0=N, clockwise)")
+    rd.add_argument("--sun-elev", type=float, help="optional sun elevation in degrees")
+    rd.add_argument("--shadow-bearing", type=float, help="optional shadow direction in degrees")
+    rd.add_argument("--shadow-ratio", type=float, help="optional shadow-to-height length ratio")
+
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)
 
@@ -1735,7 +1961,8 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}
+          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest,
+          "envmatch": cmd_envmatch, "render": cmd_render}
     fn[args.cmd](args, p)
 
 
