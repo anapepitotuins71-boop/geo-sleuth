@@ -5,7 +5,7 @@
 # ///
 """Sky geometry: sun position, shadows, satellite TV dishes.
 
-Sun position uses the NOAA algorithm (Meeus), error about 0.01° for 1950–2050, with atmospheric refraction correction.
+Sun position uses the NOAA algorithm (Meeus), with approximate atmospheric refraction correction (weather and horizon dependent).
 Azimuths are always compass bearings: 0=north, clockwise. Times can carry a time zone (--tz Asia/Shanghai); the default is UTC.
 
   pos     sun azimuth, elevation angle, shadow length of a 1 m object, and shadow bearing at a given place and time
@@ -50,6 +50,28 @@ _D = math.degrees
 _R = math.radians
 
 
+def _utc(dt: datetime) -> datetime:
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise ValueError("Solar calculations require a timezone-aware datetime")
+    return dt.astimezone(timezone.utc)
+
+
+def equation_of_time(dt: datetime) -> float:
+    """Apparent minus mean solar time, in minutes (NOAA/Meeus)."""
+    return _sun_core(_utc(dt))[1]
+
+
+def atmospheric_refraction(elevation: float) -> float:
+    """NOAA standard-atmosphere correction in degrees; not a weather model.
+
+    Source: https://gml.noaa.gov/grad/solcalc/calcdetails.html
+    Input is geometric solar elevation, not apparent elevation.
+    """
+    if not math.isfinite(elevation) or not -90 <= elevation <= 90:
+        raise ValueError("Geometric elevation must be finite and within -90..90 degrees")
+    return _refraction(elevation)
+
+
 def _sun_core(dt_utc: datetime) -> tuple[float, float]:
     """Returns (solar declination °, equation of time in minutes)."""
     jd = dt_utc.timestamp() / 86400 + 2440587.5
@@ -85,10 +107,14 @@ def _refraction(h: float) -> float:
 
 def sun_position(lat: float, lon: float, dt_utc: datetime, refraction: bool = True) -> tuple[float, float]:
     """(azimuth °, elevation angle °). dt_utc must carry the UTC time zone."""
+    dt_utc = _utc(dt_utc)
     decl, eqt = _sun_core(dt_utc)
     minutes = dt_utc.hour * 60 + dt_utc.minute + dt_utc.second / 60 + dt_utc.microsecond / 6e7
     tst = (minutes + eqt + 4 * lon) % 1440
-    ha = tst / 4 + 180 if tst / 4 < 0 else tst / 4 - 180
+    return _position_at_hour_angle(lat, decl, tst / 4 - 180, refraction)
+
+
+def _position_at_hour_angle(lat: float, decl: float, ha: float, refraction: bool = True) -> tuple[float, float]:
     cz = math.sin(_R(lat)) * math.sin(_R(decl)) + math.cos(_R(lat)) * math.cos(_R(decl)) * math.cos(_R(ha))
     zen = _D(math.acos(max(-1.0, min(1.0, cz))))
     elev = 90 - zen
@@ -99,12 +125,13 @@ def sun_position(lat: float, lon: float, dt_utc: datetime, refraction: bool = Tr
         ca = max(-1.0, min(1.0, (math.sin(_R(lat)) * math.cos(_R(zen)) - math.sin(_R(decl))) / denom))
         az = (_D(math.acos(ca)) + 180) % 360 if ha > 0 else (540 - _D(math.acos(ca))) % 360
     if refraction:
-        elev += _refraction(elev)
+        elev += atmospheric_refraction(elev)
     return az, elev
 
 
 def subsolar_point(dt_utc: datetime) -> tuple[float, float]:
     """Subsolar point (lat, lon). At a given moment, the points with the same sun elevation angle form a circle centered on it with radius 90°-elevation angle."""
+    dt_utc = _utc(dt_utc)
     decl, eqt = _sun_core(dt_utc)
     minutes = dt_utc.hour * 60 + dt_utc.minute + dt_utc.second / 60
     lon = -(minutes + eqt - 720) / 4
@@ -194,8 +221,11 @@ def cmd_pos(args) -> None:
     t = _to_utc(args.time, args.tz)
     az, el = sun_position(lat, lon, t)
     ss = subsolar_point(t)
+    geometric = sun_position(lat, lon, t, refraction=False)[1]
     print(json.dumps({
         "utc": t.isoformat(timespec="minutes"), "sun_azimuth": round(az, 2), "sun_elevation": round(el, 2),
+        "equation_of_time_minutes": round(equation_of_time(t), 4),
+        "geometric_elevation": round(geometric, 4), "refraction_degrees": round(el - geometric, 4),
         "shadow_len_per_1m": None if el <= 0 else round(shadow_ratio(el), 3),
         "shadow_bearing": round((az + 180) % 360, 1), "subsolar_point": [round(ss[0], 3), round(ss[1], 3)],
     }, ensure_ascii=False))
