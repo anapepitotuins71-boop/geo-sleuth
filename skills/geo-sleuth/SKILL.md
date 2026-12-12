@@ -57,7 +57,7 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/board.py init --photo photo.jpg
 uv run ${CLAUDE_SKILL_DIR}/scripts/intake.py photo.jpg --out-dir intake/ --board board.json [--box x0,y0,x1,y1 ...]
 ```
 
-`--board` runs `board.py ingest intake/intake.json` at the end: every clue intake found goes on the board with an honest status (metadata and image-search tags inferred, text read cleanly read, the sun check computed), calling codes read in the photo are looked up, and country hints (writing system, country-code domain, currency, the UTC offset of the capture time) become capped evidence on the country candidates. Nothing is excluded by it. Without `--board`, run `board.py ingest intake/intake.json` yourself (`--clues-only` records the clues without evidence).
+`--board` runs `board.py ingest intake/intake.json` at the end: every clue intake found goes on the board with an honest status (metadata and image-search tags inferred, text read cleanly read, the sun check computed), calling codes that two OCR readers read the same way are looked up (one reader's number is listed as a follow-up to check by eye), and country hints (writing system, country-code domain, currency, the UTC offset of the capture time) become capped evidence on the country candidates. Nothing is excluded by it. Without `--board`, run `board.py ingest intake/intake.json` yourself (`--clues-only` records the clues without evidence; a later ingest applies what it held back, once).
 
 **Engines**: `--engines auto` (default) picks them from the text read and the GPS fix, following this table; name them yourself when you know better:
 

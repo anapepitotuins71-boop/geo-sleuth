@@ -4,7 +4,10 @@ currency signs, the Japanese postal mark, Chinese place names.
 
 Every clue says what it points to as a set of ISO 3166-1 alpha-2 codes (`countries`) when it points to countries at all,
 and how strong it is (`lr`, a likelihood ratio board.py clamps by status). `seed` marks the kinds strong enough to create the
-country candidates on an empty board (writing system, country-code domain, postal mark); weaker hints only weigh candidates. These are hints for ranking, never grounds
+country candidates on an empty board (a predominant writing system, country-code domain, postal mark); weaker hints only weigh
+candidates. `closed` marks the few hints whose list really argues against every country outside it (a predominant writing system,
+the 〒 mark): only those lower the countries not listed; every other hint only raises the ones listed. `corroborated` marks a
+lookup whose text two different OCR readers read the same way. These are hints for ranking, never grounds
 for exclusion: a Thai restaurant in London has Thai script, a Spanish shop sign can be anywhere in Latin America.
 Standard library only.
 """
@@ -30,7 +33,7 @@ SCRIPTS = [
     ("Georgian", r"[Ⴀ-ჿᲐ-Ჿ]", ["GE"]),
     ("Armenian", r"[԰-֏]", ["AM"]),
     ("Greek", r"[Ͱ-Ͽἀ-῿]", ["GR", "CY"]),
-    ("Hebrew", r"[֐-׿]", ["IL"]),
+    ("Hebrew", r"[֐-׿]", ["IL", "PS"]),
     ("Ethiopic", r"[ሀ-፿]", ["ET", "ER"]),
     ("Thaana", r"[ހ-޿]", ["MV"]),
     ("Tibetan", r"[ༀ-࿿]", ["CN", "BT", "NP", "IN"]),
@@ -47,6 +50,7 @@ SCRIPTS = [
     ("Cyrillic", r"[Ѐ-ӿԀ-ԯ]", None),
     ("Latin", r"[A-Za-zÀ-ɏḀ-ỿ]", None),
 ]
+SEED_MIN_CHARS, SEED_MIN_SHARE = 6, 0.3     # a script clue creates candidates only past both
 _SCRIPT_RX = [(n, re.compile(rx), c) for n, rx, c in SCRIPTS]
 
 # Letters that narrow a script to a language, checked in this order (Vietnamese before the đ of the Balkans, etc.)
@@ -71,7 +75,7 @@ LETTERS = [
     ("Lithuanian", "ėįų", ["LT"]),
     ("Danish/Norwegian", "øæ", ["DK", "NO", "FO", "GL"]),
     ("German", "ß", ["DE", "AT", "LU", "LI", "BE"]),
-    ("Portuguese", "ãõ", ["PT", "BR", "AO", "MZ", "CV"]),
+    ("Portuguese", "ãõ", ["PT", "BR", "AO", "MZ", "CV", "GW", "ST", "TL", "MO"]),
     ("Croatian/Bosnian/Serbian (Latin)", "ćđ", ["HR", "BA", "RS", "ME"]),
     ("Spanish", "ñ¿¡", None),
 ]
@@ -83,7 +87,7 @@ CAP = r"[A-ZÀ-ÝĀ-ŽŁŚŻŹĆŃÓÆØÅÄÖÜ]"   # a capital letter: the nam
 # Street words by language: (regex, language, countries). Case-sensitive: "Gate B12", "Pay via app", "SORTIE" must not match
 STREET_WORDS = [
     (rf"\b\w*(?:straße|strasse|platz|gasse)\b|\b(?:Straße|Strasse|STRASSE|STRAßE)\b", "German", ["DE", "AT", "CH", "LU", "LI"]),
-    (rf"\b(?:Rua|RUA|Travessa|TRAVESSA|Largo do|Largo da)\s+(?:d[aeo]s?\s+)?{CAP}", "Portuguese", ["PT", "BR", "AO", "MZ"]),
+    (rf"\b(?:Rua|RUA|Travessa|TRAVESSA|Largo do|Largo da)\s+(?:d[aeo]s?\s+)?{CAP}", "Portuguese", ["PT", "BR", "AO", "MZ", "CV", "GW", "ST", "TL", "MO"]),
     (rf"\b(?:Calle|CALLE|Avda\.?|Paseo|PASEO|Carretera|CARRETERA|Callejón)\s+(?:de\s+(?:la\s+|los\s+|las\s+)?|del\s+)?{CAP}", "Spanish", None),
     (rf"\b(?:Carrer|CARRER|Plaça|PLAÇA|Passeig|PASSEIG|Avinguda|AVINGUDA)\s+(?:de\s+|d'|del\s+)?{CAP}", "Catalan", ["ES", "AD"]),
     (rf"\b(?:Rue|RUE|Boulevard|BOULEVARD|Impasse|IMPASSE|Allée|ALLÉE|Chemin|CHEMIN|Avenue de|AVENUE DE)\s+(?:de\s+(?:la\s+)?|du\s+|des\s+|d'|l')?{CAP}", "French", ["FR", "BE", "CH", "LU", "MC", "CA"]),
@@ -114,7 +118,7 @@ def _code(c: str) -> str:
 # (regex, currency, countries)
 CURRENCIES = [
     (rf"€|{_code('EUR')}", "euro", EURO), (rf"£|{_code('GBP')}", "pound sterling", ["GB", "GI", "IM", "JE", "GG", "FK"]),
-    (rf"₩|{_code('KRW')}|\d\s?원", "won", ["KR", "KP"]), (rf"₽|\d\s?(?:руб\.?|р\.)|{_code('RUB')}", "rouble", ["RU", "BY"]),
+    (rf"₩|{_code('KRW')}|\d\s?원", "won", ["KR", "KP"]), (rf"₽|\d\s?руб\.?|{_code('RUB')}", "rouble", ["RU", "BY"]),
     (rf"₹|\bRs\.?\s?\d|{_code('INR')}", "rupee", ["IN", "PK", "LK", "NP"]),
     (rf"₺|\d\s?TL\b|{_code('TRY')}", "Turkish lira", ["TR", "CY"]), (rf"₫|{_code('VND')}|\d\s?đ\b", "dong", ["VN"]), (r"฿|\d\s?บาท", "baht", ["TH"]),
     (rf"₱|\bPHP\s?\d[\d,]*\.\d\d\b", "peso (PH)", ["PH"]),
@@ -126,7 +130,7 @@ CURRENCIES = [
     (r"NT\$\s?\d|新台幣", "New Taiwan dollar", ["TW"]), (r"HK\$\s?\d|港[币幣]", "Hong Kong dollar", ["HK"]), (r"\bMOP\$?\s?\d|澳門元", "pataca", ["MO"]),
     (r"\bRM\s?\d[\d,]*(?:\.\d\d)\b", "ringgit", ["MY"]), (r"\bRp\.?\s?\d", "rupiah", ["ID"]), (r"₦", "naira", ["NG"]), (r"₵|\bGH₵", "cedi", ["GH"]),
     (r"₲", "guaraní", ["PY"]), (r"₡", "colón", ["CR", "SV"]), (r"₭", "kip", ["LA"]), (r"៛", "riel", ["KH"]), (r"₮", "tögrög", ["MN"]),
-    (rf"{_code('CHF')}|\bFr\.\s?\d", "Swiss franc", ["CH", "LI"]),
+    (rf"{_code('CHF')}|\bFr\.\s?\d+[.,](?:\d\d|–|-)(?![.\d])", "Swiss franc", ["CH", "LI"]),
     (rf"\d\s?kr\b|{_code('SEK')}|{_code('NOK')}|{_code('DKK')}|{_code('ISK')}", "krona/krone", ["SE", "NO", "DK", "IS", "FO", "GL"]),
 ]
 _CUR_RX = [(re.compile(rx), n, c) for rx, n, c in CURRENCIES]
@@ -222,11 +226,16 @@ def _src(item: dict) -> str:
     return f"OCR {item.get('pass', '?')} {item.get('conf', 0):.2f} box {item.get('box')}"
 
 
+def _backends(item: dict) -> int:
+    """How many different OCR readers read this line the same way (1 for older output without the field)."""
+    return int(item.get("backends") or 1)
+
+
 def _status(item: dict, min_conf: float = 0.8) -> str:
-    """Text read in the full-resolution pass with good confidence, or confirmed by two passes, counts as read;
-    text only read after upscaling/tiling is a hypothesis."""
-    agree = item.get("agree") or 1
-    if (item.get("pass") in ("full", "enh") and item.get("conf", 0) >= min_conf) or (agree >= 2 and item.get("conf", 0) >= 0.6):
+    """Text read in the full-resolution pass with good confidence, or read the same way by two different OCR readers, counts as
+    read; text only read after upscaling/tiling is a hypothesis. Several passes of one reader over the same pixels share its
+    errors, so they don't make a line read."""
+    if (item.get("pass") in ("full", "enh") and item.get("conf", 0) >= min_conf) or (_backends(item) >= 2 and item.get("conf", 0) >= 0.6):
         return "read"
     return "inferred"
 
@@ -239,6 +248,14 @@ def from_ocr(items: list[dict]) -> list[dict]:
     def add(c: dict) -> None:
         key = (c["kind"], str(c["value"]).lower())
         if key in seen:
+            # the same clue on another line: keep the better reading of it
+            old = next(x for x in clues if (x["kind"], str(x["value"]).lower()) == key)
+            if c.get("status") == "read" and old.get("status") != "read":
+                old.update(status="read", source=c.get("source", old.get("source")))
+            if c.get("corroborated"):
+                old["corroborated"] = True
+            if c.get("lookup") and not old.get("lookup"):
+                old["lookup"] = c["lookup"]
             return
         seen.add(key)
         clues.append(c)
@@ -262,6 +279,8 @@ def from_ocr(items: list[dict]) -> list[dict]:
                  "status": st if (plus or cue) else "inferred", "source": src}
             if plus or cue:      # only a real '+' (or a 00 next to "Tel") goes to the lookup
                 c["lookup"] = {"kind": "calling-code", "value": "+" + digits}
+                if _backends(it) >= 2:
+                    c["corroborated"] = True
             add(c)
         if not PHONE_INTL_RX.search(tp):
             for m in PHONE_LOCAL_RX.finditer(tp):
@@ -302,7 +321,7 @@ def from_ocr(items: list[dict]) -> list[dict]:
         m = JP_POSTAL_RX.search(t)
         if m:
             add({"kind": "postal-code", "value": f"{m.group(1)}-{m.group(2)}", "text": f"Japanese postal mark 〒{m.group(1)}-{m.group(2)}",
-                 "status": st, "source": src, "countries": ["JP"], "lr": 5, "seed": True})
+                 "status": st, "source": src, "countries": ["JP"], "lr": 5, "seed": True, "closed": True})
         # street words
         for rx, lang, countries in _STREET_RX:
             mm = rx.search(t)
@@ -322,7 +341,8 @@ def from_ocr(items: list[dict]) -> list[dict]:
     total = sum(sc.values()) or 1
     for n, rx, countries in _SCRIPT_RX:
         k = sc.get(n, 0)
-        if not k or n == "Latin":
+        # one lone letter is usually an OCR look-alike (Latin p read as Cyrillic р), not a writing system
+        if k < 2 or n == "Latin":
             continue
         if n == "Han" and "Kana" in sc:
             continue
@@ -330,8 +350,12 @@ def from_ocr(items: list[dict]) -> list[dict]:
         best = max((i for i in items if rx.search(i.get("text", ""))), key=lambda i: i.get("conf", 0), default={})
         c = {"kind": "script", "value": n, "text": f"{n} script ({k} characters, {share:.0%} of the text read)", "status": _status(best) if best else "inferred",
              "source": _src(best) if best else ""}
-        if countries and k >= 2:
-            c.update(countries=countries, lr=3, seed=True)
+        if countries:
+            c.update(countries=countries, lr=3)
+            # Only a predominant script, with enough letters that a few misread glyphs can't make it, creates candidates
+            # and argues against countries outside its list
+            if k >= SEED_MIN_CHARS and share >= SEED_MIN_SHARE and c["status"] == "read":
+                c.update(seed=True, closed=True)
         if n == "Han":
             simp = sum(1 for ch in all_text if ch in SIMPLIFIED)
             trad = sum(1 for ch in all_text if ch in TRADITIONAL)

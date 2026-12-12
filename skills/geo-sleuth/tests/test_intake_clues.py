@@ -7,6 +7,7 @@
 the clue list and board.py ingest. Run: uv run skills/geo-sleuth/tests/test_intake_clues.py"""
 from __future__ import annotations
 
+import argparse
 import contextlib
 import io
 import json
@@ -27,8 +28,8 @@ import _textclues as txc  # noqa: E402
 import _timeclues as tmc  # noqa: E402
 
 
-def item(text, conf=0.95, pas="full", box=(0, 0, 100, 20), agree=1):
-    return {"text": text, "conf": conf, "pass": pas, "box": list(box), "agree": agree}
+def item(text, conf=0.95, pas="full", box=(0, 0, 100, 20), agree=1, backends=1):
+    return {"text": text, "conf": conf, "pass": pas, "box": list(box), "agree": agree, "backends": backends}
 
 
 class TimeClueTests(unittest.TestCase):
@@ -52,7 +53,10 @@ class TimeClueTests(unittest.TestCase):
 
     def test_file_name_times(self):
         self.assertEqual(tmc.filename_time("IMG_20240815_162011.jpg")["time"], "2024-08-15T16:20:11")
-        self.assertEqual(tmc.filename_time("PXL_20240815_162011123.jpg")["kind"], "capture")
+        pxl = tmc.filename_time("PXL_20240815_162011123.jpg")
+        self.assertEqual((pxl["time"], pxl["clock"]), ("2024-08-15T16:20:11+00:00", "utc"))   # Pixel names are UTC
+        self.assertEqual(tmc.filename_time("DJI_20240815_162011_0001.JPG")["kind"], "capture (DJI)")
+        self.assertEqual(tmc.filename_time("DJI_20240815162011_0001.JPG")["kind"], "capture (DJI)")
         wa = tmc.filename_time("IMG-20240815-WA0003.jpg")
         self.assertEqual((wa["time"], wa["clock"]), ("2024-08-15", "local (date only)"))
         mm = tmc.filename_time("mmexport1723710011123.jpg")
@@ -86,8 +90,13 @@ class TimeClueTests(unittest.TestCase):
         r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11"}, "gps_wgs84": [40.42, -3.70]})
         self.assertEqual((r["offset"], r["offset_source"], r["zone"]), ("+02:00", "gps-zone", "Europe/Madrid"))
         r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11", "gps_date": "2024:08:15", "gps_time": [8, 3, 0]}})
-        self.assertEqual(r["offset_source"], "none")                    # +08:15 is no time zone's offset: one clock is wrong
+        self.assertEqual(r["offset_source"], "gps-clock-only")          # +08:15 is no time zone's offset: one clock is wrong
+        self.assertEqual(r["utc"], "2024-08-15T08:03:00+00:00")          # ... so UTC comes from the GPS clock
         self.assertTrue(r["notes"])
+        # a clock conflict with a GPS position must not be papered over by the nearest time zone
+        r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11", "gps_date": "2024:08:15", "gps_time": [8, 3, 0]},
+                             "gps_wgs84": [39.9, 116.4]})
+        self.assertEqual((r["offset_source"], r["offset"]), ("gps-clock-only", None))
         r = tmc.resolve_utc({"time": {"original": "2024:03:10 03:30:00"}, "gps_wgs84": [0.0, 0.0]})
         self.assertEqual((r["offset_source"], r["utc"]), ("none", None))   # null island never picks a time zone
 
@@ -97,6 +106,9 @@ class TimeClueTests(unittest.TestCase):
         self.assertTrue(200 < s["sun_azimuth"] < 270)                  # afternoon: sun to the south-west
         self.assertAlmostEqual(s["shadow_bearing"], (s["sun_azimuth"] + 180) % 360, places=1)
         self.assertEqual(s["phase"], "day")
+        # Los Angeles, 16:00 local = 23:00 UTC: solar noon is that same local day (about 20:00 UTC), not the UTC day's
+        la = tmc.sun_check(34.05, -118.24, datetime(2023, 8, 15, 23, 0, tzinfo=timezone.utc))
+        self.assertTrue(la["solar_noon_utc"].startswith("2023-08-15T19") or la["solar_noon_utc"].startswith("2023-08-15T20"), la["solar_noon_utc"])
         night = tmc.sun_check(39.9042, 116.4074, datetime(2023, 8, 15, 18, 0, tzinfo=timezone.utc))
         self.assertEqual(night["phase"], "night")
         self.assertNotIn("shadow_bearing", night)
@@ -118,8 +130,15 @@ class TextClueTests(unittest.TestCase):
     def test_status_follows_the_pass(self):
         k = self.kinds([item("+81 3 1234 5678", conf=0.9, pas="tile")])
         self.assertEqual(k[("calling-code", "+81312345678")]["status"], "inferred")
-        k = self.kinds([item("+81 3 1234 5678", conf=0.7, pas="up", agree=2)])
+        # several passes of one reader over the same pixels share its errors: still a hypothesis, and no automatic lookup
+        k = self.kinds([item("+81 3 1234 5678", conf=0.7, pas="up", agree=3)])
+        self.assertEqual(k[("calling-code", "+81312345678")]["status"], "inferred")
+        k = self.kinds([item("+81 3 1234 5678", conf=0.7, pas="up", agree=2, backends=2)])
         self.assertEqual(k[("calling-code", "+81312345678")]["status"], "read")
+        self.assertTrue(k[("calling-code", "+81312345678")]["corroborated"])
+        k = self.kinds([item("+81 3 1234 5678", conf=0.9)])
+        self.assertEqual(k[("calling-code", "+81312345678")]["status"], "read")
+        self.assertNotIn("corroborated", k[("calling-code", "+81312345678")])
 
     def test_writing_systems(self):
         k = self.kinds([item("서울특별시 강남구"), item("東京駅 とうきょう"), item("ภาษาไทย")])
@@ -131,6 +150,28 @@ class TextClueTests(unittest.TestCase):
         trad = self.kinds([item("這裡是銀行 臺灣")])[("script", "Han")]
         self.assertEqual(simp["countries"], ["CN", "SG", "MY"])
         self.assertEqual(trad["countries"], ["TW", "HK", "MO"])
+
+    def test_repeated_number_keeps_the_best_reading(self):
+        k = self.kinds([item("Tel +81 3 1234 5678", pas="tile", conf=0.7), item("+81 3 1234 5678", backends=2)])
+        c = k[("calling-code", "+81312345678")]
+        self.assertEqual((c["status"], c.get("corroborated")), ("read", True))
+
+    def test_only_a_predominant_script_seeds_and_closes(self):
+        heb = self.kinds([item("רחוב הרצל 12")])[("script", "Hebrew")]
+        self.assertEqual(heb["countries"], ["IL", "PS"])                  # Hebrew is ordinary in the West Bank too
+        self.assertTrue(heb["seed"] and heb["closed"])
+        # a few non-Latin letters in Latin text (or a few misread glyphs) support their list but neither seed nor close it
+        few = self.kinds([item("Welcome to the ไทย restaurant and bar")])[("script", "Thai")]
+        self.assertEqual(few["countries"], ["TH"])
+        self.assertNotIn("seed", few)
+        self.assertNotIn("closed", few)
+        thin = self.kinds([item("สวัสดี", pas="tile", conf=0.7)])[("script", "Thai")]   # zoomed-only reading
+        self.assertNotIn("seed", thin)
+        self.assertNotIn("closed", self.kinds([item("www.shop.de/kontakt")])[("domain", "shop.de")])   # a domain is open
+
+    def test_portuguese_covers_every_lusophone_country(self):
+        for k in (self.kinds([item("São João")])[("language", "Portuguese")], self.kinds([item("Rua Direita")])[("street-word", "Portuguese: Rua D")]):
+            self.assertTrue({"GW", "ST", "TL", "MO", "CV"} <= set(k["countries"]), k)
 
     def test_letters_pick_the_language(self):
         k = self.kinds([item("Đường Lê Lợi")])
@@ -147,7 +188,7 @@ class TextClueTests(unittest.TestCase):
         # Prices, times, dates, English words and abbreviations that earlier versions read as phones, domains, streets or money
         for text in ("Menu 10.00 12.50 13.75", "09:30-18:00 2023.12.01", "12.03.2024 14:30", "Tel 12/03/2024 08:30", "Gate B12", "Navigate",
                      "SORTIE DE SECOURS", "Pay via app", "CHECK.IN", "Sign.in here", "Stand.By", "Tel.no 123", "Room RM 101", "GEL hair",
-                     "PHP developer", "pâtisserie", "Investigate now"):
+                     "PHP developer", "pâtisserie", "Investigate now", "Mo.-Fr. 08:00-18:00", "Fr. 15.08.", "2024 р."):
             with self.subTest(text=text):
                 self.assertEqual(txc.from_ocr([item(text)]), [])
 
@@ -199,9 +240,24 @@ class OcrMergeTests(unittest.TestCase):
         self.assertEqual(f["text"], "PANADERÍA LA ESPAÑOLA")             # the accents one backend kept
         self.assertEqual(f["pass"], "full")
         self.assertEqual(f["agree"], 5)                                  # rapidocr full/enh/up + tesseract full/up
+        self.assertEqual(f["backends"], 2)                               # but only two independent readers
         self.assertEqual(f["passes"], ["full", "enh", "up", "tile"])
         self.assertEqual(f["script"], "Latin")
         self.assertEqual(len(second.calls), 2)                           # second reader: whole image and upscaled only
+
+    def test_passes_of_one_reader_are_not_independent(self):
+        import ocr
+        im = Image.new("RGB", (200, 100), "white")
+        line = {"text": "+81 3 1234 5678", "conf": 0.7, "box": [10, 10, 190, 30]}
+        one = self.Fake("rapidocr", [line], [{**line, "box": [20, 20, 380, 60]}])
+        f = ocr.recognize(im, [one], 2, (1, 1), 0.3, enhance_pass=True)[0]
+        self.assertEqual((f["agree"], f["backends"]), (3, 1))
+
+    def test_explicit_vision_never_falls_back(self):
+        import ocr
+        with patch.object(ocr.sys, "platform", "linux"), self.assertRaises(SystemExit) as e:
+            ocr.backend(["en"], "vision")
+        self.assertIn("macOS", str(e.exception))
 
     def test_tesseract_reads_other_scripts_first(self):
         import ocr
@@ -209,6 +265,14 @@ class OcrMergeTests(unittest.TestCase):
             be = ocr.TesseractBackend(["ja", "fr", "es", "pt", "de", "it", "ru", "th", "ar", "el", "en"],
                                       installed=["jpn", "fra", "spa", "por", "deu", "ita", "rus", "tha", "ara", "ell", "eng"])
         self.assertEqual(be.codes, ["jpn", "rus", "tha", "ara", "ell", "fra"])
+
+    def test_agreed_line_survives_one_other_reading(self):
+        import ocr
+        im = Image.new("RGB", (200, 100), "white")
+        line = {"text": "HOTEL SOL", "conf": 0.9, "box": [10, 10, 190, 30]}
+        be = self.Fake("rapidocr", [line], [{"text": "HOTEL SOLARIUM", "conf": 0.88, "box": [20, 20, 380, 60]}])
+        found = ocr.recognize(im, be, 2, (1, 1), 0.3, enhance_pass=True)
+        self.assertEqual([(f["text"], f["pass"], f["agree"]) for f in found], [("HOTEL SOL", "full", 2)])
 
     def test_tesseract_tsv_lines(self):
         import ocr
@@ -263,7 +327,7 @@ class IntakeHelperTests(unittest.TestCase):
                 {"url": "https://foo.io/a"}]}), encoding="utf-8")
             (rev / "photo_baidu.json").write_text(json.dumps({"guess": ["图中可能是：西班牙"], "links": []}), encoding="utf-8")
             _, votes = intake._collect_rev(rev)
-        self.assertEqual(votes["country"], {"Spain": ["yandex"], "西班牙": ["baidu"]})
+        self.assertEqual(votes["country"], {"Spain": ["baidu", "yandex"]})   # one country, two engines: one vote each
         self.assertEqual(votes["link_tld"], {"ES": ["turismo.madrid.es", "www.elpais.es"]})
 
 
@@ -315,6 +379,12 @@ class ExifTests(unittest.TestCase):
         out = self.read(self.d / "dji.jpg")
         self.assertEqual(out["xmp"]["dji_wgs84"], [22.5431, 114.0579])
         self.assertEqual((out["xmp"]["city"], out["xmp"]["dji_gimbal_yaw"]), ("Shenzhen", "-87.3"))
+
+    def test_spanish_imagen_is_not_an_ai_marker(self):
+        ex = Image.Exif()
+        ex[0x010E] = "Imagen de la plaza mayor"
+        Image.new("RGB", (40, 30)).save(self.d / "es.jpg", exif=ex)
+        self.assertNotIn("ai", self.read(self.d / "es.jpg"))
 
     def test_ai_parameters_in_png_text(self):
         from PIL import PngImagePlugin
@@ -414,7 +484,8 @@ class IngestTests(unittest.TestCase):
         ev = {(e["clue"], b["candidates"][e["candidate"]]["country"]): e["lr"] for e in b["evidence"]}
         self.assertEqual(ev[("K3", "KR")], 3)
         self.assertEqual(ev[("K2", "KR")], 2)                            # the inferred offset then weighs them
-        self.assertEqual(ev[("K2", "KP")], 0.5)
+        self.assertNotIn(("K2", "KP"), ev)                               # an open hint (UTC offset) only raises its set
+        self.assertEqual(ev[("K3", "KP")], 3)
         self.assertIn("Follow-ups", out)
         n_ev = len(b["evidence"])
         again = self.board_cmd("ingest", str(p))
@@ -433,20 +504,86 @@ class IngestTests(unittest.TestCase):
         self.board_cmd("ingest", str(p))
         self.assertEqual(json.loads(self.board.read_text(encoding="utf-8"))["candidates"], {})
 
-    def test_calling_code_is_looked_up(self):
+    def test_lookup_waits_for_a_second_reader(self):
         p = self.write([{"id": "C1", "kind": "calling-code", "status": "read", "text": "phone +81 3 1234 5678", "value": "+81312345678",
                          "lookup": {"kind": "calling-code", "value": "+81312345678"}}])
+        out = self.board_cmd("ingest", str(p))
+        b = json.loads(self.board.read_text(encoding="utf-8"))
+        self.assertEqual((b["candidates"], b["evidence"]), ({}, []))
+        self.assertIn("board.py apply --kind calling-code --value +81312345678 --clue K1", out)
+
+    def test_closed_hint_lowers_others_open_hint_does_not(self):
+        self.board_cmd("add", "Israel", "Palestine", "Jordan", "--level", "country")
+        p = self.write([{"id": "C1", "kind": "script", "status": "read", "text": "Hebrew", "value": "Hebrew", "countries": ["IL", "PS"], "lr": 3,
+                         "seed": True, "closed": True},
+                        {"id": "C2", "kind": "letters", "status": "read", "text": "Portuguese", "value": "Portuguese", "countries": ["PT"], "lr": 3}])
+        self.board_cmd("ingest", str(p))
+        b = json.loads(self.board.read_text(encoding="utf-8"))
+        ev = {(e["clue"], e["candidate"]): e["lr"] for e in b["evidence"]}
+        self.assertEqual((ev[("K1", "Israel")], ev[("K1", "Palestine")]), (3, 3))
+        self.assertAlmostEqual(ev[("K1", "Jordan")], 1 / 3)
+        self.assertFalse([k for k in ev if k[0] == "K2"])                # open, and no candidate in its list
+
+    def test_calling_code_is_looked_up(self):
+        p = self.write([{"id": "C1", "kind": "calling-code", "status": "read", "text": "phone +81 3 1234 5678", "value": "+81312345678",
+                         "lookup": {"kind": "calling-code", "value": "+81312345678"}, "corroborated": True}])
         self.board_cmd("ingest", str(p))
         b = json.loads(self.board.read_text(encoding="utf-8"))
         self.assertIn("Japan", b["candidates"])
         self.assertTrue(b["clues"]["K1"]["used"])
         self.assertEqual([e["lr"] for e in b["evidence"] if e["candidate"] == "Japan"], [10.0])
 
+    def test_empty_clue_list(self):
+        self.assertIn("No clues", self.board_cmd("ingest", str(self.write([]))))
+
     def test_clues_only_adds_no_evidence(self):
         p = self.write([{"id": "C1", "kind": "script", "status": "read", "text": "Thai", "value": "Thai", "countries": ["TH"], "lr": 3, "seed": True}])
         self.board_cmd("ingest", str(p), "--clues-only")
         b = json.loads(self.board.read_text(encoding="utf-8"))
         self.assertEqual((len(b["clues"]), b["evidence"], b["candidates"]), (1, [], {}))
+        # a normal ingest afterwards applies what --clues-only held back, once
+        self.assertIn("pending actions", self.board_cmd("ingest", str(p)))
+        b = json.loads(self.board.read_text(encoding="utf-8"))
+        self.assertEqual((len(b["clues"]), [e["lr"] for e in b["evidence"]]), (1, [3]))
+        self.assertIn("already on the board", self.board_cmd("ingest", str(p)))
+        self.assertEqual(len(json.loads(self.board.read_text(encoding="utf-8"))["evidence"]), 1)
+
+    def test_same_clue_twice_in_one_run_counts_once(self):
+        tag = {"id": "C1", "kind": "revimg-country", "status": "inferred", "text": "tag Japan", "value": "Japan", "countries": ["JP"], "lr": 2}
+        self.board_cmd("add", "Japan", "Korea", "--level", "country")
+        self.board_cmd("ingest", str(self.write([tag, {**tag, "id": "C2"}])))
+        b = json.loads(self.board.read_text(encoding="utf-8"))
+        self.assertEqual((len(b["clues"]), len(b["evidence"])), (1, 1))
+
+    def test_old_board_without_action_record(self):
+        p = self.write([{"id": "C1", "kind": "script", "status": "read", "text": "Thai", "value": "Thai", "countries": ["TH"], "lr": 3, "seed": True}])
+        self.board_cmd("ingest", str(p))
+        b = json.loads(self.board.read_text(encoding="utf-8"))
+        del b["ingest_applied"]                                          # as written by the first v2.2 ingest
+        self.board.write_text(json.dumps(b), encoding="utf-8")
+        self.assertIn("already on the board", self.board_cmd("ingest", str(p)))
+
+    def test_lookup_error_status_runs_again(self):
+        import board
+        p = self.write([{"id": "C1", "kind": "calling-code", "status": "read", "text": "phone +81 3 1234 5678", "value": "+81312345678",
+                         "lookup": {"kind": "calling-code", "value": "+81312345678"}, "corroborated": True}])
+        args = argparse.Namespace(intake=str(p), clues_only=False, lr=10.0, max_text=8)
+        with patch.object(board, "cmd_apply", return_value="error"), contextlib.redirect_stdout(io.StringIO()):
+            board.cmd_ingest(args, self.board)
+        self.assertIn("pending actions", self.board_cmd("ingest", str(p)))
+
+    def test_failed_lookup_runs_again(self):
+        import board
+        p = self.write([{"id": "C1", "kind": "calling-code", "status": "read", "text": "phone +81 3 1234 5678", "value": "+81312345678",
+                         "lookup": {"kind": "calling-code", "value": "+81312345678"}, "corroborated": True}])
+        args = argparse.Namespace(intake=str(p), clues_only=False, lr=10.0, max_text=8)
+        with patch.object(board, "cmd_apply", side_effect=SystemExit("network down")), contextlib.redirect_stdout(io.StringIO()) as out:
+            board.cmd_ingest(args, self.board)
+        self.assertIn("runs again", out.getvalue())
+        self.assertIn("pending actions", self.board_cmd("ingest", str(p)))
+        b = json.loads(self.board.read_text(encoding="utf-8"))
+        self.assertEqual([e["lr"] for e in b["evidence"] if e["candidate"] == "Japan"], [10.0])
+        self.assertIn("already on the board", self.board_cmd("ingest", str(p)))
 
 
 if __name__ == "__main__":

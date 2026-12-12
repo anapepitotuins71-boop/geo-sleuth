@@ -160,7 +160,9 @@ def nearest_zones(lat: float, lon: float, k: int = 3) -> list[tuple[str, float]]
 
 FILENAME_PATTERNS = [
     # (regex, kind, clock): kind says what the time is; clock 'local' = camera/phone local time, 'utc' = epoch
-    (re.compile(r"(?:IMG|VID|PXL|MVIMG|PANO|BURST\d*)[_\-](\d{8})[_\-](\d{6})"), "capture", "local"),
+    (re.compile(r"PXL_(\d{8})_(\d{6})"), "capture (Pixel, UTC)", "utc-stamp"),        # Pixel names carry UTC, not local time
+    (re.compile(r"DJI_(\d{8})_?(\d{6})"), "capture (DJI)", "local"),
+    (re.compile(r"(?:IMG|VID|MVIMG|PANO|BURST\d*)[_\-](\d{8})[_\-](\d{6})"), "capture", "local"),
     (re.compile(r"(?:Screenshot|Screen ?Shot|截屏|截图|スクリーンショット)[_\- ]*(\d{4})-?(\d{2})-?(\d{2})(?:[_\-]|\s+at\s+|\s+)(\d{1,2})[.\-:]?(\d{2})[.\-:]?(\d{2})"
                 r"(?:[\s\u202f]*([AaPp][Mm]|上午|下午))?"), "screenshot", "local"),
     (re.compile(r"(?:IMG|VID)-(\d{8})-WA\d+"), "received/sent (WhatsApp)", "local"),
@@ -170,7 +172,6 @@ FILENAME_PATTERNS = [
     (re.compile(r"微信图片_(\d{14})"), "saved from WeChat", "local"),
     (re.compile(r"(?:mmexport|wx_camera_)(1\d{12})"), "exported/saved (WeChat), epoch", "utc"),
     (re.compile(r"(?<!\d)(\d{8})[_\-](\d{6})(?!\d)"), "capture (camera-style name)", "local"),
-    (re.compile(r"DJI_(\d{14})"), "capture (DJI)", "local"),
 ]
 
 
@@ -209,6 +210,8 @@ def filename_time(name: str) -> dict | None:
             continue
         if not 1995 <= t.year <= datetime.now().year + 1:
             continue
+        if clock == "utc-stamp":
+            return {"time": t.replace(tzinfo=timezone.utc).isoformat(timespec="seconds"), "kind": kind, "clock": "utc", "pattern": m.group(0)}
         return {"time": t.isoformat(timespec="seconds"), "kind": kind, "clock": "local", "pattern": m.group(0)}
     return None
 
@@ -229,7 +232,7 @@ def sun_check(lat: float, lon: float, utc: datetime) -> dict:
     # Sun at the same moment over the day, to say whether a small clock or time-zone error would change the picture
     noon = None
     best = -99.0
-    base = utc.astimezone(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    base = utc.astimezone(timezone.utc) - timedelta(hours=12)    # the solar day around the photo, not the UTC calendar day
     for m in range(0, 24 * 60, 10):
         t = base + timedelta(minutes=m)
         e = sun.sun_position(lat, lon, t)[1]
@@ -258,26 +261,34 @@ def sun_table(lat: float, lon: float, day: date, offset_min: int, hours=range(5,
 def resolve_utc(exif: dict) -> dict:
     """Best capture moment from exif.py output: {"local", "utc", "offset", "offset_source", "notes"}.
     offset_source: exif (OffsetTimeOriginal/OffsetTime), gps (derived from the GPS clock), gps-zone (nearest zone to the
-    GPS position, approximate), none."""
+    GPS position, approximate), gps-clock-only (UTC from the GPS clock: no camera time, or the two clocks disagree), none."""
     t = exif.get("time") or {}
     local = parse_exif_dt(t.get("original") or exif.get("DateTimeOriginal") or t.get("digitized") or exif.get("DateTime"))
     res: dict = {"local": local.isoformat(timespec="seconds") if local else None, "utc": None, "offset": None,
                  "offset_source": "none", "notes": []}
     gutc = gps_utc(*(t.get("gps_date"), t.get("gps_time"))) if t.get("gps_date") and t.get("gps_time") else None
     off = parse_offset(t.get("offset_original") or exif.get("OffsetTimeOriginal") or t.get("offset"))
+    conflict = False
     if off is not None:
         res.update(offset=fmt_offset(off), offset_source="exif")
     elif local and gutc:
         o, resid = derive_offset(local, gutc)
         if o is not None and abs(resid) <= 5 and not _real_offset(o, gutc):
+            conflict = True
             res["notes"].append(f"camera clock minus GPS clock is {fmt_offset(o)}, an offset no time zone used then: one clock is wrong; no offset derived")
         elif o is not None and abs(resid) <= 5:
             off = o
             res.update(offset=fmt_offset(o), offset_source="gps")
-        elif o is not None:
+        else:
+            conflict = True
             res["notes"].append(f"the GPS clock and the camera clock are {resid:+.0f} min off any whole-quarter-hour offset: "
                                 "a stale GPS fix or a wrong camera clock; no offset derived")
     gps = exif.get("gps_wgs84")
+    if conflict:
+        # The two clocks disagree: guessing an offset from the zone would hide that. The GPS clock is UTC by construction.
+        res.update(utc=gutc.isoformat(timespec="seconds"), offset_source="gps-clock-only")
+        res["notes"].append("UTC taken from the GPS clock; the camera's local time is not trusted")
+        return res
     if off is None and local and gps and abs(gps[0]) + abs(gps[1]) > 1e-3:
         lat, lon = gps
         near = nearest_zones(lat, lon, 1)
@@ -297,6 +308,6 @@ def resolve_utc(exif: dict) -> dict:
         res["offset_source"] = "gps-clock-only"
     if gutc and res["utc"]:
         drift = (datetime.fromisoformat(res["utc"]) - gutc).total_seconds() / 60
-        if abs(drift) > 5 and res["offset_source"] == "exif":
+        if abs(drift) > 5 and res["offset_source"] in ("exif", "gps-zone"):
             res["notes"].append(f"camera time (with its offset) and the GPS clock differ by {drift:+.0f} min: one of them is wrong")
     return res
