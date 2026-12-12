@@ -29,6 +29,7 @@ Rules are written as code, not left to self-discipline:
   check      checklist before the conclusion
   report     generate the candidates/alternatives/excluded/unused-clues fields of result.json
   pattern    observed visual patterns (patterns.py) add a clue and country-level evidence (capped as observed)
+  brand      observed clothing, footwear, model or corporate uniform logos (brands.py; garments/logos only, never faces/people) add a capped clue that never excludes countries
   apply      lookup clues (calling code, driving side, territories; plates, area codes… from region packs) add candidates and evidence automatically (uses clues.py)
   move       put a candidate under another candidate (a point under its road) so its supporting evidence counts there
   country    set the country context: apply restricts region-pack lookups to it, next uses its pack's tips
@@ -81,6 +82,8 @@ COVERS_MIN = 0.5  # --covers must cover at least this fraction of the candidate'
 STATUS = ["observed", "read", "inferred", "computed"]
 # Likelihood ratio caps: inferences can only rank; only text read and computed results can move the score a lot
 LR_CAP = {"inferred": 3.0, "observed": 5.0, "read": 50.0, "computed": 50.0}
+# Brand, model and uniform clues are strictly capped below observed patterns and never exclude countries
+BRAND_LR_CAP = 3.0
 INGEST_SCRIPT_KINDS = ("script", "language", "letters")   # ingest clue kinds that read the writing system, as script patterns do
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")   # clues.py tables in data/, not region packs
 CHEAP_OPS = [
@@ -98,8 +101,13 @@ def _norm(s: str) -> str:
 
 
 def _clue_kind(kind: str) -> str:
-    # Accept the long spelling in new clues and in boards written by older versions.
-    return "infra" if kind.strip().lower() in ("infra", "infrastructure") else kind
+    # Accept long/alias spellings in new clues and in boards written by older versions.
+    low = kind.strip().lower()
+    if low in ("infra", "infrastructure"):
+        return "infra"
+    if low in ("brand", "brands", "brand-model", "marcas"):
+        return "brand"
+    return kind
 
 
 def _load(p: Path) -> dict:
@@ -229,9 +237,12 @@ def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
         for e in ev:
             logit += math.log(max(e["lr"], 1e-9))
         rows.append({"name": name, "logit": logit, "n_ev": len(ev),
-                     "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")),
-                     # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support
-                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed")),
+                     "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")
+                                       and _clue_kind(b["clues"][e["clue"]]["kind"]) != "brand"),
+                     # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support;
+                     # brand clues alone never count as verified location proof because garments travel
+                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed")
+                                      and _clue_kind(b["clues"][e["clue"]]["kind"]) != "brand"),
                      "excluded": c.get("status") == "excluded", "c": c, "ev": ev})
     open_rows = [r for r in rows if not r["excluded"]]
     if open_rows:
@@ -571,8 +582,11 @@ def cmd_clue(args, p: Path) -> None:
         b["clues"][kid]["resolves"] = resolves
     _log(b, f"clue {kid} [{kind}/{args.status}] {args.text}" + (f"; resolves {', '.join(resolves)}" if resolves else ""))
     _save(p, b)
-    cap = LR_CAP[args.status]
-    print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if args.status in ("inferred", "observed") else ", usable for exclude (still needs a computed file)"))
+    cap = min(LR_CAP[args.status], BRAND_LR_CAP) if kind == "brand" else LR_CAP[args.status]
+    if kind == "brand":
+        print(f"{kid} recorded (garments/logos only, never faces/people). Kind \"brand\" is capped at {cap:g} combined across all brand clues and can never exclude countries.")
+    else:
+        print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if args.status in ("inferred", "observed") else ", usable for exclude (still needs a computed file)"))
 
 
 def _parse_lr(items: list[str] | None, default: float | None) -> list[tuple[str, float]]:
@@ -610,7 +624,8 @@ def cmd_evidence(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}; run `board.py clue` first")
     cl = b["clues"][args.clue]
-    cap = LR_CAP[cl["status"]]
+    is_brand = _clue_kind(cl["kind"]) == "brand"
+    cap = min(LR_CAP[cl["status"]], BRAND_LR_CAP) if is_brand else LR_CAP[cl["status"]]
     fors, againsts = _parse_lr(args.for_, 3.0), _parse_lr(args.against, 1 / 3)
     # The direction is in the flag: --against X:4 used to be recorded as support ×4, --for X:0.3 as opposition
     wrong = [f"--for {n}:{v:g}" for n, v in fors if v < 1] + [f"--against {n}:{v:g}" for n, v in againsts if v > 1]
@@ -619,12 +634,18 @@ def cmd_evidence(args, p: Path) -> None:
     pairs = fors + againsts
     if not pairs:
         sys.exit("Give at least one --for name:likelihood_ratio or --against name:likelihood_ratio")
+    other_brands = {k for k, c in b["clues"].items() if k != args.clue and _clue_kind(c["kind"]) == "brand"} if is_brand else set()
     clipped, replaced = [], []
     for name, lr in pairs:
         cname = _find(b, name)
         if lr <= 0:
             sys.exit("A likelihood ratio of 0 means exclusion; use `board.py exclude` (needs a computed file)")
+        if is_brand and lr < 1 and b["candidates"][cname]["level"] == "country":
+            sys.exit(f"Clue {args.clue} has kind \"brand\": clothing, footwear and uniform clues are open-list and can never down-weight or exclude countries (got {cname}:{lr:g}).")
         lr2 = min(max(lr, 1 / cap), cap)
+        if is_brand and lr2 > 1 and other_brands:
+            prior = math.prod(e["lr"] for e in b["evidence"] if e["candidate"] == cname and e["clue"] in other_brands)
+            lr2 = round(max(1.0, min(lr2 * prior, BRAND_LR_CAP) / prior), 3)
         if abs(lr2 - lr) > 1e-9:
             clipped.append(f"{cname}:{lr:g}→{lr2:g}")
         rec = {"clue": args.clue, "candidate": cname, "lr": lr2, "why": args.why or "", "file": args.file or "", "cmd": args.command_ or ""}
@@ -652,6 +673,9 @@ def cmd_exclude(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}")
     cl = b["clues"][args.clue]
+    if _clue_kind(cl["kind"]) == "brand":
+        sys.exit(f"Clue {args.clue} has kind \"brand\": clothing, footwear, model and uniform clues have limited weight (≤{BRAND_LR_CAP:g}) "
+                 f"and can never exclude countries or candidates (garments travel and OSM store lists are incomplete).")
     if cl["status"] not in ("read", "computed"):
         sys.exit(f"Clue {args.clue} is \"{cl['status']}\" (inferred/observed): it can't exclude, only `evidence --against {cname}:0.34`. "
                  f"Hard rule 9: exclusion and confirmation use the same standard.")
@@ -1371,6 +1395,118 @@ def cmd_pattern(args, p: Path) -> None:
     _save(p, b)
 
 
+def cmd_brand(args, p: Path) -> None:
+    """Observed clothing, footwear, model or corporate uniform logos (brands.py) → one observed clue each +
+    capped open-list country evidence (<= BRAND_LR_CAP combined per country, never down-weights or excludes countries).
+    Fixed privacy rule: garments and logos only, never identify people or use faces."""
+    import brands
+    import patterns
+    b = _load(p)
+    ctx = ((regions.resolve(b["country"]) or {}).get("code") or patterns.country_code(b["country"])) if b.get("country") else None
+    cap = min(LR_CAP["observed"], BRAND_LR_CAP, brands.BRAND_CAP)
+
+    resolved: list[tuple[dict, dict | None]] = []
+    seen: set[tuple[str, str | None]] = set()
+    for raw in args.items:
+        br, mod = brands.get(raw)
+        key = (br["id"], mod["name"] if mod else None)
+        if key in seen:
+            continue
+        seen.add(key)
+        resolved.append((br, mod))
+    if len(resolved) < len(args.items):
+        print("Repeated brand/model observations counted once: one observation is one piece of evidence.")
+
+    print(f"Privacy rule: {brands.PRIVACY_RULE}")
+
+    # Pass 1: narrow brands/uniforms create their country candidates (primary and 'also'), so broader items in the same call score them too
+    for br, mod in resolved:
+        spec = brands.effective_spec(br, mod)
+        listed_all = spec["countries"] + spec["also"]
+        if listed_all and len(listed_all) <= args.add_max:
+            for code in listed_all:
+                if not _country_cand(b, code):
+                    _ensure(b, "country", patterns.country_name(code), None, code, None, f"from brand {spec['id']}")
+
+    for br, mod in resolved:
+        spec = brands.effective_spec(br, mod)
+        clue_tag = f"{spec['id']}[{spec['model']}]" if spec["model"] else spec["id"]
+        kid = next((k for k, c in b["clues"].items()
+                    if _clue_kind(c.get("kind", "")) == "brand" and c["text"].startswith(f"brand {clue_tag}:")), None)
+        if kid:
+            if args.file:
+                b["clues"][kid]["file"] = args.file
+        else:
+            kid = f"K{len(b['clues']) + 1}"
+            b["clues"][kid] = {
+                "text": f"brand {clue_tag}: {spec['label']}",
+                "kind": "brand",
+                "status": "observed",
+                "file": args.file or "",
+                "source": args.source or "",
+                "used": False,
+            }
+
+        # Combined cap across ALL brand clues on the board per country candidate (never > BRAND_LR_CAP, never < 1.0)
+        other_brands = {k for k, c in b["clues"].items() if k != kid and _clue_kind(c.get("kind", "")) == "brand"}
+        touched = []
+        w = brands.weights(br, mod)
+        for code, lr in w.items():
+            k = _country_cand(b, code)
+            if not k or b["candidates"][k].get("status") == "excluded":
+                continue
+            prior = math.prod(e["lr"] for e in b["evidence"] if e["candidate"] == k and e["clue"] in other_brands)
+            lr_clamped = min(max(lr, 1.0), cap)
+            lr_final = max(1.0, min(lr_clamped * prior, cap) / prior)
+            tag = f"{spec['strength']}, unverified" if spec["unverified"] else spec["strength"]
+            _put_evidence(b, {
+                "clue": kid,
+                "candidate": k,
+                "lr": round(lr_final, 3),
+                "why": f"brand {clue_tag} ({tag}; garments/logos only, never excludes)",
+                "file": args.file or b["clues"][kid]["file"],
+                "cmd": f"board.py brand {clue_tag}",
+            })
+            touched.append(f"{k} ×{lr_final:.2g}")
+
+        if touched:
+            b["clues"][kid]["used"] = True
+        _log(b, f"brand {clue_tag} → {touched}")
+        unv = ", unverified" if spec["unverified"] else ""
+        print(f"{kid}: {clue_tag} [{spec['strength']}{unv}] → {', '.join(touched) or 'no country candidates touched'} (open list, combined brand cap ×{cap:g}, never excludes)")
+        listed_all = spec["countries"] + spec["also"]
+        if not listed_all:
+            print("  Global/minimal brand: no country boosted. Use `brands.py nearby <brand> --board board.json` if a candidate has coordinates.")
+        elif not touched and len(listed_all) > args.add_max:
+            print(f"  {len(listed_all)} countries listed (more than --add-max {args.add_max}): none added. Put country candidates on the board first "
+                  f"(`brands.py match` ranks them) and re-run, or pass --add-max {len(listed_all)}.")
+        if ctx and listed_all and ctx not in listed_all:
+            print(f"  Note: the board's country is {ctx}, which this brand does not list as a core/secondary market (garments travel; never excludes {ctx}).")
+        if spec["within"]:
+            print(f"  Within the country: {spec['within']}")
+        if spec["unverified"]:
+            print(f"  Unverified: {spec['unverified_reason']}")
+        print(f"  Counterexamples: {spec['counterexamples']}")
+
+    _save(p, b)
+
+    if args.nearby:
+        blocks = brands.narrow_board_candidates(
+            args.items,
+            p,
+            candidate_filter=args.candidate,
+            radius=args.radius,
+            limit=args.nearby_limit,
+            proxy=args.proxy,
+            cache=args.cache,
+        )
+        if not blocks:
+            print("Overpass nearby: no open candidates with coordinates on the board yet.")
+        for block in blocks:
+            print(f"Overpass nearby around candidate {block['candidate']} ({block['level']}):")
+            brands._print_nearby_block(block, prefix="  ")
+
+
 _ISO_NAMES: dict | None = None
 
 
@@ -1652,7 +1788,7 @@ def main() -> None:
 
     c = sub.add_parser("clue")
     c.add_argument("text")
-    c.add_argument("--kind", required=True, help="plate/area-code/text/livery/terrain/sun/infra/vegetation/network/municipal/ip/hint/pattern/…; infrastructure is an alias for infra")
+    c.add_argument("--kind", required=True, help="plate/area-code/text/livery/terrain/sun/infra/vegetation/network/municipal/ip/hint/pattern/brand/…; infrastructure is an alias for infra")
     c.add_argument("--status", required=True, help="/".join(STATUS))
     c.add_argument("--file", help="zoomed image, script output")
     c.add_argument("--source", help="where in the image, who said it")
@@ -1721,6 +1857,18 @@ def main() -> None:
     pt_.add_argument("--add-max", type=int, default=8, help="add missing country candidates (listed and 'also') only when the pattern names at most this many (default 8)")
     pt_.add_argument("--official", action="store_true", help="the writing is on official/public signage or repeated across the scene: script patterns' closed lists down-weight other countries")
 
+    br_ = sub.add_parser("brand", help="observed clothing, footwear, models or corporate uniforms (brands.py; garments/logos only, never faces/people) → capped clues that never exclude countries")
+    br_.add_argument("items", nargs="+", help="brand ids, names, models, or uniforms from `brands.py checklist` / `search`")
+    br_.add_argument("--file", help="zoomed crop showing the garment/footwear/uniform logo (never faces)")
+    br_.add_argument("--source", help="where in the image (garment, shoe, uniform apron, delivery backpack)")
+    br_.add_argument("--add-max", type=int, default=8, help="add missing country candidates (primary and 'also') only when the brand/model names at most this many (default 8)")
+    br_.add_argument("--nearby", action="store_true", help="also query Overpass for nearby stores or offices around open board candidates with coordinates")
+    br_.add_argument("--candidate", help="with --nearby, restrict Overpass lookup to one board candidate")
+    br_.add_argument("--radius", type=float, default=5000.0, help="with --nearby, search radius in meters (default 5000)")
+    br_.add_argument("--nearby-limit", type=int, default=10, help="with --nearby, max OSM hits per candidate")
+    br_.add_argument("--proxy", default=os.environ.get("GEO_PROXY"), help=PROXY_HELP)
+    br_.add_argument("--cache", type=Path, default=Path(".geo-cache/osm"))
+
     ig = sub.add_parser("ingest", help="record the clues intake.py found (intake.json) and apply calling-code lookups and country hints")
     ig.add_argument("intake", help="intake.json, or the intake output folder")
     ig.add_argument("--clues-only", action="store_true", help="only record the clues, add no evidence")
@@ -1735,7 +1883,7 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}
+          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "brand": cmd_brand, "ingest": cmd_ingest}
     fn[args.cmd](args, p)
 
 

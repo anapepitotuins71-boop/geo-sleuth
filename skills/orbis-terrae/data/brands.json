@@ -1,0 +1,3138 @@
+{
+ "_meta": {
+  "kind": "brands",
+  "count": 120,
+  "fetched": "2026-12-12",
+  "privacy_rule": "Garments, footwear, uniforms, and visible logos only. Never identify people, infer personal attributes, or use faces.",
+  "source": [
+   "Wikipedia articles and official brand or corporate websites cited per entry"
+  ],
+  "license": "Facts compiled in our own words; no images or text copied",
+  "note": "Clothing, footwear, model, and corporate uniform clues that point to candidate countries and support nearby OpenStreetMap Overpass store/HQ lookups. Every entry is an open list (never penalizes or excludes unmentioned countries). Consumer apparel and footwear travel easily via tourism, e-commerce, diaspora, and second-hand trade, so non-uniform categories are capped at medium strength. Only verified single-country or tightly bounded corporate/postal uniforms with >=2 independent sources may be marked strong, and board.py still caps all brand clues strictly below verified evidence and forbids country exclusion. Entries with unverified=true have single-source, rapidly changing, or unconfirmed distribution/uniform details and are automatically down-weighted when scored.",
+  "categories": {
+   "footwear": "athletic, casual, and heritage footwear brands and signature models",
+   "sportswear": "domestic and regional sportswear, outdoor, and workwear apparel brands",
+   "streetwear": "everyday clothing, fast-fashion, and local retail apparel brands",
+   "uniform-retail": "supermarket, convenience store, hardware, and retail staff uniforms",
+   "uniform-fastfood": "fast-food, bakery, and coffee chain staff uniforms",
+   "uniform-delivery": "food-delivery riders, parcel couriers, and national postal uniforms"
+  },
+  "strength_scale": {
+   "strong": "verified single-country or tightly bounded corporate/postal uniform (>=2 sources, unverified=false); still strictly capped in board.py and never excludes countries",
+   "medium": "regional corporate uniform, or strongly domestic footwear/apparel brand with limited export",
+   "weak": "widely exported regional brand, or multinational chain with regional concentration",
+   "minimal": "global brand/chain with negligible country-level signal on its own (useful mainly for Overpass store narrowing when coordinates exist)"
+  }
+ },
+ "brands": [
+  {
+   "id": "nike",
+   "category": "footwear",
+   "name": "Nike",
+   "aliases": ["Swoosh", "Nike Sportswear", "Jordan Brand"],
+   "models": [
+    {
+     "name": "Air Force 1",
+     "aliases": ["AF1", "Nike AF1"],
+     "look_for": "Chunky cupsole leather sneaker with perforated toe box, Swoosh side panel, and AIR midsole lettering",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Sold worldwide; no country-level locating power on its own"
+    },
+    {
+     "name": "Air Max",
+     "aliases": ["Air Max 90", "Air Max 95", "Air Max 97", "Air Max TN", "Air Max Plus"],
+     "look_for": "Athletic sneaker with visible heel or full-length Air cushioning window in the midsole",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Global distribution across 100+ markets; regional subculture trends are too weak for country scoring"
+    },
+    {
+     "name": "Nike Dunk",
+     "aliases": ["SB Dunk", "Dunk Low", "Dunk High"],
+     "look_for": "Low- or high-top color-blocked leather basketball/skate sneaker with Swoosh",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Global distribution"
+    }
+   ],
+   "look_for": "Curved Swoosh logo or 'NIKE' / Jumpman silhouette on shoes, jackets, caps, or sportswear",
+   "countries": [],
+   "also": [],
+   "within": "",
+   "strength": "minimal",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Nike", "Nike Factory Store", "Nike Unite"],
+    "tags": ["shop=shoes", "shop=sports", "shop=clothes", "office"]
+   },
+   "counterexamples": "Global brand distributed in almost every country worldwide and widely counterfeited; has no country-level signal alone and only helps locate a nearby Nike store if coordinates are already constrained",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nike,_Inc.",
+    "https://www.nike.com"
+   ]
+  },
+  {
+   "id": "adidas",
+   "category": "footwear",
+   "name": "Adidas",
+   "aliases": ["Adidas Originals", "Three Stripes"],
+   "models": [
+    {
+     "name": "Adidas Samba",
+     "aliases": ["Samba OG"],
+     "look_for": "Low-profile leather sneaker with suede T-toe overlay, gum rubber sole, and three side stripes",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Global distribution"
+    },
+    {
+     "name": "Adidas Gazelle",
+     "aliases": ["Gazelle Indoor"],
+     "look_for": "Suede low-top sneaker with three serrated side stripes and gold side lettering",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Global distribution"
+    },
+    {
+     "name": "Adidas Superstar",
+     "aliases": ["Shell Toe"],
+     "look_for": "Low-top leather sneaker with ribbed rubber shell toe and three side stripes",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Global distribution"
+    }
+   ],
+   "look_for": "Three parallel stripes, Trefoil leaf, or three-bar mountain logo on footwear or sportswear",
+   "countries": [],
+   "also": [],
+   "within": "",
+   "strength": "minimal",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Adidas", "adidas", "adidas Originals"],
+    "tags": ["shop=shoes", "shop=sports", "shop=clothes", "office"]
+   },
+   "counterexamples": "Global brand sold in almost every country and widely imitated with generic three-stripe garments; no country-level locating power alone",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Adidas",
+    "https://www.adidas.com"
+   ]
+  },
+  {
+   "id": "havaianas",
+   "category": "footwear",
+   "name": "Havaianas",
+   "aliases": ["Alpargatas Havaianas"],
+   "models": [],
+   "look_for": "Rubber flip-flops with rice-grain textured footbed and embossed 'havaianas' text on the Y-strap (sometimes with tiny Brazilian flag pin)",
+   "countries": ["BR"],
+   "also": ["PT", "ES", "AU", "US", "FR", "IT", "AR"],
+   "within": "Ubiquitous nationwide in Brazil, but exported to >100 countries",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Havaianas"],
+    "tags": ["shop=shoes", "shop=clothes"]
+   },
+   "counterexamples": "Exported to more than 100 countries worldwide and extremely common in coastal tourist destinations across Europe, Australia, Southeast Asia, and the Americas",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Havaianas",
+    "https://www.havaianas.com"
+   ]
+  },
+  {
+   "id": "bata",
+   "category": "footwear",
+   "name": "Bata",
+   "aliases": ["Baťa", "Bata India", "Bata Shoes"],
+   "models": [],
+   "look_for": "Red italicized 'Bata' script logo on shoes, sandals, school footwear, or shoe boxes",
+   "countries": ["IN", "CZ", "SK", "PK", "BD", "KE", "ID", "CL", "CO", "PE", "MY", "SG"],
+   "also": ["IT", "CH", "PL", "ZA", "TH", "MX"],
+   "within": "Historic Czech origin and Swiss HQ, massive everyday market footprint in India, South/Southeast Asia, East Africa, and Latin America",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Bata", "Baťa"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Operates in 70+ countries across five continents; commonly mistaken for an exclusively Indian or exclusively Czech brand",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bata_Corporation",
+    "https://www.bata.com"
+   ]
+  },
+  {
+   "id": "olympikus",
+   "category": "footwear",
+   "name": "Olympikus",
+   "aliases": ["Vulcabras Olympikus"],
+   "models": [
+    {
+     "name": "Olympikus Corre 3",
+     "aliases": ["Corre 3"],
+     "look_for": "Lightweight daily running shoe with 'CORRE 3' heel/midsole mark and stylized winged/interlocking Olympikus rings emblem",
+     "countries": ["BR"],
+     "strength": "medium",
+     "note": "Massively popular domestic Brazilian running trainer sold primarily through Brazilian retailers"
+    },
+    {
+     "name": "Olympikus Corre 4",
+     "aliases": ["Corre 4"],
+     "look_for": "Modern cushioned Brazilian running shoe with 'CORRE 4' branding and Olympikus side emblem",
+     "countries": ["BR"],
+     "strength": "medium",
+     "note": "One of the most widely worn domestic running shoes in Brazil"
+    },
+    {
+     "name": "Olympikus Corre Grafeno",
+     "aliases": ["Corre Grafeno", "Corre Grafeno 2", "Corre Grafeno 3"],
+     "look_for": "Performance race shoe with graphene-plate midsole branding and Olympikus emblem",
+     "countries": ["BR"],
+     "strength": "medium",
+     "note": "Flagship Brazilian performance racer"
+    }
+   ],
+   "look_for": "Stylized double-ring / curved loop Olympikus emblem or 'OLYMPIKUS' wordmark on running shoes and sports apparel",
+   "countries": ["BR"],
+   "also": ["AR", "UY", "PY", "CL", "PE"],
+   "within": "Largest domestic sports footwear brand in Brazil (owned by Vulcabras)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Olympikus"],
+    "tags": ["shop=shoes", "shop=sports", "office"]
+   },
+   "counterexamples": "Also sold in neighboring South American countries and worn by Brazilian travelers or diaspora abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Olympikus",
+    "https://www.olympikus.com.br"
+   ]
+  },
+  {
+   "id": "topper",
+   "category": "footwear",
+   "name": "Topper",
+   "aliases": ["Topper Argentina", "Topper Brasil"],
+   "models": [],
+   "look_for": "Rounded triangular/T-loop Topper emblem or 'TOPPER' wordmark on canvas/tennis sneakers, football boots, or sportswear",
+   "countries": ["AR", "BR"],
+   "also": ["UY", "PY", "CL"],
+   "within": "Deep mass-market everyday sneaker share in Argentina; football-focused sportswear presence in Brazil",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Topper"],
+    "tags": ["shop=shoes", "shop=sports"]
+   },
+   "counterexamples": "Shared between Argentina and Brazil (owned by Grupo Sforza), with spillovers in Uruguay and Paraguay and travelers abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Topper_(sports)",
+    "https://www.forbesargentina.com"
+   ]
+  },
+  {
+   "id": "panam",
+   "category": "footwear",
+   "name": "Panam",
+   "aliases": ["Tenis Panam", "Producto Auténtico Nacional Mexicano"],
+   "models": [
+    {
+     "name": "Panam 084 Campeón",
+     "aliases": ["084", "Panam 084", "Campeón", "Campeon"],
+     "look_for": "Retro low-top synthetic/canvas sneaker with large stitched side 'P' logo and ribbed rubber sole",
+     "countries": ["MX"],
+     "strength": "medium",
+     "note": "Signature Mexican sneaker model manufactured in Estado de México since the 1960s"
+    }
+   ],
+   "look_for": "Bold stitched side 'P' emblem or 'PANAM' heel/tongue patch on retro sneakers and casual streetwear",
+   "countries": ["MX"],
+   "also": ["US"],
+   "within": "Manufactured in Estado de México and sold widely across Mexico",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Panam", "Tenis Panam"],
+    "tags": ["shop=shoes", "shop=clothes"]
+   },
+   "counterexamples": "Online export to the United States and Mexican diaspora; retro sneaker collectors abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Panam_(brand)",
+    "https://panam.com.mx"
+   ]
+  },
+  {
+   "id": "pirma",
+   "category": "footwear",
+   "name": "Pirma",
+   "aliases": ["Grupo Pirma", "Pirma Brasil"],
+   "models": [],
+   "look_for": "Curved wing/swoosh-like Pirma mark or 'PIRMA' wordmark on football boots, running shoes, and Liga MX team jerseys",
+   "countries": ["MX"],
+   "also": ["US", "SV", "GT", "CO"],
+   "within": "Headquartered in Guanajuato, Mexico; widespread in Mexican retail and Liga MX kits",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Pirma"],
+    "tags": ["shop=shoes", "shop=sports"]
+   },
+   "counterexamples": "Also distributed in parts of Central/South America and among Mexican football fans in the US",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pirma",
+    "https://pirma.com.mx"
+   ]
+  },
+  {
+   "id": "charly",
+   "category": "footwear",
+   "name": "Charly",
+   "aliases": ["Charly Fútbol", "Charly Futbol"],
+   "models": [
+    {
+     "name": "Charly Fútbol",
+     "aliases": ["Charly Futbol"],
+     "look_for": "Stylized 'C' / diagonal stripes logo on Liga MX jerseys (León, Atlas, Santos Laguna, Xolos) and football boots",
+     "countries": ["MX"],
+     "also": ["US"],
+     "strength": "medium",
+     "note": "Major Mexican kit supplier headquartered in León, Guanajuato"
+    }
+   ],
+   "look_for": "Slanted 'CHARLY' wordmark or stylized wing/C logo on athletic shoes and Mexican football kits",
+   "countries": ["MX"],
+   "also": ["US"],
+   "within": "Headquartered in León, Guanajuato, Mexico",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Charly", "CHARLY"],
+    "tags": ["shop=shoes", "shop=sports"]
+   },
+   "counterexamples": "Sold in US retail/online channels and worn widely by Mexican football fans in the United States",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Charly_(brand)",
+    "https://www.charly.com"
+   ]
+  },
+  {
+   "id": "warrior-huili",
+   "category": "footwear",
+   "name": "Warrior (Huili)",
+   "aliases": ["Huili", "回力", "Warrior Shanghai"],
+   "models": [
+    {
+     "name": "Warrior WB-1",
+     "aliases": ["WB-1", "Huili WB-1"],
+     "look_for": "White canvas low-top basketball sneaker with curved red or blue side wave logo and chunky vulcanized sole",
+     "countries": ["CN"],
+     "strength": "medium",
+     "note": "Classic 1970s Shanghai heritage canvas shoe revived in Chinese streetwear"
+    }
+   ],
+   "look_for": "Curved side hook/wave stripe (usually red or navy on white canvas) or '回力' / 'WARRIOR' heel mark",
+   "countries": ["CN"],
+   "also": ["HK", "TW", "SG", "MY"],
+   "within": "Founded in Shanghai in 1927; ubiquitous everyday budget and retro sneaker across mainland China",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["回力", "Warrior", "Huili"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Exported to retro sneaker boutiques in Europe, Australia, and North America; Chinese tourists and students abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Warrior_(brand)",
+    "https://www.warriorshoes.com.au"
+   ]
+  },
+  {
+   "id": "munich-footwear",
+   "category": "footwear",
+   "name": "Munich",
+   "aliases": ["Munich Sports", "Berneda"],
+   "models": [
+    {
+     "name": "Munich Gresca",
+     "aliases": ["Gresca"],
+     "look_for": "Indoor futsal shoe with reinforced toe cap, two-tone leather/nylon upper, and bold 'X' emblem on the side",
+     "countries": ["ES"],
+     "strength": "weak",
+     "note": "Spanish futsal classic; exported across Europe and Japan"
+    },
+    {
+     "name": "Munich Massana",
+     "aliases": ["Massana"],
+     "look_for": "Retro runner silhouette with large stitched 'X' on the side panel",
+     "countries": ["ES"],
+     "strength": "weak",
+     "note": "Spanish lifestyle sneaker widely worn in Spain and parts of Western Europe"
+    }
+   ],
+   "look_for": "Large contrasting 'X' stitched on the side of sneakers or futsal shoes (Spanish brand from Barcelona, NOT German)",
+   "countries": ["ES"],
+   "also": ["PT", "IT", "FR", "JP"],
+   "within": "Founded in Sant Boi de Llobregat (Barcelona), Spain; strong everyday streetwear presence across Spain",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Munich", "Munich Sports"],
+    "tags": ["shop=shoes", "shop=sports"]
+   },
+   "counterexamples": "Name 'Munich' frequently misleads analysts into guessing Germany; also sold in Italy, Portugal, France, and Japan",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Munich_(sport_shoes)",
+    "https://www.munichsports.com"
+   ]
+  },
+  {
+   "id": "bitis",
+   "category": "footwear",
+   "name": "Biti's",
+   "aliases": ["Bitis", "Biti's Hunter", "Binh Tien Footwear"],
+   "models": [
+    {
+     "name": "Biti's Hunter",
+     "aliases": ["Hunter X", "Hunter Street"],
+     "look_for": "Modern knit or canvas Vietnamese lifestyle/running sneaker with 'Biti's Hunter' heel pull tab or side badge",
+     "countries": ["VN"],
+     "strength": "medium",
+     "note": "Leading domestic youth sneaker line in Vietnam since 2016"
+    }
+   ],
+   "look_for": "'Biti's' or 'Hunter' wordmark/emblem on sandals, foam slides, and athletic lifestyle sneakers",
+   "countries": ["VN"],
+   "also": ["KH", "LA"],
+   "within": "Founded in Ho Chi Minh City; nationwide store network across Vietnam",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Biti's", "Bitis", "Biti's Hunter"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Exports to neighboring markets and worn by Vietnamese travelers/diaspora abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Biti%27s",
+    "https://bitis.com.vn"
+   ]
+  },
+  {
+   "id": "sepatu-compass",
+   "category": "footwear",
+   "name": "Sepatu Compass",
+   "aliases": ["Compass", "Compass Shoes"],
+   "models": [
+    {
+     "name": "Compass Gazelle",
+     "aliases": ["Gazelle Low", "Gazelle Hi"],
+     "look_for": "Vulcanized canvas sneaker with vintage stitched side 'gazelle wing' stripe and Compass heel patch",
+     "countries": ["ID"],
+     "strength": "medium",
+     "note": "Flagship Bandung-made Indonesian local sneaker silhouette"
+    },
+    {
+     "name": "Compass Retrograde",
+     "aliases": ["Retrograde"],
+     "look_for": "Chunkier archival vulcanized canvas sneaker with contrasting stitching and Compass gazelle side mark",
+     "countries": ["ID"],
+     "strength": "medium",
+     "note": "Indonesian domestic drop-based streetwear sneaker"
+    }
+   ],
+   "look_for": "Side curved 'gazelle wing' canvas stripe and 'COMPASS' heel label on vulcanized sneakers",
+   "countries": ["ID"],
+   "also": ["MY", "SG"],
+   "within": "Originates in Bandung, West Java; distributed primarily across Indonesia via local drops and stockists",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Sepatu Compass", "Compass"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Resold internationally to Southeast Asian sneaker collectors (Malaysia, Singapore) and worn by Indonesian travelers; silhouette resembles generic vintage canvas sneakers from a distance",
+   "sources": [
+    "https://sepatucompass.com",
+    "https://www.bircu-journal.com"
+   ]
+  },
+  {
+   "id": "ventela",
+   "category": "footwear",
+   "name": "Ventela",
+   "aliases": ["Ventela Shoes", "PT Inko Java"],
+   "models": [
+    {
+     "name": "Ventela Public",
+     "aliases": ["Public Low", "Public High"],
+     "look_for": "Vulcanized canvas sneaker with curved side stripe and 'Ventela' woven tongue/heel tag",
+     "countries": ["ID"],
+     "strength": "medium",
+     "note": "High-volume Indonesian local canvas sneaker"
+    }
+   ],
+   "look_for": "Vulcanized canvas sneakers bearing the 'Ventela' heel/tongue patch and stitched side stripe",
+   "countries": ["ID"],
+   "also": [],
+   "within": "Manufactured in Bandung and distributed nationwide via local Indonesian resellers and marketplaces",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Distribution footprint outside Indonesia relies mainly on company and Indonesian academic/marketplace sources without an independent international store audit",
+   "osm": {
+    "brand_names": ["Ventela", "Ventela Shoes"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Visually easy to confuse with Converse, Vans, or Sepatu Compass in low-resolution photos; cross-border Shopee/TikTok Shop purchases in nearby SEA",
+   "sources": [
+    "https://www.ventelashoes.com"
+   ]
+  },
+  {
+   "id": "campus-activewear",
+   "category": "footwear",
+   "name": "Campus Activewear",
+   "aliases": ["Campus Shoes"],
+   "models": [],
+   "look_for": "'CAMPUS' wordmark or diagonal wing/C emblem on knit athletic sneakers and running shoes",
+   "countries": ["IN"],
+   "also": ["NP"],
+   "within": "Major domestic sports/athleisure footwear brand across India",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Export/overseas distribution outside India not verified across two independent sources; wordmark can also be confused with Adidas Campus model text",
+   "osm": {
+    "brand_names": ["Campus", "Campus Shoes", "Campus Activewear"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Do not confuse with the Adidas 'Campus' sneaker model; Indian travelers and diaspora abroad",
+   "sources": [
+    "https://www.campusshoes.com"
+   ]
+  },
+  {
+   "id": "relaxo-sparx",
+   "category": "footwear",
+   "name": "Relaxo / Sparx",
+   "aliases": ["Relaxo", "Sparx", "Flite", "Bahamas"],
+   "models": [
+    {
+     "name": "Sparx",
+     "aliases": ["Sparx Shoes", "Sparx Sandals"],
+     "look_for": "Bold 'SPARX' branding on sporty velcro sandals, sneakers, and mesh trainers",
+     "countries": ["IN"],
+     "strength": "medium",
+     "note": "Mass-market Indian sports sandal and sneaker sub-brand by Relaxo"
+    }
+   ],
+   "look_for": "'RELAXO', 'SPARX', or 'FLITE' branding on everyday sandals, flip-flops, and budget sneakers",
+   "countries": ["IN"],
+   "also": ["NP", "BD"],
+   "within": "One of India's highest-volume domestic footwear manufacturers",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Exact international export footprint beyond India not confirmed across two independent sources",
+   "osm": {
+    "brand_names": ["Relaxo", "Sparx"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Exported across South Asia and Middle East/Africa wholesale channels; diaspora wearers",
+   "sources": [
+    "https://www.relaxofootwear.com"
+   ]
+  },
+  {
+   "id": "world-balance",
+   "category": "footwear",
+   "name": "World Balance",
+   "aliases": ["WB Shoes"],
+   "models": [],
+   "look_for": "'WORLD BALANCE' or interlocking 'WB' emblem on athletic sneakers, basketball shoes, and casual footwear",
+   "countries": ["PH"],
+   "also": [],
+   "within": "Major Filipino domestic athletic footwear chain across Philippine malls",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Based primarily on the brand's official Philippine site; exact overseas distribution unconfirmed",
+   "osm": {
+    "brand_names": ["World Balance"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Easy to confuse at a distance with New Balance; worn by Filipino diaspora and OFWs worldwide",
+   "sources": [
+    "https://worldbalance.com.ph"
+   ]
+  },
+  {
+   "id": "bathu",
+   "category": "footwear",
+   "name": "Bathu",
+   "aliases": ["Bathu Shoes"],
+   "models": [],
+   "look_for": "Mesh-edition or leather sneakers with distinctive 'BATHU' / geometric B-emblem branding",
+   "countries": ["ZA"],
+   "also": [],
+   "within": "Founded in Alexandra/Johannesburg; retail stores across South African malls",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Secondary non-Wikipedia sources only; regional Southern African store presence not independently verified",
+   "osm": {
+    "brand_names": ["Bathu", "Bathu Shoes"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Cross-border shoppers from neighboring Southern African countries and travelers",
+   "sources": [
+    "https://www.bathu.co.za"
+   ]
+  },
+  {
+   "id": "rm-williams",
+   "category": "footwear",
+   "name": "R.M. Williams",
+   "aliases": ["RM Williams", "R. M. Williams"],
+   "models": [
+    {
+     "name": "R.M. Williams Craftsman",
+     "aliases": ["Craftsman Boot", "Comfort Craftsman"],
+     "look_for": "Whole-cut leather Chelsea boot with chisel/rounded toe and twin woven 'R.M. WILLIAMS' front-and-back boot tugs",
+     "countries": ["AU"],
+     "strength": "weak",
+     "note": "Iconic Australian leather boot worn across urban business and rural Australia, also exported internationally"
+    }
+   ],
+   "look_for": "Whole-cut leather Chelsea boots with twin branded pull tabs ('R.M. WILLIAMS') or longhorn bull-head apparel logo",
+   "countries": ["AU"],
+   "also": ["NZ", "GB", "US"],
+   "within": "Founded in Adelaide, South Australia; stores across Australia, New Zealand, UK, and US",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["R.M. Williams", "RM Williams"],
+    "tags": ["shop=shoes", "shop=clothes"]
+   },
+   "counterexamples": "Exported internationally (flagships in London and New York) and visually similar to generic Chelsea boots unless the branded pull tabs or longhorn logo are legible",
+   "sources": [
+    "https://en.wikipedia.org/wiki/R._M._Williams",
+    "https://www.rmwilliams.com.au"
+   ]
+  },
+  {
+   "id": "superga",
+   "category": "footwear",
+   "name": "Superga",
+   "aliases": ["Superga 2750"],
+   "models": [
+    {
+     "name": "Superga 2750",
+     "aliases": ["2750 Cotu Classic"],
+     "look_for": "Low-top cotton canvas tennis shoe with vulcanized rubber sole and small woven 'SUPERGA' side flag tab",
+     "countries": ["IT"],
+     "strength": "weak",
+     "note": "Historic Turin shoe worn heavily in Italy but distributed globally"
+    }
+   ],
+   "look_for": "Small rectangular 'SUPERGA' fabric side tag and heel rubber badge on classic canvas sneakers",
+   "countries": ["IT"],
+   "also": ["GB", "ES", "FR", "US", "ZA", "KR"],
+   "within": "Founded in Turin, Italy; globally distributed",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Superga"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "Distributed worldwide across Europe, North America, Asia, and South Africa",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Superga_(brand)",
+    "https://www.superga.com"
+   ]
+  },
+  {
+   "id": "diadora",
+   "category": "footwear",
+   "name": "Diadora",
+   "aliases": ["Diadora Heritage"],
+   "models": [],
+   "look_for": "Forked five-ball/wing Diadora side stripe logo on athletic sneakers, tracksuits, or safety work shoes",
+   "countries": ["IT"],
+   "also": ["US", "GB", "FR", "DE", "ES", "JP"],
+   "within": "Italian heritage sportswear brand (Caerano di San Marco, Veneto), sold globally",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Diadora"],
+    "tags": ["shop=shoes", "shop=sports"]
+   },
+   "counterexamples": "Wide international wholesale and workwear/safety-shoe distribution across Europe, the US, and Asia",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Diadora",
+    "https://www.diadora.com"
+   ]
+  },
+  {
+   "id": "kinetix-flo",
+   "category": "footwear",
+   "name": "Kinetix / FLO",
+   "aliases": ["Kinetix", "FLO Shoes", "FLO Mağazacılık"],
+   "models": [],
+   "look_for": "'KINETIX' wordmark or dynamic K emblem on athletic sneakers, or 'FLO' footwear retail bags/branding",
+   "countries": ["TR"],
+   "also": ["KZ", "RO", "MA", "IQ"],
+   "within": "Dominant Turkish domestic footwear retailer (FLO) and its house sports footwear brand Kinetix",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Exact international retail footprint of FLO/Kinetix across Eastern Europe, Central Asia, and MENA not verified across two independent sources",
+   "osm": {
+    "brand_names": ["FLO", "Kinetix"],
+    "tags": ["shop=shoes"]
+   },
+   "counterexamples": "FLO operates international stores in neighboring regions and exports Kinetix across MENA/CIS",
+   "sources": [
+    "https://www.flo.com.tr"
+   ]
+  },
+  {
+   "id": "anta",
+   "category": "sportswear",
+   "name": "Anta Sports",
+   "aliases": ["Anta", "安踏", "ANTA"],
+   "models": [
+    {
+     "name": "Anta KT",
+     "aliases": ["KT7", "KT8", "KT9", "KT10"],
+     "look_for": "Basketball shoe with Klay Thompson KT heel/tongue emblem and arched Anta 'A' logo",
+     "countries": ["CN"],
+     "strength": "weak",
+     "note": "Chinese basketball signature line also sold to NBA fans internationally"
+    },
+    {
+     "name": "Anta KAI",
+     "aliases": ["KAI 1", "KAI 2"],
+     "look_for": "Kyrie Irving signature basketball shoe with Anta arch emblem",
+     "countries": ["CN"],
+     "strength": "weak",
+     "note": "Sold in China and internationally (including US)"
+    }
+   ],
+   "look_for": "Arched ribbon 'A' logo or 'ANTA' / '安踏' text on sneakers, down jackets, and tracksuits",
+   "countries": ["CN"],
+   "also": ["PH", "SG", "MY", "US", "HK"],
+   "within": "Largest domestic sportswear brand in mainland China (headquartered in Jinjiang/Xiamen, Fujian)",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["安踏", "ANTA", "Anta"],
+    "tags": ["shop=sports", "shop=shoes", "shop=clothes"]
+   },
+   "counterexamples": "Major international brand expanding in Southeast Asia and the US (NBA signature shoes), plus Chinese travelers worldwide",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anta_Sports",
+    "https://www.anta.com"
+   ]
+  },
+  {
+   "id": "li-ning",
+   "category": "sportswear",
+   "name": "Li-Ning",
+   "aliases": ["Lining", "李宁", "LI-NING"],
+   "models": [
+    {
+     "name": "Way of Wade",
+     "aliases": ["WOW", "Wade 10", "Wade 11", "All City"],
+     "look_for": "Basketball shoe with geometric Wade emblem and Li-Ning stylized 'L' swoosh",
+     "countries": ["CN"],
+     "strength": "weak",
+     "note": "Global basketball distribution, strongest in China"
+    },
+    {
+     "name": "Li-Ning Feidian",
+     "aliases": ["Feidian", "飞电"],
+     "look_for": "Carbon-plated Chinese marathon racing shoe with bold Li-Ning side mark",
+     "countries": ["CN"],
+     "strength": "weak",
+     "note": "Popular among Chinese runners and international marathoners"
+    }
+   ],
+   "look_for": "Sharp curved 'L' emblem or 'LI-NING' / '中国李宁' / '李宁' text on shoes, hoodies, and badminton/basketball gear",
+   "countries": ["CN"],
+   "also": ["HK", "MY", "SG", "ID", "IN", "US"],
+   "within": "Major domestic Chinese sportswear giant; also prominent in badminton globally",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["李宁", "Li-Ning", "LI-NING"],
+    "tags": ["shop=sports", "shop=shoes", "shop=clothes"]
+   },
+   "counterexamples": "Sold globally for badminton, basketball, and fashion; Chinese travelers and students abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Li-Ning",
+    "https://www.wayofwade.com"
+   ]
+  },
+  {
+   "id": "xtep",
+   "category": "sportswear",
+   "name": "Xtep",
+   "aliases": ["特步", "XTEP"],
+   "models": [],
+   "look_for": "Angular 'X' emblem or 'XTEP' / '特步' lettering on running shoes, marathon singlets, and casual sportswear",
+   "countries": ["CN"],
+   "also": ["HK", "VN", "MY", "PH"],
+   "within": "Headquartered in Fujian; massive running and mass-market sportswear footprint in mainland China",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["特步", "Xtep", "XTEP"],
+    "tags": ["shop=sports", "shop=shoes"]
+   },
+   "counterexamples": "Growing international marathon running exports and Southeast Asian retail; travelers from China",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Xtep",
+    "https://www.xtep.com"
+   ]
+  },
+  {
+   "id": "361-degrees",
+   "category": "sportswear",
+   "name": "361 Degrees",
+   "aliases": ["361°", "361", "三六一度"],
+   "models": [],
+   "look_for": "Stylized numeral '3' or '361°' logo on running shoes, basketball shoes, and athletic jackets",
+   "countries": ["CN"],
+   "also": ["BR", "US", "DE", "PH"],
+   "within": "Major Chinese sportswear chain with international running/basketball distribution",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["361°", "361度", "361 Degrees"],
+    "tags": ["shop=sports", "shop=shoes"]
+   },
+   "counterexamples": "Operates international running/basketball divisions in Europe, the US, and Brazil; outfitted Olympic/Asian Games volunteers",
+   "sources": [
+    "https://en.wikipedia.org/wiki/361_Degrees",
+    "https://www.361sport.com"
+   ]
+  },
+  {
+   "id": "joma",
+   "category": "sportswear",
+   "name": "Joma",
+   "aliases": ["Joma Sport"],
+   "models": [
+    {
+     "name": "Joma Top Flex",
+     "aliases": ["Top Flex"],
+     "look_for": "Leather indoor futsal shoe with stylized wing-'J' side logo",
+     "countries": ["ES"],
+     "strength": "weak",
+     "note": "Spanish futsal staple distributed internationally"
+    }
+   ],
+   "look_for": "Stylized bird/wing 'J' emblem or 'Joma' text on team tracksuits, futsal shoes, and athletic kits",
+   "countries": ["ES"],
+   "also": ["IT", "PT", "FR", "GB", "PL", "UA", "MX", "BR"],
+   "within": "Spanish brand (Portillo de Toledo), but sells in 70–120+ countries and outfits clubs/federations across Europe and Latin America",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Joma", "Joma Sport"],
+    "tags": ["shop=sports", "shop=shoes"]
+   },
+   "counterexamples": "Distributed in >70 countries and outfits numerous Italian, European, and Latin American football/athletics clubs",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Joma",
+    "https://www.joma-sport.com"
+   ]
+  },
+  {
+   "id": "4f",
+   "category": "sportswear",
+   "name": "4F",
+   "aliases": ["4F Sport", "OTCF 4F"],
+   "models": [],
+   "look_for": "Minimalist geometric '4F' emblem on ski jackets, softshells, hiking gear, backpacks, and gym wear",
+   "countries": ["PL"],
+   "also": ["CZ", "SK", "LT", "LV", "RO", "HR", "GR", "RS"],
+   "within": "Polish brand (OTCF S.A.) with dense domestic retail across Poland and wide Central-Eastern European presence",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["4F"],
+    "tags": ["shop=sports", "shop=clothes"]
+   },
+   "counterexamples": "Operates stores across Central/Eastern Europe and outfits several national Olympic committees (Greece, Serbia, Croatia, etc.); common on European ski slopes",
+   "sources": [
+    "https://en.wikipedia.org/wiki/4F_(company)",
+    "https://4fstore.com"
+   ]
+  },
+  {
+   "id": "decathlon",
+   "category": "sportswear",
+   "name": "Decathlon (Quechua / Kipsta / Kalenji)",
+   "aliases": ["Quechua", "Kipsta", "Kalenji", "Domyos", "Kiprun", "Wedze", "Forclaz"],
+   "models": [
+    {
+     "name": "Quechua",
+     "aliases": ["Quechua Arpenaz", "Quechua NH100"],
+     "look_for": "'QUECHUA' text or mountain-line emblem on affordable hiking backpacks, fleeces, and trail shoes",
+     "countries": ["FR", "ES", "IT", "DE", "PL", "BE", "PT", "GB", "IN", "CN"],
+     "strength": "weak",
+     "note": "Decathlon outdoor house brand sold in 56+ countries; extremely common across Western/Southern Europe and India"
+    }
+   ],
+   "look_for": "'DECATHLON', 'QUECHUA', 'KIPSTA', 'KALENJI', 'DOMYOS', or 'FORCLAZ' logos on backpacks, jackets, and sports shoes",
+   "countries": ["FR", "ES", "IT", "DE", "BE", "PT", "PL", "GB", "IN", "CN"],
+   "also": ["NL", "CH", "RO", "BR", "MX", "SG", "MY", "TH", "ZA", "AU", "CA"],
+   "within": "French sporting goods multinational with stores in 56–80+ countries (notably sparse/exited US physical retail vs dense Europe)",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Decathlon", "迪卡侬"],
+    "tags": ["shop=sports"]
+   },
+   "counterexamples": "Operates in >56 countries worldwide and is a staple of budget international travelers everywhere",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Decathlon_(retailer)",
+    "https://en.wikipedia.org/wiki/Quechua_(brand)"
+   ]
+  },
+  {
+   "id": "pro-specs",
+   "category": "sportswear",
+   "name": "Pro-Specs",
+   "aliases": ["PROSPECS", "프로스펙스"],
+   "models": [],
+   "look_for": "Stylized sharp 'F'/'P' boomerang emblem or 'PRO-SPECS' lettering on walking shoes, sneakers, and Korean athletic apparel",
+   "countries": ["KR"],
+   "also": [],
+   "within": "Historic South Korean sportswear brand (LS Networks) widely worn domestically in South Korea",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Pro-Specs", "PRO-SPECS", "프로스펙스"],
+    "tags": ["shop=sports", "shop=shoes"]
+   },
+   "counterexamples": "Worn by South Korean tourists abroad and sold via international online channels",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pro-Specs",
+    "https://www.prospecs.com"
+   ]
+  },
+  {
+   "id": "black-yak",
+   "category": "sportswear",
+   "name": "Black Yak",
+   "aliases": ["BLACKYAK", "블랙야크"],
+   "models": [],
+   "look_for": "Yak-head silhouette or 'BLACK YAK' lettering on hiking jackets, outdoor vests, and mountaineering apparel",
+   "countries": ["KR"],
+   "also": ["CN", "DE", "AT", "CH"],
+   "within": "South Korean outdoor apparel leader headquartered in Seoul, with international outdoor distribution",
+   "strength": "weak",
+   "unverified": true,
+   "unverified_reason": "Current non-Korean store/distribution count across China and Alpine Europe not confirmed across two independent sources",
+   "osm": {
+    "brand_names": ["Black Yak", "BLACKYAK", "블랙야크"],
+    "tags": ["shop=outdoor", "shop=sports", "shop=clothes"]
+   },
+   "counterexamples": "Distributed in European alpine/outdoor shops and China; worn by hikers internationally",
+   "sources": [
+    "https://www.blackyak.com"
+   ]
+  },
+  {
+   "id": "warrix",
+   "category": "sportswear",
+   "name": "Warrix",
+   "aliases": ["Warrix Sport", "วอริกซ์"],
+   "models": [],
+   "look_for": "Angular 'W' emblem or 'WARRIX' text on football jerseys (including Thailand national team kits) and sports polo shirts",
+   "countries": ["TH"],
+   "also": ["MY", "SG"],
+   "within": "Thai sportswear manufacturer headquartered in Bangkok",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Export footprint in neighboring Southeast Asian markets not confirmed across two independent sources",
+   "osm": {
+    "brand_names": ["Warrix", "วอริกซ์"],
+    "tags": ["shop=sports", "shop=clothes"]
+   },
+   "counterexamples": "Sold online to football jersey collectors and worn by Thai travelers abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Warrix_Sport"
+   ]
+  },
+  {
+   "id": "eiger-adventure",
+   "category": "sportswear",
+   "name": "Eiger Adventure",
+   "aliases": ["Eiger", "EIGER 1989"],
+   "models": [],
+   "look_for": "Triangular stylized 'E'/mountain emblem or 'EIGER' patch on hiking backpacks, riding jackets, outdoor sandals, and caps",
+   "countries": ["ID"],
+   "also": ["MY", "CH"],
+   "within": "Dominant Indonesian outdoor brand (Bandung-based) with hundreds of standalone stores nationwide; also opened stores in Malaysia and Interlaken, Switzerland",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Eiger", "Eiger Adventure"],
+    "tags": ["shop=outdoor", "shop=sports", "shop=clothes", "shop=bag"]
+   },
+   "counterexamples": "Name 'Eiger' evokes the Swiss mountain and the brand even operates a flagship store in Interlaken, Switzerland, plus stores in Malaysia; also worn by Indonesian travelers",
+   "sources": [
+    "https://www.eigeradventure.com",
+    "https://www.eigerindo.co.id"
+   ]
+  },
+  {
+   "id": "kathmandu",
+   "category": "sportswear",
+   "name": "Kathmandu",
+   "aliases": ["Kathmandu Gear"],
+   "models": [],
+   "look_for": "'Kathmandu' wordmark on quilted down puffer jackets, rain shells, and trekking backpacks",
+   "countries": ["NZ", "AU"],
+   "also": ["GB"],
+   "within": "New Zealand-born outdoor chain ubiquitous on winter streets across New Zealand and Australia",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Kathmandu"],
+    "tags": ["shop=outdoor", "shop=clothes", "shop=sports"]
+   },
+   "counterexamples": "Extremely common on Australian and New Zealand tourists traveling worldwide (especially Europe, Japan, and North America); also sells online/select retail in UK/EU",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kathmandu_(company)",
+    "https://www.kathmandu.co.nz"
+   ]
+  },
+  {
+   "id": "demix-sportmaster",
+   "category": "sportswear",
+   "name": "Demix (Sportmaster)",
+   "aliases": ["Demix", "Sportmaster", "Спортмастер"],
+   "models": [],
+   "look_for": "Angular 'D' / 'DEMIX' wordmark on everyday athletic shoes, tracksuits, and training apparel sold via Sportmaster",
+   "countries": ["RU"],
+   "also": ["KZ", "BY", "AM"],
+   "within": "Private-label sportswear brand distributed through Sportmaster across Russia and CIS markets",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current active post-2022 CIS store list for Sportmaster/Demix not verified across two independent sources",
+   "osm": {
+    "brand_names": ["Спортмастер", "Sportmaster", "Demix"],
+    "tags": ["shop=sports"]
+   },
+   "counterexamples": "Also sold in Kazakhstan, Belarus, and other CIS countries; worn by travelers abroad",
+   "sources": [
+    "https://www.demix.ru"
+   ]
+  },
+  {
+   "id": "uniqlo",
+   "category": "streetwear",
+   "name": "Uniqlo",
+   "aliases": ["ユニクロ", "优衣库", "Fast Retailing"],
+   "models": [
+    {
+     "name": "HEATTECH / Ultra Light Down",
+     "aliases": ["HEATTECH", "AIRism", "Ultra Light Down"],
+     "look_for": "Minimalist packable down jackets and everyday basics (usually unbranded externally; red square 'UNIQLO' logo on shopping bags/tags)",
+     "countries": [],
+     "strength": "minimal",
+     "note": "Nearly 2,500 stores across 25+ countries (over 1,700 outside Japan)"
+    }
+   ],
+   "look_for": "Red square katakana/Latin 'UNIQLO' / 'ユニクロ' logo on shopping bags, staff lanyards, or branded collaborations",
+   "countries": [],
+   "also": ["JP", "CN", "KR", "TW", "SG", "MY", "TH", "PH", "US", "GB", "FR", "DE", "ES"],
+   "within": "Operates ~2,500 stores across 25+ countries worldwide (largest fleets in Japan and mainland China)",
+   "strength": "minimal",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Uniqlo", "UNIQLO", "ユニクロ", "优衣库"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Global chain across East/Southeast Asia, Europe, North America, and Australia; negligible country signal alone",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Uniqlo",
+    "https://www.fastretailing.com"
+   ]
+  },
+  {
+   "id": "zara",
+   "category": "streetwear",
+   "name": "Zara",
+   "aliases": ["ZARA", "Inditex"],
+   "models": [],
+   "look_for": "Overlapping serif 'ZARA' wordmark on shopping bags, garment labels, or store staff lanyards",
+   "countries": [],
+   "also": [],
+   "within": "Spanish Inditex flagship operating ~2,000+ stores across 90+ countries worldwide",
+   "strength": "minimal",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Zara", "ZARA"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Global fast-fashion chain in 90+ countries; zero country-level locating power on its own, useful only for nearby store lookup with coordinates",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zara_(retailer)",
+    "https://www.zara.com"
+   ]
+  },
+  {
+   "id": "workman",
+   "category": "streetwear",
+   "name": "Workman",
+   "aliases": ["ワークマン", "Workman Plus", "Workman Joshi", "#ワークマン女子", "Workman Pro"],
+   "models": [
+    {
+     "name": "FieldCore",
+     "aliases": ["Workman FieldCore"],
+     "look_for": "'FieldCore' wordmark or small sleeve/chest badge on affordable Japanese outdoor/casual jackets and cargo pants",
+     "countries": ["JP"],
+     "strength": "medium",
+     "note": "Workman's in-house outdoor/casual brand sold exclusively through Workman Japan (~1,000 stores)"
+    },
+    {
+     "name": "Find-Out",
+     "aliases": ["Workman Find-Out"],
+     "look_for": "'Find-Out' activewear/sportswear logo on athletic tops, running shoes, and stretch joggers",
+     "countries": ["JP"],
+     "strength": "medium",
+     "note": "Workman's in-house activewear line sold exclusively in Japan"
+    },
+    {
+     "name": "Aegis (Workman)",
+     "aliases": ["AEGIS Workman"],
+     "look_for": "'AEGIS' waterproof rain-gear/winter riding jacket emblem sold by Workman Japan",
+     "countries": ["JP"],
+     "strength": "medium",
+     "note": "Workman's waterproof technical outerwear brand in Japan"
+    }
+   ],
+   "look_for": "'WORKMAN', 'FieldCore', 'Find-Out', or 'AEGIS' branding on practical workwear, safety footwear, and weather-resistant casual jackets",
+   "countries": ["JP"],
+   "also": [],
+   "within": "900–1,000+ franchise stores operating nationwide in Japan",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["ワークマン", "WORKMAN", "Workman Plus", "ワークマンプラス"],
+    "tags": ["shop=clothes", "shop=outdoor", "shop=workwear"]
+   },
+   "counterexamples": "Purchased by tourists visiting Japan or imported via proxy services (e.g. Buyee); 'Aegis' is also a common word on unrelated non-Japanese gear",
+   "sources": [
+    "https://www.workman.co.jp",
+    "https://workman.jp"
+   ]
+  },
+  {
+   "id": "primark-penneys",
+   "category": "streetwear",
+   "name": "Primark / Penneys",
+   "aliases": ["Primark", "Penneys"],
+   "models": [
+    {
+     "name": "Penneys",
+     "aliases": ["Penneys Ireland"],
+     "look_for": "Turquoise/blue 'PENNEYS' wordmark on brown paper shopping bags, tags, or staff lanyards (the brand's exclusive name in the Republic of Ireland)",
+     "countries": ["IE"],
+     "strength": "medium",
+     "osm_names": ["Penneys"],
+     "note": "Primark trades as Penneys exclusively in the Republic of Ireland due to trademark conflict with J.C. Penney"
+    }
+   ],
+   "look_for": "Turquoise 'PRIMARK' (or 'PENNEYS' exclusively in Ireland) lettering on brown paper bags, retail aprons/lanyards, or apparel tags",
+   "countries": ["GB", "IE", "ES", "DE", "FR", "IT", "NL", "PT", "BE", "AT", "PL"],
+   "also": ["US", "CZ", "RO", "SK", "SI", "HU"],
+   "within": "Operates >500 stores across ~20 European countries and the US; 'Penneys' banner is strictly Republic of Ireland",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Primark", "Penneys"],
+    "tags": ["shop=clothes", "shop=department_store"]
+   },
+   "counterexamples": "Primark bags and clothing travel across borders with shoppers and tourists; do not confuse Penneys (Ireland) with J.C. Penney (US)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Primark",
+    "https://www.primark.com"
+   ]
+  },
+  {
+   "id": "carhartt",
+   "category": "streetwear",
+   "name": "Carhartt",
+   "aliases": ["Carhartt WIP", "Carhartt Workwear"],
+   "models": [
+    {
+     "name": "Carhartt WIP",
+     "aliases": ["Work In Progress"],
+     "look_for": "Square woven golden-yellow 'C' wave patch on beanies, chore coats, and streetwear hoodies",
+     "countries": [],
+     "strength": "minimal",
+     "note": "European-managed streetwear line popular worldwide (EU, JP, KR, US, AU)"
+    }
+   ],
+   "look_for": "Square woven gold/white curved 'C' (cornucopia) patch on duck canvas jackets, overalls, beanies, and work pants",
+   "countries": ["US"],
+   "also": ["CA", "GB", "DE", "FR", "JP", "KR", "AU"],
+   "within": "Heritage American workwear (Detroit, 1889); workwear most dense in US/CA while Carhartt WIP is global streetwear",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Carhartt", "Carhartt WIP"],
+    "tags": ["shop=clothes", "shop=workwear"]
+   },
+   "counterexamples": "Carhartt WIP and vintage US workwear are ubiquitous streetwear globally across Europe, Japan, Korea, and Australia",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Carhartt",
+    "https://www.carhartt.com"
+   ]
+  },
+  {
+   "id": "roots",
+   "category": "streetwear",
+   "name": "Roots Canada",
+   "aliases": ["Roots"],
+   "models": [
+    {
+     "name": "Roots Salt & Pepper",
+     "aliases": ["Salt and Pepper sweatpants", "Roots Beaver"],
+     "look_for": "Marled gray sweatpants or hoodies with the Roots beaver-and-branch emblem and 'ROOTS' / 'CANADA' text",
+     "countries": ["CA"],
+     "strength": "weak",
+     "note": "Classic Canadian casualwear, also sold in US and Taiwan"
+    }
+   ],
+   "look_for": "Beaver-on-branch emblem and 'ROOTS' wordmark on fleece sweats, varsity jackets, and leather bags",
+   "countries": ["CA"],
+   "also": ["US", "TW"],
+   "within": "Founded in Toronto in 1973; dense retail across Canada",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Roots", "Roots Canada"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Operates stores in the US and Asia (notably Taiwan) and is a popular tourist souvenir worn worldwide",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roots_Canada",
+    "https://www.roots.com"
+   ]
+  },
+  {
+   "id": "hering",
+   "category": "streetwear",
+   "name": "Hering",
+   "aliases": ["Cia. Hering", "Hering Store"],
+   "models": [],
+   "look_for": "Two small stylized fish emblem ('dois peixinhos') or 'HERING' wordmark on cotton T-shirts, basics, and shopping bags",
+   "countries": ["BR"],
+   "also": ["UY", "PY", "BO"],
+   "within": "Historic Brazilian apparel chain founded in Blumenau, Santa Catarina in 1880; nationwide stores across Brazil",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Hering", "Hering Store"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Small franchise footprint in neighboring South American countries and worn by Brazilian travelers abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cia._Hering",
+    "https://www.hering.com.br"
+   ]
+  },
+  {
+   "id": "totto",
+   "category": "streetwear",
+   "name": "Totto",
+   "aliases": ["TOTTO"],
+   "models": [],
+   "look_for": "Two overlapping circle-dot/oval emblem with 'TOTTO' lettering on school/commuter backpacks, luggage, and casual jackets",
+   "countries": ["CO"],
+   "also": ["ES", "PA", "CR", "EC", "PE", "GT", "SV", "HN", "CL", "MX"],
+   "within": "Colombian brand with very high everyday school/commuter backpack share in Colombia, Central America, and Spain",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Totto", "TOTTO"],
+    "tags": ["shop=bag", "shop=clothes"]
+   },
+   "counterexamples": "Multinational presence across >40 countries in Latin America and Spain (extremely common school backpacks in Spain too)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Totto_(brand)",
+    "https://www.totto.com"
+   ]
+  },
+  {
+   "id": "lc-waikiki",
+   "category": "streetwear",
+   "name": "LC Waikiki",
+   "aliases": ["LCW"],
+   "models": [],
+   "look_for": "Blue-and-white 'LC WAIKIKI' or 'LCW' branding on shopping bags, basic clothing tags, and staff lanyards",
+   "countries": ["TR"],
+   "also": ["KZ", "RO", "UA", "EG", "MA", "BG", "RS", "GE", "IQ", "SA", "KE"],
+   "within": "Headquartered in Istanbul, Turkey, with extensive multinational expansion across 50+ countries in Europe, MENA, Central Asia, and Africa",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["LC Waikiki", "LCW"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Operates hundreds of stores outside Turkey across Eastern Europe, Central Asia, North Africa, and the Middle East",
+   "sources": [
+    "https://en.wikipedia.org/wiki/LC_Waikiki",
+    "https://www.lcwaikiki.com"
+   ]
+  },
+  {
+   "id": "mr-price",
+   "category": "streetwear",
+   "name": "Mr Price / MRP Sport",
+   "aliases": ["Mr Price", "MRP", "MRP Sport"],
+   "models": [],
+   "look_for": "Red-and-white 'MRP' / 'mrp sport' branding on casualwear, activewear, and shopping bags",
+   "countries": ["ZA"],
+   "also": ["NA", "BW", "ZM", "GH", "KE"],
+   "within": "Headquartered in Durban; major South African value fashion and sportswear chain",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Exact current store list across neighboring African countries outside South Africa not verified across two independent sources",
+   "osm": {
+    "brand_names": ["Mr Price", "MRP", "MRP Sport"],
+    "tags": ["shop=clothes", "shop=sports"]
+   },
+   "counterexamples": "Operates stores in several other sub-Saharan African countries; travelers abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mr_Price_Group"
+   ]
+  },
+  {
+   "id": "musinsa-standard",
+   "category": "streetwear",
+   "name": "Musinsa Standard",
+   "aliases": ["Musinsa", "무신사 스탠다드"],
+   "models": [],
+   "look_for": "Minimalist monochrome 'musinsa standard' wordmark on shopping bags, garment labels, and staff apparel",
+   "countries": ["KR"],
+   "also": ["JP"],
+   "within": "Private-label basics line of South Korea's leading fashion platform Musinsa, with flagship stores in Seoul, Busan, and major Korean cities",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["무신사 스탠다드", "Musinsa Standard", "MUSINSA"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Minimalist garments rarely carry external logos; growing global e-commerce and pop-ups in Japan",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Musinsa",
+    "https://www.musinsa.com"
+   ]
+  },
+  {
+   "id": "fabindia",
+   "category": "streetwear",
+   "name": "Fabindia",
+   "aliases": ["FabIndia"],
+   "models": [],
+   "look_for": "Red-and-cream 'fabindia' wordmark on shopping bags, craft apparel tags, and ethnicwear retail staff uniforms",
+   "countries": ["IN"],
+   "also": ["SG", "AE", "MY", "NP"],
+   "within": "Indian ethnicwear and handcrafted textiles retail chain across Indian cities",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Fabindia", "FabIndia"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Has select overseas outlets (Singapore, Dubai, etc.) and is widely bought by tourists and diaspora",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fabindia",
+    "https://www.fabindia.com"
+   ]
+  },
+  {
+   "id": "bosideng",
+   "category": "streetwear",
+   "name": "Bosideng",
+   "aliases": ["波司登", "BOSIDENG"],
+   "models": [],
+   "look_for": "Stylized wing/B sleeve patch or 'BOSIDENG' / '波司登' branding on winter down parkas and puffer jackets",
+   "countries": ["CN"],
+   "also": ["GB", "IT", "FR"],
+   "within": "China's largest down-outerwear company, ubiquitous in northern and eastern Chinese winter street scenes",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["波司登", "Bosideng", "BOSIDENG"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Sold internationally (including flagship presence in London/Europe) and very common on Chinese winter tourists abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bosideng",
+    "https://www.bosideng.com"
+   ]
+  },
+  {
+   "id": "gloria-jeans",
+   "category": "streetwear",
+   "name": "Gloria Jeans",
+   "aliases": ["GJ", "Глория Джинс"],
+   "models": [],
+   "look_for": "'GJ' / 'Gloria Jeans' wordmark on casual denim, hoodies, kids' wear, and shopping bags",
+   "countries": ["RU"],
+   "also": ["BY", "KZ"],
+   "within": "Headquartered in Rostov-on-Don; major Russian fast-fashion apparel retailer",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current non-Russian CIS store footprint relies on company site without independent secondary verification",
+   "osm": {
+    "brand_names": ["Gloria Jeans", "Глория Джинс", "GJ"],
+    "tags": ["shop=clothes"]
+   },
+   "counterexamples": "Do not confuse with Gloria Jean's Coffees (Australian/international coffee chain); also operates in Belarus and Kazakhstan",
+   "sources": [
+    "https://www.gloria-jeans.ru"
+   ]
+  },
+  {
+   "id": "mercadona-uniform",
+   "category": "uniform-retail",
+   "name": "Mercadona (uniform)",
+   "aliases": ["Mercadona", "Mercadona staff"],
+   "models": [],
+   "look_for": "Green and navy-blue ergonomic polo shirt, fleece, or vest with the green 'MERCADONA' shopping-basket emblem (older uniforms featured orange accents)",
+   "countries": ["ES", "PT"],
+   "also": [],
+   "within": ">1,600 supermarkets across all of Spain plus a growing Portuguese network (primarily northern/central Portugal and Lisbon metro)",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Mercadona"],
+    "tags": ["shop=supermarket", "office"]
+   },
+   "counterexamples": "Second-hand/donated workwear, cross-border staff commuting near ES/PT frontier, or parody/costume garments",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mercadona",
+    "https://info.mercadona.es/en/home"
+   ]
+  },
+  {
+   "id": "biedronka-uniform",
+   "category": "uniform-retail",
+   "name": "Biedronka (uniform)",
+   "aliases": ["Biedronka", "Biedronka staff"],
+   "models": [],
+   "look_for": "Supermarket polo/vest/apron with the red-and-black smiling ladybug mascot and 'Biedronka' yellow/red logo",
+   "countries": ["PL"],
+   "also": ["SK"],
+   "within": "Thousands of stores nationwide in Poland; expanded into Slovakia starting early 2025",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Biedronka"],
+    "tags": ["shop=supermarket", "office"]
+   },
+   "counterexamples": "First Slovak locations opened in 2025; donated or second-hand workwear outside Poland",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Biedronka",
+    "https://www.biedronka.pl"
+   ]
+  },
+  {
+   "id": "zabka-uniform",
+   "category": "uniform-retail",
+   "name": "Żabka (uniform)",
+   "aliases": ["Zabka", "Żabka", "Zabka staff"],
+   "models": [],
+   "look_for": "Green convenience-store polo/apron with the smiling green frog/smile 'żabka' emblem",
+   "countries": ["PL"],
+   "also": ["CZ"],
+   "within": "Over 10,000 convenience stores across Poland (Romanian sister banner operates under the name 'froo', not Żabka)",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current Czech Republic franchise branding and exact staff uniform variants across franchisees not confirmed from two primary sources",
+   "osm": {
+    "brand_names": ["Żabka", "Zabka"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Historical/evolved Czech stores under the Žabka name; Romanian expansion uses 'froo' rather than Żabka",
+   "sources": [
+    "https://en.wikipedia.org/wiki/%C5%BBabka_(convenience_store)"
+   ]
+  },
+  {
+   "id": "albert-heijn-uniform",
+   "category": "uniform-retail",
+   "name": "Albert Heijn (uniform)",
+   "aliases": ["Albert Heijn", "AH", "AH to go"],
+   "models": [],
+   "look_for": "Signature bright blue supermarket polo shirt, apron, or fleece displaying the white 'ah' monogram",
+   "countries": ["NL", "BE"],
+   "also": [],
+   "within": "Largest Dutch supermarket chain nationwide in the Netherlands and widely present in Flanders, Belgium",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Albert Heijn", "AH to go"],
+    "tags": ["shop=supermarket", "shop=convenience", "office"]
+   },
+   "counterexamples": "Former AH to go sites in Germany and Curaçao stores have closed/rebranded (older photos may still show them)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Albert_Heijn",
+    "https://www.ah.nl"
+   ]
+  },
+  {
+   "id": "migros-uniform",
+   "category": "uniform-retail",
+   "name": "Migros (uniform)",
+   "aliases": ["Migros", "Migros Switzerland", "Migros Türkiye"],
+   "models": [],
+   "look_for": "Bright orange 'M' or 'MIGROS' wordmark on supermarket aprons, polos, or vests (check surrounding language to separate Swiss Migros from independent Migros Türkiye)",
+   "countries": ["CH"],
+   "also": ["TR", "LI"],
+   "within": "Switzerland's largest retail cooperative (also in neighboring border/Liechtenstein); completely independent Migros Ticaret operates across Turkey using the orange Migros brand",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Migros", "Migros Market", "MM Migros"],
+    "tags": ["shop=supermarket", "office"]
+   },
+   "counterexamples": "Migros Türkiye is a separate major Turkish supermarket chain with orange branding; check script/language on badges and signs to distinguish CH from TR",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Migros",
+    "https://www.migros.ch"
+   ]
+  },
+  {
+   "id": "coop-ch-uniform",
+   "category": "uniform-retail",
+   "name": "Coop Switzerland (uniform)",
+   "aliases": ["Coop Schweiz", "Coop Suisse", "Coop Pronto"],
+   "models": [],
+   "look_for": "Orange-red lowercase 'coop' wordmark on supermarket aprons, polos, or vests (distinct typeface from UK Co-op and Italian Coop)",
+   "countries": ["CH"],
+   "also": ["LI"],
+   "within": "One of the two dominant Swiss supermarket cooperatives nationwide",
+   "strength": "weak",
+   "unverified": true,
+   "unverified_reason": "Unrelated Coop supermarket chains exist across Italy, UK, Sweden, Norway, Denmark, and Netherlands, making visual misidentification common at low resolution",
+   "osm": {
+    "brand_names": ["Coop", "Coop Pronto"],
+    "tags": ["shop=supermarket", "shop=convenience"]
+   },
+   "counterexamples": "Unrelated Coop chains in Italy (red 'coop'), UK (blue 'Co-op'), Sweden/Norway/Denmark (green/blue/red 'Coop'), and Netherlands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Coop_(Switzerland)"
+   ]
+  },
+  {
+   "id": "edeka-uniform",
+   "category": "uniform-retail",
+   "name": "Edeka (uniform)",
+   "aliases": ["EDEKA", "E-Center"],
+   "models": [],
+   "look_for": "Yellow-and-blue block 'E' / 'EDEKA' logo on supermarket polos, aprons, or work jackets",
+   "countries": ["DE"],
+   "also": [],
+   "within": "Germany's largest supermarket cooperative operating nationwide",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Independent merchant cooperatives use varying uniform details across German regions; exact current uniform specs not verified from two official sources",
+   "osm": {
+    "brand_names": ["EDEKA", "Edeka", "E-Center"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Border-town shoppers/commuters and independent store dress variations; parent group also owns Netto Marken-Discount",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Edeka"
+   ]
+  },
+  {
+   "id": "rewe-uniform",
+   "category": "uniform-retail",
+   "name": "REWE (uniform)",
+   "aliases": ["REWE", "REWE City", "REWE To Go"],
+   "models": [],
+   "look_for": "Bold red 'REWE' block lettering on supermarket aprons, shirts, or vests",
+   "countries": ["DE"],
+   "also": ["AT"],
+   "within": "Germany's second-largest supermarket chain (REWE Group operates other banners such as Billa in Austria and Penny across Europe)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["REWE", "REWE City", "REWE To Go"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "REWE Group operates internationally under different retail banners (Billa, Penny, IKI), and branded promotional gear travels across borders",
+   "sources": [
+    "https://en.wikipedia.org/wiki/REWE_Group",
+    "https://www.rewe.de"
+   ]
+  },
+  {
+   "id": "esselunga-uniform",
+   "category": "uniform-retail",
+   "name": "Esselunga (uniform)",
+   "aliases": ["Esselunga"],
+   "models": [],
+   "look_for": "Elongated stylized red-and-blue 'S' / 'ESSELUNGA' emblem on supermarket uniforms, vests, or aprons",
+   "countries": ["IT"],
+   "also": [],
+   "within": "Concentrated in Northern and Central Italy: Lombardy, Tuscany, Piedmont, Emilia-Romagna, Veneto, Liguria, and Lazio",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Esselunga", "laEsse"],
+    "tags": ["shop=supermarket", "office"]
+   },
+   "counterexamples": "Reusable shopping bags travel nationwide/abroad; distinguish employee uniform from customer tote bags",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Esselunga",
+    "https://www.esselunga.it"
+   ]
+  },
+  {
+   "id": "pingo-doce-uniform",
+   "category": "uniform-retail",
+   "name": "Pingo Doce (uniform)",
+   "aliases": ["Pingo Doce"],
+   "models": [],
+   "look_for": "Green/white supermarket polo, vest, or apron bearing the 'pingo doce' wordmark and droplet/leaf motif",
+   "countries": ["PT"],
+   "also": [],
+   "within": "Operates nationwide across mainland Portugal, the Azores, and Madeira",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Pingo Doce"],
+    "tags": ["shop=supermarket", "office"]
+   },
+   "counterexamples": "Second-hand/donated workwear or cross-border shoppers near Spain",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pingo_Doce",
+    "https://www.pingodoce.pt"
+   ]
+  },
+  {
+   "id": "eleclerc-uniform",
+   "category": "uniform-retail",
+   "name": "E.Leclerc (uniform)",
+   "aliases": ["E.Leclerc", "Leclerc"],
+   "models": [],
+   "look_for": "Blue-and-orange 'E.Leclerc' / 'L' emblem on hypermarket vests, polos, or Drive pickup staff jackets",
+   "countries": ["FR"],
+   "also": ["PL", "PT", "ES", "SI", "AD"],
+   "within": "Major French hypermarket cooperative; also operates stores in Poland, Portugal, Spain, Slovenia, and Andorra",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["E.Leclerc", "E. Leclerc"],
+    "tags": ["shop=supermarket", "shop=department_store"]
+   },
+   "counterexamples": "Operates outside France in Poland, Portugal, Spain, Slovenia, and Andorra (and historical Italian joint ventures)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/E.Leclerc",
+    "https://www.e.leclerc"
+   ]
+  },
+  {
+   "id": "tesco-uniform",
+   "category": "uniform-retail",
+   "name": "Tesco (uniform)",
+   "aliases": ["Tesco", "Tesco Express", "Tesco Extra"],
+   "models": [],
+   "look_for": "Navy-blue retail polo, fleece, or hi-vis delivery jacket with red-and-blue 'TESCO' chevron emblem",
+   "countries": ["GB", "IE"],
+   "also": ["CZ", "HU", "SK"],
+   "within": "UK's largest grocer plus Ireland and Central Europe (Czechia, Hungary, Slovakia)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Tesco", "Tesco Express", "Tesco Extra", "Tesco Metro"],
+    "tags": ["shop=supermarket", "shop=convenience", "office"]
+   },
+   "counterexamples": "Operates in Ireland, Czechia, Hungary, and Slovakia; older photos may show exited Tesco operations in Poland, Thailand, Malaysia, South Korea, or Japan",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tesco",
+    "https://www.tesco.com"
+   ]
+  },
+  {
+   "id": "sainsburys-uniform",
+   "category": "uniform-retail",
+   "name": "Sainsbury's (uniform)",
+   "aliases": ["Sainsbury's", "Sainsburys", "Sainsbury's Local"],
+   "models": [],
+   "look_for": "Orange and dark burgundy/plum supermarket polo, fleece, or apron with 'Sainsbury's' script logo",
+   "countries": ["GB"],
+   "also": [],
+   "within": "Operates across Great Britain and Northern Ireland",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current Sainsbury's uniform colorway revisions not verified across two independent corporate sources",
+   "osm": {
+    "brand_names": ["Sainsbury's", "Sainsbury's Local"],
+    "tags": ["shop=supermarket", "shop=convenience"]
+   },
+   "counterexamples": "Second-hand/donated workwear or travelers carrying branded reusable bags",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sainsbury%27s"
+   ]
+  },
+  {
+   "id": "bunnings-uniform",
+   "category": "uniform-retail",
+   "name": "Bunnings Warehouse (uniform)",
+   "aliases": ["Bunnings", "Bunnings Warehouse", "Bunnings green apron"],
+   "models": [],
+   "look_for": "Iconic dark-green heavy-duty utility apron with front pockets worn over a red polo shirt, bearing the red-and-white 'BUNNINGS warehouse' emblem",
+   "countries": ["AU", "NZ"],
+   "also": [],
+   "within": "Operates large-format hardware warehouses nationwide across Australia and New Zealand",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Bunnings", "Bunnings Warehouse"],
+    "tags": ["shop=doityourself", "shop=hardware", "shop=garden_centre"]
+   },
+   "counterexamples": "Brief failed UK expansion (2017–2018) may appear in archived photos; novelty Bunnings straw hats and aprons are popular Australian souvenirs",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bunnings",
+    "https://www.bunnings.co.nz"
+   ]
+  },
+  {
+   "id": "woolworths-au-uniform",
+   "category": "uniform-retail",
+   "name": "Woolworths Australia/NZ (uniform)",
+   "aliases": ["Woolworths AU", "Woolies", "Woolworths Supermarkets", "Woolworths NZ"],
+   "models": [],
+   "look_for": "Green stylized apple-'W' emblem and 'Woolworths' text on black/dark-green supermarket polos or aprons (distinct from Woolworths South Africa's monochrome 'W' branding)",
+   "countries": ["AU", "NZ"],
+   "also": [],
+   "within": "Major supermarket chain across Australia and New Zealand (NZ Countdown stores rebranded to Woolworths)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Woolworths", "Woolworths Metro"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Do not confuse with Woolworths Holdings Limited in South Africa (completely unrelated upscale food/fashion chain) or defunct UK Woolworths",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Woolworths_Group",
+    "https://www.woolworthsgroup.com.au"
+   ]
+  },
+  {
+   "id": "woolworths-za-uniform",
+   "category": "uniform-retail",
+   "name": "Woolworths South Africa (uniform)",
+   "aliases": ["Woolworths ZA", "Woolies ZA", "Woolworths Food"],
+   "models": [],
+   "look_for": "Minimalist black-and-white 'WOOLWORTHS' serif wordmark or 'W' emblem on upscale grocery/clothing staff uniforms (distinct from Australian green apple-W logo)",
+   "countries": ["ZA"],
+   "also": ["NA", "BW", "KE", "GH", "ZM", "MU"],
+   "within": "Cape Town-founded upscale food and fashion retailer operating across South Africa and select sub-Saharan African countries",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Woolworths", "Woolworths Food"],
+    "tags": ["shop=supermarket", "shop=department_store", "shop=clothes"]
+   },
+   "counterexamples": "Do not confuse with Woolworths Group in Australia/New Zealand; operates stores in several other sub-Saharan African countries",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Woolworths_(South_Africa)",
+    "https://www.woolworthsholdings.co.za"
+   ]
+  },
+  {
+   "id": "coles-uniform",
+   "category": "uniform-retail",
+   "name": "Coles (uniform)",
+   "aliases": ["Coles Supermarkets"],
+   "models": [],
+   "look_for": "Red-and-white lowercase 'coles' emblem on supermarket polo shirts, aprons, or checkout staff badges",
+   "countries": ["AU"],
+   "also": [],
+   "within": "Operates supermarkets nationwide across Australia",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current uniform cut/color variations across Coles departments not confirmed from two independent primary sources",
+   "osm": {
+    "brand_names": ["Coles", "Coles Local"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Branded reusable bags travel widely; second-hand workwear",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Coles_Supermarkets"
+   ]
+  },
+  {
+   "id": "oxxo-uniform",
+   "category": "uniform-retail",
+   "name": "OXXO (uniform)",
+   "aliases": ["OXXO", "OXXO Gas"],
+   "models": [],
+   "look_for": "Red, yellow, and white convenience-store polo or button-down shirt featuring the red-and-yellow 'OXXO' rounded box logo",
+   "countries": ["MX"],
+   "also": ["BR", "CL", "CO", "PE", "US"],
+   "within": ">20,000 stores across Mexico; >1,400 stores in Brazil (São Paulo/Rio), plus Chile, Colombia, Peru, and Texas/New Mexico in the US",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["OXXO", "Oxxo"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Large and growing OXXO networks outside Mexico in Brazil, Chile, Colombia, Peru, and the southwestern US (Texas/New Mexico)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Oxxo",
+    "https://www.oxxo.com"
+   ]
+  },
+  {
+   "id": "heb-uniform",
+   "category": "uniform-retail",
+   "name": "H-E-B (uniform)",
+   "aliases": ["H-E-B", "HEB"],
+   "models": [],
+   "look_for": "Red polo shirt or apron with the red-and-white oval 'H-E-B' logo",
+   "countries": ["US", "MX"],
+   "also": [],
+   "within": "In the US operates exclusively in Texas; in Mexico operates in northern and central states (Nuevo León, Tamaulipas, Coahuila, San Luis Potosí, Guanajuato, Querétaro, Aguascalientes)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["H-E-B", "HEB"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Operates on both sides of the Texas–Mexico border; distinguish US vs Mexico by language/store context",
+   "sources": [
+    "https://en.wikipedia.org/wiki/H-E-B",
+    "https://www.heb.com"
+   ]
+  },
+  {
+   "id": "publix-uniform",
+   "category": "uniform-retail",
+   "name": "Publix (uniform)",
+   "aliases": ["Publix", "Publix Super Markets"],
+   "models": [],
+   "look_for": "Green apron, green-and-black polo, or white shirt with the circular green 'P' / 'Publix' emblem",
+   "countries": ["US"],
+   "also": [],
+   "within": "Southeastern United States only: Florida, Georgia, Alabama, South Carolina, Tennessee, North Carolina, Virginia, and Kentucky",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Publix"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Branded tote bags or merch worn by travelers outside the US Southeast",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Publix",
+    "https://www.publix.com"
+   ]
+  },
+  {
+   "id": "trader-joes-uniform",
+   "category": "uniform-retail",
+   "name": "Trader Joe's (uniform)",
+   "aliases": ["Trader Joe's", "Trader Joes"],
+   "models": [],
+   "look_for": "Hawaiian floral shirt or hibiscus-print T-shirt paired with a Trader Joe's name badge/lanyard or branded back logo (crew uniform)",
+   "countries": ["US"],
+   "also": [],
+   "within": "Operates grocery stores exclusively in the United States",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Trader Joe's"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "A plain Hawaiian shirt without a Trader Joe's badge, lanyard, or back logo is just ordinary casual/tourist wear anywhere in the world; canvas Trader Joe's tote bags have become viral international accessories (especially in Japan/Korea/Europe)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trader_Joe%27s",
+    "https://www.businessinsider.com"
+   ]
+  },
+  {
+   "id": "indomaret-uniform",
+   "category": "uniform-retail",
+   "name": "Indomaret (uniform)",
+   "aliases": ["Indomaret", "Indomaret Point"],
+   "models": [],
+   "look_for": "Blue, red, and yellow striped/accented convenience-store shirt bearing the 'Indomaret' wordmark",
+   "countries": ["ID"],
+   "also": [],
+   "within": "Largest convenience store chain in Indonesia (>21,000–23,000 stores nationwide)",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Indomaret", "Indomaret Point"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Visually similar in tricolor palette to Alfamart at low resolution; read the chest logo carefully",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Indomaret",
+    "https://www.indomaret.co.id"
+   ]
+  },
+  {
+   "id": "alfamart-uniform",
+   "category": "uniform-retail",
+   "name": "Alfamart (uniform)",
+   "aliases": ["Alfamart", "Alfamidi"],
+   "models": [],
+   "look_for": "Red-and-dark-blue convenience-store uniform shirt with yellow stripe accents and 'Alfamart' logo",
+   "countries": ["ID", "PH"],
+   "also": ["BD"],
+   "within": "Massive presence across Indonesia and thousands of stores in the Philippines (Luzon/Manila area); newer expansion into Bangladesh",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Recent Bangladesh expansion footprint and regional uniform differences across ID/PH/BD not independently confirmed",
+   "osm": {
+    "brand_names": ["Alfamart", "Alfamidi"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Large store networks in both Indonesia and the Philippines; check surrounding script/language to separate ID from PH",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alfamart"
+   ]
+  },
+  {
+   "id": "lawson-uniform",
+   "category": "uniform-retail",
+   "name": "Lawson (uniform)",
+   "aliases": ["Lawson", "ローソン", "罗森"],
+   "models": [],
+   "look_for": "Blue-and-white vertical-striped convenience-store shirt/apron with the blue milk-can 'LAWSON' emblem",
+   "countries": ["JP", "CN", "ID", "TH", "PH"],
+   "also": ["US"],
+   "within": "Ubiquitous in Japan; major chains in eastern/major Chinese cities, Indonesia, Thailand, the Philippines, and Hawaii (US)",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Lawson", "ローソン", "罗森"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Operates across six Asia-Pacific markets including thousands of stores in China and Southeast Asia, plus Hawaii",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lawson_(store)",
+    "https://www.lawson.co.jp"
+   ]
+  },
+  {
+   "id": "familymart-uniform",
+   "category": "uniform-retail",
+   "name": "FamilyMart (uniform)",
+   "aliases": ["FamilyMart", "ファミリーマート", "全家"],
+   "models": [],
+   "look_for": "Green-white-blue striped convenience-store smock/polo with 'FamilyMart' (or '全家') emblem",
+   "countries": ["JP", "TW", "CN", "MY", "PH", "VN", "ID"],
+   "also": [],
+   "within": "Major convenience-store chain across Japan, Taiwan, mainland China, and Southeast Asia",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["FamilyMart", "ファミリーマート", "全家"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Multi-country East/Southeast Asian footprint; pair with script/signage to distinguish JP, TW, CN, and SEA",
+   "sources": [
+    "https://en.wikipedia.org/wiki/FamilyMart",
+    "https://www.family.co.jp"
+   ]
+  },
+  {
+   "id": "cu-uniform",
+   "category": "uniform-retail",
+   "name": "CU Convenience Store (uniform)",
+   "aliases": ["CU", "BGF Retail CU"],
+   "models": [],
+   "look_for": "Purple-and-lime-green convenience-store vest/apron with rounded 'CU' speech-bubble emblem",
+   "countries": ["KR"],
+   "also": ["MY", "MN", "KZ"],
+   "within": "South Korea's largest convenience-store chain by store count, with overseas franchises in Malaysia, Mongolia, and Kazakhstan",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current overseas franchise count (MY, MN, KZ) relies on secondary wiki sources rather than audited official disclosures",
+   "osm": {
+    "brand_names": ["CU", "씨유"],
+    "tags": ["shop=convenience"]
+   },
+   "counterexamples": "Expanded into Malaysia, Mongolia, and Kazakhstan; verify script (Hangul vs Latin/Cyrillic) before favoring South Korea",
+   "sources": [
+    "https://www.bgfretail.com"
+   ]
+  },
+  {
+   "id": "dmart-uniform",
+   "category": "uniform-retail",
+   "name": "DMart (uniform)",
+   "aliases": ["DMart", "D-Mart", "Avenue Supermarts"],
+   "models": [],
+   "look_for": "Green-and-yellow 'DMart' supermarket staff shirt or vest",
+   "countries": ["IN"],
+   "also": [],
+   "within": "Operates supermarkets/hypermarkets exclusively across India (strongest in Maharashtra, Gujarat, Telangana, Andhra Pradesh, Karnataka, Rajasthan, MP)",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "India-only footprint confirmed on Wikipedia, but exact staff uniform design/colors not confirmed across two official sources",
+   "osm": {
+    "brand_names": ["DMart", "D-Mart", "D Mart"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Reusable bags travel widely; generic green retail polos can look similar in blurry frames",
+   "sources": [
+    "https://en.wikipedia.org/wiki/DMart"
+   ]
+  },
+  {
+   "id": "pyaterochka-uniform",
+   "category": "uniform-retail",
+   "name": "Pyaterochka (uniform)",
+   "aliases": ["Pyaterochka", "Пятёрочка", "Пятерочка", "5ka"],
+   "models": [],
+   "look_for": "Red-and-green supermarket vest/polo featuring the numeral '5' inside a green leaf/circle ('Пятёрочка')",
+   "countries": ["RU"],
+   "also": [],
+   "within": "X5 Group proximity grocery chain operating exclusively within Russia",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Russia-only operating footprint confirmed on Wikipedia, but exact current staff uniform style after recent rebrands not confirmed from two independent sources",
+   "osm": {
+    "brand_names": ["Пятёрочка", "Пятерочка", "Pyaterochka"],
+    "tags": ["shop=supermarket", "shop=convenience"]
+   },
+   "counterexamples": "Branded bags carried by travelers; low-res red/green vests can resemble other supermarkets",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pyaterochka"
+   ]
+  },
+  {
+   "id": "atb-market-uniform",
+   "category": "uniform-retail",
+   "name": "ATB-Market (uniform)",
+   "aliases": ["ATB", "АТБ", "ATB-Market"],
+   "models": [],
+   "look_for": "Dark/blue-and-red retail vest or shirt bearing the Cyrillic 'АТБ' red-letter emblem",
+   "countries": ["UA"],
+   "also": [],
+   "within": "Largest discount supermarket chain operating across Ukraine",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Ukraine-only chain confirmed on Wikipedia, but exact current uniform styling not confirmed from two independent sources",
+   "osm": {
+    "brand_names": ["АТБ", "ATB", "АТБ-Маркет"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Branded plastic/reusable bags are famously ubiquitous across Ukraine and among Ukrainian travelers abroad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/ATB-Market"
+   ]
+  },
+  {
+   "id": "bim-uniform",
+   "category": "uniform-retail",
+   "name": "BİM (uniform)",
+   "aliases": ["BIM", "BİM", "BİM Birleşik Mağazalar"],
+   "models": [],
+   "look_for": "Red-and-navy-blue 'BİM' discount supermarket uniform vest/shirt",
+   "countries": ["TR"],
+   "also": ["MA", "EG"],
+   "within": "Turkey's largest hard-discount supermarket network; also operates hundreds of stores in Morocco and Egypt",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Exact uniform variations across Turkey, Morocco, and Egypt not verified across two independent sources",
+   "osm": {
+    "brand_names": ["BİM", "BIM"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Active store networks in Morocco and Egypt as well as Turkey; check Arabic vs Turkish text nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/B%C4%B0M"
+   ]
+  },
+  {
+   "id": "mcdonalds-uniform",
+   "category": "uniform-fastfood",
+   "name": "McDonald's (uniform)",
+   "aliases": ["McDonald's", "McDonalds", "Maccas"],
+   "models": [],
+   "look_for": "Golden Arches 'M' logo on visors, caps, polo shirts, or aprons",
+   "countries": [],
+   "also": [],
+   "within": "~45,000+ restaurants across >100 countries worldwide",
+   "strength": "minimal",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["McDonald's", "マクドナルド", "麦当劳"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Global chain in >100 countries; zero country-level signal on its own (except excluding countries without McDonald's, which brands never do here); useful only for Overpass nearby-branch narrowing with coordinates",
+   "sources": [
+    "https://en.wikipedia.org/wiki/McDonald%27s",
+    "https://corporate.mcdonalds.com"
+   ]
+  },
+  {
+   "id": "greggs-uniform",
+   "category": "uniform-fastfood",
+   "name": "Greggs (uniform)",
+   "aliases": ["Greggs", "Greggs Bakery"],
+   "models": [],
+   "look_for": "Dark-blue/black bakery polo, apron, or cap displaying the blue-and-yellow four-square 'GREGGS' logo",
+   "countries": ["GB"],
+   "also": [],
+   "within": "Operates >2,400 bakery outlets across the United Kingdom",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Greggs"],
+    "tags": ["amenity=fast_food", "shop=bakery"]
+   },
+   "counterexamples": "Novelty Greggs × Primark streetwear merchandise (hoodies, bucket hats, slides) has been sold across the UK and worn by British tourists abroad — verify it is a staff apron/uniform rather than Primark merch",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Greggs",
+    "https://www.greggs.co.uk"
+   ]
+  },
+  {
+   "id": "tim-hortons-uniform",
+   "category": "uniform-fastfood",
+   "name": "Tim Hortons (uniform)",
+   "aliases": ["Tim Hortons", "Timmies"],
+   "models": [],
+   "look_for": "Red-and-brown/black coffee-shop polo, visor, or apron with cursive 'Tim Hortons' logo",
+   "countries": ["CA"],
+   "also": ["US", "GB", "ES", "MX", "CN", "IN", "PH", "KR", "AE", "SA", "TH", "SG"],
+   "within": "Iconic Canadian chain, but now operates across >20 countries worldwide",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Tim Hortons", "Tims"],
+    "tags": ["amenity=cafe", "amenity=fast_food"]
+   },
+   "counterexamples": "Expanded heavily outside Canada into the US, UK, Spain, Mexico, China, India, Southeast Asia, South Korea, and the Gulf",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tim_Hortons",
+    "https://www.timhortons.com"
+   ]
+  },
+  {
+   "id": "jollibee-uniform",
+   "category": "uniform-fastfood",
+   "name": "Jollibee (uniform)",
+   "aliases": ["Jollibee"],
+   "models": [],
+   "look_for": "Red fast-food uniform polo/cap with the smiling red bee mascot and 'Jollibee' wordmark",
+   "countries": ["PH"],
+   "also": ["US", "CA", "GB", "IT", "ES", "SG", "MY", "VN", "HK", "AE", "SA", "KW", "QA"],
+   "within": "Dominant fast-food chain in the Philippines, with extensive diaspora/international locations in 18+ markets",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Jollibee"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Operates restaurants in North America, UK, Italy, Spain, Hong Kong, Southeast Asia, and the Middle East",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jollibee",
+    "https://www.jollibee.com.ph"
+   ]
+  },
+  {
+   "id": "in-n-out-uniform",
+   "category": "uniform-fastfood",
+   "name": "In-N-Out Burger (uniform)",
+   "aliases": ["In-N-Out", "In-N-Out Burger"],
+   "models": [],
+   "look_for": "Crisp white button-up shirt, bright red apron, and classic white paper soda-jerk hat with the yellow-arrow 'IN-N-OUT BURGER' logo",
+   "countries": ["US"],
+   "also": [],
+   "within": "Western & Southwestern US (plus Tennessee): California, Arizona, Nevada, Oregon, Texas, Utah, Colorado, Tennessee",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["In-N-Out Burger", "In-N-Out"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Tourist graphic T-shirts sold at In-N-Out stores are worn worldwide — distinguish a staff apron and paper hat from a casual souvenir T-shirt",
+   "sources": [
+    "https://en.wikipedia.org/wiki/In-N-Out_Burger",
+    "https://www.in-n-out.com"
+   ]
+  },
+  {
+   "id": "waffle-house-uniform",
+   "category": "uniform-fastfood",
+   "name": "Waffle House (uniform)",
+   "aliases": ["Waffle House"],
+   "models": [],
+   "look_for": "Diner uniform shirt, apron, or paper/cloth cap bearing the black-on-yellow tile 'WAFFLE HOUSE' emblem",
+   "countries": ["US"],
+   "also": [],
+   "within": "25 Southern and Midwestern US states (densest in Georgia, Florida, Alabama, North/South Carolina, Tennessee, Texas, Ohio)",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Waffle House"],
+    "tags": ["amenity=restaurant", "amenity=fast_food"]
+   },
+   "counterexamples": "Waffle House souvenir hats/T-shirts and Halloween costumes worn outside the US South",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Waffle_House",
+    "https://www.wafflehouse.com"
+   ]
+  },
+  {
+   "id": "pollo-campero-uniform",
+   "category": "uniform-fastfood",
+   "name": "Pollo Campero (uniform)",
+   "aliases": ["Pollo Campero"],
+   "models": [],
+   "look_for": "Orange/yellow/red fast-food uniform bearing the cartoon rooster ('Pollito') mascot and 'Pollo Campero' logo",
+   "countries": ["GT", "SV", "HN"],
+   "also": ["US", "MX", "ES", "EC", "IT", "BH"],
+   "within": "Guatemalan chain deeply embedded in Central America, with over 100 US outlets and branches in Mexico, Spain, Ecuador, and Italy",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Pollo Campero"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Substantial US footprint (California, Texas, East Coast) plus outlets in Spain, Italy, and Mexico",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pollo_Campero",
+    "https://us.campero.com"
+   ]
+  },
+  {
+   "id": "telepizza-uniform",
+   "category": "uniform-fastfood",
+   "name": "Telepizza (uniform)",
+   "aliases": ["Telepizza"],
+   "models": [],
+   "look_for": "Red delivery jacket, helmet, or store polo bearing the white-on-red italicized 'Telepizza' logo",
+   "countries": ["ES", "PT"],
+   "also": ["AD", "IE", "CO"],
+   "within": "Spanish pizza delivery chain strongest in Spain and Portugal",
+   "strength": "weak",
+   "unverified": true,
+   "unverified_reason": "International franchise footprint has shifted recently (including 2025 Chile exit); exact active overseas markets not confirmed from two current sources",
+   "osm": {
+    "brand_names": ["Telepizza"],
+    "tags": ["amenity=fast_food", "amenity=restaurant"]
+   },
+   "counterexamples": "Historical locations in Chile, Poland, and several Latin American countries appear in older photos",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Telepizza"
+   ]
+  },
+  {
+   "id": "quick-uniform",
+   "category": "uniform-fastfood",
+   "name": "Quick (uniform)",
+   "aliases": ["Quick Burger", "Quick Restaurant"],
+   "models": [],
+   "look_for": "Red-and-white fast-food uniform shirt or cap featuring the slanted white 'Q' / 'Quick' emblem",
+   "countries": ["FR", "BE"],
+   "also": ["LU", "MA", "TN"],
+   "within": "Belgian-founded burger chain operating mainly in France and Belgium, plus Luxembourg, Morocco, and Tunisia",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Quick"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Operates across Francophone Europe and North Africa (Morocco, Tunisia)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Quick_(restaurant)",
+    "https://www.quick.fr"
+   ]
+  },
+  {
+   "id": "mostaza-uniform",
+   "category": "uniform-fastfood",
+   "name": "Mostaza (uniform)",
+   "aliases": ["Mostaza Burger"],
+   "models": [],
+   "look_for": "Red-and-yellow/black fast-food uniform with the bold 'MOSTAZA' wordmark",
+   "countries": ["AR"],
+   "also": ["UY", "PY", "BO"],
+   "within": "Second-largest burger chain in Argentina, with franchises in Uruguay, Paraguay, and Bolivia",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Operating countries confirmed on Wikipedia, but exact current uniform color/style details not verified across two primary sources",
+   "osm": {
+    "brand_names": ["Mostaza"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Operates franchise outlets in Uruguay, Paraguay, and Bolivia",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mostaza"
+   ]
+  },
+  {
+   "id": "max-burgers-uniform",
+   "category": "uniform-fastfood",
+   "name": "Max Burgers (uniform)",
+   "aliases": ["MAX Burgers", "Max Hamburgers"],
+   "models": [],
+   "look_for": "Red-and-white fast-food shirt/cap bearing the rounded red 'MAX' wordmark",
+   "countries": ["SE"],
+   "also": ["NO", "DK", "PL", "EG"],
+   "within": "Swedish burger chain with its densest network in Sweden and branches in Norway, Denmark, Poland, and Egypt",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Max", "MAX Burgers", "Max Burgers"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Also operates in Norway, Denmark, Poland, and Egypt (and formerly UAE)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Max_Burgers",
+    "https://www.max.se"
+   ]
+  },
+  {
+   "id": "hesburger-uniform",
+   "category": "uniform-fastfood",
+   "name": "Hesburger (uniform)",
+   "aliases": ["Hesburger"],
+   "models": [],
+   "look_for": "Red-and-blue fast-food uniform polo/visor featuring the 'H' / 'HESBURGER' logo",
+   "countries": ["FI", "EE", "LV", "LT"],
+   "also": ["BG", "DE", "RO", "UA", "PL"],
+   "within": "Finnish chain dominant in Finland and the Baltic states, with additional European markets",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Hesburger"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Operates in Bulgaria, Germany, Romania, Ukraine, and Poland (and historically Russia/Turkey in older photos)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hesburger",
+    "https://www.hesburger.com"
+   ]
+  },
+  {
+   "id": "albaik-uniform",
+   "category": "uniform-fastfood",
+   "name": "Albaik (uniform)",
+   "aliases": ["ALBAIK", "Al Baik"],
+   "models": [],
+   "look_for": "Red-and-white fast-food uniform with the cartoon chicken-chef emblem and 'ALBAIK' / 'البيك' text",
+   "countries": ["SA"],
+   "also": ["AE", "BH", "KW"],
+   "within": "Founded in Jeddah; iconic Saudi fried-chicken chain expanded to UAE, Bahrain, and Kuwait",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Current GCC expansion list and exact uniform styling not confirmed from primary corporate sources; unrelated look-alike 'Al-Baik' chains exist in India",
+   "osm": {
+    "brand_names": ["Albaik", "ALBAIK", "البيك"],
+    "tags": ["amenity=fast_food"]
+   },
+   "counterexamples": "Unrelated Indian fast-food franchises operate under the name 'Al-Baik'; also present in UAE, Bahrain, and Kuwait",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Albaik"
+   ]
+  },
+  {
+   "id": "mixue-uniform",
+   "category": "uniform-fastfood",
+   "name": "Mixue (uniform)",
+   "aliases": ["Mixue Ice Cream & Tea", "蜜雪冰城"],
+   "models": [],
+   "look_for": "Red-and-white apron/polo featuring the crowned white snowman mascot ('Snow King') and 'MIXUE' / '蜜雪冰城' lettering",
+   "countries": ["CN"],
+   "also": ["ID", "VN", "TH", "MY", "PH", "SG", "KH", "LA", "MM", "JP", "KR", "AU", "HK", "MO", "KZ", "BR", "MX", "US"],
+   "within": "Tens of thousands of stores in mainland China plus rapid expansion across >20 countries worldwide",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Mixue", "MIXUE", "蜜雪冰城"],
+    "tags": ["amenity=cafe", "amenity=ice_cream", "amenity=fast_food"]
+   },
+   "counterexamples": "Huge Southeast Asian footprint (Indonesia, Vietnam, Thailand, Malaysia) and growing stores in Australia, Japan, Korea, and the Americas",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mixue_Ice_Cream_%26_Tea",
+    "https://www.mxbc.com"
+   ]
+  },
+  {
+   "id": "luckin-coffee-uniform",
+   "category": "uniform-fastfood",
+   "name": "Luckin Coffee (uniform)",
+   "aliases": ["Luckin", "瑞幸咖啡"],
+   "models": [],
+   "look_for": "Royal-blue apron/polo/cap featuring the white minimalist deer silhouette and 'luckin coffee' / '瑞幸咖啡'",
+   "countries": ["CN"],
+   "also": ["SG", "MY", "US"],
+   "within": "Overwhelmingly concentrated across mainland China, with international branches in Singapore, Malaysia, and the US",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["瑞幸咖啡", "Luckin Coffee", "luckin coffee"],
+    "tags": ["amenity=cafe"]
+   },
+   "counterexamples": "International outlets in Singapore, Malaysia, and the United States",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Luckin_Coffee",
+    "https://www.luckincoffee.com"
+   ]
+  },
+  {
+   "id": "meituan-uniform",
+   "category": "uniform-delivery",
+   "name": "Meituan / KeeTa (uniform)",
+   "aliases": ["Meituan", "Meituan Waimai", "美团", "美团外卖", "KeeTa"],
+   "models": [
+    {
+     "name": "Meituan Waimai (美团外卖)",
+     "aliases": ["美团外卖", "Meituan Waimai"],
+     "look_for": "Bright yellow delivery jacket/polo and yellow helmet (often with kangaroo-ear clip-ons) bearing '美团外卖' and the kangaroo emblem",
+     "countries": ["CN"],
+     "strength": "strong",
+     "osm_names": ["美团", "美团外卖"],
+     "note": "Ubiquitous food-delivery rider uniform across mainland China"
+    },
+    {
+     "name": "KeeTa",
+     "aliases": ["Keeta"],
+     "look_for": "Vibrant yellow courier jacket and thermal bag displaying 'KeeTa' / cheetah-eye branding (Meituan's international brand)",
+     "countries": ["HK", "SA", "BR"],
+     "strength": "medium",
+     "osm_names": ["KeeTa", "Keeta"],
+     "note": "Meituan's international delivery brand launched in Hong Kong and expanded to Saudi Arabia and Brazil"
+    }
+   ],
+   "look_for": "Bright yellow courier jacket, vest, helmet (often with kangaroo ears), and thermal delivery box with '美团' kangaroo logo (or 'KeeTa' outside mainland China)",
+   "countries": ["CN"],
+   "also": ["HK", "SA", "BR"],
+   "within": "Mainland China nationwide under Meituan; international expansion as KeeTa (Hong Kong, Saudi Arabia, Brazil)",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["美团", "Meituan", "KeeTa"],
+    "tags": ["office", "amenity=fast_food"]
+   },
+   "counterexamples": "Yellow delivery jackets also exist for Glovo (Europe/Africa) and Yandex Eda (Russia/CIS) — read the logo/script ('美团' vs 'KeeTa' vs 'Glovo' vs 'Яндекс')",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Meituan",
+    "https://en.wikipedia.org/wiki/Keeta"
+   ]
+  },
+  {
+   "id": "eleme-uniform",
+   "category": "uniform-delivery",
+   "name": "Ele.me (uniform)",
+   "aliases": ["Ele.me", "Eleme", "饿了么"],
+   "models": [],
+   "look_for": "Bright blue delivery jacket/shirt and matching blue helmet bearing the white 'e' / '饿了么' logo",
+   "countries": ["CN"],
+   "also": [],
+   "within": "Alibaba-owned food delivery fleet operating across mainland China",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["饿了么", "Ele.me"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Light-blue Wolt courier jackets in Europe/Israel can look similar from far away — verify the '饿了么' / 'e' emblem",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ele.me",
+    "https://www.scmp.com"
+   ]
+  },
+  {
+   "id": "sf-express-uniform",
+   "category": "uniform-delivery",
+   "name": "SF Express (uniform)",
+   "aliases": ["SF Express", "顺丰", "顺丰速运", "順豐"],
+   "models": [],
+   "look_for": "Gray/charcoal utility courier jacket, vest, or polo with red-and-white 'SF' oval emblem and '顺丰速运' / '順豐'",
+   "countries": ["CN", "HK", "MO"],
+   "also": ["TW", "SG", "MY", "JP", "KR"],
+   "within": "Dominant private parcel courier in mainland China, Hong Kong, and Macau, with cross-border logistics branches in East/Southeast Asia",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["顺丰速运", "顺丰", "SF Express", "順豐速運"],
+    "tags": ["amenity=post_office", "office", "shop=courier"]
+   },
+   "counterexamples": "Operates parcel shops and logistics offices in Hong Kong, Macau, Taiwan, Singapore, Malaysia, and international hubs",
+   "sources": [
+    "https://en.wikipedia.org/wiki/SF_Express",
+    "https://www.sf-express.com"
+   ]
+  },
+  {
+   "id": "checkers-sixty60-uniform",
+   "category": "uniform-delivery",
+   "name": "Checkers Sixty60 (uniform)",
+   "aliases": ["Checkers Sixty60", "Sixty60", "Checkers"],
+   "models": [],
+   "look_for": "Signature bright teal/turquoise and white delivery jacket, helmet, and thermal box marked 'Sixty60' / 'Checkers'",
+   "countries": ["ZA"],
+   "also": [],
+   "within": "Operates exclusively across all nine provinces of South Africa",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Checkers", "Checkers Hyper"],
+    "tags": ["shop=supermarket"]
+   },
+   "counterexamples": "Teal Deliveroo gear in Europe/Middle East has a similar color from a distance — confirm the 'Sixty60' or Checkers branding",
+   "sources": [
+    "https://www.checkers.co.za/sixty60",
+    "https://www.shopriteholdings.co.za"
+   ]
+  },
+  {
+   "id": "grab-uniform",
+   "category": "uniform-delivery",
+   "name": "Grab (uniform)",
+   "aliases": ["Grab", "GrabFood", "GrabExpress", "GrabBike"],
+   "models": [],
+   "look_for": "Bright green (or green-and-black) rider jacket, helmet, and thermal bag displaying white double-line 'Grab' / 'GrabFood' lettering",
+   "countries": ["SG", "MY", "ID", "TH", "VN", "PH", "KH", "MM"],
+   "also": [],
+   "within": "Operates across eight Southeast Asian countries",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Grab", "GrabKitchen"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Shared across eight Southeast Asian countries; green jackets also resemble Gojek (ID/SG) or Line Man (TH) from afar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Grab_(company)",
+    "https://www.grab.com"
+   ]
+  },
+  {
+   "id": "gojek-uniform",
+   "category": "uniform-delivery",
+   "name": "Gojek (uniform)",
+   "aliases": ["Gojek", "Go-Jek", "GoFood", "GoTo"],
+   "models": [],
+   "look_for": "Green-and-black rider jacket and green helmet with the circular dot-ring 'gojek' emblem",
+   "countries": ["ID"],
+   "also": ["SG"],
+   "within": "Core nationwide fleet across Indonesia; ride-hailing presence in Singapore (exited Vietnam and Thailand)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Gojek", "GoTo"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Older photos (pre-2024) may show Gojek riders in Vietnam (formerly GoViet) or Thailand; green jackets look like Grab from afar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gojek",
+    "https://www.gojek.com"
+   ]
+  },
+  {
+   "id": "foodpanda-uniform",
+   "category": "uniform-delivery",
+   "name": "foodpanda (uniform)",
+   "aliases": ["Foodpanda", "foodpanda"],
+   "models": [],
+   "look_for": "Bright hot-pink/magenta delivery polo, jacket, and thermal box with the white panda-face logo",
+   "countries": ["SG", "MY", "PH", "TH", "KH", "LA", "MM", "TW", "HK", "BD", "PK"],
+   "also": [],
+   "within": "Delivery Hero brand operating across Southeast Asia, Taiwan, Hong Kong, Bangladesh, and Pakistan",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["foodpanda", "Foodpanda", "pandamart"],
+    "tags": ["office", "shop=convenience"]
+   },
+   "counterexamples": "Wide multi-country Asian footprint; also existed historically in Indonesia, Japan, and parts of Europe (as foodpanda/foodora)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Foodpanda",
+    "https://www.foodpanda.com"
+   ]
+  },
+  {
+   "id": "ifood-uniform",
+   "category": "uniform-delivery",
+   "name": "iFood (uniform)",
+   "aliases": ["iFood", "Ifood"],
+   "models": [],
+   "look_for": "Red thermal backpack and red/black rider jacket bearing the white 'iFood' smile-arrow wordmark",
+   "countries": ["BR"],
+   "also": [],
+   "within": "Dominant food-delivery platform operating exclusively in Brazil",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["iFood"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Historical operations in Colombia/Mexico (SinDelantal) ended; red delivery bags also used by PedidosYa in Spanish-speaking Latin America and Zomato in India",
+   "sources": [
+    "https://en.wikipedia.org/wiki/IFood",
+    "https://www.ifood.com.br"
+   ]
+  },
+  {
+   "id": "rappi-uniform",
+   "category": "uniform-delivery",
+   "name": "Rappi (uniform)",
+   "aliases": ["Rappi", "Rappitendero"],
+   "models": [],
+   "look_for": "Bright coral-orange thermal cube backpack and orange rider jacket with the white mustache emblem and 'Rappi' wordmark",
+   "countries": ["CO", "MX", "BR", "AR", "CL", "PE", "EC", "UY", "CR"],
+   "also": [],
+   "within": "Colombian super-app operating across nine Latin American countries",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Rappi", "Turbo Rappi"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Shared across nine Latin American countries; orange bags can resemble Just Eat Takeaway (Europe) or Swiggy (India) from behind if the logo is hidden",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rappi",
+    "https://www.rappi.com"
+   ]
+  },
+  {
+   "id": "pedidosya-uniform",
+   "category": "uniform-delivery",
+   "name": "PedidosYa (uniform)",
+   "aliases": ["PedidosYa", "Pedidos Ya"],
+   "models": [],
+   "look_for": "Red/crimson delivery jacket and thermal backpack with the white 'P' / 'PedidosYa' wordmark",
+   "countries": ["AR", "UY", "CL", "PE", "EC", "BO", "PY", "VE", "PA", "CR", "DO", "GT", "SV", "HN", "NI"],
+   "also": [],
+   "within": "Operates across ~15 Spanish-speaking Latin American countries",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["PedidosYa", "PedidosYa Market"],
+    "tags": ["office", "shop=convenience"]
+   },
+   "counterexamples": "Spans 15 countries across South and Central America plus Dominican Republic; red bag resembles iFood (Brazil) from afar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/PedidosYa",
+    "https://www.pedidosya.com"
+   ]
+  },
+  {
+   "id": "just-eat-takeaway-uniform",
+   "category": "uniform-delivery",
+   "name": "Just Eat Takeaway (regional delivery uniforms)",
+   "aliases": ["Just Eat", "Takeaway.com", "Lieferando", "Thuisbezorgd", "Thuisbezorgd.nl", "Pyszne.pl", "SkipTheDishes", "Menulog", "10bis"],
+   "models": [
+    {
+     "name": "Lieferando",
+     "aliases": ["Lieferando.de", "Lieferando.at"],
+     "look_for": "Bright orange delivery jacket and thermal backpack printed with 'Lieferando' and house-fork emblem",
+     "countries": ["DE", "AT"],
+     "strength": "strong",
+     "osm_names": ["Lieferando"],
+     "note": "Just Eat Takeaway's dedicated German and Austrian brand"
+    },
+    {
+     "name": "Thuisbezorgd.nl",
+     "aliases": ["Thuisbezorgd"],
+     "look_for": "Bright orange delivery jacket and thermal backpack printed with 'Thuisbezorgd.nl'",
+     "countries": ["NL"],
+     "strength": "strong",
+     "osm_names": ["Thuisbezorgd.nl", "Thuisbezorgd"],
+     "note": "Just Eat Takeaway's dedicated Dutch brand"
+    },
+    {
+     "name": "Pyszne.pl",
+     "aliases": ["Pyszne"],
+     "look_for": "Bright orange delivery jacket and thermal backpack printed with 'Pyszne.pl'",
+     "countries": ["PL"],
+     "strength": "strong",
+     "osm_names": ["Pyszne.pl"],
+     "note": "Just Eat Takeaway's dedicated Polish brand"
+    },
+    {
+     "name": "SkipTheDishes",
+     "aliases": ["Skip", "Skip The Dishes"],
+     "look_for": "Orange thermal delivery bag and courier apparel printed with 'SkipTheDishes' or 'SKIP'",
+     "countries": ["CA"],
+     "strength": "strong",
+     "osm_names": ["SkipTheDishes"],
+     "note": "Just Eat Takeaway's Canadian brand"
+    },
+    {
+     "name": "Menulog",
+     "aliases": ["Menulog Australia"],
+     "look_for": "Orange delivery bag and courier jacket printed with 'Menulog'",
+     "countries": ["AU"],
+     "strength": "medium",
+     "osm_names": ["Menulog"],
+     "note": "Just Eat Takeaway's Australian brand (formerly also New Zealand)"
+    },
+    {
+     "name": "10bis",
+     "aliases": ["Tenbis", "תן ביס"],
+     "look_for": "Orange courier bag/jacket printed with '10bis' / 'תן ביס'",
+     "countries": ["IL"],
+     "strength": "medium",
+     "osm_names": ["10bis"],
+     "note": "Just Eat Takeaway's Israeli brand"
+    },
+    {
+     "name": "Just Eat",
+     "aliases": ["JUST EAT"],
+     "look_for": "Bright orange delivery jacket and backpack printed with 'JUST EAT'",
+     "countries": ["GB", "IE", "ES", "IT", "DK", "CH"],
+     "strength": "medium",
+     "osm_names": ["Just Eat"],
+     "note": "Unified Just Eat banner used in UK, Ireland, Spain, Italy, Denmark, and Switzerland"
+    }
+   ],
+   "look_for": "Bright orange rider jacket and cube thermal bag with house-and-cutlery icon; the exact printed local brand name sharply separates countries (Lieferando=DE/AT, Thuisbezorgd.nl=NL, Pyszne.pl=PL, SkipTheDishes=CA, Menulog=AU, 10bis=IL, Just Eat=GB/IE/ES/IT/DK/CH)",
+   "countries": ["GB", "IE", "ES", "IT", "DE", "AT", "NL", "PL", "DK", "CH", "CA", "AU", "IL"],
+   "also": ["BE", "BG", "LU"],
+   "within": "Local brand wordmark on the orange bag/jacket determines the exact country",
+   "strength": "weak",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Just Eat", "Lieferando", "Thuisbezorgd.nl", "Pyszne.pl"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Couriers often reuse bags from competing platforms or cross-border gear; if only an orange bag is visible without legible text, it cannot separate these countries or Rappi/Swiggy",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Just_Eat_Takeaway",
+    "https://www.justeattakeaway.com"
+   ]
+  },
+  {
+   "id": "glovo-uniform",
+   "category": "uniform-delivery",
+   "name": "Glovo (uniform)",
+   "aliases": ["Glovo"],
+   "models": [],
+   "look_for": "Bright yellow cube backpack and yellow/teal rain jacket featuring the green pin-drop 'Glovo' logo",
+   "countries": ["ES", "IT", "PT", "PL", "RO", "UA", "BG", "HR", "RS", "ME", "MD", "GE", "AM", "KZ", "KG", "MA", "TN", "KE", "NG", "UG", "CI"],
+   "also": [],
+   "within": "Operates across >20 countries in Southern/Eastern Europe, Caucasus, Central Asia, and Africa",
+   "strength": "weak",
+   "unverified": true,
+   "unverified_reason": "Parent Delivery Hero has announced prospective transfers/sales of several European Glovo markets; active country roster may change",
+   "osm": {
+    "brand_names": ["Glovo"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Wide >20-country footprint; formerly operated in Latin America (acquired by PedidosYa) so older LatAm photos still show Glovo bags; yellow bags also resemble Meituan and Yandex Eda from a distance",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Glovo",
+    "https://www.deliveryhero.com"
+   ]
+  },
+  {
+   "id": "wolt-uniform",
+   "category": "uniform-delivery",
+   "name": "Wolt (uniform)",
+   "aliases": ["Wolt", "Wolt Market"],
+   "models": [],
+   "look_for": "Sky-blue/light-blue courier jacket and thermal backpack displaying white cursive 'Wolt' lettering",
+   "countries": ["FI", "SE", "NO", "DK", "IS", "EE", "LV", "LT", "DE", "AT", "PL", "CZ", "SK", "HU", "HR", "SI", "RS", "GR", "CY", "MT", "IL", "GE", "AZ", "KZ", "AL", "MK", "LU", "RO", "BG"],
+   "also": [],
+   "within": "Operates across ~25–30 countries mainly in Northern, Central, and Eastern Europe plus Israel and Central Asia",
+   "strength": "weak",
+   "unverified": true,
+   "unverified_reason": "Wolt exited select subscale markets (such as Japan and Uzbekistan), so dated photos may include exited markets",
+   "osm": {
+    "brand_names": ["Wolt", "Wolt Market"],
+    "tags": ["office", "shop=convenience"]
+   },
+   "counterexamples": "Broad ~25–30 country footprint; older photos may show exited markets like Japan; blue delivery gear can look like Ele.me from afar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wolt",
+    "https://wolt.com"
+   ]
+  },
+  {
+   "id": "deliveroo-uniform",
+   "category": "uniform-delivery",
+   "name": "Deliveroo (uniform)",
+   "aliases": ["Deliveroo"],
+   "models": [],
+   "look_for": "Teal/turquoise thermal backpack and reflective teal/gray jacket with the geometric kangaroo-head emblem and 'deliveroo' text",
+   "countries": ["GB", "FR", "IT", "IE", "BE", "AE", "KW"],
+   "also": [],
+   "within": "Active markets in Western Europe and Gulf following exits from Hong Kong, Singapore, Qatar, Spain, Germany, Netherlands, and Australia",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Recent market exits (Hong Kong, Singapore, Qatar, plus earlier exits from ES/DE/NL/AU) mean undated photos can easily originate from exited countries",
+   "osm": {
+    "brand_names": ["Deliveroo", "Deliveroo Editions"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Very common in historical 2016–2025 photos from Hong Kong, Singapore, Spain, Germany, Netherlands, and Australia; teal color resembles Checkers Sixty60 (ZA)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Deliveroo"
+   ]
+  },
+  {
+   "id": "getir-uniform",
+   "category": "uniform-delivery",
+   "name": "Getir (uniform)",
+   "aliases": ["Getir", "GetirYemek"],
+   "models": [],
+   "look_for": "Purple-and-yellow courier jacket, helmet, and moped delivery box displaying yellow 'getir' lettering",
+   "countries": ["TR"],
+   "also": ["GB", "DE", "NL", "FR", "ES", "IT", "PT", "US"],
+   "within": "Currently operates strictly in Turkey, but operated widely across Western Europe and the US in 2021–2024",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Operated in GB, DE, NL, FR, ES, IT, PT, and US during 2021–2024 before exiting; undated photos or reused rider gear frequently come from former European/US markets",
+   "osm": {
+    "brand_names": ["Getir"],
+    "tags": ["office", "shop=convenience"]
+   },
+   "counterexamples": "Undated 2021–2024 photos from London, Berlin, Amsterdam, Paris, Madrid, Milan, or New York commonly show Getir couriers, and independent riders continue reusing old purple Getir bags",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Getir"
+   ]
+  },
+  {
+   "id": "zomato-uniform",
+   "category": "uniform-delivery",
+   "name": "Zomato (uniform)",
+   "aliases": ["Zomato", "Eternal Zomato"],
+   "models": [],
+   "look_for": "Vibrant red delivery T-shirt/jacket and red thermal backpack with white italicized 'zomato' wordmark",
+   "countries": ["IN"],
+   "also": ["AE"],
+   "within": "India's major food-delivery fleet nationwide",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Historical overseas delivery operations (e.g., UAE) appear in older photos, and current uniform specifications were not verified from two primary sources",
+   "osm": {
+    "brand_names": ["Zomato"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Older photos from UAE/Gulf may show Zomato riders; red bags resemble iFood (BR) and PedidosYa (LatAm) if logo is unreadable",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zomato"
+   ]
+  },
+  {
+   "id": "swiggy-uniform",
+   "category": "uniform-delivery",
+   "name": "Swiggy (uniform)",
+   "aliases": ["Swiggy", "Swiggy Instamart"],
+   "models": [],
+   "look_for": "Bright orange delivery T-shirt/jacket and orange thermal bag bearing the white pin-'S' / 'SWIGGY' emblem",
+   "countries": ["IN"],
+   "also": [],
+   "within": "Major Indian food and Instamart quick-commerce delivery fleet nationwide",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Exact current uniform variants across Swiggy food and Instamart not verified from two independent primary sources",
+   "osm": {
+    "brand_names": ["Swiggy", "Swiggy Instamart"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Orange bags/jackets look similar to Rappi (LatAm) or Just Eat Takeaway (EU) if the Swiggy pin logo is obscured",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Swiggy"
+   ]
+  },
+  {
+   "id": "yandex-eda-uniform",
+   "category": "uniform-delivery",
+   "name": "Yandex Eda (uniform)",
+   "aliases": ["Yandex Eda", "Yandex Eats", "Яндекс Еда", "Яндекс.Еда"],
+   "models": [],
+   "look_for": "Solid bright-yellow windbreaker/jacket and large cubic yellow thermal backpack bearing 'Яндекс Еда' / 'Yandex' logo",
+   "countries": ["RU"],
+   "also": ["KZ", "BY", "AM", "GE", "UZ"],
+   "within": "Dense in Moscow, St. Petersburg, and major Russian cities; also operates in Kazakhstan, Belarus, Armenia, Georgia, and Uzbekistan",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Яндекс Еда", "Яндекс Лавка", "Yandex"],
+    "tags": ["office"]
+   },
+   "counterexamples": "Active in Kazakhstan, Belarus, Armenia, and Georgia (often under Yandex Eats / Yango Deli); solid yellow bags resemble Glovo and Meituan if text is illegible",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yandex_Eats",
+    "https://eda.yandex.ru"
+   ]
+  },
+  {
+   "id": "nova-poshta-uniform",
+   "category": "uniform-delivery",
+   "name": "Nova Poshta / Nova Post (uniform)",
+   "aliases": ["Nova Poshta", "Nova Post", "Нова пошта"],
+   "models": [],
+   "look_for": "Red-and-black logistics jacket, cargo vest, or polo featuring the red four-arrow 'Н' emblem and 'Нова пошта' (or 'Nova Post' in EU branches)",
+   "countries": ["UA"],
+   "also": ["PL", "MD", "DE", "CZ", "RO", "LT", "EE", "LV", "SK", "HU", "IT", "ES", "FR", "GB"],
+   "within": "Ukraine's largest private parcel network nationwide; growing EU branch network under 'Nova Post'",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Нова пошта", "Нова Пошта", "Nova Poshta", "Nova Post"],
+    "tags": ["amenity=post_office", "shop=courier", "office"]
+   },
+   "counterexamples": "Expanded into >12 European countries under the Latin 'Nova Post' brand (especially Poland, Germany, Moldova, Czechia) — Cyrillic 'Нова пошта' strongly favors Ukraine",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nova_Poshta",
+    "https://novaposhta.ua"
+   ]
+  },
+  {
+   "id": "yamato-transport-uniform",
+   "category": "uniform-delivery",
+   "name": "Yamato Transport / Kuroneko (uniform)",
+   "aliases": ["Yamato Transport", "Kuroneko", "TA-Q-BIN", "ヤマト運輸", "クロネコヤマト"],
+   "models": [],
+   "look_for": "Green/olive delivery polo or work shirt and cap featuring the yellow oval emblem with a black mother cat carrying a kitten ('クロネコヤマト')",
+   "countries": ["JP"],
+   "also": ["TW", "HK", "SG", "MY"],
+   "within": "Japan's dominant door-to-door parcel delivery service (TA-Q-BIN) nationwide",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["ヤマト運輸", "クロネコヤマト", "Yamato Transport"],
+    "tags": ["amenity=post_office", "office", "shop=courier"]
+   },
+   "counterexamples": "Yamato operates TA-Q-BIN subsidiaries in Taiwan (黑貓宅急便), Hong Kong, Singapore, and Malaysia with similar black-cat logos — check Japanese kana vs Chinese/English text",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yamato_Transport",
+    "https://www.kuronekoyamato.co.jp"
+   ]
+  },
+  {
+   "id": "correos-uniform",
+   "category": "uniform-delivery",
+   "name": "Correos Spain (uniform)",
+   "aliases": ["Correos", "Correos España"],
+   "models": [],
+   "look_for": "Bright yellow waterproof jacket or polo with dark-blue trousers and the blue crowned posthorn emblem ('CORREOS')",
+   "countries": ["ES"],
+   "also": ["AD"],
+   "within": "Spain's national postal operator nationwide (also operates postal service in Andorra alongside La Poste)",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Correos", "Correos y Telégrafos"],
+    "tags": ["amenity=post_office"]
+   },
+   "counterexamples": "Yellow postal jackets also appear in France (La Poste), Germany (Deutsche Post), and Sweden (PostNord) — verify the Spanish crowned posthorn emblem",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Correos",
+    "https://www.correos.es"
+   ]
+  },
+  {
+   "id": "royal-mail-uniform",
+   "category": "uniform-delivery",
+   "name": "Royal Mail (uniform)",
+   "aliases": ["Royal Mail", "Royal Mail Postman"],
+   "models": [],
+   "look_for": "Dark navy-blue moisture-wicking polo, fleece, or weather jacket with bright red/orange high-vis accents and the red-and-yellow 'Royal Mail' crown emblem",
+   "countries": ["GB"],
+   "also": [],
+   "within": "United Kingdom national postal delivery staff nationwide",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Royal Mail"],
+    "tags": ["amenity=post_office", "office"]
+   },
+   "counterexamples": "Older uniforms were predominantly red; do not confuse with Post Office retail counters or Channel Islands/Isle of Man separate postal operators",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Royal_Mail",
+    "https://www.royalmail.com"
+   ]
+  },
+  {
+   "id": "la-poste-uniform",
+   "category": "uniform-delivery",
+   "name": "La Poste (uniform)",
+   "aliases": ["La Poste", "Facteur La Poste"],
+   "models": [],
+   "look_for": "Bright yellow weather jacket/fleece and navy workwear featuring the blue stylized flying-bird 'LA POSTE' emblem",
+   "countries": ["FR"],
+   "also": ["MC", "AD", "RE", "GP", "MQ", "GF", "YT"],
+   "within": "Metropolitan France plus French overseas departments (Réunion, Guadeloupe, Martinique, French Guiana, Mayotte), Monaco, and Andorra",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["La Poste"],
+    "tags": ["amenity=post_office"]
+   },
+   "counterexamples": "Also operates in French overseas departments (tropical DOMs), Monaco, and Andorra; yellow jackets resemble Correos (ES) and Deutsche Post (DE) from behind",
+   "sources": [
+    "https://en.wikipedia.org/wiki/La_Poste_(France)",
+    "https://www.laposte.fr"
+   ]
+  },
+  {
+   "id": "deutsche-post-uniform",
+   "category": "uniform-delivery",
+   "name": "Deutsche Post (uniform)",
+   "aliases": ["Deutsche Post", "Postbote"],
+   "models": [],
+   "look_for": "Yellow-and-black postal uniform featuring the black posthorn emblem and 'Deutsche Post' text (distinct from global yellow-and-red DHL Express branding)",
+   "countries": ["DE"],
+   "also": [],
+   "within": "German domestic mail carrier nationwide (DHL Express operates globally in >200 countries)",
+   "strength": "medium",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["Deutsche Post", "DHL"],
+    "tags": ["amenity=post_office"]
+   },
+   "counterexamples": "Yellow-and-red DHL uniforms operate globally in >200 countries — only count this entry when the German black posthorn or 'Deutsche Post' wordmark is clearly visible",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Deutsche_Post",
+    "https://www.deutschepost.de"
+   ]
+  },
+  {
+   "id": "usps-uniform",
+   "category": "uniform-delivery",
+   "name": "USPS (uniform)",
+   "aliases": ["USPS", "United States Postal Service"],
+   "models": [],
+   "look_for": "Postal navy-blue trousers/shorts and light-blue-gray shirt/jacket with the dark-blue eagle-head 'UNITED STATES POSTAL SERVICE' patch",
+   "countries": ["US"],
+   "also": ["PR", "VI", "GU", "AS", "MP"],
+   "within": "United States nationwide plus US territories (Puerto Rico, US Virgin Islands, Guam, etc.)",
+   "strength": "strong",
+   "unverified": false,
+   "unverified_reason": "",
+   "osm": {
+    "brand_names": ["United States Postal Service", "USPS"],
+    "tags": ["amenity=post_office"]
+   },
+   "counterexamples": "Also operates in Puerto Rico and US Pacific/Caribbean territories; vintage postal uniforms appear in film sets and thrift streetwear",
+   "sources": [
+    "https://en.wikipedia.org/wiki/United_States_Postal_Service",
+    "https://www.usps.com"
+   ]
+  },
+  {
+   "id": "japan-post-uniform",
+   "category": "uniform-delivery",
+   "name": "Japan Post (uniform)",
+   "aliases": ["Japan Post", "日本郵便", "JP Post"],
+   "models": [],
+   "look_for": "Dark-navy or light-blue/red-accented postal delivery uniform displaying the red '〒' postal mark and 'JP' / '日本郵便' emblem",
+   "countries": ["JP"],
+   "also": [],
+   "within": "Japan's national postal delivery network nationwide",
+   "strength": "medium",
+   "unverified": true,
+   "unverified_reason": "Japan-only scope is certain, but exact seasonal uniform styling details were not confirmed across two primary corporate sources",
+   "osm": {
+    "brand_names": ["日本郵便", "郵便局", "Japan Post"],
+    "tags": ["amenity=post_office"]
+   },
+   "counterexamples": "Distinguish from generic dark-navy workwear unless the 〒 mark or 日本郵便 emblem is visible",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Japan_Post"
+   ]
+  }
+ ]
+}
