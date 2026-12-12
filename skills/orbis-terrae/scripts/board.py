@@ -28,6 +28,7 @@ Rules are written as code, not left to self-discipline:
   next       suggested next step
   check      checklist before the conclusion
   report     generate the candidates/alternatives/excluded/unused-clues fields of result.json
+  ground     soil/surface regional hints (family weight ≤1.5, never excludes)
   sun        multiple shadows → date/time/latitude uncertainty clue (family weight ≤2, never excludes)
   pattern    observed visual patterns (patterns.py) add a clue and country-level evidence (capped as observed)
   apply      lookup clues (calling code, driving side, territories; plates, area codes… from region packs) add candidates and evidence automatically (uses clues.py)
@@ -82,7 +83,7 @@ COVERS_MIN = 0.5  # --covers must cover at least this fraction of the candidate'
 STATUS = ["observed", "read", "inferred", "computed"]
 # Likelihood ratio caps: inferences can only rank; only text read and computed results can move the score a lot
 LR_CAP = {"inferred": 3.0, "observed": 5.0, "read": 50.0, "computed": 50.0}
-SOFT_CLUE_CAP = {"sun-estimate": 2.0}  # heuristic families never become hard exclusions
+SOFT_CLUE_CAP = {"sun-estimate": 2.0, "ground": 1.5}  # heuristic families never become hard exclusions
 INGEST_SCRIPT_KINDS = ("script", "language", "letters")   # ingest clue kinds that read the writing system, as script patterns do
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")   # clues.py tables in data/, not region packs
 CHEAP_OPS = [
@@ -581,8 +582,8 @@ def cmd_clue(args, p: Path) -> None:
         b["clues"][kid]["resolves"] = resolves
     _log(b, f"clue {kid} [{kind}/{args.status}] {args.text}" + (f"; resolves {', '.join(resolves)}" if resolves else ""))
     _save(p, b)
-    cap = LR_CAP[args.status]
-    print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if args.status in ("inferred", "observed") else ", usable for exclude (still needs a computed file)"))
+    cap = min(LR_CAP[args.status], SOFT_CLUE_CAP.get(kind, math.inf))
+    print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if args.status in ("inferred", "observed") or kind in SOFT_CLUE_CAP else ", usable for exclude (still needs a computed file)"))
 
 
 def _parse_lr(items: list[str] | None, default: float | None) -> list[tuple[str, float]]:
@@ -1617,6 +1618,42 @@ def cmd_ingest(args, p: Path) -> None:
             print(f"  - {f}")
 
 
+def cmd_ground(args, p: Path) -> None:
+    import ground
+    try:
+        surfaces = {row["id"]: row for row in (ground.get(value) for value in args.ids)}
+    except ValueError as exc:
+        sys.exit(str(exc))
+    b = _load(p)
+    for sid, surface in surfaces.items():
+        kid = next((k for k, c in b["clues"].items() if c.get("kind") == "ground"
+                    and c.get("ground_id") == sid), f"K{len(b['clues']) + 1}")
+        previous = b["clues"].get(kid, {})
+        file = str(Path(args.file).resolve()) if args.file else previous.get("file", "")
+        b["clues"][kid] = {"text": f"Ground: {surface['label']} ({surface['strength']}; regional hint only)",
+                           "kind": "ground", "status": "observed", "ground_id": sid,
+                           "file": file, "source": args.source or previous.get("source", ""),
+                           "used": False, "surface": surface}
+        touched = set()
+        for name, candidate in b["candidates"].items():
+            if candidate["level"] != "country" or candidate.get("status") == "excluded":
+                continue
+            code = _iso_of(b, name)
+            lr = ground.weights(sid, [code])[code] if code else 1.0
+            if lr <= 1:
+                continue
+            _put_evidence(b, {"clue": kid, "candidate": name, "lr": lr,
+                              "why": f"Typical ground region (non-exhaustive): {surface['label']}",
+                              "file": file, "cmd": f"board.py ground {sid}"})
+            touched.add(name)
+            b["clues"][kid]["used"] = True
+        b["evidence"] = [e for e in b["evidence"] if e["clue"] != kid or e["candidate"] in touched]
+        _log(b, f"ground {sid} → {kid}; family cap 1.5; never excludes")
+        print(f"{kid}: {surface['label']}; {surface['strength']}. Country candidates outside the catalogue stay neutral; no candidates are removed or excluded.")
+    _save(p, b)
+    print("Total ground weight capped at 1.5 per candidate. Add country candidates and re-run to score them; ground.py show lists false positives.")
+
+
 def cmd_sun(args, p: Path) -> None:
     """Compute and retain the whole uncertainty result, without inventing country bounds."""
     import sun
@@ -1763,6 +1800,11 @@ def main() -> None:
     ig.add_argument("--lr", type=float, default=10.0, help="likelihood ratio for calling-code lookups from text read (default 10)")
     ig.add_argument("--max-text", type=int, default=8, help="at most this many place-name clues from OCR")
 
+    gr = sub.add_parser("ground", help="soil/surface clues; capped support only, never excludes countries")
+    gr.add_argument("ids", nargs="+", help="surface ids or aliases from ground.py list")
+    gr.add_argument("--file", help="crop showing the surface")
+    gr.add_argument("--source", help="where in the image")
+
     from sun import add_shadow_arguments
     su = sub.add_parser("sun", help="estimate date/time/latitude from multiple shadows; capped clue, never excludes")
     add_shadow_arguments(su)
@@ -1775,7 +1817,7 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest, "sun": cmd_sun}
+          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest, "sun": cmd_sun, "ground": cmd_ground}
     fn[args.cmd](args, p)
 
 

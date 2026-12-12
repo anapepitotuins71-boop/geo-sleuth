@@ -1,0 +1,360 @@
+{
+  "schema": "ground-catalog-v1",
+  "weight_note": "Editorial heuristic likelihood ratios, not calibrated probabilities. Regions are illustrative and non-exhaustive. Country absence is never negative evidence. All ground clues together are capped at 1.5 per candidate.",
+  "surfaces": [
+    {
+      "id": "asphalt",
+      "aliases": [
+        "asfalto"
+      ],
+      "label": "Asphalt",
+      "strength": "negligible",
+      "lr": 1.0,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Paved roads worldwide",
+          "countries": []
+        }
+      ],
+      "false_positives": [
+        "Asphalt is used worldwide; colour changes with aggregate, age, wetness and repairs."
+      ],
+      "sources": []
+    },
+    {
+      "id": "red-earth",
+      "aliases": [
+        "tierra roja",
+        "red soil"
+      ],
+      "label": "Red earth",
+      "strength": "weak",
+      "lr": 1.3,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Tropical South America",
+          "countries": [
+            "BR",
+            "CO"
+          ]
+        },
+        {
+          "name": "Sub-Saharan Africa",
+          "countries": [
+            "MG",
+            "KE",
+            "UG"
+          ]
+        },
+        {
+          "name": "India and Southeast Asia",
+          "countries": [
+            "IN",
+            "TH",
+            "VN"
+          ]
+        },
+        {
+          "name": "Australian interior",
+          "countries": [
+            "AU"
+          ]
+        }
+      ],
+      "false_positives": [
+        "Iron-rich soils also occur in Mediterranean and temperate climates.",
+        "Imported fill, brick dust, wet soil and white balance can imitate the colour.",
+        "Red colour alone does not identify laterite or a soil class."
+      ],
+      "sources": [
+        "https://www.fao.org/4/Y1899E/y1899e08a.htm"
+      ]
+    },
+    {
+      "id": "laterite",
+      "aliases": [
+        "laterita"
+      ],
+      "label": "Laterite",
+      "strength": "weak",
+      "lr": 1.5,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Humid tropical Africa",
+          "countries": [
+            "GH",
+            "CI",
+            "CM",
+            "UG",
+            "MG"
+          ]
+        },
+        {
+          "name": "India and Southeast Asia",
+          "countries": [
+            "IN",
+            "LK",
+            "TH",
+            "KH",
+            "VN",
+            "ID"
+          ]
+        },
+        {
+          "name": "Tropical South America and northern Australia",
+          "countries": [
+            "BR",
+            "AU"
+          ]
+        }
+      ],
+      "false_positives": [
+        "Red clay, ferruginous sandstone and road fill can resemble laterite.",
+        "Lateritic material can be transported; relict deposits need not match current climate."
+      ],
+      "sources": [
+        "https://assets.publishing.service.gov.uk/media/57a089e040f0b652dd000450/Laterite-Final-AFCAPgen124-v140525.pdf"
+      ]
+    },
+    {
+      "id": "sand",
+      "aliases": [
+        "arena"
+      ],
+      "label": "Sand",
+      "strength": "negligible",
+      "lr": 1.0,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Coasts, rivers, deserts and construction sites worldwide",
+          "countries": []
+        }
+      ],
+      "false_positives": [
+        "A beach does not identify a coast or country.",
+        "Imported sand, quarries and pale fine gravel can resemble natural dunes."
+      ],
+      "sources": []
+    },
+    {
+      "id": "snow",
+      "aliases": [
+        "nieve"
+      ],
+      "label": "Snow",
+      "strength": "weak",
+      "lr": 1.2,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Northern seasonal snow belts",
+          "countries": [
+            "CA",
+            "US",
+            "NO",
+            "SE",
+            "FI",
+            "RU",
+            "IS"
+          ]
+        },
+        {
+          "name": "Alpine, Himalayan and Andean highlands",
+          "countries": [
+            "CH",
+            "AT",
+            "FR",
+            "IT",
+            "NP",
+            "CN",
+            "IN",
+            "AR",
+            "CL"
+          ]
+        }
+      ],
+      "false_positives": [
+        "Snow depends on season and altitude, including mountains in tropical countries.",
+        "Artificial snow, hail, salt flats and overexposure can appear similar."
+      ],
+      "sources": []
+    },
+    {
+      "id": "cobblestone",
+      "aliases": [
+        "adoquin",
+        "adoquín",
+        "cobblestones"
+      ],
+      "label": "Cobblestone and stone setts",
+      "strength": "negligible",
+      "lr": 1.0,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Historic centres in Europe and Latin America; rebuilt streets worldwide",
+          "countries": []
+        }
+      ],
+      "false_positives": [
+        "Heritage paving and replicas occur worldwide.",
+        "Concrete pavers can resemble stone; imported stones do not identify their source country."
+      ],
+      "sources": []
+    },
+    {
+      "id": "concrete",
+      "aliases": [
+        "hormigon",
+        "hormigón"
+      ],
+      "label": "Concrete",
+      "strength": "negligible",
+      "lr": 1.0,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Roads, pavements, yards and buildings worldwide",
+          "countries": []
+        }
+      ],
+      "false_positives": [
+        "Concrete mixes and paving techniques cross borders.",
+        "Pale asphalt, limestone paving and dust can look similar."
+      ],
+      "sources": []
+    },
+    {
+      "id": "grass",
+      "aliases": [
+        "cesped",
+        "césped",
+        "lawn"
+      ],
+      "label": "Grass and lawns",
+      "strength": "negligible",
+      "lr": 1.0,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Temperate grasslands and irrigated or artificial lawns worldwide",
+          "countries": []
+        }
+      ],
+      "false_positives": [
+        "Irrigation permits lawns in dry climates; artificial turf can imitate grass.",
+        "Season, mowing, rainfall and colour processing dominate its appearance."
+      ],
+      "sources": []
+    },
+    {
+      "id": "loess",
+      "aliases": [
+        "loess",
+        "löss"
+      ],
+      "label": "Loess",
+      "strength": "weak",
+      "lr": 1.5,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "Chinese Loess Plateau",
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "name": "Central and eastern European loess belts",
+          "countries": [
+            "DE",
+            "PL",
+            "CZ",
+            "HU",
+            "RO",
+            "UA"
+          ]
+        },
+        {
+          "name": "Great Plains and Mississippi basin",
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "name": "Pampas and South Island deposits",
+          "countries": [
+            "AR",
+            "NZ"
+          ]
+        }
+      ],
+      "false_positives": [
+        "Pale silt, clay, alluvium and construction dust can look like loess.",
+        "Loess occurs across several continents; an image cannot establish grain size or origin."
+      ],
+      "sources": [
+        "https://www.usgs.gov/publications/loess-records",
+        "https://doi.org/10.1016/j.earscirev.2019.102947"
+      ]
+    },
+    {
+      "id": "volcanic-gravel",
+      "aliases": [
+        "grava volcanica",
+        "grava volcánica",
+        "scoria"
+      ],
+      "label": "Volcanic gravel",
+      "strength": "weak",
+      "lr": 1.5,
+      "closed": false,
+      "typical_regions": [
+        {
+          "name": "North Atlantic volcanic islands",
+          "countries": [
+            "IS",
+            "ES",
+            "PT"
+          ]
+        },
+        {
+          "name": "Mediterranean volcanic districts",
+          "countries": [
+            "IT"
+          ]
+        },
+        {
+          "name": "Pacific volcanic belts",
+          "countries": [
+            "JP",
+            "ID",
+            "NZ",
+            "US",
+            "MX",
+            "CL"
+          ]
+        },
+        {
+          "name": "East African Rift",
+          "countries": [
+            "ET",
+            "KE"
+          ]
+        }
+      ],
+      "false_positives": [
+        "Lava gravel is traded for landscaping and road bases far from volcanoes.",
+        "Industrial slag, coal, dark basalt aggregate and painted gravel can look similar."
+      ],
+      "sources": [
+        "https://www.nps.gov/subjects/volcanoes/pyroclasts.htm",
+        "https://pubs.usgs.gov/circ/1368/C1368.pdf"
+      ]
+    }
+  ]
+}
