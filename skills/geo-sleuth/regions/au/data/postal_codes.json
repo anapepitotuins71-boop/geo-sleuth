@@ -22,7 +22,45 @@
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
   "count": 42,
-  "prefix_keys": true
+  "prefix_keys": true,
+  "unverified_rows": {
+   "4375": [
+    {
+     "admin1": "New South Wales",
+     "note": "Cottonvale is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4377": [
+    {
+     "admin1": "New South Wales",
+     "note": "Maryland is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4380": [
+    {
+     "admin1": "New South Wales",
+     "note": "Mingoola is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4383": [
+    {
+     "admin1": "New South Wales",
+     "note": "Jennings is listed by Wikipedia as lying in NSW",
+     "unverified": true
+    }
+   ],
+   "4385": [
+    {
+     "admin1": "New South Wales",
+     "note": "Wikipedia lists Texas as NSW and QLD",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "02": [
@@ -233,55 +271,30 @@
    {
     "admin1": "Queensland",
     "note": "postcode range Queensland"
-   },
-   {
-    "admin1": "New South Wales",
-    "note": "Cottonvale is listed by Wikipedia as lying in NSW",
-    "unverified": true
    }
   ],
   "4377": [
    {
     "admin1": "Queensland",
     "note": "postcode range Queensland"
-   },
-   {
-    "admin1": "New South Wales",
-    "note": "Maryland is listed by Wikipedia as lying in NSW",
-    "unverified": true
    }
   ],
   "4380": [
    {
     "admin1": "Queensland",
     "note": "postcode range Queensland"
-   },
-   {
-    "admin1": "New South Wales",
-    "note": "Mingoola is listed by Wikipedia as lying in NSW",
-    "unverified": true
    }
   ],
   "4383": [
    {
     "admin1": "Queensland",
     "note": "postcode range Queensland"
-   },
-   {
-    "admin1": "New South Wales",
-    "note": "Jennings is listed by Wikipedia as lying in NSW",
-    "unverified": true
    }
   ],
   "4385": [
    {
     "admin1": "Queensland",
     "note": "Texas"
-   },
-   {
-    "admin1": "New South Wales",
-    "note": "Wikipedia lists Texas as NSW and QLD",
-    "unverified": true
    }
   ],
   "4825": [

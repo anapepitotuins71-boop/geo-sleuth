@@ -15,7 +15,30 @@
   ],
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia (CC BY-SA 4.0) and ISTAT data (CC BY 3.0 IT)",
-  "count": 111
+  "count": 110,
+  "unverified_rows": {
+   "SU": [
+    {
+     "admin1": "Sardegna",
+     "admin2": "Sulcis Iglesiente",
+     "unverified": true,
+     "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
+    },
+    {
+     "admin1": "Sardegna",
+     "admin2": "Medio Campidano",
+     "unverified": true,
+     "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
+    },
+    {
+     "admin1": "Sardegna",
+     "admin2": "Cagliari",
+     "unverified": true,
+     "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "AG": [
@@ -544,26 +567,6 @@
     "admin1": "Sardegna",
     "admin2": "Sassari",
     "note": "plate SS was also issued to Olbia-Tempio (Gallura) comuni until 2005"
-   }
-  ],
-  "SU": [
-   {
-    "admin1": "Sardegna",
-    "admin2": "Sulcis Iglesiente",
-    "unverified": true,
-    "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
-   },
-   {
-    "admin1": "Sardegna",
-    "admin2": "Medio Campidano",
-    "unverified": true,
-    "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
-   },
-   {
-    "admin1": "Sardegna",
-    "admin2": "Cagliari",
-    "unverified": true,
-    "note": "Sud Sardegna plates (2016–2025 province, abolished): the comuni now belong to the provinces listed"
    }
   ],
   "SV": [

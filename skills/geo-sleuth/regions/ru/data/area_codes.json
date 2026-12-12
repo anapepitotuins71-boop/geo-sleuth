@@ -20,7 +20,17 @@
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
   "count": 95,
-  "prefix_keys": true
+  "prefix_keys": true,
+  "unverified_rows": {
+   "495": [
+    {
+     "admin1": "Московская область",
+     "note": "495 is also used by some towns of the Moscow Oblast near the city (single source: Wikipedia lists it for Moscow City)",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "301": [
@@ -86,7 +96,15 @@
   "365": [
    {
     "admin1": "Республика Крым",
-    "note": "administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "381": [
@@ -272,11 +290,6 @@
   "495": [
    {
     "admin1": "Москва"
-   },
-   {
-    "admin1": "Московская область",
-    "note": "495 is also used by some towns of the Moscow Oblast near the city (single source: Wikipedia lists it for Moscow City)",
-    "unverified": true
    }
   ],
   "496": [
@@ -300,7 +313,15 @@
   "810": [
    {
     "admin1": "Запорізька область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Запорізька область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "811": [
@@ -436,19 +457,43 @@
   "856": [
    {
     "admin1": "Донецька область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Донецька область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "857": [
    {
     "admin1": "Луганська область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Луганська область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "860": [
    {
     "admin1": "Херсонська область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Херсонська область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "861": [
@@ -484,7 +529,15 @@
   "869": [
    {
     "admin1": "Севастополь",
-    "note": "the Russian code is 8692 (4 digits); administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; the Russian code is 8692 (4 digits); administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "871": [

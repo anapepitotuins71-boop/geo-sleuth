@@ -6,8 +6,7 @@
    "drop_prefix": [
     "UA-",
     "UA"
-   ],
-   "digits_only": true
+   ]
   },
   "key_pattern": "^\\d{2}(?=\\d{3}$|$)",
   "usage": "a 5-digit Ukrainian postal index (01001, 79000) or its first two digits",
@@ -504,27 +503,72 @@
   ],
   "95": [
    {
-    "admin1": "Автономна Республіка Крим"
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "96": [
    {
-    "admin1": "Автономна Республіка Крим"
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "97": [
    {
-    "admin1": "Автономна Республіка Крим"
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "98": [
    {
-    "admin1": "Автономна Республіка Крим"
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "99": [
    {
-    "admin1": "Севастополь"
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "administered de facto by Russia since 2014; internationally recognised as Ukraine"
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ]
  }

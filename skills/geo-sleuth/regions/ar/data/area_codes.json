@@ -24,8 +24,123 @@
   ],
   "fetched": "2026-12-12",
   "license": "Facts from the ENACOM numbering plan (Argentine regulator); the compiled table is derived data",
-  "count": 298,
-  "prefix_keys": true
+  "count": 282,
+  "prefix_keys": true,
+  "unverified_rows": {
+   "2242": [
+    {
+     "admin1": "Buenos Aires",
+     "note": "Lezama",
+     "unverified": true
+    }
+   ],
+   "2264": [
+    {
+     "admin1": "Buenos Aires",
+     "note": "La Dulce",
+     "unverified": true
+    }
+   ],
+   "2265": [
+    {
+     "admin1": "Buenos Aires",
+     "note": "Coronel Vidal",
+     "unverified": true
+    }
+   ],
+   "2274": [
+    {
+     "admin1": "Buenos Aires",
+     "note": "Carlos Spegazzini",
+     "unverified": true
+    }
+   ],
+   "2337": [
+    {
+     "admin1": "Buenos Aires",
+     "note": "América",
+     "unverified": true
+    }
+   ],
+   "2393": [
+    {
+     "admin1": "Buenos Aires",
+     "note": "Salazar",
+     "unverified": true
+    }
+   ],
+   "2335": [
+    {
+     "admin1": "La Pampa",
+     "note": "Caleufú",
+     "unverified": true
+    }
+   ],
+   "3409": [
+    {
+     "admin1": "Santa Fe",
+     "note": "Moisés Ville",
+     "unverified": true
+    }
+   ],
+   "3460": [
+    {
+     "admin1": "Santa Fe",
+     "note": "Santa Teresa",
+     "unverified": true
+    }
+   ],
+   "3466": [
+    {
+     "admin1": "Santa Fe",
+     "note": "Barrancas",
+     "unverified": true
+    }
+   ],
+   "3497": [
+    {
+     "admin1": "Santa Fe",
+     "note": "Llambi Campbell",
+     "unverified": true
+    }
+   ],
+   "3438": [
+    {
+     "admin1": "Entre Ríos",
+     "note": "Alcaraz",
+     "unverified": true
+    }
+   ],
+   "3721": [
+    {
+     "admin1": "Chaco",
+     "note": "Charadai",
+     "unverified": true
+    }
+   ],
+   "3756": [
+    {
+     "admin1": "Corrientes",
+     "note": "Santo Tomé",
+     "unverified": true
+    }
+   ],
+   "3861": [
+    {
+     "admin1": "Tucumán",
+     "note": "Rapelli",
+     "unverified": true
+    }
+   ],
+   "3869": [
+    {
+     "admin1": "Tucumán",
+     "note": "Ranchillos",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "220": [
@@ -100,13 +215,6 @@
     "note": "Chascomús"
    }
   ],
-  "2242": [
-   {
-    "admin1": "Buenos Aires",
-    "note": "Lezama",
-    "unverified": true
-   }
-  ],
   "2243": [
    {
     "admin1": "Buenos Aires",
@@ -167,20 +275,6 @@
     "note": "Necochea"
    }
   ],
-  "2264": [
-   {
-    "admin1": "Buenos Aires",
-    "note": "La Dulce",
-    "unverified": true
-   }
-  ],
-  "2265": [
-   {
-    "admin1": "Buenos Aires",
-    "note": "Coronel Vidal",
-    "unverified": true
-   }
-  ],
   "2266": [
    {
     "admin1": "Buenos Aires",
@@ -215,13 +309,6 @@
    {
     "admin1": "Buenos Aires",
     "note": "Carmen de Areco"
-   }
-  ],
-  "2274": [
-   {
-    "admin1": "Buenos Aires",
-    "note": "Carlos Spegazzini",
-    "unverified": true
    }
   ],
   "2281": [
@@ -338,13 +425,6 @@
     "note": "San Antonio de Areco"
    }
   ],
-  "2337": [
-   {
-    "admin1": "Buenos Aires",
-    "note": "América",
-    "unverified": true
-   }
-  ],
   "2342": [
    {
     "admin1": "Buenos Aires",
@@ -433,13 +513,6 @@
    {
     "admin1": "Buenos Aires",
     "note": "Trenque Lauquen"
-   }
-  ],
-  "2393": [
-   {
-    "admin1": "Buenos Aires",
-    "note": "Salazar",
-    "unverified": true
    }
   ],
   "2394": [
@@ -880,13 +953,6 @@
     "note": "Eduardo Castex"
    }
   ],
-  "2335": [
-   {
-    "admin1": "La Pampa",
-    "note": "Caleufú",
-    "unverified": true
-   }
-  ],
   "2338": [
    {
     "admin1": "La Pampa",
@@ -953,13 +1019,6 @@
     "note": "San Cristóbal"
    }
   ],
-  "3409": [
-   {
-    "admin1": "Santa Fe",
-    "note": "Moisés Ville",
-    "unverified": true
-   }
-  ],
   "341": [
    {
     "admin1": "Santa Fe",
@@ -970,13 +1029,6 @@
    {
     "admin1": "Santa Fe",
     "note": "Santa Fe"
-   }
-  ],
-  "3460": [
-   {
-    "admin1": "Santa Fe",
-    "note": "Santa Teresa",
-    "unverified": true
    }
   ],
   "3462": [
@@ -995,13 +1047,6 @@
    {
     "admin1": "Santa Fe",
     "note": "Firmat"
-   }
-  ],
-  "3466": [
-   {
-    "admin1": "Santa Fe",
-    "note": "Barrancas",
-    "unverified": true
    }
   ],
   "3469": [
@@ -1064,13 +1109,6 @@
     "note": "Esperanza"
    }
   ],
-  "3497": [
-   {
-    "admin1": "Santa Fe",
-    "note": "Llambi Campbell",
-    "unverified": true
-   }
-  ],
   "3498": [
    {
     "admin1": "Santa Fe",
@@ -1099,13 +1137,6 @@
    {
     "admin1": "Entre Ríos",
     "note": "La Paz"
-   }
-  ],
-  "3438": [
-   {
-    "admin1": "Entre Ríos",
-    "note": "Alcaraz",
-    "unverified": true
    }
   ],
   "3442": [
@@ -1420,13 +1451,6 @@
     "note": "Clorinda"
    }
   ],
-  "3721": [
-   {
-    "admin1": "Chaco",
-    "note": "Charadai",
-    "unverified": true
-   }
-  ],
   "362": [
    {
     "admin1": "Chaco",
@@ -1511,13 +1535,6 @@
     "note": "Apóstoles"
    }
   ],
-  "3756": [
-   {
-    "admin1": "Corrientes",
-    "note": "Santo Tomé",
-    "unverified": true
-   }
-  ],
   "3772": [
    {
     "admin1": "Corrientes",
@@ -1578,13 +1595,6 @@
     "note": "San Miguel de Tucumán"
    }
   ],
-  "3861": [
-   {
-    "admin1": "Tucumán",
-    "note": "Rapelli",
-    "unverified": true
-   }
-  ],
   "3862": [
    {
     "admin1": "Tucumán",
@@ -1607,13 +1617,6 @@
    {
     "admin1": "Tucumán",
     "note": "Tafí del Valle"
-   }
-  ],
-  "3869": [
-   {
-    "admin1": "Tucumán",
-    "note": "Ranchillos",
-    "unverified": true
    }
   ],
   "3891": [
