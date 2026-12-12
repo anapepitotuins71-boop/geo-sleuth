@@ -1,0 +1,127 @@
+[
+  {
+    "country": "ES",
+    "observation": "Al atardecer circulan por la derecha. Placas blancas con banda azul UE sin letra legible. Casas de tres o cuatro plantas de ladrillo y cal con teja curva. Berlingo y Sportage, contenedor verde, farola LED en poste, banco de madera y árboles.",
+    "features": [
+      "right",
+      "eu-white",
+      "curved-tile",
+      "brick-lime",
+      "berlingo",
+      "sportage",
+      "green-bin",
+      "led-post",
+      "wooden-bench"
+    ]
+  },
+  {
+    "country": "PT",
+    "observation": "Circulan por la derecha. Una placa larga lleva una franja azul a la izquierda y amarilla a la derecha. Fachadas revestidas de azulejo y tejas curvas.",
+    "features": [
+      "right",
+      "plate-portugal-yellow-band",
+      "glazed-facade",
+      "curved-tile"
+    ]
+  },
+  {
+    "country": "GB",
+    "observation": "Circulan por la izquierda. Placas blancas delante y amarillas detrás. Hileras de casas de ladrillo con varias chimeneas y buzón cilíndrico rojo.",
+    "features": [
+      "left",
+      "plate-yellow-rear-white-front",
+      "postbox-red-pillar",
+      "terrace-chimneys"
+    ]
+  },
+  {
+    "country": "NL",
+    "observation": "Placas amarillas a ambos extremos. Bicis en un carril rojo, frontones de ladrillo escalonados y circulación por la derecha.",
+    "features": [
+      "right",
+      "plate-yellow-both",
+      "stepped-gable",
+      "red-cycleway"
+    ]
+  },
+  {
+    "country": "US",
+    "observation": "Grandes camionetas, placas cortas, casas de madera con porche y buzones individuales al borde de la calzada. Se conduce por la derecha.",
+    "features": [
+      "right",
+      "pickup",
+      "short-plate",
+      "porch",
+      "mailbox"
+    ]
+  },
+  {
+    "country": "MX",
+    "observation": "Taxis Nissan Tsuru. Casas de bloques de colores con cubierta plana, bordillo amarillo y agaves. Tráfico por la derecha.",
+    "features": [
+      "right",
+      "tsuru",
+      "flat-block",
+      "yellow-kerb"
+    ]
+  },
+  {
+    "country": "BR",
+    "observation": "Varios Fiat Strada. Placas blancas con franja azul superior y bandera diminuta arriba a la derecha. Acera con mosaico de ondas blancas y negras; se circula por la derecha.",
+    "features": [
+      "right",
+      "strada",
+      "plate-mercosur",
+      "wave-paving"
+    ]
+  },
+  {
+    "country": "JP",
+    "observation": "Microfurgonetas cuadradas con placas amarillas compactas. Espejo convexo sobre poste naranja y circulación por la izquierda.",
+    "features": [
+      "left",
+      "kei-van",
+      "plate-japan",
+      "mirror-orange-pole"
+    ]
+  },
+  {
+    "country": "IN",
+    "observation": "Rickshaws de tres ruedas negros y amarillos, taxis con placa amarilla, balcones de hormigón y bordillos negros y amarillos. Se circula por la izquierda.",
+    "features": [
+      "left",
+      "black-yellow-auto",
+      "yellow-taxi",
+      "black-yellow-kerb",
+      "concrete-balcony"
+    ]
+  },
+  {
+    "country": "TH",
+    "observation": "Camionetas con dos bancos longitudinales bajo una cubierta alta; cables en haces y bordillos rojos y blancos. Tráfico por la izquierda.",
+    "features": [
+      "left",
+      "bench-pickup",
+      "red-white-kerb"
+    ]
+  },
+  {
+    "country": "ZA",
+    "observation": "Minibuses Toyota Quantum junto a muros con cerca eléctrica. Casas bajas de ladrillo, jacarandas, circulación por la izquierda.",
+    "features": [
+      "left",
+      "quantum",
+      "electric-wall"
+    ]
+  },
+  {
+    "country": "MA",
+    "observation": "Pequeños taxis Dacia del mismo color, casas de revoco ocre con azoteas, palmeras y bordillos alternando rojo y blanco. Tráfico por la derecha.",
+    "features": [
+      "right",
+      "dacia-taxi",
+      "ochre-flat",
+      "red-white-kerb"
+    ]
+  }
+]
