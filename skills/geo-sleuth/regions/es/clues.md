@@ -63,3 +63,49 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Sp
 - Strength: medium (two sources); in practice the best single clue on a rural road once the ID and the number are both legible and the road is resolved with `osm.py route`
 - Counterexamples: roads renumbered after transfer to a community keep old posts for years; a stretch duplicated by an autovía may carry the old N- kilometre count; the origin of regional roads is not always the obvious end
 - Sources: OpenStreetMap wiki "ES:Key:ref:colour", https://wiki.openstreetmap.org/wiki/ES:Key:ref:colour; Autofácil "señalizan distintos tipos de carreteras", https://www.autofacil.es/senalizan-distintos-tipos-carreteras/
+
+## Field identification supplement
+
+Sources for these additional entries checked on 2026-12-12. Use country-level traits with independent local evidence.
+
+### Modern ordinary plate appearance
+- Look for: A white plate with a blue E band and four digits followed by three consonants.
+- Points to: Spanish registration; the current series provides no provincial prefix. Use the existing older-plate lookup only for provincial formats.
+- Strength: medium (single source) for registration; weak for camera location.
+- Counterexamples: Special series differ, and vehicles travel between provinces and countries.
+- Sources: [DGT: plate types](https://www.dgt.es/comunicacion/noticias/tipos-matricula/index.html)
+
+### Pedestrian crossing signs
+- Look for: Eight stripes under the pedestrian.
+- Points to: A Spanish crossing-sign pattern; read nearby destinations to locate the road.
+- Strength: weak (single source).
+- Counterexamples: Andorra also uses eight stripes; blurred figures cannot be counted reliably.
+- Sources: [Plonk It: spain](https://www.plonkit.net/spain)
+
+### Roadside delineators (bollards)
+- Look for: White posts with a black panel and a narrow yellow-orange reflector; the reverse may have two white dots.
+- Points to: The common Spanish delineator family; regional exceptions require comparison.
+- Strength: weak (single source).
+- Counterexamples: Some reverse faces are blank and regional variants exist. Generic black-and-white posts are shared abroad.
+- Sources: [Plonk It: spain](https://www.plonkit.net/spain)
+
+### Utility poles
+- Look for: Concrete ladder poles with repeated recesses, or wooden poles in rural areas.
+- Points to: Common Spanish distribution-pole designs.
+- Strength: weak (single source).
+- Counterexamples: Portugal and France use related designs; this alone does not identify a province.
+- Sources: [Plonk It: spain](https://www.plonkit.net/spain)
+
+### Telephone prefixes
+- Look for: An explicitly international number beginning +34 on a fixed business sign.
+- Points to: Spain calling code. For provincial landlines use the sourced area-code table above.
+- Strength: medium (single source) for the numbering country; weak for the camera location.
+- Counterexamples: Foreign businesses, advertisements and travelling vehicles may carry a number from elsewhere. A bare digit sequence without an international prefix is ambiguous.
+- Sources: [ITU: national numbering plans](https://www.itu.int/ITU-T/inr/nnp/)
+
+### Driving side
+- Look for: Vehicles consistently keeping to the right on an ordinary two-way road.
+- Points to: Spain uses right-hand traffic; this does not distinguish regions.
+- Strength: weak (single source); corroborate with fixed signs.
+- Counterexamples: One-way streets, overtaking, parked cars and mirrored images can reverse the apparent direction.
+- Sources: [Traffic rules](https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic)

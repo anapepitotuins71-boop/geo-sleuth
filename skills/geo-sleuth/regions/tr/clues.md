@@ -56,3 +56,42 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Tu
 - Strength: weak (needs the month, and a second clue)
 - Counterexamples: hazel grows wild and in gardens elsewhere; from a distance the clumps look like any mixed scrub
 - Sources: tr.wikipedia "Türkiye'de fındık üretimi", https://tr.wikipedia.org/wiki/Türkiye'de_fındık_üretimi
+
+## Field identification supplement
+
+Sources for these additional entries checked on 2026-12-12. Use country-level traits with independent local evidence.
+
+### Stop signs and Turkish writing
+- Look for: DUR on a stop sign; Turkish letters such as ğ, ş, ı and İ in longer text.
+- Points to: Turkish-language roadside signs; read place names to narrow the province.
+- Strength: medium (single source); needs an independent location clue.
+- Counterexamples: Turkish also appears in Cyprus and on travelling vehicles; language alone does not establish Turkish territory.
+- Sources: [AcademyGeo: Turkey](https://academygeo.com/en/atlas/tr)
+
+### Roadside delineators (bollards)
+- Look for: Thin rectangular white posts with a red reflector on one face.
+- Points to: A common Turkish delineator design.
+- Strength: weak (single source).
+- Counterexamples: Romania uses a similar design; weathering and viewing angle can hide the reflector.
+- Sources: [Plonk It: turkey](https://www.plonkit.net/turkey)
+
+### Utility poles
+- Look for: Metal poles with an open ladder or lattice structure.
+- Points to: Common Turkish electricity-pole families.
+- Strength: weak (single source).
+- Counterexamples: Concrete poles also occur; metal lattice construction is not exclusive to Turkey and does not identify a province.
+- Sources: [Plonk It: turkey](https://www.plonkit.net/turkey)
+
+### Telephone prefixes
+- Look for: An explicitly international number beginning +90 on a fixed business sign.
+- Points to: Turkey numbering plan, also used in Northern Cyprus (+90 392). Use the existing area-code table to narrow a Turkish fixed-line number.
+- Strength: medium (two sources) for the numbering plan; weak for the camera location.
+- Counterexamples: Foreign businesses, advertisements and travelling vehicles may carry a number from elsewhere. A bare digit sequence without an international prefix is ambiguous.
+- Sources: [ITU: national numbering plans](https://www.itu.int/ITU-T/inr/nnp/); [Telephone numbers in Turkey](https://en.wikipedia.org/wiki/Telephone_numbers_in_Turkey)
+
+### Driving side
+- Look for: Vehicles consistently keeping to the right on an ordinary two-way road.
+- Points to: Turkey uses right-hand traffic; this does not distinguish regions.
+- Strength: weak (single source); corroborate with fixed signs.
+- Counterexamples: One-way streets, overtaking, parked cars and mirrored images can reverse the apparent direction.
+- Sources: [Traffic rules](https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic)
