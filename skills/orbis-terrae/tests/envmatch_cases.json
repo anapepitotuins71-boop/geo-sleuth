@@ -1,0 +1,141 @@
+{
+  "description": "10 real-world locations across 5 continents with human photo-style visual environment descriptions, offset search centers (400-520 m from truth), and 1000-1200 m radii. Cases are fixed before running envmatch.py.",
+  "hit_threshold_m": 200.0,
+  "top_k": 5,
+  "cases": [
+    {
+      "id": "paris_flore",
+      "name": "Paris — Café de Flore / Boulevard Saint-Germain (FR)",
+      "truth": [48.85403, 2.33255],
+      "search": {"lat": 48.8572, "lon": 2.3368, "radius_m": 1000},
+      "photo_description": "Wide 4-lane main boulevard at a T-junction, historic church visible across the avenue, Café de Flore storefront awning on the corner.",
+      "features": {
+        "road_type": "primary",
+        "lanes": "4",
+        "junction": "T",
+        "building_type": ["church"],
+        "shops": ["Café de Flore"]
+      }
+    },
+    {
+      "id": "madrid_cibeles",
+      "name": "Madrid — Plaza de Cibeles (ES)",
+      "truth": [40.41935, -3.69308],
+      "search": {"lat": 40.4178, "lon": -3.6986, "radius_m": 1200},
+      "photo_description": "Major multi-lane avenue entering a monumental roundabout flanked by a grand historic civic palace.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "roundabout": true,
+        "building_type": ["civic", "historic"]
+      }
+    },
+    {
+      "id": "london_westminster",
+      "name": "London — Westminster Bridge & Big Ben (GB)",
+      "truth": [51.50085, -0.12355],
+      "search": {"lat": 51.5052, "lon": -0.1258, "radius_m": 1200},
+      "photo_description": "Four-lane main road crossing a bridge over a wide river next to a famous clock tower.",
+      "features": {
+        "road_type": "primary",
+        "lanes": "4",
+        "river": true,
+        "building_type": ["bridge", "tower"]
+      }
+    },
+    {
+      "id": "paris_etoile",
+      "name": "Paris — Place Charles de Gaulle / Arc de Triomphe (FR)",
+      "truth": [48.87380, 2.29500],
+      "search": {"lat": 48.8705, "lon": 2.3002, "radius_m": 1200},
+      "photo_description": "Huge multi-lane roundabout encircling a monumental historic triumphal arch.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "roundabout": true,
+        "building_type": ["historic"]
+      }
+    },
+    {
+      "id": "tokyo_shibuya",
+      "name": "Tokyo — Shibuya Crossing & Station (JP)",
+      "truth": [35.65949, 139.70055],
+      "search": {"lat": 35.6625, "lon": 139.6975, "radius_m": 1000},
+      "photo_description": "Wide multi-lane main road beside elevated rail tracks and a major train station, with a visible Starbucks overlooking the crossing.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "railway": true,
+        "building_type": ["station"],
+        "shops": ["Starbucks"]
+      }
+    },
+    {
+      "id": "sf_lombard",
+      "name": "San Francisco — Lombard Street Switchbacks (US)",
+      "truth": [37.80214, -122.41874],
+      "search": {"lat": 37.8015, "lon": -122.4136, "radius_m": 1000},
+      "photo_description": "Narrow residential street with sharp curves right beside a street tram/cable-car rail line in a residential hill neighborhood.",
+      "features": {
+        "road_type": "residential",
+        "curve": "sharp",
+        "railway": true,
+        "building_type": ["residential"]
+      }
+    },
+    {
+      "id": "sydney_circular_quay",
+      "name": "Sydney — Circular Quay Waterfront (AU)",
+      "truth": [-33.86120, 151.21080],
+      "search": {"lat": -33.8655, "lon": 151.2095, "radius_m": 1200},
+      "photo_description": "Harbourfront pedestrian promenade right on the coastline with an elevated railway station and tall office towers behind.",
+      "features": {
+        "road_type": "pedestrian",
+        "coastline": true,
+        "railway": true,
+        "building_type": ["station", "tower"]
+      }
+    },
+    {
+      "id": "florence_ponte_vecchio",
+      "name": "Florence — Ponte Vecchio over the Arno (IT)",
+      "truth": [43.76793, 11.25315],
+      "search": {"lat": 43.7710, "lon": 11.2562, "radius_m": 1000},
+      "photo_description": "Pedestrian bridge crossing a river right beside a major historic museum/civic palace.",
+      "features": {
+        "road_type": "pedestrian",
+        "river": true,
+        "building_type": ["bridge", "civic"]
+      }
+    },
+    {
+      "id": "nyc_flatiron",
+      "name": "New York — Flatiron Y-Fork (US)",
+      "truth": [40.74106, -73.98969],
+      "search": {"lat": 40.7445, "lon": -73.9865, "radius_m": 1000},
+      "photo_description": "Multi-lane main avenue splitting at a sharp Y-junction around a tall historic landmark tower, with Eataly visible across the street.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "junction": "Y",
+        "building_type": ["tower", "historic"],
+        "shops": ["Eataly"]
+      }
+    },
+    {
+      "id": "rio_copacabana",
+      "name": "Rio de Janeiro — Copacabana Beachfront / Avenida Atlântica (BR)",
+      "truth": [-22.96725, -43.17890],
+      "search": {"lat": -22.9712, "lon": -43.1820, "radius_m": 1200},
+      "photo_description": "Wide multi-lane curving beachfront avenue along the coastline with the landmark Copacabana Palace hotel visible.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "coastline": true,
+        "curve": "gentle",
+        "building_type": ["hotel"],
+        "shops": ["Copacabana Palace"]
+      }
+    }
+  ]
+}

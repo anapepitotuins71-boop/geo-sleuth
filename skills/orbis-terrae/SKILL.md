@@ -102,7 +102,7 @@ The coarse environmental-location rules still apply: terrain before river width 
 
 Open `references/branches.md` and pick every row that matches the photo; each row names its commands and the reference to read. The rows, so you know when to open it:
 
-- unique anchor → sight-line geometry · distant mountains or skyline → `terrain.py view` · shadows or sun → `sun.py` · route numbers, rails, power lines, rivers → corridors · two or three infrastructure types → `osm.py near/intersect` · infrastructure + unnamed mountains → `terrain.py scan/ridge/fit` (ridge detector failing on cloud or snow → `references/skyline-fallback.md`) · street layout only → `osm.py street-scan` · scene elements only → `sat_scan.py grid --query` · ≥4 known points → `pose.py solve` · "X should be visible" → `geo.py frame` first · unnamed building of a known class → `osm.py find` + `gsv.py targets` + `match.py` · industrial facility type → `osm.py buildings` + `sat_scan.py points` · chain store → press releases + store locator · aerial or drone → `references/aerial.md` · **when was it taken** → chronolocation row · **several photos** → photo-series row
+- unique anchor → sight-line geometry · distant mountains or skyline → `terrain.py view` · shadows or sun → `sun.py` · route numbers, rails, power lines, rivers → corridors · two or three infrastructure types → `osm.py near/intersect` · visual map-environment co-occurrence (road type, lanes, T/Y junction, curve, coastline, railway, river, roundabout, building type, named shops) → `envmatch.py --at lat,lon --radius R ... --out env.json` + `board.py envmatch env.json` (bounded-weight hint ≤3×, never excludes zones) · infrastructure + unnamed mountains → `terrain.py scan/ridge/fit` (ridge detector failing on cloud or snow → `references/skyline-fallback.md`) · street layout only → `osm.py street-scan` · scene elements only → `sat_scan.py grid --query` · ≥4 known points → `pose.py solve` · "X should be visible" → `geo.py frame` first · unnamed building of a known class → `osm.py find` + `gsv.py targets` + `match.py` · industrial facility type → `osm.py buildings` + `sat_scan.py points` · chain store → press releases + store locator · aerial or drone → `references/aerial.md` · **when was it taken** → chronolocation row · **several photos** → photo-series row
 
 ### Step 4: finding the spot in satellite imagery — the machine ranks first
 
@@ -142,6 +142,7 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/match.py rank --query photo.jpg --items aroun
 ```bash
 uv run ${CLAUDE_SKILL_DIR}/scripts/board.py check                      # before concluding: do exclusions have files, does the main answer have verified evidence, which clues went unused
 uv run ${CLAUDE_SKILL_DIR}/scripts/board.py report --merge result.json # main answer = top-ranked; alternatives, exclusions and unused clues are written into result.json automatically
+uv run ${CLAUDE_SKILL_DIR}/scripts/board.py render --out reasoning.png # code-only SVG/PNG diagram of candidates, clue strengths, matched map features and sun/shadow
 uv run ${CLAUDE_SKILL_DIR}/scripts/evidence.py spec.json --out evidence.jpg
 ```
 
