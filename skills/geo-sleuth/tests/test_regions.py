@@ -78,8 +78,11 @@ class BundledPacks(unittest.TestCase):
     def test_cn_lookups_keep_their_answers(self):
         m = regions.lookup("plate", "粤B·12345", "cn")["matches"]
         self.assertEqual([(x["admin1"], x.get("admin2")) for x in m], [("广东省", "深圳市")])
-        m = [x for x in regions.lookup("area-code", "0817-1234567")["matches"] if x["country_code"] == "CN"]
+        m = regions.lookup("area-code", "0817-1234567", "cn")["matches"]
         self.assertEqual([(x["country_code"], x["admin2"]) for x in m], [("CN", "南充市")])
+        # Without a country every pack whose format fits answers; the full set is pinned so a new pack's extra hits show up here
+        m = regions.lookup("area-code", "0817-1234567")["matches"]
+        self.assertEqual(sorted(x["country_code"] for x in m), ["AU", "AU", "AU", "BR", "CN", "IT", "IT"])
 
     def test_descriptions_are_not_places(self):
         # Wikipedia cells like "市区普通汽车" (city-area cars) used to become fake candidates
@@ -169,7 +172,9 @@ class FixturePack(unittest.TestCase):
 
     def test_no_country_returns_every_country(self):
         d = self.lookup("area-code", "020")
-        self.assertLessEqual({"CN", "QQ"}, {m["country_code"] for m in d["matches"]})
+        # complete set, not a subset: CN and the fixture's QQ, plus the bundled packs whose 0-prefixed codes start with 020
+        self.assertEqual(sorted(m["country_code"] for m in d["matches"]),
+                         ["AU", "AU", "CN", "GB", "IN", "IT", "IT", "IT", "IT", "IT", "IT", "IT", "QQ"])
         self.assertIn("several countries", d["note"])
 
     def alias_pack(self, **alias) -> tuple[Path, dict]:
@@ -213,8 +218,8 @@ class FixturePack(unittest.TestCase):
         self.assertEqual([m["admin2"] for m in d["matches"]], ["广州市"])
 
     def test_removing_the_pack_leaves_cn_unchanged(self):
-        with_pack = [m for m in self.lookup("area-code", "0817")["matches"] if m["country_code"] == "CN"]
-        without = [m for m in json.loads(run("clues.py", "lookup", "area-code", "0817", "--json").stdout)["matches"] if m["country_code"] == "CN"]
+        with_pack = [m for m in self.lookup("area-code", "0817")["matches"] if m["country_code"] != "QQ"]
+        without = json.loads(run("clues.py", "lookup", "area-code", "0817", "--json").stdout)["matches"]
         self.assertEqual(with_pack, without)
 
     def test_multi_place_key_gives_one_candidate_each(self):
@@ -320,14 +325,14 @@ class FixturePack(unittest.TestCase):
         (bad / "region.json").write_text(json.dumps({"code": "ZZ", "name": "Brokenland", "names": ["Brokenland"], "status": "stub",
                                                      "docs": [], "lookups": {"area-code": {"file": "data/missing.json"}}}), encoding="utf-8")
         d = self.lookup("area-code", "0937")
-        self.assertEqual(sorted({m["country_code"] for m in d["matches"]}), ["CN"])
+        self.assertEqual([m["country_code"] for m in d["matches"]], ["CN", "CN"])
         self.assertIn("ZZ pack is broken", d["note"])
         self.assertEqual(self.lookup("area-code", "0937", "--country", "zz")["status"], "error")
         # valid JSON of the wrong shape: same isolation, and lint reports it instead of crashing
         (bad / "data").mkdir()
         (bad / "data" / "missing.json").write_text("[]", encoding="utf-8")
         d = self.lookup("area-code", "0937")
-        self.assertEqual(sorted({m["country_code"] for m in d["matches"]}), ["CN"])
+        self.assertEqual([m["country_code"] for m in d["matches"]], ["CN", "CN"])
         r = run("regions.py", "lint", "zz", env=self.env)
         self.assertEqual(r.returncode, 1)
         self.assertIn("must be an object", r.stdout)

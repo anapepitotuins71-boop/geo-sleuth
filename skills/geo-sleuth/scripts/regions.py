@@ -178,8 +178,11 @@ def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
     if key is None:
         return {"status": "no_match", "matches": [], "note": meta.get("miss_note", "not in the table"), **base}
     note = ""
-    if meta.get("key_pattern") and key != target and not meta.get("prefix_keys"):
-        note = f"only '{key}' matched; '{target[len(key):]}' is not in the table (new series, or table out of date)"
+    if meta.get("key_pattern") and key != target:
+        if meta.get("prefix_keys"):   # keys are meant to be shorter than the value: say how much was used, not that it's stale
+            note = f"matched the first {len(key)} of {len(target)} characters ('{key}'); this table ignores '{target[len(key):]}', so the place is no finer than the levels named"
+        else:
+            note = f"only '{key}' matched; '{target[len(key):]}' is not in the table (new series, or table out of date)"
     matches = []
     for e in entries[key]:
         row = {"country": pack.get("name", pack["code"]), "country_code": pack["code"], "key": key}
@@ -608,7 +611,14 @@ def _lint_table(pack: dict, kind: str, spec: dict, errs: list, warns: list) -> N
             if merged:
                 errs.append(f"{spec['file']}: '{key}' names {merged}; list each place as its own match")
                 break
-            extra = [k for k in r if k in BOARD_LEVELS and k not in MATCH_LEVELS]
+            # A disputed territory may name a second country (the recognised sovereign, or the de facto administration)
+            # next to the pack's own: such a row carries "disputed": true and both "country" and a 2-letter "country_code".
+            other = r.get("disputed") is True and isinstance(r.get("country_code"), str) and len(r["country_code"]) == 2 \
+                and r["country_code"].isupper() and isinstance(r.get("country"), str) and r["country"].strip()
+            if ("country" in r or "country_code" in r) and not other:
+                errs.append(f"{spec['file']}: '{key}' names a country; only a row with \"disputed\": true may, with both country and a 2-letter country_code")
+                break
+            extra = [k for k in r if k in BOARD_LEVELS and k not in MATCH_LEVELS and k != "country"]
             if extra:
                 errs.append(f"{spec['file']}: '{key}' uses {extra}; a match names admin levels only")
                 break

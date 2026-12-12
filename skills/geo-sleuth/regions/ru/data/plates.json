@@ -2,11 +2,14 @@
  "_meta": {
   "kind": "plate",
   "normalize": {
-   "strip": " -·.АВЕКМНОРСТУХABEKMHOPCTYXавекмнорстухabekmhopctyxRUSrus",
+   "strip": " -·.",
+   "drop_prefix": [
+    "RUS"
+   ],
    "upper": true
   },
   "key_pattern": "^(?:01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99|102|105|113|116|121|122|123|124|125|126|131|133|134|136|138|142|147|150|152|154|155|156|159|161|163|164|166|172|173|174|177|178|180|181|184|185|186|188|190|193|196|197|198|199|224|250|252|323|550|702|716|750|761|763|774|777|778|790|797|799|977|997)$",
-  "usage": "the region code only, the 2 or 3 digits in the right-hand box of the plate (77, 177, 797, 02, 702); a whole plate (А123ВС 77) cannot be cut to its trailing code by this table, so type just those digits",
+  "usage": "the region code only, the 2 or 3 digits in the right-hand box of the plate (77, 177, 797, 02, 702); type just those digits: a whole plate (А123ВС 77) or a code with letters is refused, so a foreign plate is never cut down to digits that look like a region",
   "note": "Region where the vehicle was registered, not where the photo was taken. Since 1993 the right-hand box of a Russian plate holds the region code (2 digits, 3 digits for the busy regions and extra codes). Busy regions have several codes (Moscow 77, 97, 99, 177, 197, 199, 777, 797, 799, 977, 997). Plate letters (А В Е К М Н О Р С Т У Х, the only Cyrillic letters used, written with Latin look-alikes) are ignored: type digits only. Caution: a plate typed without its region box (А123ВС) loses its letters and its 3-digit serial would read as a region code (123): never type the serial.",
   "miss_note": "not a regional code in the table: a misread digit, a plate of a special type (diplomatic, military, police, transit) that has no ordinary regional code, or a foreign plate",
   "source": [
@@ -16,7 +19,24 @@
   ],
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
-  "count": 161
+  "count": 159,
+  "unverified_rows": {
+   "188": [
+    {
+     "admin1": "Харківська область",
+     "unverified": true,
+     "note": "listed by the source as initially assigned to Russian-occupied parts of Kharkiv Oblast, very few plates issued; Ukraine's Kharkiv Oblast is not in this admin table"
+    }
+   ],
+   "91": [
+    {
+     "admin1": "Калининградская область",
+     "unverified": true,
+     "note": "the source writes 91 in parentheses next to 39"
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "01": [
@@ -272,37 +292,62 @@
   "180": [
    {
     "admin1": "Донецька область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Донецька область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "181": [
    {
     "admin1": "Луганська область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Луганська область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "184": [
    {
     "admin1": "Херсонська область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Херсонська область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "185": [
    {
     "admin1": "Запорізька область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Запорізька область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "186": [
    {
     "admin1": "Ханты-Мансийский автономный округ — Югра"
-   }
-  ],
-  "188": [
-   {
-    "admin1": "Харківська область",
-    "unverified": true,
-    "note": "listed by the source as initially assigned to Russian-occupied parts of Kharkiv Oblast, very few plates issued; Ukraine's Kharkiv Oblast is not in this admin table"
    }
   ],
   "19": [
@@ -728,7 +773,15 @@
    },
    {
     "admin1": "Донецька область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Donetsk Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Донецька область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "81": [
@@ -738,7 +791,15 @@
    },
    {
     "admin1": "Луганська область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Luhansk Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Луганська область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "82": [
@@ -748,7 +809,15 @@
    },
    {
     "admin1": "Республика Крым",
-    "note": "administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "83": [
@@ -763,7 +832,15 @@
    },
    {
     "admin1": "Херсонська область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Kherson Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Херсонська область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "85": [
@@ -773,7 +850,15 @@
    },
    {
     "admin1": "Запорізька область",
-    "note": "code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast"
+    "note": "de facto Russian administration; code issued by Russia since 2022 for territory it administers; internationally recognised as Ukraine's Zaporizhzhia Oblast",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Запорізька область",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "86": [
@@ -802,17 +887,18 @@
     "admin1": "Московская область"
    }
   ],
-  "91": [
-   {
-    "admin1": "Калининградская область",
-    "unverified": true,
-    "note": "the source writes 91 in parentheses next to 39"
-   }
-  ],
   "92": [
    {
     "admin1": "Севастополь",
-    "note": "administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "93": [

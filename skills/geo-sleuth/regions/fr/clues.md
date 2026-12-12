@@ -39,12 +39,12 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Fr
 - Counterexamples: the zones are small; diplomatic cars are mostly in Paris and a few cities; transit plates can be anywhere
 - Sources: en.wikipedia "Vehicle registration plates of France" (red plates for transit and for Gex and Savoie, green diplomatic plates, WW temporary plates), https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France
 
-### Landline number zone 01 to 05
-- Look for: a ten-digit number written in pairs (`01 42 68 53 00`, `+33 4 91 …`) on a sign, awning or van; the first two digits are the zone
-- Points to: 01 Île-de-France, 02 north-west, 03 north-east, 04 south-east, 05 south-west → `clues.py lookup area-code <number> --country fr`; overseas fixed lines 0262/0263 (Réunion), 0269 (Mayotte), 0590 (Guadeloupe, also Saint-Barthélemy and Saint-Martin), 0594 (Guyane), 0596 (Martinique)
-- Strength: weak (a zone covers several regions; only 01 and the overseas prefixes are precise, the regional split of 02 to 05 is unverified)
-- Counterexamples: 06/07 are mobiles; 08 special numbers and 09 box (VoIP) numbers are not geographic; numbers are portable since 2006, and since 1 January 2023 a metropolitan number keeps no link to its zone (a subscriber who moves keeps it; a new line may get another zone's number, Arcep), so a zone no longer proves the business is local; 0508 is Saint-Pierre-et-Miquelon
-- Sources: en.wikipedia "Telephone numbers in France" (zones 01 to 05, 09 for VoIP, overseas prefixes), https://en.wikipedia.org/wiki/Telephone_numbers_in_France
+### Landline number: overseas prefix, or an old metropolitan zone
+- Look for: a ten-digit number written in pairs (`01 42 68 53 00`, `+33 4 91 …`, `0590 12 34 56`) on a sign, awning or van
+- Points to: overseas fixed lines 0262/0263 (Réunion), 0269 (Mayotte), 0590 (Guadeloupe, also Saint-Barthélemy and Saint-Martin), 0594 (Guyane), 0596 (Martinique) → `clues.py lookup area-code <number> --country fr`. Metropolitan 01–05 numbers return no place on purpose: read the old zone by hand (01 Île-de-France, 02 north-west, 03 north-east, 04 south-east, 05 south-west) only as a weak hint for a sign that predates 2023, and record it with `board.py add`/`evidence` at a low weight, never `board.py apply`
+- Strength: medium for the overseas prefixes (each territory keeps its own numbers); weak, historical only, for 01–05
+- Counterexamples: since 1 January 2023 a metropolitan number is no longer tied to its zone (a subscriber who moves keeps it; a new line may get another zone's number, Arcep); numbers were already portable between operators since 2006; 06/07 are mobiles; 08 special numbers and 09 box (VoIP) numbers are not geographic; 0508 is Saint-Pierre-et-Miquelon
+- Sources: en.wikipedia "Telephone numbers in France" (zones 01 to 05, 09 for VoIP, overseas prefixes), https://en.wikipedia.org/wiki/Telephone_numbers_in_France; Arcep "Fin du découpage géographique des numéros fixes" (1 January 2023), https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/fin-du-decoupage-geographique-des-numeros-fixes-les-nouvelles-regles-en-vigueur.html
 
 ## Language on signs
 

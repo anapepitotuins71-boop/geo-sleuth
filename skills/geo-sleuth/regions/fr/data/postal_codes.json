@@ -8,10 +8,9 @@
     "F-",
     "FR",
     "F"
-   ],
-   "digits_only": true
+   ]
   },
-  "key_pattern": "^(?:200|201|202|206|971|972|973|974|976|01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95)",
+  "key_pattern": "^(?=(?:\\d{2,3}|\\d{5})$)(?:200|201|202|206|971|972|973|974|976|01|02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95)",
   "usage": "a 5-digit code (75008, F-69003, 97110) or its first two digits (75); Corsica needs three (200–201 Corse-du-Sud, 202 and 206 Haute-Corse), overseas départements three (971, 972, 973, 974, 976)",
   "note": "The first two digits are the département of the delivery post office (3 digits overseas); Paris, Lyon and Marseille use the arrondissement as the last two digits (75008, 69003, 13001). The département numbers were assigned alphabetically by name and later renamings, splits and the 1968 Paris-region changes broke the order. Corsica kept the old 20 after the 1976 split. About 23 communes (2022) have the code of a neighbouring département because their mail is routed from there (Laveyrune, Ardèche: 48250 Lozère; Le Fresne-sur-Loire, Loire-Atlantique: 49123 Maine-et-Loire). Monaco is 980xx (not in France), overseas collectivities are 975, 977, 978, 984, 986, 987, 988 (not in the table), 00 is military addresses.",
   "miss_note": "not a French département number: 00 (military), 96, 98x (Monaco 980xx, Wallis-et-Futuna 986, French Polynesia 987, New Caledonia 988), 975/977/978 (collectivities) or a foreign code",

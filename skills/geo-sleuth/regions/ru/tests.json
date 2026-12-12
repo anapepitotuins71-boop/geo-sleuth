@@ -1,228 +1,31 @@
 [
- {
-  "kind": "plate",
-  "value": "77",
-  "expect": [
-   {
-    "admin1": "Москва"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "177",
-  "expect": [
-   {
-    "admin1": "Москва"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "ВС 797",
-  "expect": [
-   {
-    "admin1": "Москва"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "02",
-  "expect": [
-   {
-    "admin1": "Башкортостан"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "78",
-  "expect": [
-   {
-    "admin1": "Санкт-Петербург"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "50",
-  "expect": [
-   {
-    "admin1": "Московская область"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "82",
-  "expect": [
-   {
-    "admin1": "Республика Крым"
-   },
-   {
-    "admin1": "Камчатский край"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "80",
-  "expect": [
-   {
-    "admin1": "Забайкальский край"
-   },
-   {
-    "admin1": "Донецька область"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "92",
-  "expect": [
-   {
-    "admin1": "Севастополь"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "А123ВС 77",
-  "expect": []
- },
- {
-  "kind": "plate",
-  "value": "999",
-  "expect": []
- },
- {
-  "kind": "plate",
-  "value": "1",
-  "expect": []
- },
- {
-  "kind": "area-code",
-  "value": "+7 495 123-45-67",
-  "expect": [
-   {
-    "admin1": "Москва"
-   },
-   {
-    "admin1": "Московская область"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "812",
-  "expect": [
-   {
-    "admin1": "Санкт-Петербург"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "7 (343) 222-33-44",
-  "expect": [
-   {
-    "admin1": "Свердловская область"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "+7 818 2 12 34 56",
-  "expect": [
-   {
-    "admin1": "Архангельская область"
-   },
-   {
-    "admin1": "Ненецкий автономный округ"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "8692",
-  "expect": [
-   {
-    "admin1": "Севастополь"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "+79161234567",
-  "expect": []
- },
- {
-  "kind": "area-code",
-  "value": "8 495 123-45-67",
-  "expect": []
- },
- {
-  "kind": "area-code",
-  "value": "800",
-  "expect": []
- },
- {
-  "kind": "postal-code",
-  "value": "101000",
-  "expect": [
-   {
-    "admin1": "Москва"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "RU-190000",
-  "expect": [
-   {
-    "admin1": "Санкт-Петербург"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "420",
-  "expect": [
-   {
-    "admin1": "Татарстан"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "298000",
-  "expect": [
-   {
-    "admin1": "Республика Крым"
-   },
-   {
-    "admin1": "Севастополь"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "619000",
-  "expect": [
-   {
-    "admin1": "Пермский край"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "555000",
-  "expect": []
- },
- {
-  "kind": "postal-code",
-  "value": "12345",
-  "expect": []
- }
+ {"kind": "plate", "value": "77", "expect": [{"admin1": "Москва"}]},
+ {"kind": "plate", "value": "177", "expect": [{"admin1": "Москва"}]},
+ {"kind": "plate", "value": "797", "expect": [{"admin1": "Москва"}]},
+ {"kind": "plate", "value": "ВС 797", "expect": []},
+ {"kind": "plate", "value": "B XY 123", "expect": []},
+ {"kind": "plate", "value": "02", "expect": [{"admin1": "Башкортостан"}]},
+ {"kind": "plate", "value": "78", "expect": [{"admin1": "Санкт-Петербург"}]},
+ {"kind": "plate", "value": "50", "expect": [{"admin1": "Московская область"}]},
+ {"kind": "plate", "value": "82", "expect": [{"admin1": "Камчатский край"}, {"admin1": "Республика Крым"}, {"admin1": "Автономна Республіка Крим"}]},
+ {"kind": "plate", "value": "80", "expect": [{"admin1": "Забайкальский край"}, {"admin1": "Донецька область"}, {"admin1": "Донецька область"}]},
+ {"kind": "plate", "value": "92", "expect": [{"admin1": "Севастополь"}, {"admin1": "Севастополь"}]},
+ {"kind": "plate", "value": "А123ВС 77", "expect": []},
+ {"kind": "plate", "value": "999", "expect": []},
+ {"kind": "plate", "value": "1", "expect": []},
+ {"kind": "area-code", "value": "+7 495 123-45-67", "expect": [{"admin1": "Москва"}]},
+ {"kind": "area-code", "value": "812", "expect": [{"admin1": "Санкт-Петербург"}]},
+ {"kind": "area-code", "value": "7 (343) 222-33-44", "expect": [{"admin1": "Свердловская область"}]},
+ {"kind": "area-code", "value": "+7 818 2 12 34 56", "expect": [{"admin1": "Архангельская область"}, {"admin1": "Ненецкий автономный округ"}]},
+ {"kind": "area-code", "value": "8692", "expect": [{"admin1": "Севастополь"}, {"admin1": "Севастополь"}]},
+ {"kind": "area-code", "value": "+79161234567", "expect": []},
+ {"kind": "area-code", "value": "8 495 123-45-67", "expect": []},
+ {"kind": "area-code", "value": "800", "expect": []},
+ {"kind": "postal-code", "value": "101000", "expect": [{"admin1": "Москва"}]},
+ {"kind": "postal-code", "value": "RU-190000", "expect": [{"admin1": "Санкт-Петербург"}]},
+ {"kind": "postal-code", "value": "420", "expect": [{"admin1": "Татарстан"}]},
+ {"kind": "postal-code", "value": "298000", "expect": [{"admin1": "Республика Крым"}, {"admin1": "Автономна Республіка Крим"}, {"admin1": "Севастополь"}, {"admin1": "Севастополь"}]},
+ {"kind": "postal-code", "value": "619000", "expect": [{"admin1": "Пермский край"}]},
+ {"kind": "postal-code", "value": "555000", "expect": []},
+ {"kind": "postal-code", "value": "12345", "expect": []}
 ]

@@ -157,13 +157,29 @@
   "65": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "Ukrainian code 0652 (Simferopol); Russia uses 365 for Crimea since 2014"
+    "note": "Ukrainian code 0652 (Simferopol); Russia uses 365 for Crimea since 2014; administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "692": [
    {
     "admin1": "Севастополь",
-    "note": "Ukrainian code 0692; Russia uses 8692 for Sevastopol since 2014"
+    "note": "Ukrainian code 0692; Russia uses 8692 for Sevastopol since 2014; administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ]
  }

@@ -4,10 +4,8 @@
   "normalize": {
    "strip": " -",
    "drop_prefix": [
-    "PL",
-    "PL-"
-   ],
-   "digits_only": true
+    "PL"
+   ]
   },
   "key_pattern": "^(?:\\d{5}|\\d{2,3})$",
   "usage": "a Polish kod pocztowy (00-950, 30-001, PL-31-123) or its first 2–3 digits",
