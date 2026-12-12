@@ -1,0 +1,60 @@
+[
+ {
+  "kind": "plate",
+  "value": "DP 70231",
+  "expect": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "SN12345",
+  "expect": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "NA 12345",
+  "expect": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   },
+   {
+    "admin1": "Vestfold",
+    "admin2": "Sandefjord"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "FZ 10000",
+  "expect": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   },
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "EL 12345",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "ABC 123",
+  "expect": []
+ }
+]

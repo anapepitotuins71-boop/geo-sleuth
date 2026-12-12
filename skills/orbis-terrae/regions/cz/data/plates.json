@@ -1,0 +1,778 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^[1-9][ABCEHJKLMPSTUZ](?:[A-Z0-9]\\d{4}|\\d{4})$",
+  "prefix_keys": true,
+  "usage": "current Czech plate (since 2001), spaces optional: 1A2 3456, 3B4 5678, 2SB 1234 (cars, digit + region letter + one more character + 4 digits) or 1A 0001 (motorcycles, digit + region letter + 4 digits). Only digit + region letter is read. 1992-2001 district plates (two or three letters), personalised plates and 'V' historic-vehicle plates are not covered",
+  "miss_note": "not a current Czech regional plate",
+  "note": "The second character of a plate (after the leading digit 1-9) is the region letter, derived from the regional capital; the leading digit is a serial and is ignored. Each key lists one region. Prague's mid-2023 serial change (a letter added to the serial, reported by iDNES) is not described in detail by the source, so Prague plates in that newest form may fail the key_pattern.",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic (section 'Regional letters', 'Format')"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 126
+ },
+ "entries": {
+  "1A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "1Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "2Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "3Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "4Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "5Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "6Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "7Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "8Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9A": [
+   {
+    "admin1": "Hlavní město Praha",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9B": [
+   {
+    "admin1": "Jihomoravský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9C": [
+   {
+    "admin1": "Jihočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9E": [
+   {
+    "admin1": "Pardubický kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9H": [
+   {
+    "admin1": "Královéhradecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9J": [
+   {
+    "admin1": "Kraj Vysočina",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9K": [
+   {
+    "admin1": "Karlovarský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9L": [
+   {
+    "admin1": "Liberecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9M": [
+   {
+    "admin1": "Olomoucký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9P": [
+   {
+    "admin1": "Plzeňský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9S": [
+   {
+    "admin1": "Středočeský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9T": [
+   {
+    "admin1": "Moravskoslezský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9U": [
+   {
+    "admin1": "Ústecký kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ],
+  "9Z": [
+   {
+    "admin1": "Zlínský kraj",
+    "note": "region of the plate's original registration; since 1 Jan 2015 the plate stays with the vehicle when the owner moves or sells to another region"
+   }
+  ]
+ }
+}

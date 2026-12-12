@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "area-code",
+  "value": "0201 234 5678",
+  "expect": [
+   {
+    "admin1": "Lagos"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+234 2055 123456",
+  "expect": [
+   {
+    "admin1": "Delta"
+   },
+   {
+    "admin1": "Edo"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "020 6412 3456",
+  "expect": [
+   {
+    "admin1": "Kano"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0803 123 4567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "01 234 5678",
+  "expect": []
+ }
+]

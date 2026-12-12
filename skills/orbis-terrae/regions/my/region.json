@@ -1,0 +1,22 @@
+{
+ "code": "MY",
+ "name": "Malaysia",
+ "names": [
+  "Malaysia",
+  "Malaysian",
+  "MY",
+  "Persekutuan Tanah Malaysia",
+  "马来西亚",
+  "馬來西亞"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ }
+}

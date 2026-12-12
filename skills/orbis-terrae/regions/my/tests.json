@@ -1,0 +1,73 @@
+[
+ {
+  "kind": "area-code",
+  "value": "03-2345 6789",
+  "expect": [
+   {
+    "admin1": "Selangor"
+   },
+   {
+    "admin1": "Kuala Lumpur"
+   },
+   {
+    "admin1": "Putrajaya"
+   },
+   {
+    "admin1": "Pahang"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+60 7 223 4567",
+  "expect": [
+   {
+    "admin1": "Johor"
+   },
+   {
+    "admin1": "Negeri Sembilan"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "087-123456",
+  "expect": [
+   {
+    "admin1": "Labuan"
+   },
+   {
+    "admin1": "Sabah",
+    "admin2": "Interior Division"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "082-234567",
+  "expect": [
+   {
+    "admin1": "Sarawak",
+    "admin2": "Kuching Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Samarahan Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Serian Division"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "012-3456789",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "081-234567",
+  "expect": []
+ }
+]

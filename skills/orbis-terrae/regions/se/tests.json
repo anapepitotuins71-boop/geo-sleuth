@@ -1,0 +1,40 @@
+[
+ {
+  "kind": "area-code",
+  "value": "0142-12345",
+  "expect": [
+   {
+    "city": "Mjölby"
+   },
+   {
+    "city": "Skänninge"
+   },
+   {
+    "city": "Boxholm"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "08-123 456 78",
+  "expect": [
+   {
+    "city": "Stockholm"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+46 18 12 34 56",
+  "expect": [
+   {
+    "city": "Uppsala"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "070-123 45 67",
+  "expect": []
+ }
+]

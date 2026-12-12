@@ -1,0 +1,151 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Peru (raw wikitext, 'Area codes' list; cites the Ministry of Transports and Communications chart http://www.mtc.gob.pe/portal/avm2/codigos.pdf, archived 2011-01-04)"
+  ],
+  "fetched": "2026-12-12",
+  "data_as_of": "2003-03-01 (codes established 1 March 2003; chart archived 2011)",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 24,
+  "normalize": {
+   "drop_prefix": [
+    "+51",
+    "0051"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0(?:1(?=\\d{7}$)|[4-8]\\d(?=\\d{6}$))",
+  "prefix_keys": true,
+  "usage": "full landline number: Lima/Callao 01 + 7 digits (01 234 5678), elsewhere 0 + 2-digit code + 6 digits (084 123456); +51 form accepted with or without the trunk 0; mobile (9XXXXXXXX) and bare codes are not accepted",
+  "miss_note": "not a Peruvian landline: 9XXXXXXXX numbers are mobile with no geographic area code since the 2010 Mobile Virtual Area; codes 45, 55, 57-60, 68-71 etc. are not in the 2003 table",
+  "note": "Codes are per region (department); Lima and Callao share code 1. The source is an old snapshot of the 2003 plan; fixed-line portability and businesses keeping numbers after moving can put a number outside its region (not checked)."
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "Lima",
+    "note": "Lima region incl. Lima Province"
+   },
+   {
+    "admin1": "Callao"
+   }
+  ],
+  "041": [
+   {
+    "admin1": "Amazonas"
+   }
+  ],
+  "042": [
+   {
+    "admin1": "San Martín"
+   }
+  ],
+  "043": [
+   {
+    "admin1": "Ancash"
+   }
+  ],
+  "044": [
+   {
+    "admin1": "La Libertad"
+   }
+  ],
+  "051": [
+   {
+    "admin1": "Puno"
+   }
+  ],
+  "052": [
+   {
+    "admin1": "Tacna"
+   }
+  ],
+  "053": [
+   {
+    "admin1": "Moquegua"
+   }
+  ],
+  "054": [
+   {
+    "admin1": "Arequipa"
+   }
+  ],
+  "056": [
+   {
+    "admin1": "Ica"
+   }
+  ],
+  "061": [
+   {
+    "admin1": "Ucayali"
+   }
+  ],
+  "062": [
+   {
+    "admin1": "Huánuco"
+   }
+  ],
+  "063": [
+   {
+    "admin1": "Pasco"
+   }
+  ],
+  "064": [
+   {
+    "admin1": "Junín"
+   }
+  ],
+  "065": [
+   {
+    "admin1": "Loreto"
+   }
+  ],
+  "066": [
+   {
+    "admin1": "Ayacucho"
+   }
+  ],
+  "067": [
+   {
+    "admin1": "Huancavelica"
+   }
+  ],
+  "072": [
+   {
+    "admin1": "Tumbes"
+   }
+  ],
+  "073": [
+   {
+    "admin1": "Piura"
+   }
+  ],
+  "074": [
+   {
+    "admin1": "Lambayeque"
+   }
+  ],
+  "076": [
+   {
+    "admin1": "Cajamarca"
+   }
+  ],
+  "082": [
+   {
+    "admin1": "Madre de Dios"
+   }
+  ],
+  "083": [
+   {
+    "admin1": "Apurímac"
+   }
+  ],
+  "084": [
+   {
+    "admin1": "Cusco"
+   }
+  ]
+ }
+}

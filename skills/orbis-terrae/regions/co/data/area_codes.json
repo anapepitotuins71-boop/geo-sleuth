@@ -1,0 +1,138 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Colombia (raw wikitext, 'Number plan' table of dialing zones; cites https://www.cambiala.gov.co/)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 7,
+  "normalize": {
+   "drop_prefix": [
+    "+57",
+    "0057"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^60[1-8](?=\\d{7}$)",
+  "prefix_keys": true,
+  "usage": "full 10-digit landline number: 601 222 5555, (604) 322 1234, +57 602 ...; mobile numbers (3XX) and bare codes are not accepted",
+  "miss_note": "not a Colombian landline: 3XX numbers are mobile (not tied to place); 603 and 609 are not in the table; 10-digit numbers of other countries can look similar, so pass --country co",
+  "note": "Since September 2021 landlines are 60B + 7 digits (B = dialing zone, formerly a one-digit area code). Each department belongs to one zone; a zone covers several departments, so every key lists all of them. Landline portability and old numbers kept by businesses that moved can put a number outside its zone (not checked)."
+ },
+ "entries": {
+  "601": [
+   {
+    "admin1": "Bogotá"
+   },
+   {
+    "admin1": "Cundinamarca"
+   }
+  ],
+  "602": [
+   {
+    "admin1": "Valle del Cauca"
+   },
+   {
+    "admin1": "Cauca"
+   },
+   {
+    "admin1": "Nariño"
+   }
+  ],
+  "604": [
+   {
+    "admin1": "Antioquia"
+   },
+   {
+    "admin1": "Chocó"
+   },
+   {
+    "admin1": "Córdoba"
+   }
+  ],
+  "605": [
+   {
+    "admin1": "Atlántico"
+   },
+   {
+    "admin1": "Bolívar"
+   },
+   {
+    "admin1": "Cesar"
+   },
+   {
+    "admin1": "La Guajira"
+   },
+   {
+    "admin1": "Magdalena"
+   },
+   {
+    "admin1": "Sucre"
+   }
+  ],
+  "606": [
+   {
+    "admin1": "Caldas"
+   },
+   {
+    "admin1": "Risaralda"
+   },
+   {
+    "admin1": "Quindío"
+   }
+  ],
+  "607": [
+   {
+    "admin1": "Norte de Santander"
+   },
+   {
+    "admin1": "Santander"
+   },
+   {
+    "admin1": "Arauca"
+   }
+  ],
+  "608": [
+   {
+    "admin1": "Boyacá"
+   },
+   {
+    "admin1": "Tolima"
+   },
+   {
+    "admin1": "Huila"
+   },
+   {
+    "admin1": "San Andrés y Providencia"
+   },
+   {
+    "admin1": "Meta"
+   },
+   {
+    "admin1": "Caquetá"
+   },
+   {
+    "admin1": "Casanare"
+   },
+   {
+    "admin1": "Vichada"
+   },
+   {
+    "admin1": "Guainía"
+   },
+   {
+    "admin1": "Vaupés"
+   },
+   {
+    "admin1": "Guaviare"
+   },
+   {
+    "admin1": "Amazonas"
+   },
+   {
+    "admin1": "Putumayo"
+   }
+  ]
+ }
+}

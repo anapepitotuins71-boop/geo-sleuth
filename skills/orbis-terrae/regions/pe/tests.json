@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "area-code",
+  "value": "01 234 5678",
+  "expect": [
+   {
+    "admin1": "Lima"
+   },
+   {
+    "admin1": "Callao"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+51 84 123456",
+  "expect": [
+   {
+    "admin1": "Cusco"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "073 123456",
+  "expect": [
+   {
+    "admin1": "Piura"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "987 654 321",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "055 123456",
+  "expect": []
+ }
+]

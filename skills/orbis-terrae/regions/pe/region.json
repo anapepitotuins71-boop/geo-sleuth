@@ -1,0 +1,27 @@
+{
+ "code": "PE",
+ "name": "Peru",
+ "names": [
+  "Peru",
+  "Perú",
+  "República del Perú",
+  "PE"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "pe"
+  },
+  "street_view": "gsv.py"
+ }
+}

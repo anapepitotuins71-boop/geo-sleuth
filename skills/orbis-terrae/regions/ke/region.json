@@ -1,0 +1,33 @@
+{
+ "code": "KE",
+ "name": "Kenya",
+ "names": [
+  "Kenya",
+  "Jamhuri ya Kenya",
+  "Republic of Kenya",
+  "KE"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "county"
+ },
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "ke"
+  },
+  "street_view": "gsv.py"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "code": "SE",
+ "name": "Sweden",
+ "names": [
+  "Sweden",
+  "Sverige",
+  "SE"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@orbis-terrae-maintainers"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "se"
+  },
+  "street_view": "gsv.py"
+ }
+}

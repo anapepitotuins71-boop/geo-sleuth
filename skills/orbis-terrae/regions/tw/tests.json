@@ -1,0 +1,80 @@
+[
+ {
+  "kind": "area-code",
+  "value": "02-2345-6789",
+  "expect": [
+   {
+    "admin1": "Taipei City"
+   },
+   {
+    "admin1": "New Taipei City"
+   },
+   {
+    "admin1": "Keelung City"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+886 3 512 3456",
+  "expect": [
+   {
+    "admin1": "Hsinchu City"
+   },
+   {
+    "admin1": "Hsinchu County"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "03-3123456",
+  "expect": [
+   {
+    "admin1": "Taoyuan City"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "082-312345",
+  "expect": [
+   {
+    "admin1": "Kinmen County"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0826-12345",
+  "expect": [
+   {
+    "admin1": "Kinmen County",
+    "admin2": "Wuqiu Township"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0912-345678",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "031-234567",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "04-2345-6789",
+  "expect": [
+   {
+    "admin1": "Miaoli County",
+    "admin2": "Zhuolan"
+   },
+   {
+    "admin1": "Taichung City"
+   }
+  ]
+ }
+]

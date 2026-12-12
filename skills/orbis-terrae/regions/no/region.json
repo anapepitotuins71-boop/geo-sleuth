@@ -1,0 +1,32 @@
+{
+ "code": "NO",
+ "name": "Norway",
+ "names": [
+  "Norway",
+  "Norge",
+  "Noreg",
+  "Norga",
+  "NO",
+  "Kingdom of Norway"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "no"
+  },
+  "street_view": "gsv.py"
+ },
+ "tips": {
+  "livery": "Plates are white with a blue N stripe; the two-letter prefix only tells the first-registration area, so use it as a weak hint."
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^[A-S](?=[A-Z]{2}\\d{3,4}$)",
+  "prefix_keys": true,
+  "usage": "a whole current-format plate (ABC 1234, or ABC 123 for motorcycles): only the first letter is used, e.g. SBA 1234, A BC 4321",
+  "note": "The first letter is the department where the vehicle was registered, not where the photo was taken. Older pre-2001 departmental plates and Salto's/Maldonado's own earlier formats differ and may miss. The Wikipedia page notes S is also used on government and other centrally issued plates. Uruguay has no area-code table: national long-distance dialling and area codes were abolished in 2010.",
+  "miss_note": "letter after S (not a Uruguayan departmental letter), a plate of another country, or an old-format plate EC, UY, CO, PY and BR plates share the 3-letter + digits shape: always pass --country.",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uruguay"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 19
+ },
+ "entries": {
+  "A": [
+   {
+    "admin1": "Canelones"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "Maldonado"
+   }
+  ],
+  "C": [
+   {
+    "admin1": "Rocha"
+   }
+  ],
+  "D": [
+   {
+    "admin1": "Treinta y Tres"
+   }
+  ],
+  "E": [
+   {
+    "admin1": "Cerro Largo"
+   }
+  ],
+  "F": [
+   {
+    "admin1": "Rivera"
+   }
+  ],
+  "G": [
+   {
+    "admin1": "Artigas"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Salto"
+   }
+  ],
+  "I": [
+   {
+    "admin1": "Paysandú"
+   }
+  ],
+  "J": [
+   {
+    "admin1": "Río Negro"
+   }
+  ],
+  "K": [
+   {
+    "admin1": "Soriano"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "Colonia"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "San José"
+   }
+  ],
+  "N": [
+   {
+    "admin1": "Flores"
+   }
+  ],
+  "O": [
+   {
+    "admin1": "Florida"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Lavalleja"
+   }
+  ],
+  "Q": [
+   {
+    "admin1": "Durazno"
+   }
+  ],
+  "R": [
+   {
+    "admin1": "Tacuarembó"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Montevideo",
+    "note": "Montevideo; S is also used on government plates and other types issued centrally (diplomatic, official, NGO), so an S plate is not necessarily from Montevideo"
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+[
+ {
+  "kind": "area-code",
+  "value": "056/12 34 56",
+  "expect": [
+   {
+    "city": "Kortrijk"
+   },
+   {
+    "city": "Comines-Warneton"
+   },
+   {
+    "city": "Mouscron"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+32 4 123 45 67",
+  "expect": [
+   {
+    "city": "Liège"
+   },
+   {
+    "city": "Voeren"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "02 123 45 67",
+  "expect": [
+   {
+    "city": "Brussels"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "065 12 34 56",
+  "expect": [
+   {
+    "city": "Mons"
+   },
+   {
+    "city": "Casteau"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0475 12 34 56",
+  "expect": []
+ }
+]

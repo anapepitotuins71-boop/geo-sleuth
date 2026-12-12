@@ -1,0 +1,274 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:B\\d{2,3}|(?:AB|AG|AR|BC|BH|BN|BR|BT|BV|BZ|CJ|CL|CS|CT|CV|DB|DJ|GJ|GL|GR|HD|HR|IF|IL|IS|MH|MM|MS|NT|OT|PH|SB|SJ|SM|SV|TL|TM|TR|VL|VN|VS)\\d{2})[A-Z]{3}$",
+  "prefix_keys": true,
+  "usage": "standard Romanian plate, spaces optional: CJ 12 ABC, B 123 ABC (county code, 2 digits - Bucharest 2 or 3 digits - and 3 letters). Red temporary plates (county + 0xxxxx), yellow local-administration, diplomatic CD/TC/CO, army (A + digits) and MAI plates are not covered. Note: the UK's AB12 CDE format has the same shape",
+  "miss_note": "not a standard Romanian county plate (or a code not in the table)",
+  "note": "Two-letter county codes (41 counties, plus B for Bucharest). Ilfov (IF) surrounds Bucharest. The source says plates are issued per owner and returned on sale or scrapping, but the new buyer may ask to continue using the old plate, so the code is the county of (an) owner's registration, not necessarily the place of the photo. Q is not used in the letter group.",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Romania (sections 'Assignment rules', 'County codes')"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 42
+ },
+ "entries": {
+  "AB": [
+   {
+    "admin1": "Alba",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "AG": [
+   {
+    "admin1": "Argeș",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "AR": [
+   {
+    "admin1": "Arad",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BC": [
+   {
+    "admin1": "Bacău",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BH": [
+   {
+    "admin1": "Bihor",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BN": [
+   {
+    "admin1": "Bistrița-Năsăud",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BR": [
+   {
+    "admin1": "Brăila",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BT": [
+   {
+    "admin1": "Botoșani",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BV": [
+   {
+    "admin1": "Brașov",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "BZ": [
+   {
+    "admin1": "Buzău",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "CJ": [
+   {
+    "admin1": "Cluj",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "CL": [
+   {
+    "admin1": "Călărași",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "CS": [
+   {
+    "admin1": "Caraș-Severin",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "CT": [
+   {
+    "admin1": "Constanța",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "CV": [
+   {
+    "admin1": "Covasna",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "DB": [
+   {
+    "admin1": "Dâmbovița",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "DJ": [
+   {
+    "admin1": "Dolj",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "GJ": [
+   {
+    "admin1": "Gorj",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "GL": [
+   {
+    "admin1": "Galați",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "GR": [
+   {
+    "admin1": "Giurgiu",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "HD": [
+   {
+    "admin1": "Hunedoara",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "HR": [
+   {
+    "admin1": "Harghita",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "IF": [
+   {
+    "admin1": "Ilfov",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "IL": [
+   {
+    "admin1": "Ialomița",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "IS": [
+   {
+    "admin1": "Iași",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "MH": [
+   {
+    "admin1": "Mehedinți",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "MM": [
+   {
+    "admin1": "Maramureș",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "MS": [
+   {
+    "admin1": "Mureș",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "NT": [
+   {
+    "admin1": "Neamț",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "OT": [
+   {
+    "admin1": "Olt",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "PH": [
+   {
+    "admin1": "Prahova",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "SB": [
+   {
+    "admin1": "Sibiu",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "SJ": [
+   {
+    "admin1": "Sălaj",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "SM": [
+   {
+    "admin1": "Satu Mare",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "SV": [
+   {
+    "admin1": "Suceava",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "TL": [
+   {
+    "admin1": "Tulcea",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "TM": [
+   {
+    "admin1": "Timiș",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "TR": [
+   {
+    "admin1": "Teleorman",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "VL": [
+   {
+    "admin1": "Vâlcea",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "VN": [
+   {
+    "admin1": "Vrancea",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "VS": [
+   {
+    "admin1": "Vaslui",
+    "note": "county of registration (owner's registration; a buyer may ask to keep an old plate)"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "București",
+    "note": "Bucharest municipality; plates are B 12 ABC or B 123 ABC"
+   }
+  ]
+ }
+}

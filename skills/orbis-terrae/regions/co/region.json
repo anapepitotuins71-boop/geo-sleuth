@@ -1,0 +1,26 @@
+{
+ "code": "CO",
+ "name": "Colombia",
+ "names": [
+  "Colombia",
+  "República de Colombia",
+  "CO"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "co"
+  },
+  "street_view": "gsv.py"
+ }
+}

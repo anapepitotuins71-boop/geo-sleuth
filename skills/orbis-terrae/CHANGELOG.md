@@ -2,6 +2,10 @@
 
 ## v2.2 (unreleased)
 
+### Region packs, second batch
+
+Sixteen new packs: CO, PE, CL, EC, UY, NL, BE, SE, NO, FI, CZ, RO, NG, KE, MY, TW (stubs, data from Wikipedia on 2026-12-12). Lookups only where the code is still geographic: area codes (CO, PE, NL, BE, SE, NG, KE, MY, TW), plates (EC, UY, NO, CZ, RO). Everything else is clues only, with the reason written in each `clues.md`. The platform exports (docs/, platforms/) still say 34 countries until they are rebuilt.
+
 ### Intake
 
 Step 1 is more accurate and its clues reach the board on their own.

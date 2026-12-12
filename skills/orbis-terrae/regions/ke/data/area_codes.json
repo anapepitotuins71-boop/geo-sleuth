@@ -1,0 +1,209 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+254",
+    "00254",
+    "000254"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0(?:20|4[0-6]|5\\d|6[0-24-9])(?=\\d{7}$)",
+  "usage": "full fixed-line number in national form (10 digits): 020 xxxxxxx (Nairobi), 041 xxxxxxx (Mombasa); or +254 41 xxxxxxx. Mobile (07x, 01x) and 0800 numbers are not accepted. National-format 10-digit numbers of other countries can look alike (e.g. Sri Lankan 041), so read the country first",
+  "miss_note": "not a listed Kenyan geographic code: mobile (07x/01x, ported between operators since 2011), 0800 free numbers, or a code missing from the list",
+  "note": "Keys are towns the code is named after; the county is the town's county (counties are the 2010 constitution's units, codes predate them and a code's real service area is not given by the source). 046 is listed for Garissa and Wajir on Wikipedia and for Mandera on its own article. Mobile prefixes are deliberately not included: mobile number portability (April 2011) means prefixes do not identify place.",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Kenya (section List of area codes; cites CA numbering plans 2012, Jan 2019, Oct 2019)",
+   "https://en.wikipedia.org/wiki/Nairobi (infobox area_code = 020)",
+   "https://en.wikipedia.org/wiki/Mandera (infobox area_code = 046, cites CA Telecommunication Numbering Plan for Kenya, October 2024)",
+   "County of each town: the infobox of the town's English Wikipedia article (e.g. https://en.wikipedia.org/wiki/Kisumu, https://en.wikipedia.org/wiki/Voi)"
+  ],
+  "fetched": "2026-12-12",
+  "data_as_of": "undated list; CA numbering plans 2019 (list) and Oct 2024 (Mandera) cited by Wikipedia",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 27,
+  "prefix_keys": true,
+  "unverified_rows": {
+   "020": [
+    {
+     "admin1": "Mandera",
+     "note": "Wikipedia's telephone-numbers list gives Mandera code '20'; this contradicts the Mandera article (046) and the Nairobi article (020), so it is treated as an error"
+    }
+   ]
+  }
+ },
+ "entries": {
+  "040": [
+   {
+    "admin1": "Kwale",
+    "note": "area code listed for Kwale"
+   }
+  ],
+  "041": [
+   {
+    "admin1": "Mombasa",
+    "note": "area code listed for Mombasa"
+   }
+  ],
+  "042": [
+   {
+    "admin1": "Kilifi",
+    "note": "area code listed for Malindi"
+   }
+  ],
+  "043": [
+   {
+    "admin1": "Taita-Taveta",
+    "note": "area code listed for Voi"
+   }
+  ],
+  "044": [
+   {
+    "admin1": "Machakos",
+    "note": "area code listed for Machakos"
+   }
+  ],
+  "045": [
+   {
+    "admin1": "Kajiado",
+    "note": "area code listed for Kajiado"
+   }
+  ],
+  "046": [
+   {
+    "admin1": "Garissa",
+    "note": "area code listed for Garissa"
+   },
+   {
+    "admin1": "Wajir",
+    "note": "area code listed for Wajir"
+   },
+   {
+    "admin1": "Mandera",
+    "note": "area code 046 per the Mandera article (cites CA numbering plan Oct 2024); the telephone-numbers list gives Mandera '20', which is a conflict, see unverified_rows"
+   }
+  ],
+  "050": [
+   {
+    "admin1": "Nakuru",
+    "note": "area code listed for Naivasha"
+   }
+  ],
+  "051": [
+   {
+    "admin1": "Nakuru",
+    "note": "area code listed for Nakuru"
+   }
+  ],
+  "052": [
+   {
+    "admin1": "Kericho",
+    "note": "area code listed for Kericho"
+   }
+  ],
+  "053": [
+   {
+    "admin1": "Uasin Gishu",
+    "note": "area code listed for Eldoret"
+   }
+  ],
+  "054": [
+   {
+    "admin1": "Trans-Nzoia",
+    "note": "area code listed for Kitale"
+   }
+  ],
+  "055": [
+   {
+    "admin1": "Bungoma",
+    "note": "area code listed for Bungoma"
+   }
+  ],
+  "056": [
+   {
+    "admin1": "Kakamega",
+    "note": "area code listed for Kakamega"
+   }
+  ],
+  "057": [
+   {
+    "admin1": "Kisumu",
+    "note": "area code listed for Kisumu"
+   }
+  ],
+  "058": [
+   {
+    "admin1": "Kisii",
+    "note": "area code listed for Kisii"
+   }
+  ],
+  "059": [
+   {
+    "admin1": "Homa Bay",
+    "note": "area code listed for Homa Bay"
+   }
+  ],
+  "060": [
+   {
+    "admin1": "Murang'a",
+    "note": "area code listed for Murang'a"
+   }
+  ],
+  "061": [
+   {
+    "admin1": "Nyeri",
+    "note": "area code listed for Nyeri"
+   }
+  ],
+  "062": [
+   {
+    "admin1": "Laikipia",
+    "note": "area code listed for Nanyuki"
+   }
+  ],
+  "064": [
+   {
+    "admin1": "Meru",
+    "note": "area code listed for Meru"
+   }
+  ],
+  "065": [
+   {
+    "admin1": "Laikipia",
+    "note": "area code listed for Nyahururu"
+   }
+  ],
+  "066": [
+   {
+    "admin1": "Kiambu",
+    "note": "area code listed for Karuri"
+   }
+  ],
+  "067": [
+   {
+    "admin1": "Kiambu",
+    "note": "area code listed for Thika"
+   }
+  ],
+  "068": [
+   {
+    "admin1": "Embu",
+    "note": "area code listed for Embu"
+   }
+  ],
+  "069": [
+   {
+    "admin1": "Marsabit",
+    "note": "area code listed for Marsabit"
+   }
+  ],
+  "020": [
+   {
+    "admin1": "Nairobi",
+    "note": "020 per the Nairobi article infobox; the telephone-numbers list has no Nairobi row"
+   }
+  ]
+ }
+}

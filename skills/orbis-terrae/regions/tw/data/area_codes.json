@@ -1,0 +1,296 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+886",
+    "00886"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^(?:02(?=\\d{8}$)|03[2-9](?=\\d{6}$)|04[23](?=\\d{7}$)|04[78](?=\\d{6}$)|049(?=\\d{7}$)|05[23567](?=\\d{6}$)|06[235679](?=\\d{6}$)|07(?=\\d{7}$)|08[78](?=\\d{6}$)|0826(?=\\d{5}$)|082(?=\\d{6}$)|0836(?=\\d{5}$)|089(?=\\d{6}$))",
+  "usage": "full landline number in national form: 02-xxxx-xxxx (10 digits) or 0x-xxx-xxxx (9 digits, e.g. 03-512 3456); drop a leading +886. Several cities share one code, so the key is the code plus the first digit of the subscriber number (03-5xxxxxx -> 035). A bare code is not accepted, so other countries' codes (and China's) don't match: use --country tw",
+  "note": "Keys are the area code plus the first digit of the subscriber number where several areas share one code (03, 04, 05, 06), as the source describes the number ranges; codes with their own area (02, 037, 049, 07, 082, 0826, 0836, 089) stand alone. Hsinchu City and County, and Chiayi City and County, share ranges and are listed together. Rows marked disputed carry the source's remark that 07 also covers Pratas Island and the Spratly Islands; every claimant named in the fetched Wikipedia pages (Spratly Islands, Geography of Malaysia) is listed. Mobile (09x) numbers are omitted; 070 (VoIP, 8-digit subscriber numbers) and 0800/0809/020x are not geographic and do not match. The source lists operator-specific ranges (competitive operators); the table ignores operators. Some in-code ranges may be historical (source notes Chinese Wikipedia says prefixes may have been merged).",
+  "miss_note": "not a Taiwanese geographic landline range: 09x mobile, 070 VoIP, 0800/0809 toll-free, or an unused range such as 031",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Taiwan (section Area code)",
+   "https://en.wikipedia.org/wiki/Spratly_Islands",
+   "https://en.wikipedia.org/wiki/Pratas_Island",
+   "https://en.wikipedia.org/wiki/Geography_of_Malaysia (claimants in the Spratly dispute)"
+  ],
+  "fetched": "2026-12-12",
+  "data_as_of": "the area-code table cites an NCC assignment list (file name suggests January 2013); the wikitext was read on 2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 32
+ },
+ "entries": {
+  "02": [
+   {
+    "admin1": "Taipei City"
+   },
+   {
+    "admin1": "New Taipei City"
+   },
+   {
+    "admin1": "Keelung City"
+   }
+  ],
+  "032": [
+   {
+    "admin1": "Taoyuan City",
+    "note": "minor series (subscriber numbers starting 2)"
+   }
+  ],
+  "033": [
+   {
+    "admin1": "Taoyuan City",
+    "note": "mainly Taoyuan District (subscriber numbers starting 3)"
+   }
+  ],
+  "034": [
+   {
+    "admin1": "Taoyuan City",
+    "note": "mainly Zhongli District (subscriber numbers starting 4)"
+   }
+  ],
+  "035": [
+   {
+    "admin1": "Hsinchu City"
+   },
+   {
+    "admin1": "Hsinchu County"
+   }
+  ],
+  "036": [
+   {
+    "admin1": "Hsinchu City"
+   },
+   {
+    "admin1": "Hsinchu County"
+   }
+  ],
+  "037": [
+   {
+    "admin1": "Miaoli County"
+   }
+  ],
+  "038": [
+   {
+    "admin1": "Hualien County"
+   }
+  ],
+  "039": [
+   {
+    "admin1": "Yilan County"
+   }
+  ],
+  "042": [
+   {
+    "admin1": "Taichung City"
+   },
+   {
+    "admin1": "Miaoli County",
+    "admin2": "Zhuolan",
+    "note": "Zhuolan only, served with Fengyuan (04-25)"
+   }
+  ],
+  "043": [
+   {
+    "admin1": "Taichung City",
+    "note": "minor series (subscriber numbers starting 3)"
+   }
+  ],
+  "047": [
+   {
+    "admin1": "Changhua County",
+    "note": "mainly Changhua City (subscriber numbers starting 7)"
+   }
+  ],
+  "048": [
+   {
+    "admin1": "Changhua County",
+    "note": "mainly Yuanlin (subscriber numbers starting 8)"
+   }
+  ],
+  "049": [
+   {
+    "admin1": "Nantou County"
+   },
+   {
+    "admin1": "Changhua County",
+    "admin2": "Fenyuan",
+    "note": "Fenyuan only"
+   }
+  ],
+  "052": [
+   {
+    "admin1": "Chiayi City",
+    "note": "Chiayi City and Chiayi County share the code (city and Minxiong for numbers starting 2)"
+   },
+   {
+    "admin1": "Chiayi County",
+    "note": "Minxiong in the source's description of numbers starting 2"
+   }
+  ],
+  "053": [
+   {
+    "admin1": "Chiayi County",
+    "note": "mainly Dongshi (subscriber numbers starting 3)"
+   },
+   {
+    "admin1": "Chiayi City",
+    "note": "Chiayi City and Chiayi County share the code"
+   }
+  ],
+  "055": [
+   {
+    "admin1": "Yunlin County",
+    "note": "mainly Douliu (subscriber numbers starting 5)"
+   }
+  ],
+  "056": [
+   {
+    "admin1": "Yunlin County",
+    "note": "mainly Huwei (subscriber numbers starting 6)"
+   }
+  ],
+  "057": [
+   {
+    "admin1": "Yunlin County",
+    "note": "mainly Beigang (subscriber numbers starting 7)"
+   }
+  ],
+  "062": [
+   {
+    "admin1": "Tainan City",
+    "note": "urban area (subscriber numbers starting 2)"
+   }
+  ],
+  "063": [
+   {
+    "admin1": "Tainan City",
+    "note": "urban area (subscriber numbers starting 3)"
+   }
+  ],
+  "065": [
+   {
+    "admin1": "Tainan City",
+    "note": "mainly Xinhua and Shanhua (subscriber numbers starting 5)"
+   }
+  ],
+  "066": [
+   {
+    "admin1": "Tainan City",
+    "note": "mainly Xinying (subscriber numbers starting 6)"
+   }
+  ],
+  "067": [
+   {
+    "admin1": "Tainan City",
+    "note": "mainly Jiali (subscriber numbers starting 7)"
+   }
+  ],
+  "069": [
+   {
+    "admin1": "Penghu County"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Kaohsiung City"
+   },
+   {
+    "admin1": "Pratas (Dongsha) Islands",
+    "note": "administered by Taiwan; sovereignty contested",
+    "disputed": true,
+    "country": "Taiwan",
+    "country_code": "TW"
+   },
+   {
+    "admin1": "Pratas (Dongsha) Islands",
+    "note": "claimed by the People's Republic of China; administered by Taiwan",
+    "disputed": true,
+    "country": "China",
+    "country_code": "CN"
+   },
+   {
+    "admin1": "Spratly Islands",
+    "note": "the source lists the Spratly Islands under this code (Taiwan claim, Taiping Island); sovereignty contested by several claimants",
+    "disputed": true,
+    "country": "Taiwan",
+    "country_code": "TW"
+   },
+   {
+    "admin1": "Spratly Islands",
+    "note": "claimant; sovereignty contested",
+    "disputed": true,
+    "country": "China",
+    "country_code": "CN"
+   },
+   {
+    "admin1": "Spratly Islands",
+    "note": "claimant; sovereignty contested",
+    "disputed": true,
+    "country": "Vietnam",
+    "country_code": "VN"
+   },
+   {
+    "admin1": "Spratly Islands",
+    "note": "claimant; sovereignty contested",
+    "disputed": true,
+    "country": "Philippines",
+    "country_code": "PH"
+   },
+   {
+    "admin1": "Spratly Islands",
+    "note": "claimant; sovereignty contested",
+    "disputed": true,
+    "country": "Malaysia",
+    "country_code": "MY"
+   },
+   {
+    "admin1": "Spratly Islands",
+    "note": "claims an exclusive economic zone in the south-east part (Louisa Reef); sovereignty contested",
+    "disputed": true,
+    "country": "Brunei",
+    "country_code": "BN"
+   }
+  ],
+  "082": [
+   {
+    "admin1": "Kinmen County",
+    "note": "except Wuqiu Township (0826)"
+   }
+  ],
+  "0826": [
+   {
+    "admin1": "Kinmen County",
+    "admin2": "Wuqiu Township"
+   }
+  ],
+  "0836": [
+   {
+    "admin1": "Lienchiang County",
+    "note": "Matsu Islands"
+   }
+  ],
+  "087": [
+   {
+    "admin1": "Pingtung County",
+    "note": "mainly Pingtung City and Chaozhou (subscriber numbers starting 7)"
+   }
+  ],
+  "088": [
+   {
+    "admin1": "Pingtung County",
+    "note": "mainly Donggang and Hengchun (subscriber numbers starting 8)"
+   }
+  ],
+  "089": [
+   {
+    "admin1": "Taitung County"
+   }
+  ]
+ }
+}

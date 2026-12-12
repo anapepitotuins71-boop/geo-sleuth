@@ -1,0 +1,34 @@
+[
+ {
+  "kind": "plate",
+  "value": "PBA-1234",
+  "expect": [
+   {
+    "admin1": "Pichincha"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "GXA 0100",
+  "expect": [
+   {
+    "admin1": "Guayas"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "JAB-123",
+  "expect": [
+   {
+    "admin1": "Santo Domingo de los Tsáchilas"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "FAB-1234",
+  "expect": []
+ }
+]

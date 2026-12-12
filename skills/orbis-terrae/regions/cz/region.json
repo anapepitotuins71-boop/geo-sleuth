@@ -1,0 +1,14 @@
+{
+ "code": "CZ",
+ "name": "Czechia",
+ "names": ["Czechia", "Czech Republic", "Česko", "Česká republika", "Ceska republika", "CZ", "CZE"],
+ "status": "stub",
+ "maintainers": [],
+ "docs": ["clues.md"],
+ "level_names": {"admin1": "kraj (region; 13 regions plus Prague)"},
+ "lookups": {"plate": {"file": "data/plates.json"}},
+ "tips": {
+  "plate/area-code/calling-code": "a plate like `1A2 3456` (digit, region letter, one more character, 4 digits) → `clues.py lookup plate <value> --country cz`; the letter names the region of the original registration (plates keep the code after a move since 2015). There is no landline area-code table: Czech numbers are a closed 9-digit plan with no geographic prefix",
+  "network": "road-number shields: red `D<n>` = motorway, blue 1-2 digit = first-class road, blue 3-digit = second-class road whose first digit hints at the area (1 south Bohemia, 2 north Bohemia, 3 east Bohemia/Vysočina, 4 Moravia/Silesia)"
+ }
+}
