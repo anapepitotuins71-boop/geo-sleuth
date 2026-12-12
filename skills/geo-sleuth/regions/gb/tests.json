@@ -26,5 +26,6 @@
  {"kind": "postal-code", "value": "m11ae", "expect": [{"admin1": "England", "city": "Manchester"}]},
  {"kind": "postal-code", "value": "LL", "expect": [{"admin1": "Wales", "city": "Llandudno"}, {"admin1": "England"}]},
  {"kind": "postal-code", "value": "JE2 3WA", "expect": []},
- {"kind": "postal-code", "value": "50001", "expect": []}
+ {"kind": "postal-code", "value": "50001", "expect": []},
+ {"kind": "postal-code", "value": "E-28013", "expect": []}
 ]

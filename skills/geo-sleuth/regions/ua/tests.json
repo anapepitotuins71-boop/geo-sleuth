@@ -1,196 +1,26 @@
 [
- {
-  "kind": "plate",
-  "value": "AA 1234 BB",
-  "expect": [
-   {
-    "admin1": "Київ"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "AX",
-  "expect": [
-   {
-    "admin1": "Харківська область"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "КА1234ВВ",
-  "expect": [
-   {
-    "admin1": "Київ"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "KK",
-  "expect": [
-   {
-    "admin1": "Автономна Республіка Крим"
-   },
-   {
-    "admin1": "Київ"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "tt 0001 xx",
-  "expect": [
-   {
-    "admin1": "Київ"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "BC 5678-AB",
-  "expect": [
-   {
-    "admin1": "Львівська область"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "CH",
-  "expect": [
-   {
-    "admin1": "Севастополь"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "OO 0000 AA",
-  "expect": [
-   {
-    "admin1": "Одеська область"
-   }
-  ]
- },
- {
-  "kind": "plate",
-  "value": "DI",
-  "expect": []
- },
- {
-  "kind": "plate",
-  "value": "12345 AB",
-  "expect": []
- },
- {
-  "kind": "plate",
-  "value": "ZZ",
-  "expect": []
- },
- {
-  "kind": "area-code",
-  "value": "+380 44 123 45 67",
-  "expect": [
-   {
-    "admin1": "Київ"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "032 245-67-89",
-  "expect": [
-   {
-    "admin1": "Львівська область"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "0692",
-  "expect": [
-   {
-    "admin1": "Севастополь"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "0652 51 11 11",
-  "expect": [
-   {
-    "admin1": "Автономна Республіка Крим"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "380 57 700 11 22",
-  "expect": [
-   {
-    "admin1": "Харківська область"
-   }
-  ]
- },
- {
-  "kind": "area-code",
-  "value": "067 123 45 67",
-  "expect": []
- },
- {
-  "kind": "area-code",
-  "value": "050 123 45 67",
-  "expect": []
- },
- {
-  "kind": "postal-code",
-  "value": "01001",
-  "expect": [
-   {
-    "admin1": "Київ"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "UA-79000",
-  "expect": [
-   {
-    "admin1": "Львівська область"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "69",
-  "expect": [
-   {
-    "admin1": "Одеська область"
-   },
-   {
-    "admin1": "Запорізька область"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "99011",
-  "expect": [
-   {
-    "admin1": "Севастополь"
-   }
-  ]
- },
- {
-  "kind": "postal-code",
-  "value": "298000",
-  "expect": []
- },
- {
-  "kind": "postal-code",
-  "value": "00123",
-  "expect": []
- }
+ {"kind": "plate", "value": "AA 1234 BB", "expect": [{"admin1": "Київ"}]},
+ {"kind": "plate", "value": "AX", "expect": [{"admin1": "Харківська область"}]},
+ {"kind": "plate", "value": "КА1234ВВ", "expect": [{"admin1": "Київ"}]},
+ {"kind": "plate", "value": "KK", "expect": [{"admin1": "Київ"}, {"admin1": "Автономна Республіка Крим"}, {"admin1": "Республика Крым"}]},
+ {"kind": "plate", "value": "tt 0001 xx", "expect": [{"admin1": "Київ"}]},
+ {"kind": "plate", "value": "BC 5678-AB", "expect": [{"admin1": "Львівська область"}]},
+ {"kind": "plate", "value": "CH", "expect": [{"admin1": "Севастополь"}, {"admin1": "Севастополь"}]},
+ {"kind": "plate", "value": "OO 0000 AA", "expect": [{"admin1": "Одеська область"}]},
+ {"kind": "plate", "value": "DI", "expect": []},
+ {"kind": "plate", "value": "12345 AB", "expect": []},
+ {"kind": "plate", "value": "ZZ", "expect": []},
+ {"kind": "area-code", "value": "+380 44 123 45 67", "expect": [{"admin1": "Київ"}]},
+ {"kind": "area-code", "value": "032 245-67-89", "expect": [{"admin1": "Львівська область"}]},
+ {"kind": "area-code", "value": "0692", "expect": [{"admin1": "Севастополь"}, {"admin1": "Севастополь"}]},
+ {"kind": "area-code", "value": "0652 51 11 11", "expect": [{"admin1": "Автономна Республіка Крим"}, {"admin1": "Республика Крым"}]},
+ {"kind": "area-code", "value": "380 57 700 11 22", "expect": [{"admin1": "Харківська область"}]},
+ {"kind": "area-code", "value": "067 123 45 67", "expect": []},
+ {"kind": "area-code", "value": "050 123 45 67", "expect": []},
+ {"kind": "postal-code", "value": "01001", "expect": [{"admin1": "Київ"}]},
+ {"kind": "postal-code", "value": "UA-79000", "expect": [{"admin1": "Львівська область"}]},
+ {"kind": "postal-code", "value": "69", "expect": [{"admin1": "Одеська область"}, {"admin1": "Запорізька область"}]},
+ {"kind": "postal-code", "value": "99011", "expect": [{"admin1": "Севастополь"}, {"admin1": "Севастополь"}]},
+ {"kind": "postal-code", "value": "298000", "expect": []},
+ {"kind": "postal-code", "value": "00123", "expect": []}
 ]

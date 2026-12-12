@@ -58,7 +58,15 @@
   "AK": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2004 series (first generation of the current format)"
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "AM": [
@@ -184,7 +192,15 @@
   "CH": [
    {
     "admin1": "Севастополь",
-    "note": "2004 series (first generation of the current format)"
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "CM": [
@@ -352,7 +368,15 @@
   "IH": [
    {
     "admin1": "Севастополь",
-    "note": "2013 series (second code, added when the 2004 codes ran out)"
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "IM": [
@@ -404,7 +428,15 @@
    },
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2013 series (second code, added when the 2004 codes ran out)"
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "KM": [
@@ -458,7 +490,15 @@
   "MK": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "MO": [
@@ -500,7 +540,15 @@
   "OH": [
    {
     "admin1": "Севастополь",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "OO": [
@@ -536,7 +584,15 @@
   "PH": [
    {
     "admin1": "Севастополь",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "PI": [
@@ -578,7 +634,15 @@
   "TK": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "TM": [
@@ -692,7 +756,15 @@
   "ІН": [
    {
     "admin1": "Севастополь",
-    "note": "2013 series (second code, added when the 2004 codes ran out)"
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "АІ": [
@@ -722,7 +794,15 @@
   "АК": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2004 series (first generation of the current format)"
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "АМ": [
@@ -936,7 +1016,15 @@
    },
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2013 series (second code, added when the 2004 codes ran out)"
+    "note": "2013 series (second code, added when the 2004 codes ran out); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "КМ": [
@@ -996,7 +1084,15 @@
   "МК": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "МН": [
@@ -1110,7 +1206,15 @@
   "ОН": [
    {
     "admin1": "Севастополь",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "ОО": [
@@ -1152,7 +1256,15 @@
   "РН": [
    {
     "admin1": "Севастополь",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "РР": [
@@ -1194,7 +1306,15 @@
   "СН": [
    {
     "admin1": "Севастополь",
-    "note": "2004 series (first generation of the current format)"
+    "note": "2004 series (first generation of the current format); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "СС": [
@@ -1212,7 +1332,15 @@
   "ТК": [
    {
     "admin1": "Автономна Республіка Крим",
-    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia)"
+    "note": "2021 series (added since 2021, when plates became issued by the service centre where the car is registered); single source (Wikipedia); administered de facto by Russia since 2014; internationally recognised as Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Russia",
+    "country_code": "RU",
+    "admin1": "Республика Крым",
+    "disputed": true,
+    "note": "de facto Russian administration since 2014 (internationally recognised as Ukraine); a Ukrainian code read here dates from before 2014 or from a car registered in Ukraine"
    }
   ],
   "ТМ": [

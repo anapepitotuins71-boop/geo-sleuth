@@ -6,8 +6,7 @@
    "drop_prefix": [
     "ID-",
     "ID"
-   ],
-   "digits_only": true
+   ]
   },
   "key_pattern": "^[1-9](?:\\d{4})?$",
   "usage": "a 5-digit kode pos (10110, 40115, 80361) or just its first digit; the first digit is the postal zone",

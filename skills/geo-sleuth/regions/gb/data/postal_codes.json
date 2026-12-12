@@ -5,7 +5,7 @@
    "strip": " -",
    "upper": true
   },
-  "key_pattern": "^[A-Z]{1,2}(?=\\d|$)",
+  "key_pattern": "^[A-Z]{1,2}(?=\\d[A-Z\\d]?(?:\\d[A-Z]{2})?$|$)",
   "usage": "a UK postcode (SW1A 1AA, M1 1AE, BT1 5GS) or just its leading letters, the postcode area (SW, M, BT)",
   "note": "The letters before the first digit are the postcode area (121 areas), a mnemonic for a post town (AB Aberdeen, CF Cardiff, EH Edinburgh), not a county or a nation boundary. Areas that straddle a border list every nation they touch (CH, DG, GL, HR, LD, LL, NP, SY, TD). The Crown Dependencies GY (Guernsey), JE (Jersey) and IM (Isle of Man) use the same format but are not part of the UK. The digits and the inward code (e.g. 1AA) are ignored here.",
   "miss_note": "letters not among the 121 UK postcode areas: GY, JE and IM are Crown Dependencies (not UK); BFPO is the forces mail; a foreign postcode (Irish Eircode like D02 X285 has the form letter+2 digits), or a misread letter",

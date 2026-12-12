@@ -6,8 +6,7 @@
    "drop_prefix": [
     "IN-",
     "IN"
-   ],
-   "digits_only": true
+   ]
   },
   "key_pattern": "^[1-9]\\d(?:\\d(?:\\d{3})?)?$",
   "usage": "a 6-digit PIN (411001, 560 001) or its first 2 or 3 digits (41, 396); the first digit is the zone, the first two the sorting-district group = state(s)",
@@ -19,7 +18,17 @@
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
   "count": 87,
-  "prefix_keys": true
+  "prefix_keys": true,
+  "unverified_rows": {
+   "16": [
+    {
+     "admin1": "Punjab",
+     "note": "Mohali area (160xxx)",
+     "unverified": true
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "11": [
@@ -50,11 +59,6 @@
   "16": [
    {
     "admin1": "Chandigarh"
-   },
-   {
-    "admin1": "Punjab",
-    "note": "Mohali area (160xxx)",
-    "unverified": true
    }
   ],
   "17": [

@@ -4,10 +4,9 @@
   "normalize": {
    "strip": " -",
    "drop_prefix": [
-    "D",
-    "DE"
-   ],
-   "digits_only": true
+    "DE",
+    "D"
+   ]
   },
   "key_pattern": "^(?:\\d{5}|\\d{2,3})$",
   "usage": "a 5-digit Postleitzahl (80331, D-80331, DE 80331) or its first 2–3 digits",

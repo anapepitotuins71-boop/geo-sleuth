@@ -16,7 +16,58 @@
   ],
   "fetched": "2026-12-12",
   "license": "Facts from a Polish regulation (official legal texts are not protected by copyright, art. 4 of the Polish copyright act); transcription file has no license; Wikipedia CC BY-SA 4.0",
-  "count": 683
+  "count": 677,
+  "unverified_rows": {
+   "CCE": [
+    {
+     "admin1": "województwo kujawsko-pomorskie",
+     "admin2": "powiat chełmiński",
+     "unverified": true,
+     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+    }
+   ],
+   "CCM": [
+    {
+     "admin1": "województwo kujawsko-pomorskie",
+     "admin2": "powiat chełmiński",
+     "unverified": true,
+     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+    }
+   ],
+   "ITN": [
+    {
+     "admin1": "województwo śląskie",
+     "admin2": "powiat tarnogórski",
+     "unverified": true,
+     "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+    }
+   ],
+   "ITR": [
+    {
+     "admin1": "województwo śląskie",
+     "admin2": "powiat tarnogórski",
+     "unverified": true,
+     "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+    }
+   ],
+   "STN": [
+    {
+     "admin1": "województwo śląskie",
+     "admin2": "powiat tarnogórski",
+     "unverified": true,
+     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+    }
+   ],
+   "STR": [
+    {
+     "admin1": "województwo śląskie",
+     "admin2": "powiat tarnogórski",
+     "unverified": true,
+     "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
+    }
+   ]
+  },
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
  },
  "entries": {
   "AA": [
@@ -591,26 +642,10 @@
     "admin2": "powiat bydgoski"
    }
   ],
-  "CCE": [
-   {
-    "admin1": "województwo kujawsko-pomorskie",
-    "admin2": "powiat chełmiński",
-    "unverified": true,
-    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-   }
-  ],
   "CCH": [
    {
     "admin1": "województwo kujawsko-pomorskie",
     "admin2": "powiat chełmiński"
-   }
-  ],
-  "CCM": [
-   {
-    "admin1": "województwo kujawsko-pomorskie",
-    "admin2": "powiat chełmiński",
-    "unverified": true,
-    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
    }
   ],
   "CG": [
@@ -1508,22 +1543,6 @@
     "admin1": "województwo śląskie",
     "admin2": "powiat tarnogórski",
     "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent"
-   }
-  ],
-  "ITN": [
-   {
-    "admin1": "województwo śląskie",
-    "admin2": "powiat tarnogórski",
-    "unverified": true,
-    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-   }
-  ],
-  "ITR": [
-   {
-    "admin1": "województwo śląskie",
-    "admin2": "powiat tarnogórski",
-    "unverified": true,
-    "note": "second voivodeship letter 'I' (voivodeship's main letter is 'S'); introduced from 2022 once the first pool of a busy voivodeship runs out, so a plate with it is recent; extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
    }
   ],
   "IW": [
@@ -3139,22 +3158,6 @@
    {
     "admin1": "województwo śląskie",
     "admin2": "powiat tarnogórski"
-   }
-  ],
-  "STN": [
-   {
-    "admin1": "województwo śląskie",
-    "admin2": "powiat tarnogórski",
-    "unverified": true,
-    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
-   }
-  ],
-  "STR": [
-   {
-    "admin1": "województwo śląskie",
-    "admin2": "powiat tarnogórski",
-    "unverified": true,
-    "note": "extra code for an exhausted pool reported in a 2026 transcription of the regulation; not confirmed in an official text"
    }
   ],
   "SW": [

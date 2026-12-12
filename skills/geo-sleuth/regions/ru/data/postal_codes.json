@@ -6,8 +6,7 @@
    "drop_prefix": [
     "RU-",
     "RU"
-   ],
-   "digits_only": true
+   ]
   },
   "key_pattern": "^\\d{3}(?=\\d{3}$|$)",
   "usage": "a 6-digit Russian postal index (101000, 190000) or just its first three digits (101); the first three digits name the federal subject",
@@ -376,51 +375,131 @@
   "295": [
    {
     "admin1": "Республика Крым",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    },
    {
     "admin1": "Севастополь",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "296": [
    {
     "admin1": "Республика Крым",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    },
    {
     "admin1": "Севастополь",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "297": [
    {
     "admin1": "Республика Крым",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    },
    {
     "admin1": "Севастополь",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "298": [
    {
     "admin1": "Республика Крым",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    },
    {
     "admin1": "Севастополь",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "299": [
    {
     "admin1": "Республика Крым",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine (Autonomous Republic of Crimea)",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Автономна Республіка Крим",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    },
    {
     "admin1": "Севастополь",
-    "note": "source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine"
+    "note": "de facto Russian administration; source gives 295-299 for Crimea and Sevastopol together (Russian codes since 2014; Ukrainian code + leading 2); administered by Russia since 2014; internationally recognised as part of Ukraine",
+    "disputed": true
+   },
+   {
+    "country": "Ukraine",
+    "country_code": "UA",
+    "admin1": "Севастополь",
+    "disputed": true,
+    "note": "internationally recognised sovereign: Ukraine; this code is issued by Russia's de facto administration"
    }
   ],
   "300": [
