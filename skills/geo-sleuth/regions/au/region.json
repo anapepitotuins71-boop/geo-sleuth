@@ -1,0 +1,46 @@
+{
+ "code": "AU",
+ "name": "Australia",
+ "names": [
+  "Australia",
+  "Commonwealth of Australia",
+  "AU",
+  "AUS"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@gemini"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "state / territory"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "docs": [
+  "clues.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "au"
+  },
+  "street_view": "gsv.py",
+  "datum": "GDA2020 (within about 1–2 m of WGS84; report WGS84)"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "4-digit postcode on shop signs, real-estate boards or vans, or 10-digit landline (`02`/`03`/`07`/`08`) → `clues.py lookup postal-code|area-code <value> --country au` + `board.py apply`; state plate colours (NSW yellow, QLD maroon-on-white, NT ochre-on-white…) separate states visually",
+  "municipal": "utility poles (steel-and-concrete Stobie poles = South Australia), roadside guide posts and reflector shapes, and council-branded street signs → `gsv.py sheet --points` per candidate",
+  "network": "alphanumeric highway shields (`M1`, `A1`, `B300`, `C401`) and green directional signs → `osm.py route --ref <ID>`"
+ }
+}

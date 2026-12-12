@@ -1,0 +1,51 @@
+{
+ "code": "ID",
+ "name": "Indonesia",
+ "names": [
+  "Indonesia",
+  "Republik Indonesia",
+  "Republic of Indonesia",
+  "RI",
+  "ID"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@gemini"
+ ],
+ "admin_levels": {
+  "4": "admin1",
+  "6": "admin2"
+ },
+ "level_names": {
+  "admin1": "provinsi (province)",
+  "admin2": "kabupaten / kota (regency / city)"
+ },
+ "name_suffixes": [
+  " Province",
+  " Provinsi"
+ ],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  },
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "docs": [
+  "clues.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "id"
+  },
+  "street_view": "gsv.py"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "vehicle plate prefix (1–2 letters before digits, e.g. B, DK, BK) and shop landline (021, 0361, 061…) → `clues.py lookup plate|area-code <value> --country id` + `board.py apply`; Indonesian plates are among the strongest in-country region clues",
+  "municipal": "kabupaten/kota name on government office boards, village gates (Desa / Kelurahan / Kecamatan), electricity poles (PLN) and street-name signs → `clues.py lookup admin <name> --country id` or `gsv.py sheet --points` per candidate",
+  "network": "national highway markers (Jalan Nasional, red-and-white shield or yellow-and-black km posts) and green directional gantries → `osm.py route` on candidate corridors"
+ }
+}

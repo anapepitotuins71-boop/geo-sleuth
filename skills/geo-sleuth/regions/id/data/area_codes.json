@@ -1,0 +1,73 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -()",
+   "drop_prefix": ["+62", "0062"],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0(2[124]|31|61|[2-79]\\d{2})(?=\\d{5,8}$)",
+  "usage": "full Indonesian landline in national or +62 form (9–12 digits): 021-5551234, +62 361 234567. Bare codes are rejected so other countries do not collide",
+  "note": "Covers major provincial capitals and primary regional exchanges. 021 spans DKI Jakarta plus neighbouring Depok, Bekasi (West Java) and Tangerang (Banten). Mobile numbers begin with 08 and are non-geographic.",
+  "miss_note": "08xx mobile number, a smaller rural exchange not in this table, or a non-Indonesian number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Indonesia"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 46
+ },
+ "entries": {
+  "021": [
+   {"admin1": "Jakarta"},
+   {"admin1": "West Java", "note": "Bekasi and Depok (Greater Jakarta)"},
+   {"admin1": "Banten", "note": "Tangerang and South Tangerang (Greater Jakarta)"}
+  ],
+  "022": [{"admin1": "West Java", "note": "Bandung and Cimahi"}],
+  "0231": [{"admin1": "West Java", "note": "Cirebon"}],
+  "024": [{"admin1": "Central Java", "note": "Semarang"}],
+  "0251": [{"admin1": "West Java", "note": "Bogor"}],
+  "0254": [{"admin1": "Banten", "note": "Serang and Cilegon"}],
+  "0265": [{"admin1": "West Java", "note": "Tasikmalaya, Ciamis, Banjar"}],
+  "0266": [{"admin1": "West Java", "note": "Sukabumi"}],
+  "0271": [{"admin1": "Central Java", "note": "Surakarta (Solo)"}],
+  "0274": [{"admin1": "Special Region of Yogyakarta"}],
+  "0281": [{"admin1": "Central Java", "note": "Purwokerto (Banyumas)"}],
+  "0291": [{"admin1": "Central Java", "note": "Kudus, Jepara, Demak"}],
+  "031": [{"admin1": "East Java", "note": "Surabaya, Sidoarjo, Gresik, Bangkalan"}],
+  "0331": [{"admin1": "East Java", "note": "Jember"}],
+  "0341": [{"admin1": "East Java", "note": "Malang and Batu"}],
+  "0351": [{"admin1": "East Java", "note": "Madiun and Magetan"}],
+  "0361": [{"admin1": "Bali", "note": "Denpasar, Badung, Gianyar, Tabanan"}],
+  "0370": [{"admin1": "West Nusa Tenggara", "note": "Mataram and Lombok"}],
+  "0380": [{"admin1": "East Nusa Tenggara", "note": "Kupang"}],
+  "0401": [{"admin1": "Southeast Sulawesi", "note": "Kendari"}],
+  "0411": [{"admin1": "South Sulawesi", "note": "Makassar, Maros, Gowa"}],
+  "0426": [{"admin1": "West Sulawesi", "note": "Mamuju"}],
+  "0431": [{"admin1": "North Sulawesi", "note": "Manado and Tomohon"}],
+  "0435": [{"admin1": "Gorontalo"}],
+  "0451": [{"admin1": "Central Sulawesi", "note": "Palu"}],
+  "0511": [{"admin1": "South Kalimantan", "note": "Banjarmasin and Banjarbaru"}],
+  "0536": [{"admin1": "Central Kalimantan", "note": "Palangka Raya"}],
+  "0541": [{"admin1": "East Kalimantan", "note": "Samarinda and Tenggarong"}],
+  "0542": [{"admin1": "East Kalimantan", "note": "Balikpapan"}],
+  "0551": [{"admin1": "North Kalimantan", "note": "Tarakan"}],
+  "0561": [{"admin1": "West Kalimantan", "note": "Pontianak"}],
+  "061": [{"admin1": "North Sumatra", "note": "Medan, Binjai, Deli Serdang"}],
+  "0651": [{"admin1": "Aceh", "note": "Banda Aceh"}],
+  "0711": [{"admin1": "South Sumatra", "note": "Palembang"}],
+  "0717": [{"admin1": "Bangka Belitung Islands", "note": "Pangkal Pinang"}],
+  "0721": [{"admin1": "Lampung", "note": "Bandar Lampung"}],
+  "0736": [{"admin1": "Bengkulu"}],
+  "0741": [{"admin1": "Jambi"}],
+  "0751": [{"admin1": "West Sumatra", "note": "Padang and Pariaman"}],
+  "0761": [{"admin1": "Riau", "note": "Pekanbaru"}],
+  "0771": [{"admin1": "Riau Islands", "note": "Tanjungpinang and Bintan"}],
+  "0778": [{"admin1": "Riau Islands", "note": "Batam"}],
+  "0911": [{"admin1": "Maluku", "note": "Ambon"}],
+  "0921": [{"admin1": "North Maluku", "note": "Ternate and Sofifi"}],
+  "0951": [{"admin1": "Southwest Papua", "note": "Sorong"}],
+  "0967": [{"admin1": "Papua", "note": "Jayapura"}]
+ }
+}

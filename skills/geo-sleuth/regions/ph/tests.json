@@ -1,0 +1,12 @@
+[
+ {"kind": "plate", "value": "NBC 1234", "expect": [{"admin1": "National Capital Region"}]},
+ {"kind": "plate", "value": "GAC 123", "expect": [{"admin1": "Central Visayas"}, {"admin1": "Negros Island Region"}]},
+ {"kind": "plate", "value": "LAA 4567", "expect": [{"admin1": "Davao Region"}]},
+ {"kind": "plate", "value": "SNA 1234", "expect": []},
+ {"kind": "plate", "value": "KA01AB1234", "expect": []},
+ {"kind": "area-code", "value": "(02) 8123-4567", "expect": [{"admin1": "National Capital Region"}, {"admin1": "Calabarzon", "admin2": "Rizal"}, {"admin1": "Calabarzon", "admin2": "Cavite"}, {"admin1": "Calabarzon", "admin2": "Laguna"}]},
+ {"kind": "area-code", "value": "+63 32 234 5678", "expect": [{"admin1": "Central Visayas", "admin2": "Cebu"}]},
+ {"kind": "area-code", "value": "035-225-1234", "expect": [{"admin1": "Negros Island Region", "admin2": "Negros Oriental"}, {"admin1": "Negros Island Region", "admin2": "Siquijor"}]},
+ {"kind": "area-code", "value": "0917-123-4567", "expect": []},
+ {"kind": "area-code", "value": "032", "expect": []}
+]

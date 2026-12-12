@@ -1,0 +1,42 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -()",
+   "drop_prefix": ["+61", "0061"],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[2378](?=\\d{8}$)",
+  "usage": "full 10-digit Australian landline in national or +61 form: (02) 9876 5432, +61 7 3123 4567. Bare codes are rejected so other countries do not collide",
+  "note": "Australia uses four large geographic area codes (02, 03, 07, 08) plus 8 subscriber digits. Border towns occasionally use the neighbouring state's code (e.g. Broken Hill NSW uses 08; Albury–Wodonga uses 02; parts of southern NSW use 03). Mobile numbers start with 04.",
+  "miss_note": "04xx mobile number, 1300/1800 nationwide number, or non-Australian number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Australia"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 4
+ },
+ "entries": {
+  "02": [
+   {"admin1": "New South Wales"},
+   {"admin1": "Australian Capital Territory"},
+   {"admin1": "Victoria", "note": "border towns such as Wodonga"}
+  ],
+  "03": [
+   {"admin1": "Victoria"},
+   {"admin1": "Tasmania"},
+   {"admin1": "New South Wales", "note": "southern border towns along the Murray"}
+  ],
+  "07": [
+   {"admin1": "Queensland"}
+  ],
+  "08": [
+   {"admin1": "Western Australia"},
+   {"admin1": "South Australia"},
+   {"admin1": "Northern Territory"},
+   {"admin1": "New South Wales", "note": "Broken Hill and far western NSW"}
+  ]
+ }
+}

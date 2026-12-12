@@ -1,0 +1,154 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -()",
+   "drop_prefix": ["+66", "0066"],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0(2(?=\\d{7}$)|[3457]\\d(?=\\d{6}$))",
+  "usage": "full 9-digit Thai landline in national or +66 form: 02-123-4567, 053-234-567, +66 76 123 456. Bare codes are rejected so other countries do not collide",
+  "note": "All Thai fixed-line numbers are 9 digits domestically (02 + 7 digits for Bangkok metro; 03x/04x/05x/07x + 6 digits elsewhere). Mobile numbers are 10 digits starting with 06, 08, or 09.",
+  "miss_note": "10-digit mobile number (06x/08x/09x), short code, or non-Thai number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Thailand"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 23
+ },
+ "entries": {
+  "02": [
+   {"admin1": "Bangkok"},
+   {"admin1": "Nonthaburi"},
+   {"admin1": "Pathum Thani"},
+   {"admin1": "Samut Prakan"},
+   {"admin1": "Nakhon Pathom", "note": "Phutthamonthon district"}
+  ],
+  "032": [
+   {"admin1": "Phetchaburi"},
+   {"admin1": "Prachuap Khiri Khan"},
+   {"admin1": "Ratchaburi"}
+  ],
+  "033": [
+   {"admin1": "Chon Buri", "note": "Eastern Seaboard overlay"},
+   {"admin1": "Rayong", "note": "Eastern Seaboard overlay"},
+   {"admin1": "Chachoengsao", "note": "Eastern Seaboard overlay"}
+  ],
+  "034": [
+   {"admin1": "Kanchanaburi"},
+   {"admin1": "Nakhon Pathom"},
+   {"admin1": "Samut Sakhon"},
+   {"admin1": "Samut Songkhram"}
+  ],
+  "035": [
+   {"admin1": "Ang Thong"},
+   {"admin1": "Phra Nakhon Si Ayutthaya"},
+   {"admin1": "Suphan Buri"}
+  ],
+  "036": [
+   {"admin1": "Lop Buri"},
+   {"admin1": "Saraburi"},
+   {"admin1": "Sing Buri"}
+  ],
+  "037": [
+   {"admin1": "Nakhon Nayok"},
+   {"admin1": "Prachin Buri"},
+   {"admin1": "Sa Kaeo"}
+  ],
+  "038": [
+   {"admin1": "Chachoengsao"},
+   {"admin1": "Chon Buri"},
+   {"admin1": "Rayong"}
+  ],
+  "039": [
+   {"admin1": "Chanthaburi"},
+   {"admin1": "Trat"}
+  ],
+  "042": [
+   {"admin1": "Bueng Kan"},
+   {"admin1": "Loei"},
+   {"admin1": "Mukdahan"},
+   {"admin1": "Nakhon Phanom"},
+   {"admin1": "Nong Bua Lam Phu"},
+   {"admin1": "Nong Khai"},
+   {"admin1": "Sakon Nakhon"},
+   {"admin1": "Udon Thani"}
+  ],
+  "043": [
+   {"admin1": "Kalasin"},
+   {"admin1": "Khon Kaen"},
+   {"admin1": "Maha Sarakham"},
+   {"admin1": "Roi Et"}
+  ],
+  "044": [
+   {"admin1": "Buri Ram"},
+   {"admin1": "Chaiyaphum"},
+   {"admin1": "Nakhon Ratchasima"},
+   {"admin1": "Surin"}
+  ],
+  "045": [
+   {"admin1": "Amnat Charoen"},
+   {"admin1": "Si Sa Ket"},
+   {"admin1": "Ubon Ratchathani"},
+   {"admin1": "Yasothon"}
+  ],
+  "052": [
+   {"admin1": "Chiang Mai", "note": "overlay for 053"},
+   {"admin1": "Chiang Rai", "note": "overlay for 053"},
+   {"admin1": "Lamphun", "note": "overlay for 053"},
+   {"admin1": "Mae Hong Son", "note": "overlay for 053"}
+  ],
+  "053": [
+   {"admin1": "Chiang Mai"},
+   {"admin1": "Chiang Rai"},
+   {"admin1": "Lamphun"},
+   {"admin1": "Mae Hong Son"}
+  ],
+  "054": [
+   {"admin1": "Lampang"},
+   {"admin1": "Nan"},
+   {"admin1": "Phayao"},
+   {"admin1": "Phrae"}
+  ],
+  "055": [
+   {"admin1": "Kamphaeng Phet"},
+   {"admin1": "Phitsanulok"},
+   {"admin1": "Sukhothai"},
+   {"admin1": "Tak"},
+   {"admin1": "Uttaradit"}
+  ],
+  "056": [
+   {"admin1": "Chai Nat"},
+   {"admin1": "Nakhon Sawan"},
+   {"admin1": "Phetchabun"},
+   {"admin1": "Phichit"},
+   {"admin1": "Uthai Thani"}
+  ],
+  "073": [
+   {"admin1": "Narathiwat"},
+   {"admin1": "Pattani"},
+   {"admin1": "Yala"}
+  ],
+  "074": [
+   {"admin1": "Phatthalung"},
+   {"admin1": "Satun"},
+   {"admin1": "Songkhla"}
+  ],
+  "075": [
+   {"admin1": "Krabi"},
+   {"admin1": "Nakhon Si Thammarat"},
+   {"admin1": "Trang"}
+  ],
+  "076": [
+   {"admin1": "Phang Nga"},
+   {"admin1": "Phuket"}
+  ],
+  "077": [
+   {"admin1": "Chumphon"},
+   {"admin1": "Ranong"},
+   {"admin1": "Surat Thani"}
+  ]
+ }
+}

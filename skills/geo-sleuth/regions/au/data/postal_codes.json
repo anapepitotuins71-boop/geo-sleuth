@@ -1,0 +1,46 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " ",
+   "digits_only": true
+  },
+  "key_pattern": "^(0[289]|[1-9]\\d)\\d{2}$",
+  "usage": "4-digit Australian postcode: 2000, 2601, 3000, 0800",
+  "note": "Follows official Australia Post state and territory ranges, including Large Volume Receiver (LVR) and PO Box blocks (0200–0299 ACT, 1000–1999 NSW, 8000–8999 VIC, 9000–9999 QLD). Longest-prefix matching separates ACT (2600–2618, 2900–2920) from surrounding NSW (2xxx).",
+  "miss_note": "unassigned 0xxx prefix (outside 02xx, 08xx, 09xx) or not a 4-digit Australian postcode",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postcodes_in_Australia"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 25
+ },
+ "entries": {
+  "02": [{"admin1": "Australian Capital Territory", "note": "LVRs and PO Boxes (0200–0299)"}],
+  "08": [{"admin1": "Northern Territory"}],
+  "09": [{"admin1": "Northern Territory", "note": "LVRs and PO Boxes (0900–0999)"}],
+  "1": [{"admin1": "New South Wales", "note": "LVRs and PO Boxes (1000–1999)"}],
+  "2": [{"admin1": "New South Wales"}],
+  "260": [{"admin1": "Australian Capital Territory"}],
+  "2610": [{"admin1": "Australian Capital Territory"}],
+  "2611": [{"admin1": "Australian Capital Territory"}],
+  "2612": [{"admin1": "Australian Capital Territory"}],
+  "2613": [{"admin1": "Australian Capital Territory"}],
+  "2614": [{"admin1": "Australian Capital Territory"}],
+  "2615": [{"admin1": "Australian Capital Territory"}],
+  "2616": [{"admin1": "Australian Capital Territory"}],
+  "2617": [{"admin1": "Australian Capital Territory"}],
+  "2618": [{"admin1": "Australian Capital Territory"}],
+  "290": [{"admin1": "Australian Capital Territory"}],
+  "291": [{"admin1": "Australian Capital Territory"}],
+  "2920": [{"admin1": "Australian Capital Territory"}],
+  "3": [{"admin1": "Victoria"}],
+  "4": [{"admin1": "Queensland"}],
+  "5": [{"admin1": "South Australia"}],
+  "6": [{"admin1": "Western Australia"}],
+  "7": [{"admin1": "Tasmania"}],
+  "8": [{"admin1": "Victoria", "note": "LVRs and PO Boxes (8000–8999)"}],
+  "9": [{"admin1": "Queensland", "note": "LVRs and PO Boxes (9000–9999)"}]
+ }
+}

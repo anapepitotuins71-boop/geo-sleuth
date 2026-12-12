@@ -1,0 +1,16 @@
+[
+ {"kind": "plate", "value": "CA 123-456", "expect": [{"admin1": "Western Cape"}]},
+ {"kind": "plate", "value": "CY 98765", "expect": [{"admin1": "Western Cape"}]},
+ {"kind": "plate", "value": "ND 456-789", "expect": [{"admin1": "KwaZulu-Natal"}]},
+ {"kind": "plate", "value": "AB 12 CD GP", "expect": []},
+ {"kind": "plate", "value": "KA01AB1234", "expect": []},
+ {"kind": "area-code", "value": "011 234 5678", "expect": [{"admin1": "Gauteng"}]},
+ {"kind": "area-code", "value": "+27 21 456 7890", "expect": [{"admin1": "Western Cape"}]},
+ {"kind": "area-code", "value": "012-345-6789", "expect": [{"admin1": "Gauteng"}, {"admin1": "North West"}]},
+ {"kind": "area-code", "value": "082 123 4567", "expect": []},
+ {"kind": "area-code", "value": "021", "expect": []},
+ {"kind": "postal-code", "value": "8001", "expect": [{"admin1": "Western Cape"}]},
+ {"kind": "postal-code", "value": "4710", "expect": [{"admin1": "KwaZulu-Natal"}, {"admin1": "Eastern Cape"}]},
+ {"kind": "postal-code", "value": "9301", "expect": [{"admin1": "Free State"}]},
+ {"kind": "postal-code", "value": "9001", "expect": []}
+]

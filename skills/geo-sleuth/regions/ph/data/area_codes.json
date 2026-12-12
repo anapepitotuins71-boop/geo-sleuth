@@ -1,0 +1,162 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -()",
+   "drop_prefix": ["+63", "0063"],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0(2(?=\\d{8}$)|[3-8]\\d(?=\\d{7}$))",
+  "usage": "full 10-digit Philippine landline in national or +63 form: (02) 8123-4567, (032) 234-5678, +63 82 221 1234. Bare codes are rejected so other countries do not collide",
+  "note": "02 (Metro Manila and Rizal) migrated to 8-digit subscriber numbers in October 2019 (10 digits total with leading 0); provincial area codes (03x–08x) take 7-digit subscriber numbers (also 10 digits total). Mobile numbers start with 09 and are 11 digits.",
+  "miss_note": "11-digit mobile number (09xx), old 7-digit 02 number from before Oct 2019, or non-Philippine number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_the_Philippines"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 37
+ },
+ "entries": {
+  "02": [
+   {"admin1": "National Capital Region"},
+   {"admin1": "Calabarzon", "admin2": "Rizal"},
+   {"admin1": "Calabarzon", "admin2": "Cavite", "note": "Bacoor"},
+   {"admin1": "Calabarzon", "admin2": "Laguna", "note": "San Pedro"}
+  ],
+  "032": [{"admin1": "Central Visayas", "admin2": "Cebu"}],
+  "033": [
+   {"admin1": "Western Visayas", "admin2": "Iloilo"},
+   {"admin1": "Western Visayas", "admin2": "Guimaras"}
+  ],
+  "034": [{"admin1": "Negros Island Region", "admin2": "Negros Occidental"}],
+  "035": [
+   {"admin1": "Negros Island Region", "admin2": "Negros Oriental"},
+   {"admin1": "Negros Island Region", "admin2": "Siquijor"}
+  ],
+  "036": [
+   {"admin1": "Western Visayas", "admin2": "Aklan"},
+   {"admin1": "Western Visayas", "admin2": "Antique"},
+   {"admin1": "Western Visayas", "admin2": "Capiz"}
+  ],
+  "038": [{"admin1": "Central Visayas", "admin2": "Bohol"}],
+  "042": [
+   {"admin1": "Central Luzon", "admin2": "Aurora"},
+   {"admin1": "Mimaropa", "admin2": "Marinduque"},
+   {"admin1": "Calabarzon", "admin2": "Quezon"},
+   {"admin1": "Mimaropa", "admin2": "Romblon"}
+  ],
+  "043": [
+   {"admin1": "Calabarzon", "admin2": "Batangas"},
+   {"admin1": "Mimaropa", "admin2": "Occidental Mindoro"},
+   {"admin1": "Mimaropa", "admin2": "Oriental Mindoro"}
+  ],
+  "044": [
+   {"admin1": "Central Luzon", "admin2": "Bulacan"},
+   {"admin1": "Central Luzon", "admin2": "Nueva Ecija"}
+  ],
+  "045": [
+   {"admin1": "Central Luzon", "admin2": "Pampanga"},
+   {"admin1": "Central Luzon", "admin2": "Tarlac"}
+  ],
+  "046": [{"admin1": "Calabarzon", "admin2": "Cavite"}],
+  "047": [
+   {"admin1": "Central Luzon", "admin2": "Bataan"},
+   {"admin1": "Central Luzon", "admin2": "Zambales"}
+  ],
+  "048": [{"admin1": "Mimaropa", "admin2": "Palawan"}],
+  "049": [{"admin1": "Calabarzon", "admin2": "Laguna"}],
+  "052": [
+   {"admin1": "Bicol Region", "admin2": "Albay"},
+   {"admin1": "Bicol Region", "admin2": "Catanduanes"}
+  ],
+  "053": [
+   {"admin1": "Eastern Visayas", "admin2": "Biliran"},
+   {"admin1": "Eastern Visayas", "admin2": "Leyte"},
+   {"admin1": "Eastern Visayas", "admin2": "Southern Leyte"}
+  ],
+  "054": [
+   {"admin1": "Bicol Region", "admin2": "Camarines Norte"},
+   {"admin1": "Bicol Region", "admin2": "Camarines Sur"}
+  ],
+  "055": [
+   {"admin1": "Eastern Visayas", "admin2": "Eastern Samar"},
+   {"admin1": "Eastern Visayas", "admin2": "Northern Samar"},
+   {"admin1": "Eastern Visayas", "admin2": "Samar"}
+  ],
+  "056": [
+   {"admin1": "Bicol Region", "admin2": "Masbate"},
+   {"admin1": "Bicol Region", "admin2": "Sorsogon"}
+  ],
+  "062": [
+   {"admin1": "Bangsamoro", "admin2": "Basilan"},
+   {"admin1": "Zamboanga Peninsula", "admin2": "Zamboanga del Sur"},
+   {"admin1": "Zamboanga Peninsula", "admin2": "Zamboanga Sibugay"}
+  ],
+  "063": [
+   {"admin1": "Northern Mindanao", "admin2": "Lanao del Norte"},
+   {"admin1": "Bangsamoro", "admin2": "Lanao del Sur"}
+  ],
+  "064": [
+   {"admin1": "Soccsksargen", "admin2": "Cotabato"},
+   {"admin1": "Bangsamoro", "admin2": "Maguindanao del Norte"},
+   {"admin1": "Bangsamoro", "admin2": "Maguindanao del Sur"},
+   {"admin1": "Soccsksargen", "admin2": "Sultan Kudarat"}
+  ],
+  "065": [{"admin1": "Zamboanga Peninsula", "admin2": "Zamboanga del Norte"}],
+  "068": [
+   {"admin1": "Bangsamoro", "admin2": "Sulu"},
+   {"admin1": "Bangsamoro", "admin2": "Tawi-Tawi"}
+  ],
+  "072": [{"admin1": "Ilocos Region", "admin2": "La Union"}],
+  "074": [
+   {"admin1": "Cordillera Administrative Region", "admin2": "Abra"},
+   {"admin1": "Cordillera Administrative Region", "admin2": "Apayao"},
+   {"admin1": "Cordillera Administrative Region", "admin2": "Benguet"},
+   {"admin1": "Cordillera Administrative Region", "admin2": "Ifugao"},
+   {"admin1": "Cordillera Administrative Region", "admin2": "Kalinga"},
+   {"admin1": "Cordillera Administrative Region", "admin2": "Mountain Province"}
+  ],
+  "075": [{"admin1": "Ilocos Region", "admin2": "Pangasinan"}],
+  "077": [
+   {"admin1": "Ilocos Region", "admin2": "Ilocos Norte"},
+   {"admin1": "Ilocos Region", "admin2": "Ilocos Sur"}
+  ],
+  "078": [
+   {"admin1": "Cagayan Valley", "admin2": "Batanes"},
+   {"admin1": "Cagayan Valley", "admin2": "Cagayan"},
+   {"admin1": "Cagayan Valley", "admin2": "Isabela"},
+   {"admin1": "Cagayan Valley", "admin2": "Nueva Vizcaya"},
+   {"admin1": "Cagayan Valley", "admin2": "Quirino"}
+  ],
+  "082": [
+   {"admin1": "Davao Region", "admin2": "Davao del Sur"},
+   {"admin1": "Davao Region", "admin2": "Davao Occidental"}
+  ],
+  "083": [
+   {"admin1": "Soccsksargen", "admin2": "Sarangani"},
+   {"admin1": "Soccsksargen", "admin2": "South Cotabato"}
+  ],
+  "084": [{"admin1": "Davao Region", "admin2": "Davao del Norte"}],
+  "085": [
+   {"admin1": "Caraga", "admin2": "Agusan del Norte"},
+   {"admin1": "Caraga", "admin2": "Agusan del Sur"}
+  ],
+  "086": [
+   {"admin1": "Caraga", "admin2": "Dinagat Islands"},
+   {"admin1": "Caraga", "admin2": "Surigao del Norte"},
+   {"admin1": "Caraga", "admin2": "Surigao del Sur"}
+  ],
+  "087": [
+   {"admin1": "Davao Region", "admin2": "Davao de Oro"},
+   {"admin1": "Davao Region", "admin2": "Davao Oriental"}
+  ],
+  "088": [
+   {"admin1": "Northern Mindanao", "admin2": "Bukidnon"},
+   {"admin1": "Northern Mindanao", "admin2": "Camiguin"},
+   {"admin1": "Northern Mindanao", "admin2": "Misamis Occidental"},
+   {"admin1": "Northern Mindanao", "admin2": "Misamis Oriental"}
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+[
+ {"kind": "plate", "value": "DK 1234 AB", "expect": [{"admin1": "Bali"}]},
+ {"kind": "plate", "value": "B 9876 XYZ", "expect": [{"admin1": "Jakarta"}, {"admin1": "West Java"}, {"admin1": "Banten"}]},
+ {"kind": "plate", "value": "DW 4321 AA", "expect": [{"admin1": "South Sulawesi"}]},
+ {"kind": "plate", "value": "PBD 123 AB", "expect": [{"admin1": "Southwest Papua"}]},
+ {"kind": "plate", "value": "KA01AB1234", "expect": []},
+ {"kind": "area-code", "value": "021-5551234", "expect": [{"admin1": "Jakarta"}, {"admin1": "West Java"}, {"admin1": "Banten"}]},
+ {"kind": "area-code", "value": "+62 361 234567", "expect": [{"admin1": "Bali"}]},
+ {"kind": "area-code", "value": "0812-3456-7890", "expect": []},
+ {"kind": "area-code", "value": "021", "expect": []}
+]

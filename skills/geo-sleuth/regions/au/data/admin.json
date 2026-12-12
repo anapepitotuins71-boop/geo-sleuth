@@ -1,0 +1,21 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/States_and_territories_of_Australia",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:AU"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 8
+ },
+ "items": [
+  {"name": "New South Wales", "code": "AU-NSW", "level": 4, "parent": "", "aliases": ["NSW"]},
+  {"name": "Victoria", "code": "AU-VIC", "level": 4, "parent": "", "aliases": ["VIC"]},
+  {"name": "Queensland", "code": "AU-QLD", "level": 4, "parent": "", "aliases": ["QLD"]},
+  {"name": "Western Australia", "code": "AU-WA", "level": 4, "parent": "", "aliases": ["WA"]},
+  {"name": "South Australia", "code": "AU-SA", "level": 4, "parent": "", "aliases": ["SA"]},
+  {"name": "Tasmania", "code": "AU-TAS", "level": 4, "parent": "", "aliases": ["TAS"]},
+  {"name": "Australian Capital Territory", "code": "AU-ACT", "level": 4, "parent": "", "aliases": ["ACT"]},
+  {"name": "Northern Territory", "code": "AU-NT", "level": 4, "parent": "", "aliases": ["NT"]}
+ ]
+}

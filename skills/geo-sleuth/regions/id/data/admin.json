@@ -1,0 +1,51 @@
+{
+ "_meta": {
+  "source": [
+   "https://en.wikipedia.org/wiki/Provinces_of_Indonesia",
+   "https://en.wikipedia.org/wiki/ISO_3166-2:ID"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 38
+ },
+ "items": [
+  {"name": "Aceh", "code": "ID-AC", "level": 4, "parent": "", "aliases": ["Nanggroe Aceh Darussalam"]},
+  {"name": "North Sumatra", "code": "ID-SU", "level": 4, "parent": "", "aliases": ["Sumatera Utara", "Sumut"]},
+  {"name": "West Sumatra", "code": "ID-SB", "level": 4, "parent": "", "aliases": ["Sumatera Barat", "Sumbar"]},
+  {"name": "Riau", "code": "ID-RI", "level": 4, "parent": ""},
+  {"name": "Jambi", "code": "ID-JA", "level": 4, "parent": ""},
+  {"name": "South Sumatra", "code": "ID-SS", "level": 4, "parent": "", "aliases": ["Sumatera Selatan", "Sumsel"]},
+  {"name": "Bengkulu", "code": "ID-BE", "level": 4, "parent": ""},
+  {"name": "Lampung", "code": "ID-LA", "level": 4, "parent": ""},
+  {"name": "Bangka Belitung Islands", "code": "ID-BB", "level": 4, "parent": "", "aliases": ["Kepulauan Bangka Belitung", "Babel"]},
+  {"name": "Riau Islands", "code": "ID-KR", "level": 4, "parent": "", "aliases": ["Kepulauan Riau", "Kepri"]},
+  {"name": "Jakarta", "code": "ID-JK", "level": 4, "parent": "", "aliases": ["DKI Jakarta", "Jakarta Raya", "Special Capital Region of Jakarta"]},
+  {"name": "West Java", "code": "ID-JB", "level": 4, "parent": "", "aliases": ["Jawa Barat", "Jabar"]},
+  {"name": "Central Java", "code": "ID-JT", "level": 4, "parent": "", "aliases": ["Jawa Tengah", "Jateng"]},
+  {"name": "Special Region of Yogyakarta", "code": "ID-YO", "level": 4, "parent": "", "aliases": ["Yogyakarta", "Daerah Istimewa Yogyakarta", "DIY"]},
+  {"name": "East Java", "code": "ID-JI", "level": 4, "parent": "", "aliases": ["Jawa Timur", "Jatim"]},
+  {"name": "Banten", "code": "ID-BT", "level": 4, "parent": ""},
+  {"name": "Bali", "code": "ID-BA", "level": 4, "parent": ""},
+  {"name": "West Nusa Tenggara", "code": "ID-NB", "level": 4, "parent": "", "aliases": ["Nusa Tenggara Barat", "NTB"]},
+  {"name": "East Nusa Tenggara", "code": "ID-NT", "level": 4, "parent": "", "aliases": ["Nusa Tenggara Timur", "NTT"]},
+  {"name": "West Kalimantan", "code": "ID-KB", "level": 4, "parent": "", "aliases": ["Kalimantan Barat", "Kalbar"]},
+  {"name": "Central Kalimantan", "code": "ID-KT", "level": 4, "parent": "", "aliases": ["Kalimantan Tengah", "Kalteng"]},
+  {"name": "South Kalimantan", "code": "ID-KS", "level": 4, "parent": "", "aliases": ["Kalimantan Selatan", "Kalsel"]},
+  {"name": "East Kalimantan", "code": "ID-KI", "level": 4, "parent": "", "aliases": ["Kalimantan Timur", "Kaltim"]},
+  {"name": "North Kalimantan", "code": "ID-KU", "level": 4, "parent": "", "aliases": ["Kalimantan Utara", "Kaltara"]},
+  {"name": "North Sulawesi", "code": "ID-SA", "level": 4, "parent": "", "aliases": ["Sulawesi Utara", "Sulut"]},
+  {"name": "Central Sulawesi", "code": "ID-ST", "level": 4, "parent": "", "aliases": ["Sulawesi Tengah", "Sulteng"]},
+  {"name": "South Sulawesi", "code": "ID-SN", "level": 4, "parent": "", "aliases": ["Sulawesi Selatan", "Sulsel"]},
+  {"name": "Southeast Sulawesi", "code": "ID-SG", "level": 4, "parent": "", "aliases": ["Sulawesi Tenggara", "Sultra"]},
+  {"name": "Gorontalo", "code": "ID-GO", "level": 4, "parent": ""},
+  {"name": "West Sulawesi", "code": "ID-SR", "level": 4, "parent": "", "aliases": ["Sulawesi Barat", "Sulbar"]},
+  {"name": "Maluku", "code": "ID-MA", "level": 4, "parent": ""},
+  {"name": "North Maluku", "code": "ID-MU", "level": 4, "parent": "", "aliases": ["Maluku Utara", "Malut"]},
+  {"name": "Papua", "code": "ID-PA", "level": 4, "parent": ""},
+  {"name": "West Papua", "code": "ID-PB", "level": 4, "parent": "", "aliases": ["Papua Barat"]},
+  {"name": "South Papua", "code": "ID-PS", "level": 4, "parent": "", "aliases": ["Papua Selatan"]},
+  {"name": "Central Papua", "code": "ID-PT", "level": 4, "parent": "", "aliases": ["Papua Tengah"]},
+  {"name": "Highland Papua", "code": "ID-PE", "level": 4, "parent": "", "aliases": ["Papua Pegunungan"]},
+  {"name": "Southwest Papua", "code": "ID-PD", "level": 4, "parent": "", "aliases": ["Papua Barat Daya"]}
+ ]
+}
