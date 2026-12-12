@@ -1,0 +1,401 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^(?:ALB|CAC|CAS|SEG|TER|AB|AL|AV|BA|BI|BU|CA|CC|CE|CO|CR|CS|CU|GC|GE|GI|GR|GU|HU|IB|LE|LO|LU|MA|ML|MU|NA|OR|OU|PA|PM|PO|SA|SE|SG|SO|SS|TE|TF|TO|VA|VI|ZA|A|B|C|H|J|L|M|O|P|S|T|V|Z)(?=\\d{1,6}[A-Z]{0,2}$|$)",
+  "usage": "a provincial plate (Z-1234-AB, GC 4567 BC, M-123456) or just its letters (Z, GC); plates since 18 Sep 2000 (1234 BCD) carry no province",
+  "note": "Province where the car was registered, not where the photo was taken. Systems: provincial numeric 1900–1971 (M-123456), provincial alphanumeric 1971–2000 (B-1234-AB), national since 18 September 2000 (4 digits + 3 consonants, no vowels, Ñ or Q).",
+  "miss_note": "a national plate (digits first) says nothing about the province; CD/CC/TA/OI diplomatic, ET/EA/FN army/air force/navy, PGC Civil Guard, CNP/DGP police, MF/PME state, H historic, E special vehicle, R trailer, C moped, P/S temporary, V dealer; SH/TG/FP/RM/IF former colonies",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+   "https://www.dgt.es/comunicacion/noticias/tipos-matricula/index.html (DGT: the three systems and their dates)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0; facts from DGT",
+  "count": 61
+ },
+ "entries": {
+  "A": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Alicante"
+   }
+  ],
+  "AB": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Albacete"
+   }
+  ],
+  "AL": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Almería"
+   }
+  ],
+  "ALB": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Albacete",
+    "note": "old code: until 1926"
+   }
+  ],
+  "AV": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Ávila"
+   }
+  ],
+  "B": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Barcelona"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Badajoz"
+   }
+  ],
+  "BI": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Bizkaia"
+   }
+  ],
+  "BU": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Burgos"
+   }
+  ],
+  "C": [
+   {
+    "admin1": "Galicia",
+    "admin2": "A Coruña"
+   }
+  ],
+  "CA": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Cádiz"
+   }
+  ],
+  "CAC": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Cáceres",
+    "note": "old code: until 1926"
+   }
+  ],
+  "CAS": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Castellón",
+    "note": "old code: until 1926"
+   }
+  ],
+  "CC": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Cáceres",
+    "note": "green CC plates with digits only (CC 12 345) are consular, not Cáceres"
+   }
+  ],
+  "CE": [
+   {
+    "admin1": "Ceuta"
+   }
+  ],
+  "CO": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Córdoba"
+   }
+  ],
+  "CR": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Ciudad Real"
+   }
+  ],
+  "CS": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Castellón"
+   }
+  ],
+  "CU": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Cuenca"
+   }
+  ],
+  "GC": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Las Palmas",
+    "note": "since 1926"
+   }
+  ],
+  "GE": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Girona",
+    "note": "old code: GE until 1992, then GI"
+   }
+  ],
+  "GI": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Girona"
+   }
+  ],
+  "GR": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Granada"
+   }
+  ],
+  "GU": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Guadalajara"
+   }
+  ],
+  "H": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Huelva"
+   }
+  ],
+  "HU": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Huesca"
+   }
+  ],
+  "IB": [
+   {
+    "admin1": "Illes Balears",
+    "admin2": "Illes Balears"
+   }
+  ],
+  "J": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Jaén"
+   }
+  ],
+  "L": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Lleida"
+   }
+  ],
+  "LE": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "León"
+   }
+  ],
+  "LO": [
+   {
+    "admin1": "La Rioja",
+    "admin2": "La Rioja"
+   }
+  ],
+  "LU": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Lugo"
+   }
+  ],
+  "M": [
+   {
+    "admin1": "Comunidad de Madrid",
+    "admin2": "Madrid"
+   }
+  ],
+  "MA": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Málaga"
+   }
+  ],
+  "ML": [
+   {
+    "admin1": "Melilla"
+   }
+  ],
+  "MU": [
+   {
+    "admin1": "Región de Murcia",
+    "admin2": "Murcia"
+   }
+  ],
+  "NA": [
+   {
+    "admin1": "Comunidad Foral de Navarra",
+    "admin2": "Navarra"
+   }
+  ],
+  "O": [
+   {
+    "admin1": "Principado de Asturias",
+    "admin2": "Asturias"
+   }
+  ],
+  "OR": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Ourense",
+    "note": "old code: OR until 1998, then OU"
+   }
+  ],
+  "OU": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Ourense"
+   }
+  ],
+  "P": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Palencia"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Comunidad Foral de Navarra",
+    "admin2": "Navarra",
+    "note": "old code: PA (Pamplona) until 1918, then NA"
+   }
+  ],
+  "PM": [
+   {
+    "admin1": "Illes Balears",
+    "admin2": "Illes Balears",
+    "note": "old code: PM (Palma de Mallorca) until 1997, then IB"
+   }
+  ],
+  "PO": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Pontevedra"
+   }
+  ],
+  "S": [
+   {
+    "admin1": "Cantabria",
+    "admin2": "Cantabria"
+   }
+  ],
+  "SA": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Salamanca"
+   }
+  ],
+  "SE": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Sevilla"
+   }
+  ],
+  "SEG": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Segovia",
+    "note": "old code: until 1926"
+   }
+  ],
+  "SG": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Segovia"
+   }
+  ],
+  "SO": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Soria"
+   }
+  ],
+  "SS": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Gipuzkoa"
+   }
+  ],
+  "T": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Tarragona"
+   }
+  ],
+  "TE": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Teruel"
+   },
+   {
+    "admin1": "Canarias",
+    "note": "before 1926 TE was the Canary Islands (then one province); pre-1926 plates are museum pieces"
+   }
+  ],
+  "TER": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Teruel",
+    "note": "old code: until 1926"
+   }
+  ],
+  "TF": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Santa Cruz de Tenerife"
+   }
+  ],
+  "TO": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Toledo"
+   }
+  ],
+  "V": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia"
+   }
+  ],
+  "VA": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Valladolid"
+   }
+  ],
+  "VI": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Álava"
+   }
+  ],
+  "Z": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Zaragoza"
+   }
+  ],
+  "ZA": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Zamora"
+   }
+  ]
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "_meta": {
+  "kind": "postal-code",
+  "normalize": {
+   "strip": " ",
+   "drop_prefix": [
+    "E-",
+    "ES-",
+    "E",
+    "ES"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^(0[1-9]|[1-4]\\d|5[0-2])(?=(\\d{3})?$)",
+  "usage": "a 5-digit postal code (50001, E-50001, CP 28013) or just its first two digits",
+  "note": "The first two digits are the province (INE code, alphabetical by the old Spanish names, so the order looks odd today: 20 Gipuzkoa, 39 Cantabria, 48 Bizkaia). Third digit 0 = the provincial capital (50001–50022 Zaragoza city). A few border municipalities use the neighbouring province's code because their mail is routed from there.",
+  "miss_note": "not 01–52 or not 5 digits: a foreign postal code (Portugal 4+3 digits, France 5 digits up to 98, Andorra AD+3), an internal reference, or a misread digit",
+  "source": [
+   "https://en.wikipedia.org/wiki/Postal_codes_in_Spain",
+   "https://www.uv.es/goerlich/Ivie/CodPost (cross-province exceptions: Petilla de Aragón, Navarra → 50686; Montenegro de Cameros, Soria → 26xxx)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0; facts from Universitat de València / Ivie",
+  "count": 52
+ },
+ "entries": {
+  "01": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Álava"
+   }
+  ],
+  "02": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Albacete"
+   }
+  ],
+  "03": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Alicante"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Almería"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Ávila"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Badajoz"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Illes Balears",
+    "admin2": "Illes Balears"
+   }
+  ],
+  "08": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Barcelona"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Burgos"
+   }
+  ],
+  "10": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Cáceres"
+   }
+  ],
+  "11": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Cádiz"
+   }
+  ],
+  "12": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Castellón"
+   }
+  ],
+  "13": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Ciudad Real"
+   }
+  ],
+  "14": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Córdoba"
+   }
+  ],
+  "15": [
+   {
+    "admin1": "Galicia",
+    "admin2": "A Coruña"
+   }
+  ],
+  "16": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Cuenca"
+   }
+  ],
+  "17": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Girona"
+   }
+  ],
+  "18": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Granada"
+   }
+  ],
+  "19": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Guadalajara"
+   }
+  ],
+  "20": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Gipuzkoa"
+   }
+  ],
+  "21": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Huelva"
+   }
+  ],
+  "22": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Huesca"
+   }
+  ],
+  "23": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Jaén"
+   }
+  ],
+  "24": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "León"
+   }
+  ],
+  "25": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Lleida"
+   }
+  ],
+  "26": [
+   {
+    "admin1": "La Rioja",
+    "admin2": "La Rioja"
+   }
+  ],
+  "27": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Lugo"
+   }
+  ],
+  "28": [
+   {
+    "admin1": "Comunidad de Madrid",
+    "admin2": "Madrid"
+   }
+  ],
+  "29": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Málaga"
+   }
+  ],
+  "30": [
+   {
+    "admin1": "Región de Murcia",
+    "admin2": "Murcia"
+   }
+  ],
+  "31": [
+   {
+    "admin1": "Comunidad Foral de Navarra",
+    "admin2": "Navarra"
+   }
+  ],
+  "32": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Ourense"
+   }
+  ],
+  "33": [
+   {
+    "admin1": "Principado de Asturias",
+    "admin2": "Asturias"
+   }
+  ],
+  "34": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Palencia"
+   }
+  ],
+  "35": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Las Palmas"
+   }
+  ],
+  "36": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Pontevedra"
+   }
+  ],
+  "37": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Salamanca"
+   }
+  ],
+  "38": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Santa Cruz de Tenerife"
+   }
+  ],
+  "39": [
+   {
+    "admin1": "Cantabria",
+    "admin2": "Cantabria"
+   }
+  ],
+  "40": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Segovia"
+   }
+  ],
+  "41": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Sevilla"
+   }
+  ],
+  "42": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Soria"
+   }
+  ],
+  "43": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Tarragona"
+   }
+  ],
+  "44": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Teruel"
+   }
+  ],
+  "45": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Toledo"
+   }
+  ],
+  "46": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia"
+   }
+  ],
+  "47": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Valladolid"
+   }
+  ],
+  "48": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Bizkaia"
+   }
+  ],
+  "49": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Zamora"
+   }
+  ],
+  "50": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Zaragoza"
+   }
+  ],
+  "51": [
+   {
+    "admin1": "Ceuta",
+    "note": "own code since 1995; before that Ceuta used Cádiz codes (11)"
+   }
+  ],
+  "52": [
+   {
+    "admin1": "Melilla",
+    "note": "own code since 1995; before that Melilla used Málaga codes (29)"
+   }
+  ]
+ }
+}

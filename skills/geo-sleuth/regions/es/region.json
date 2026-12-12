@@ -1,0 +1,56 @@
+{
+ "code": "ES",
+ "name": "Spain",
+ "names": [
+  "Spain",
+  "España",
+  "Espanya",
+  "Espainia",
+  "Reino de España",
+  "Kingdom of Spain",
+  "ES"
+ ],
+ "status": "community",
+ "maintainers": [
+  "Michael"
+ ],
+ "admin_levels": {
+  "4": "admin1",
+  "6": "admin2"
+ },
+ "level_names": {
+  "admin1": "comunidad autónoma (autonomous community)",
+  "admin2": "provincia (province)"
+ },
+ "name_suffixes": [],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  },
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "docs": [
+  "clues.md",
+  "search.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "es"
+  },
+  "street_view": "gsv.py",
+  "datum": "ETRS89 (REGCAN95 in the Canaries), within about 1 m of WGS84: report WGS84 only. Maps and plans made before 2007–2015 may be in ED50 (offsets of about 100–200 m): never mix the two"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "postal code (shop signs, delivery vans, ads, letterboxes), landline (9xx/8xx on awnings and vans) or a provincial plate on an older car → `clues.py lookup postal-code|area-code|plate <value> --country es` + `board.py apply`; the postal code is the strongest of the three because it names where the business is",
+  "livery": "city buses → `revimg.py --query \"autobús urbano <ciudad>\" --text-engines bingintl` per candidate city; each city's operator has its own livery, and interurban coaches carry the regional consortium's colours and the community's logo",
+  "municipal": "street-name plates (each city has its own design and language: Carrer/Calle/Kalea/Rúa), bollards, bins, bike lanes → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
+  "network": "road IDs and kilometre posts: the prefix of a regional road names the community or province and the box colour its tier → `osm.py route --ref <ID>`; then the official orthophoto (`tiles.py fetch --source pnoa --zoom 13`) per candidate to compare rivers and bridges"
+ }
+}

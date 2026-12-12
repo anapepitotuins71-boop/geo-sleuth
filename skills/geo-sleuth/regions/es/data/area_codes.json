@@ -1,0 +1,789 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+34",
+    "0034"
+   ],
+   "digits_only": true
+  },
+  "key_pattern": "^[89]\\d{1,2}",
+  "usage": "a Spanish landline (976 123 456, +34 91 555 12 34) or its prefix (976, 91); Madrid and Barcelona use two digits",
+  "note": "Since 1998 the prefix is part of the 9-digit number; 9xx and its 8xx twin belong to the same province (50 numbering zones). 8xx numbers are newer and often VoIP, so they say less about where the business is.",
+  "miss_note": "6xx and 71x–74x are mobile; 800/900 free, 901/902 shared or caller-paid, 803/806/807/905 premium, 70 personal, 51 nomadic: none of them is geographic. A 9-digit number starting with 9 that misses is usually a non-geographic 90x line",
+  "source": [
+   "https://avance.digital.gob.es/es-ES/Servicios/Numeracion/Documents/Guia_Numeracion.pdf (Plan Nacional de Numeración, guía práctica, Anexo I: indicativos provinciales)",
+   "https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/servicios/numeracion/plan.html (Real Decreto 2296/2004; mobile ranges 6 and 7)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Spanish government document (reuse permitted under Ley 37/2007 with attribution)",
+  "count": 116
+ },
+ "entries": {
+  "81": [
+   {
+    "admin1": "Comunidad de Madrid",
+    "admin2": "Madrid",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "820": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Ávila",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "821": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Segovia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "822": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Santa Cruz de Tenerife",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "823": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Salamanca",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "824": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Badajoz",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "825": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Toledo",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "826": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Ciudad Real",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "827": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Cáceres",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "828": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Las Palmas",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "83": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Barcelona",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "841": [
+   {
+    "admin1": "La Rioja",
+    "admin2": "La Rioja",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "842": [
+   {
+    "admin1": "Cantabria",
+    "admin2": "Cantabria",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "843": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Gipuzkoa",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "844": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Bizkaia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "845": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Álava",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "846": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Bizkaia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "847": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Burgos",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "848": [
+   {
+    "admin1": "Comunidad Foral de Navarra",
+    "admin2": "Navarra",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "849": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Guadalajara",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "850": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Almería",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "851": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Málaga",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "852": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Málaga",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "853": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Jaén",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "854": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Sevilla",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "855": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Sevilla",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "856": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Cádiz",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "857": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Córdoba",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "858": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Granada",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "859": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Huelva",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "860": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "861": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "862": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "863": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "864": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Castellón",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "865": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Alicante",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "866": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Alicante",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "867": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Albacete",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "868": [
+   {
+    "admin1": "Región de Murcia",
+    "admin2": "Murcia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "869": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Cuenca",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "871": [
+   {
+    "admin1": "Illes Balears",
+    "admin2": "Illes Balears",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "872": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Girona",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "873": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Lleida",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "874": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Huesca",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "875": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Soria",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "876": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Zaragoza",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "877": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Tarragona",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "878": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Teruel",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "879": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Palencia",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "880": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Zamora",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "881": [
+   {
+    "admin1": "Galicia",
+    "admin2": "A Coruña",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "882": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Lugo",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "883": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Valladolid",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "884": [
+   {
+    "admin1": "Principado de Asturias",
+    "admin2": "Asturias",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "885": [
+   {
+    "admin1": "Principado de Asturias",
+    "admin2": "Asturias",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "886": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Pontevedra",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "887": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "León",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "888": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Ourense",
+    "note": "8xx geographic range: newer lines, often VoIP; the number may be used outside the province"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Comunidad de Madrid",
+    "admin2": "Madrid"
+   }
+  ],
+  "920": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Ávila"
+   }
+  ],
+  "921": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Segovia"
+   }
+  ],
+  "922": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Santa Cruz de Tenerife"
+   }
+  ],
+  "923": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Salamanca"
+   }
+  ],
+  "924": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Badajoz"
+   }
+  ],
+  "925": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Toledo"
+   }
+  ],
+  "926": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Ciudad Real"
+   }
+  ],
+  "927": [
+   {
+    "admin1": "Extremadura",
+    "admin2": "Cáceres"
+   }
+  ],
+  "928": [
+   {
+    "admin1": "Canarias",
+    "admin2": "Las Palmas"
+   }
+  ],
+  "93": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Barcelona"
+   }
+  ],
+  "941": [
+   {
+    "admin1": "La Rioja",
+    "admin2": "La Rioja"
+   }
+  ],
+  "942": [
+   {
+    "admin1": "Cantabria",
+    "admin2": "Cantabria"
+   }
+  ],
+  "943": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Gipuzkoa"
+   }
+  ],
+  "944": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Bizkaia"
+   }
+  ],
+  "945": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Álava"
+   }
+  ],
+  "946": [
+   {
+    "admin1": "País Vasco",
+    "admin2": "Bizkaia"
+   }
+  ],
+  "947": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Burgos"
+   }
+  ],
+  "948": [
+   {
+    "admin1": "Comunidad Foral de Navarra",
+    "admin2": "Navarra"
+   }
+  ],
+  "949": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Guadalajara"
+   }
+  ],
+  "950": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Almería"
+   }
+  ],
+  "951": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Málaga"
+   }
+  ],
+  "952": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Málaga"
+   },
+   {
+    "admin1": "Melilla",
+    "note": "Melilla is inside the Málaga numbering zone (952)",
+    "unverified": true
+   }
+  ],
+  "953": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Jaén"
+   }
+  ],
+  "954": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Sevilla"
+   }
+  ],
+  "955": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Sevilla"
+   }
+  ],
+  "956": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Cádiz"
+   },
+   {
+    "admin1": "Ceuta",
+    "note": "Ceuta is inside the Cádiz numbering zone (956)",
+    "unverified": true
+   }
+  ],
+  "957": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Córdoba"
+   }
+  ],
+  "958": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Granada"
+   }
+  ],
+  "959": [
+   {
+    "admin1": "Andalucía",
+    "admin2": "Huelva"
+   }
+  ],
+  "960": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia"
+   }
+  ],
+  "961": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia"
+   }
+  ],
+  "962": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia"
+   }
+  ],
+  "963": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Valencia"
+   }
+  ],
+  "964": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Castellón"
+   }
+  ],
+  "965": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Alicante"
+   }
+  ],
+  "966": [
+   {
+    "admin1": "Comunitat Valenciana",
+    "admin2": "Alicante"
+   }
+  ],
+  "967": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Albacete"
+   }
+  ],
+  "968": [
+   {
+    "admin1": "Región de Murcia",
+    "admin2": "Murcia"
+   }
+  ],
+  "969": [
+   {
+    "admin1": "Castilla-La Mancha",
+    "admin2": "Cuenca"
+   }
+  ],
+  "971": [
+   {
+    "admin1": "Illes Balears",
+    "admin2": "Illes Balears"
+   }
+  ],
+  "972": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Girona"
+   }
+  ],
+  "973": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Lleida"
+   }
+  ],
+  "974": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Huesca"
+   }
+  ],
+  "975": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Soria"
+   }
+  ],
+  "976": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Zaragoza"
+   }
+  ],
+  "977": [
+   {
+    "admin1": "Cataluña",
+    "admin2": "Tarragona"
+   }
+  ],
+  "978": [
+   {
+    "admin1": "Aragón",
+    "admin2": "Teruel"
+   }
+  ],
+  "979": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Palencia"
+   }
+  ],
+  "980": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Zamora"
+   }
+  ],
+  "981": [
+   {
+    "admin1": "Galicia",
+    "admin2": "A Coruña"
+   }
+  ],
+  "982": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Lugo"
+   }
+  ],
+  "983": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "Valladolid"
+   }
+  ],
+  "984": [
+   {
+    "admin1": "Principado de Asturias",
+    "admin2": "Asturias"
+   }
+  ],
+  "985": [
+   {
+    "admin1": "Principado de Asturias",
+    "admin2": "Asturias"
+   }
+  ],
+  "986": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Pontevedra"
+   }
+  ],
+  "987": [
+   {
+    "admin1": "Castilla y León",
+    "admin2": "León"
+   }
+  ],
+  "988": [
+   {
+    "admin1": "Galicia",
+    "admin2": "Ourense"
+   }
+  ]
+ }
+}
