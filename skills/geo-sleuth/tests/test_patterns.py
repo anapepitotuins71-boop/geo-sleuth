@@ -50,12 +50,26 @@ class CatalogTests(unittest.TestCase):
                 self.assertFalse(set(p["countries"]) & set(p["also"]))
                 self.assertFalse(set(p["countries"] + p["also"]) & set(p["against"]))
 
-    def test_strong_entries_have_a_reference_source(self):
+    def test_sources_are_urls(self):
+        for p in patterns.patterns():
+            for s in p["sources"]:
+                with self.subTest(p["id"], source=s):
+                    self.assertTrue(s.startswith("https://"))
+
+    def test_strong_entries_have_two_reference_sources(self):
         # community GeoGuessr references alone cap an entry at medium (references/clues/README.md)
+        community = ("https://geometas.com", "https://geohints.com")
         for p in patterns.patterns():
             if p["strength"] == "strong":
                 with self.subTest(p["id"]):
-                    self.assertTrue(any(s.startswith("wikipedia:") for s in p["sources"]))
+                    refs = [s for s in p["sources"] if not s.startswith(community)]
+                    self.assertGreaterEqual(len(refs), 2)
+                    self.assertTrue(any("wikipedia.org" in s for s in refs))
+
+    def test_show_explains_script_closure(self):
+        r = subprocess.run([sys.executable, str(SCRIPTS / "patterns.py"), "show", "script-kana"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertIn("only with --official", r.stdout)
 
 
 class ScoringTests(unittest.TestCase):
