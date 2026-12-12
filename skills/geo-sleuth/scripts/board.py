@@ -58,6 +58,7 @@ from _net import PROXY_HELP
 import json
 import math
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -69,6 +70,8 @@ import regions
 HERE = Path(__file__).parent
 # uv run writes its own path into the UV env var: call child scripts with it, so uv is found even when it isn't on PATH (e.g. just installed, terminal not reopened)
 UV = os.environ.get("UV") or "uv"
+# Without uv (a code sandbox with no internet, e.g. ChatGPT's Python tool) run child scripts with this interpreter instead
+RUN = [UV, "run"] if (os.environ.get("UV") or shutil.which("uv")) else [sys.executable]
 LEVELS = ["country", "admin1", "admin2", "city", "district", "area", "road", "point"]
 LEVEL_LABEL = {"country": "country", "admin1": "province/state", "admin2": "prefecture/county", "city": "city",
                "district": "district", "area": "area", "road": "road", "point": "point"}
@@ -470,7 +473,7 @@ def cmd_move(args, p: Path) -> None:
 
 def cmd_children(args, p: Path) -> None:
     b = _load(p)
-    cmd = [UV, "run", str(HERE / "gazetteer.py"), "children", args.parent, "--out", str(p.parent / ".gz_children.json")]
+    cmd = [*RUN, str(HERE / "gazetteer.py"), "children", args.parent, "--out", str(p.parent / ".gz_children.json")]
     if args.level:
         cmd += ["--level", str(args.level)]
     if args.within:
@@ -680,7 +683,7 @@ def cmd_scan_bbox(args, p: Path) -> None:
 def cmd_urban(args, p: Path) -> None:
     b = _load(p)
     cname = _find(b, args.name)
-    cmd = [UV, "run", str(HERE / "gazetteer.py"), "urban", cname]
+    cmd = [*RUN, str(HERE / "gazetteer.py"), "urban", cname]
     if args.within:
         cmd += ["--within", args.within]
     if args.proxy:
@@ -1137,7 +1140,7 @@ def cmd_apply(args, p: Path) -> None:
     # The country context only narrows region-pack lookups. Global kinds read --country as an observation target
     # (driving-side --country X = "which side does X drive on"), so passing the context there would overwrite the value.
     is_global = args.kind in GLOBAL_KINDS
-    cmd = [UV, "run", str(cl), "lookup", args.kind, args.value, "--json"] + (["--country", country] if country and not is_global else [])
+    cmd = [*RUN, str(cl), "lookup", args.kind, args.value, "--json"] + (["--country", country] if country and not is_global else [])
     r = _run(cmd)
     if r.returncode != 0:
         sys.exit(f"clues.py failed: {(r.stderr or r.stdout).strip()[-400:]}")

@@ -1,6 +1,6 @@
 # Qué scripts funcionan en cada plataforma
 
-Probado el 2026-12-12 con `python3` sin `uv` y con la red cortada (simulando el entorno de código de ChatGPT): `board.py` (init, clue, apply, pattern, rank, next, check, report), `clues.py lookup`, `patterns.py`, `regions.py show`, `exif.py`, `sun.py`, `geo.py` y `pose.py` arrancan y funcionan. `board.py children` falla sin red (consulta OSM).
+Probado el 2026-12-12 con `python3` sin `uv` instalado y con la red cortada (simulando el entorno de código de ChatGPT): `board.py` (init, clue, apply, pattern, rank, next, check, report), `clues.py lookup`, `patterns.py`, `regions.py show`, `exif.py`, `sun.py`, `geo.py` y `pose.py` arrancan y funcionan. `board.py children` falla sin red (consulta OSM).
 
 | Script | Necesita | ChatGPT (código, sin red) | Codex web | Antigravity web | Gemini web / DeepSeek |
 |---|---|---|---|---|---|

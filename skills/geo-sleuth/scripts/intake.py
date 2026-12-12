@@ -44,6 +44,7 @@ from _image import ImageReadError, write_working_copy
 from _net import PROXY_HELP
 import json
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -61,6 +62,8 @@ import _timeclues as tmc  # noqa: E402
 HERE = Path(__file__).parent
 # uv run writes its own path into the UV env var: call child scripts with it, so uv is found even when it isn't on PATH (e.g. just installed, terminal not reopened)
 UV = os.environ.get("UV") or "uv"
+# Without uv (a code sandbox with no internet, e.g. ChatGPT's Python tool) run child scripts with this interpreter instead
+RUN = [UV, "run"] if (os.environ.get("UV") or shutil.which("uv")) else [sys.executable]
 CITY_SUFFIX = ("省", "市", "区", "县", "州", "盟", "旗", "国", "府", "道", "自治区", "特别行政区", "City", "Province", "County", "Prefecture")
 PLACE_WORDS = ("公园", "大厦", "小区", "花园", "广场", "学校", "中学", "小学", "大学", "酒店", "宾馆", "景区", "寺", "塔", "桥", "大楼",
                "中心", "村", "镇", "街", "路", "湖", "山", "站", "港", "码头", "厂", "园", "苑", "府", "城", "馆", "庙", "教堂", "Park",
@@ -518,20 +521,20 @@ def main() -> None:
     src = Path(work["working"]) if work else photo
 
     def exif():
-        return _run([UV, "run", _script("exif.py"), str(photo), "--thumb-dir", str(out)])
+        return _run([*RUN, _script("exif.py"), str(photo), "--thumb-dir", str(out)])
 
     def edges():
-        return _run([UV, "run", _script("imgprep.py"), "edges", str(src), "--out-dir", str(out / "edges")])
+        return _run([*RUN, _script("imgprep.py"), "edges", str(src), "--out-dir", str(out / "edges")])
 
     def variants():
-        rc, so, se = _run([UV, "run", _script("imgprep.py"), "variants", str(src), "--prefix", "full", "--out-dir", str(out / "variants")])
+        rc, so, se = _run([*RUN, _script("imgprep.py"), "variants", str(src), "--prefix", "full", "--out-dir", str(out / "variants")])
         for i, b in enumerate(args.box or [], 1):
-            r2 = _run([UV, "run", _script("imgprep.py"), "variants", str(src), "--box", b, "--prefix", f"box{i}", "--out-dir", str(out / "variants")])
+            r2 = _run([*RUN, _script("imgprep.py"), "variants", str(src), "--box", b, "--prefix", f"box{i}", "--out-dir", str(out / "variants")])
             rc, so, se = max(rc, r2[0]), so + r2[1], se + r2[2]
         return rc, so, se
 
     def ocr():
-        return _run([UV, "run", _script("ocr.py"), str(src), "--out", str(out / "ocr.json"), "--draw", str(out / "ocr.png")])
+        return _run([*RUN, _script("ocr.py"), str(src), "--out", str(out / "ocr.json"), "--draw", str(out / "ocr.png")])
 
     # Batch 1: metadata, edges, variants, OCR in parallel
     with ThreadPoolExecutor(4) as ex:
@@ -583,7 +586,7 @@ def main() -> None:
                 def ocr_crops():
                     rc, so, se = 0, "", ""
                     for i, b in enumerate(boxes, 1):
-                        r2 = _run([UV, "run", _script("imgprep.py"), "variants", str(src), "--box", ",".join(map(str, b)), "--prefix", f"ocr{i}",
+                        r2 = _run([*RUN, _script("imgprep.py"), "variants", str(src), "--box", ",".join(map(str, b)), "--prefix", f"ocr{i}",
                                    "--out-dir", str(out / "variants")])
                         rc, so, se = max(rc, r2[0]), so + r2[1], se + r2[2]
                     return rc, so, se
@@ -593,7 +596,7 @@ def main() -> None:
         images = [str(src)] + [str(f) for f in prefer[: args.max_variants]]
 
         def rev(engine, imgs):
-            cmd = [UV, "run", _script("revimg.py"), *imgs, "--out-dir", str(rev_dir), "--engines", engine]
+            cmd = [*RUN, _script("revimg.py"), *imgs, "--out-dir", str(rev_dir), "--engines", engine]
             if args.exclude:
                 cmd += ["--exclude", args.exclude]
             if args.proxy:
@@ -602,7 +605,7 @@ def main() -> None:
 
         def text_search():
             engs = "bing,baiduimg" if any(txc.main_script(q) in CJK for q in queries) else "bingintl"
-            cmd = [UV, "run", _script("revimg.py"), "--out-dir", str(q_dir), "--text-engines", engs]
+            cmd = [*RUN, _script("revimg.py"), "--out-dir", str(q_dir), "--text-engines", engs]
             for q in queries:
                 cmd += ["--query", q]
             if args.proxy:
@@ -817,7 +820,7 @@ def main() -> None:
                                                  "text_search": text_results, "clues": clues, "status": status, "timings": timings},
                                                 ensure_ascii=False, indent=1), encoding="utf-8")
     if args.board:
-        bcmd = [UV, "run", _script("board.py"), "--board", str(args.board)]
+        bcmd = [*RUN, _script("board.py"), "--board", str(args.board)]
         if not args.board.exists():
             _run(bcmd + ["init", "--photo", str(photo)])
         rc, so, se = _run(bcmd + ["ingest", str(out / "intake.json")])
@@ -830,7 +833,7 @@ def main() -> None:
 
 def _unreadable_input(photo: Path, out: Path, err: ImageReadError, timed) -> None:
     """The photo itself can't be decoded: still try its metadata (a RAW often carries GPS and time), write a short report, exit 2."""
-    res = timed("exif", lambda: _run([UV, "run", _script("exif.py"), str(photo)]))
+    res = timed("exif", lambda: _run([*RUN, _script("exif.py"), str(photo)]))
     try:
         exif_json = json.loads(res[1].strip().splitlines()[0]) if res[1].strip() else {}
     except Exception:  # noqa: BLE001
