@@ -1,0 +1,135 @@
+{
+  "curved-tile": {
+    "group": "building",
+    "label": "Curved clay roof tiles",
+    "countries": [
+      "ES",
+      "PT",
+      "FR",
+      "IT",
+      "GR",
+      "MA",
+      "MX"
+    ],
+    "weight": 1.4
+  },
+  "brick-lime": {
+    "group": "building",
+    "label": "Three or four storeys mixing exposed brick and lime render",
+    "countries": [
+      "ES"
+    ],
+    "weight": 1.5,
+    "also": [
+      "PT",
+      "IT",
+      "FR"
+    ]
+  },
+  "glazed-facade": {
+    "group": "building",
+    "label": "Glazed tiles across the facade",
+    "countries": [
+      "PT",
+      "BR"
+    ],
+    "weight": 1.8
+  },
+  "terrace-chimneys": {
+    "group": "building",
+    "label": "Repeated chimney stacks on brick terraces",
+    "countries": [
+      "GB",
+      "IE"
+    ],
+    "weight": 1.6
+  },
+  "stepped-gable": {
+    "group": "building",
+    "label": "Stepped brick gables",
+    "countries": [
+      "NL",
+      "BE",
+      "DE"
+    ],
+    "weight": 1.6
+  },
+  "porch": {
+    "group": "building",
+    "label": "Wood siding and deep front porches",
+    "countries": [
+      "US",
+      "CA"
+    ],
+    "weight": 1.5
+  },
+  "flat-block": {
+    "group": "building",
+    "label": "Painted masonry blocks and flat roof",
+    "countries": [
+      "MX",
+      "MA",
+      "EG"
+    ],
+    "weight": 1.3
+  },
+  "ochre-flat": {
+    "group": "building",
+    "label": "Ochre render with flat terraces",
+    "countries": [
+      "MA",
+      "DZ",
+      "TN"
+    ],
+    "weight": 1.4
+  },
+  "concrete-balcony": {
+    "group": "building",
+    "label": "Projecting concrete balconies",
+    "countries": [],
+    "weight": 1
+  },
+  "roller-shutter": {
+    "group": "building",
+    "label": "External roller shutters",
+    "countries": [
+      "ES",
+      "IT",
+      "FR",
+      "PT",
+      "DE"
+    ],
+    "weight": 1.2
+  },
+  "yellow-kerb": {
+    "group": "kerb",
+    "label": "Solid yellow painted kerb",
+    "countries": [
+      "MX",
+      "US",
+      "ES"
+    ],
+    "weight": 1.1
+  },
+  "black-yellow-kerb": {
+    "group": "kerb",
+    "label": "Alternating black and yellow kerb",
+    "countries": [
+      "IN",
+      "PK",
+      "EG"
+    ],
+    "weight": 1.2
+  },
+  "red-white-kerb": {
+    "group": "kerb",
+    "label": "Alternating red and white kerb",
+    "countries": [
+      "TH",
+      "MA",
+      "IL",
+      "TN"
+    ],
+    "weight": 1.2
+  }
+}
