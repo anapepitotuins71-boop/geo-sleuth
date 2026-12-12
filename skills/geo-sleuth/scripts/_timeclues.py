@@ -161,7 +161,8 @@ def nearest_zones(lat: float, lon: float, k: int = 3) -> list[tuple[str, float]]
 FILENAME_PATTERNS = [
     # (regex, kind, clock): kind says what the time is; clock 'local' = camera/phone local time, 'utc' = epoch
     (re.compile(r"(?:IMG|VID|PXL|MVIMG|PANO|BURST\d*)[_\-](\d{8})[_\-](\d{6})"), "capture", "local"),
-    (re.compile(r"(?:Screenshot|Screen ?Shot|截屏|截图|スクリーンショット)[_\- ]*(\d{4})-?(\d{2})-?(\d{2})[_\- at]*(\d{2})[.\-:]?(\d{2})[.\-:]?(\d{2})"), "screenshot", "local"),
+    (re.compile(r"(?:Screenshot|Screen ?Shot|截屏|截图|スクリーンショット)[_\- ]*(\d{4})-?(\d{2})-?(\d{2})(?:[_\-]|\s+at\s+|\s+)(\d{1,2})[.\-:]?(\d{2})[.\-:]?(\d{2})"
+                r"(?:[\s\u202f]*([AaPp][Mm]|上午|下午))?"), "screenshot", "local"),
     (re.compile(r"(?:IMG|VID)-(\d{8})-WA\d+"), "received/sent (WhatsApp)", "local"),
     (re.compile(r"(?:PHOTO|VIDEO)-(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})"), "received/sent (WhatsApp export)", "local"),
     (re.compile(r"photo_(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})"), "received/saved (Telegram)", "local"),
@@ -181,7 +182,17 @@ def filename_time(name: str) -> dict | None:
         m = rx.search(stem)
         if not m:
             continue
-        digits = "".join(m.groups())
+        groups = list(m.groups())
+        ampm = None
+        if kind == "screenshot":
+            ampm = groups.pop()
+            hour = int(groups[3])
+            if ampm and ampm.lower() in ("pm", "下午") and hour < 12:
+                hour += 12
+            elif ampm and ampm.lower() in ("am", "上午") and hour == 12:
+                hour = 0
+            groups[3] = f"{hour:02d}"
+        digits = "".join(groups)
         try:
             if clock == "utc":
                 t = datetime.fromtimestamp(int(digits) / 1000, tz=timezone.utc)
@@ -266,8 +277,9 @@ def resolve_utc(exif: dict) -> dict:
         elif o is not None:
             res["notes"].append(f"the GPS clock and the camera clock are {resid:+.0f} min off any whole-quarter-hour offset: "
                                 "a stale GPS fix or a wrong camera clock; no offset derived")
-    if off is None and local and exif.get("gps_wgs84"):
-        lat, lon = exif["gps_wgs84"]
+    gps = exif.get("gps_wgs84")
+    if off is None and local and gps and abs(gps[0]) + abs(gps[1]) > 1e-3:
+        lat, lon = gps
         near = nearest_zones(lat, lon, 1)
         if near:
             try:

@@ -53,6 +53,8 @@ TESS_LANG = {"zh-Hans": "chi_sim", "zh-Hant": "chi_tra", "en": "eng", "ja": "jpn
 # Languages RapidOCR's default Chinese model reads well; anything else goes to Tesseract when it's installed
 RAPID_LANGS = {"zh-Hans", "zh-Hant", "en"}
 TESS_MAX_LANGS = 6   # Tesseract slows down and guesses worse with many languages at once
+NON_LATIN = {"ru", "uk", "be", "bg", "mk", "sr", "kk", "ky", "mn", "tg", "ko", "th", "ar", "fa", "ur", "he", "el", "ka", "hy", "hi", "ne",
+             "bn", "ta", "si", "km", "lo", "my", "am", "ja", "zh-Hans", "zh-Hant"}
 
 
 def _iou(a, b) -> float:
@@ -167,7 +169,9 @@ class TesseractBackend:
         if not self.exe:
             raise RuntimeError("tesseract is not on PATH")
         have = installed if installed is not None else tesseract_langs()
-        want = [TESS_LANG.get(x, x) for x in langs]
+        # Scripts the first backend can't read at all come first; Latin languages (whose letters it mostly reads) fill what's left
+        order = sorted(langs, key=lambda x: (x not in NON_LATIN, langs.index(x)))
+        want = [TESS_LANG.get(x, x) for x in order]
         self.codes = [c for c in dict.fromkeys(want) if c in have][:TESS_MAX_LANGS]
         if not self.codes:
             raise RuntimeError(f"none of the requested languages is installed for Tesseract (installed: {', '.join(have) or 'none'})")
@@ -377,8 +381,8 @@ def main() -> None:
     print(f"{names}: {len(found)} items, {time.time() - t0:.1f}s (image {W}×{H})")
     unread = sorted(set.intersection(*(set(getattr(b, "unsupported", []) or []) for b in bes))) if bes else []
     if unread:
-        print(f"Languages no backend here can read: {', '.join(unread)}" + ("" if shutil.which("tesseract") else
-              " (install Tesseract with those language packs to read them)"))
+        print(f"Languages not read in this run: {', '.join(unread)}" + (f" (Tesseract reads at most {TESS_MAX_LANGS} at once: pass --langs to choose)"
+              if shutil.which("tesseract") else " (install Tesseract with those language packs to read them)"))
     print(f"{'conf':>5} {'agree':>5} {'pass':<5} {'where':<13} text")
     for t in found:
         print(f"{t['conf']:>5.2f} {t['agree']:>5} {t['pass']:<5} {_where(t['box'], W, H):<13} {t['text']}")

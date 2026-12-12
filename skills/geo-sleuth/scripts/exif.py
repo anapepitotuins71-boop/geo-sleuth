@@ -235,15 +235,19 @@ def _gps(g: dict, out: dict, warnings: list[str]) -> None:
     if not (-90 <= lat <= 90 and -180 <= lon <= 180):
         warnings.append(f"GPS out of range ({lat:.5f}, {lon:.5f}): corrupt or edited, not used")
         return
+    status = _str(g.get(9, "")).upper()
+    if abs(lat) < 1e-4 and abs(lon) < 1e-4:
+        warnings.append("GPS is (0, 0) 'null island': a placeholder written without a fix, not a location (kept as gps_placeholder, not used)")
+        out["gps_placeholder"] = [round(lat, 7), round(lon, 7)]
+        return
+    if status == "V":
+        warnings.append("GPSStatus is V (void): the receiver reported no valid fix (kept as gps_placeholder, not used)")
+        out["gps_placeholder"] = [round(lat, 7), round(lon, 7)]
+        return
     out["gps_wgs84"] = [round(lat, 7), round(lon, 7)]
     out["gps_gcj02"] = [round(x, 7) for x in geo.convert(lat, lon, "wgs", "gcj")]
     if not geo._out_of_china(lat, lon):
         out["gps_if_stored_gcj02"] = [round(x, 7) for x in geo.convert(lat, lon, "gcj", "wgs")]
-    if abs(lat) < 1e-4 and abs(lon) < 1e-4:
-        warnings.append("GPS is (0, 0) 'null island': a placeholder written without a fix, not a location")
-    status = _str(g.get(9, "")).upper()
-    if status == "V":
-        warnings.append("GPSStatus is V (void): the receiver reported no valid fix")
     datum = _str(g.get(18, ""))
     if datum and datum.replace("-", "").replace(" ", "").upper() not in ("WGS84", ""):
         out["gps_datum"] = datum

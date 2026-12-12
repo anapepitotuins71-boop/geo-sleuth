@@ -1149,7 +1149,8 @@ def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, wh
 
 
 def cmd_ingest(args, p: Path) -> None:
-    """Record the clues of an intake.json; apply calling-code lookups and country hints. Re-ingesting the same file is a no-op."""
+    """Record the clues of an intake.json; apply calling-code lookups and country hints. A clue already ingested (same kind and
+    value, from this or an earlier intake run) is skipped, so re-running intake and ingest never counts evidence twice."""
     src = Path(args.intake)
     if src.is_dir():
         src = src / "intake.json"
@@ -1160,26 +1161,28 @@ def cmd_ingest(args, p: Path) -> None:
     if clues is None:
         sys.exit(f"{src} has no clues list: it was written by an older intake.py; run intake.py again")
     b = _load(p)
+    # One clue per (kind, value) however often intake runs: a re-run adds only what is new, and evidence never stacks
     done = b.setdefault("ingested", {})
-    key = str(src.resolve())
-    if key in done and not args.force:
-        print(f"{src} was already ingested ({len(done[key])} clues: {', '.join(done[key].values())}); --force records them again")
-        return
     mapping: dict = {}
     applied, sets, hints, follow = [], [], [], []
-    n_place = 0
+    n_place, skipped = 0, 0
     for c in clues:
         status = c.get("status") if c.get("status") in STATUS else "inferred"
         if c.get("kind") == "place-name":
             n_place += 1
             if n_place > args.max_text:
                 continue
+        ident = f"{c.get('kind')}|{c.get('value')}"
+        if ident in done and done[ident] in b["clues"]:
+            skipped += 1
+            continue
         kid = f"K{len(b['clues']) + 1}"
         while kid in b["clues"]:
             kid = f"K{int(kid[1:]) + 1}"
         b["clues"][kid] = {"text": c.get("text") or str(c.get("value")), "kind": _clue_kind(c.get("kind") or "text"), "status": status,
                            "file": c.get("file") or "", "source": f"intake {c.get('id', '')}: {c.get('source', '')}".strip(), "used": False}
         mapping[c.get("id") or kid] = kid
+        done[ident] = kid
         if c.get("at"):
             b["clues"][kid]["at"] = c["at"]
         if c.get("countries") and c.get("lr"):
@@ -1204,7 +1207,9 @@ def cmd_ingest(args, p: Path) -> None:
             follow.append(f"{kid}: compare the shadows in the photo with {c.get('text')}; a match or mismatch is a computed result on the metadata")
     if args.clues_only:
         applied, sets = [], []
-    done[key] = mapping
+    if not mapping:
+        print(f"Nothing new in {src}: its {skipped} clues are already on the board")
+        return
     _log(b, f"ingest {src} → {len(mapping)} clues")
     _save(p, b)
     # Lookups first (they name places and can create the country candidates), then country hints, strongest first,
@@ -1222,12 +1227,15 @@ def cmd_ingest(args, p: Path) -> None:
             lr = min(max(float(c["lr"]), 1.0), LR_CAP[status])
             if lr <= 1:
                 continue
-            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", 3 if status in ("read", "computed") else 0)
+            # Only strong kinds read cleanly (writing system, country-code domain, postal mark) may create the country candidates
+            seed = 3 if status in ("read", "computed") and c.get("seed") else 0
+            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed)
             if t:
                 b["clues"][kid]["used"] = True
                 hints.append(f"{kid} {c.get('kind')} {c.get('value')} → {', '.join(t[:8])}{' …' if len(t) > 8 else ''}")
         _save(p, b)
-    print(f"Ingested {len(mapping)} clues from {src}: {', '.join(f'{v}={k}' for k, v in list(mapping.items())[:30])}")
+    print(f"Ingested {len(mapping)} clues from {src}: {', '.join(f'{v}={k}' for k, v in list(mapping.items())[:30])}"
+          + (f" ({skipped} already on the board, skipped)" if skipped else ""))
     for h in hints:
         print(f"  country hint: {h}")
     if follow:
@@ -1349,7 +1357,6 @@ def main() -> None:
     ig.add_argument("--clues-only", action="store_true", help="only record the clues, add no evidence")
     ig.add_argument("--lr", type=float, default=10.0, help="likelihood ratio for calling-code lookups from text read (default 10)")
     ig.add_argument("--max-text", type=int, default=8, help="at most this many place-name clues from OCR")
-    ig.add_argument("--force", action="store_true", help="ingest a file that was already ingested again")
 
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)

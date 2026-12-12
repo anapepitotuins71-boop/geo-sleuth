@@ -432,7 +432,7 @@ def _build_clues(exif_json: dict, info: dict, sun: dict | None, text_clues: list
         if cc and cc in txc.iso_names():
             c.update(countries=[cc], lr=3)
         add(**c)
-    if xmp.get("dji_wgs84"):
+    if xmp.get("dji_wgs84") and abs(xmp["dji_wgs84"][0]) + abs(xmp["dji_wgs84"][1]) > 1e-3:
         add(kind="drone", status="inferred", value=",".join(map(str, xmp["dji_wgs84"])), file=ex,
             text=f"DJI telemetry: position {xmp['dji_wgs84']}, gimbal yaw {xmp.get('dji_gimbal_yaw', '?')}°, pitch {xmp.get('dji_gimbal_pitch', '?')}°, "
                  f"relative altitude {xmp.get('dji_rel_alt', '?')} m", at=xmp["dji_wgs84"])
@@ -670,7 +670,7 @@ def main() -> None:
         L.append("Not done (--no-ocr).")
     elif ocr_items:
         if ocr_meta.get("backend"):
-            L.append(f"Backends: {ocr_meta['backend']}" + (f"; languages none of them reads here: {', '.join(ocr_meta['langs_unread'])}" if ocr_meta.get("langs_unread") else ""))
+            L.append(f"Backends: {ocr_meta['backend']}" + (f"; languages not read in this run: {', '.join(ocr_meta['langs_unread'])} (`ocr.py --langs` to choose)" if ocr_meta.get("langs_unread") else ""))
             L.append("")
         L.append("| Conf | Agree | Pass | Script | Box (px) | Text |")
         L.append("|---|---|---|---|---|---|")

@@ -58,6 +58,9 @@ class TimeClueTests(unittest.TestCase):
         mm = tmc.filename_time("mmexport1723710011123.jpg")
         self.assertEqual((mm["time"], mm["clock"]), ("2024-08-15T08:20:11+00:00", "utc"))
         self.assertIsNone(tmc.filename_time("photo.jpg"))
+        self.assertEqual(tmc.filename_time("Screenshot 2024-08-15 at 10.20.11 PM.png")["time"], "2024-08-15T22:20:11")
+        self.assertEqual(tmc.filename_time("Screenshot 2024-08-15 at 4.20.11\u202fPM.png")["time"], "2024-08-15T16:20:11")
+        self.assertEqual(tmc.filename_time("Screenshot 2024-08-15 at 12.05.00 AM.png")["time"], "2024-08-15T00:05:00")
         self.assertIsNone(tmc.filename_time("IMG_19000101_000000.jpg"))
 
     @unittest.skipUnless(tmc.zones(), "no zone table on this system")
@@ -83,8 +86,10 @@ class TimeClueTests(unittest.TestCase):
         r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11"}, "gps_wgs84": [40.42, -3.70]})
         self.assertEqual((r["offset"], r["offset_source"], r["zone"]), ("+02:00", "gps-zone", "Europe/Madrid"))
         r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11", "gps_date": "2024:08:15", "gps_time": [8, 3, 0]}})
-        self.assertEqual(r["offset_source"], "none")                    # 17 minutes off a quarter hour: stale fix
+        self.assertEqual(r["offset_source"], "none")                    # +08:15 is no time zone's offset: one clock is wrong
         self.assertTrue(r["notes"])
+        r = tmc.resolve_utc({"time": {"original": "2024:03:10 03:30:00"}, "gps_wgs84": [0.0, 0.0]})
+        self.assertEqual((r["offset_source"], r["utc"]), ("none", None))   # null island never picks a time zone
 
     def test_sun_check_in_beijing_summer_afternoon(self):
         s = tmc.sun_check(39.9042, 116.4074, datetime(2023, 8, 15, 8, 20, tzinfo=timezone.utc))
@@ -138,6 +143,24 @@ class TextClueTests(unittest.TestCase):
         k = self.kinds([item("Hauptstraße 5")])
         self.assertTrue(any(c[0] == "street-word" and "German" in c[1] for c in k))
 
+    def test_no_false_clues_from_ordinary_text(self):
+        # Prices, times, dates, English words and abbreviations that earlier versions read as phones, domains, streets or money
+        for text in ("Menu 10.00 12.50 13.75", "09:30-18:00 2023.12.01", "12.03.2024 14:30", "Tel 12/03/2024 08:30", "Gate B12", "Navigate",
+                     "SORTIE DE SECOURS", "Pay via app", "CHECK.IN", "Sign.in here", "Stand.By", "Tel.no 123", "Room RM 101", "GEL hair",
+                     "PHP developer", "pâtisserie", "Investigate now"):
+            with self.subTest(text=text):
+                self.assertEqual(txc.from_ocr([item(text)]), [])
+
+    def test_weak_and_strong_country_hints(self):
+        k = self.kinds([item("info@yandex.ru"), item("Tel. 0034 91 523 45 67"), item("Fax 0034 91 523 45 68".replace("Fax", "Ref"))])
+        self.assertEqual(k[("domain", "yandex.ru")]["lr"], 2)              # free-mail host: weak, can't seed candidates
+        self.assertNotIn("seed", k[("domain", "yandex.ru")])
+        self.assertIn("lookup", k[("calling-code", "+34915234567")])       # 00 next to "Tel" counts
+        self.assertNotIn("lookup", k[("calling-code", "+34915234568")])     # 00 with no phone cue is only a hypothesis
+        self.assertEqual(k[("calling-code", "+34915234568")]["status"], "inferred")
+        self.assertTrue(self.kinds([item("www.shop.de/kontakt")])[("domain", "shop.de")]["seed"])
+        self.assertIn("BG", self.kinds([item("12,50 €")])[("currency", "euro")]["countries"])
+
     def test_chinese_place_names(self):
         k = self.kinds([item("北京市朝阳区建国路88号")])
         self.assertTrue({("place-name", "北京市"), ("place-name", "朝阳区"), ("place-name", "建国路")} <= set(k))
@@ -175,6 +198,13 @@ class OcrMergeTests(unittest.TestCase):
         self.assertEqual(f["passes"], ["full", "enh", "up", "tile"])
         self.assertEqual(f["script"], "Latin")
         self.assertEqual(len(second.calls), 2)                           # second reader: whole image and upscaled only
+
+    def test_tesseract_reads_other_scripts_first(self):
+        import ocr
+        with patch.object(ocr.shutil, "which", return_value="/usr/bin/tesseract"):
+            be = ocr.TesseractBackend(["ja", "fr", "es", "pt", "de", "it", "ru", "th", "ar", "el", "en"],
+                                      installed=["jpn", "fra", "spa", "por", "deu", "ita", "rus", "tha", "ara", "ell", "eng"])
+        self.assertEqual(be.codes, ["jpn", "rus", "tha", "ara", "ell", "fra"])
 
     def test_tesseract_tsv_lines(self):
         import ocr
@@ -269,6 +299,8 @@ class ExifTests(unittest.TestCase):
         _exif_photo(self.d / "z.jpg", gps=(0.0, 0.0))
         out = self.read(self.d / "z.jpg")
         self.assertTrue(any("null island" in w for w in out["warnings"]))
+        self.assertNotIn("gps_wgs84", out)                               # a placeholder is never used as a position
+        self.assertEqual(out["gps_placeholder"], [0.0, 0.0])
 
     def test_xmp_drone_and_place_fields(self):
         xmp = (b'<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
@@ -366,7 +398,7 @@ class IngestTests(unittest.TestCase):
         p = self.write([
             {"id": "C1", "kind": "exif-gps", "status": "inferred", "text": "EXIF GPS", "value": "40,-3", "at": [40, -3]},
             {"id": "C2", "kind": "time-offset", "status": "inferred", "text": "offset +09:00", "value": "+09:00", "countries": ["JP", "KR", "TL"], "lr": 2},
-            {"id": "C3", "kind": "script", "status": "read", "text": "Hangul", "value": "Hangul", "countries": ["KR", "KP"], "lr": 3},
+            {"id": "C3", "kind": "script", "status": "read", "text": "Hangul", "value": "Hangul", "countries": ["KR", "KP"], "lr": 3, "seed": True},
         ])
         out = self.board_cmd("ingest", str(p))
         b = json.loads(self.board.read_text(encoding="utf-8"))
@@ -379,9 +411,22 @@ class IngestTests(unittest.TestCase):
         self.assertEqual(ev[("K2", "KR")], 2)                            # the inferred offset then weighs them
         self.assertEqual(ev[("K2", "KP")], 0.5)
         self.assertIn("Follow-ups", out)
+        n_ev = len(b["evidence"])
         again = self.board_cmd("ingest", str(p))
-        self.assertIn("already ingested", again)
-        self.assertEqual(len(json.loads(self.board.read_text(encoding="utf-8"))["clues"]), 3)
+        self.assertIn("already on the board", again)
+        b2 = json.loads(self.board.read_text(encoding="utf-8"))
+        self.assertEqual((len(b2["clues"]), len(b2["evidence"])), (3, n_ev))
+        # a re-run of intake with one new clue adds only that one
+        p = self.write(json.loads(p.read_text(encoding="utf-8"))["clues"] + [
+            {"id": "C4", "kind": "domain", "status": "read", "text": ".kr domain", "value": "shop.co.kr", "countries": ["KR"], "lr": 5, "seed": True}])
+        self.assertIn("1 clues", self.board_cmd("ingest", str(p)))
+        self.assertEqual(len(json.loads(self.board.read_text(encoding="utf-8"))["clues"]), 4)
+
+    def test_weak_hints_never_create_candidates(self):
+        p = self.write([{"id": "C1", "kind": "street-word", "status": "read", "text": "Gate", "value": "Norwegian: x", "countries": ["NO"], "lr": 2},
+                        {"id": "C2", "kind": "currency", "status": "read", "text": "lira", "value": "Turkish lira", "countries": ["TR", "CY"], "lr": 3}])
+        self.board_cmd("ingest", str(p))
+        self.assertEqual(json.loads(self.board.read_text(encoding="utf-8"))["candidates"], {})
 
     def test_calling_code_is_looked_up(self):
         p = self.write([{"id": "C1", "kind": "calling-code", "status": "read", "text": "phone +81 3 1234 5678", "value": "+81312345678",
@@ -393,7 +438,7 @@ class IngestTests(unittest.TestCase):
         self.assertEqual([e["lr"] for e in b["evidence"] if e["candidate"] == "Japan"], [10.0])
 
     def test_clues_only_adds_no_evidence(self):
-        p = self.write([{"id": "C1", "kind": "script", "status": "read", "text": "Thai", "value": "Thai", "countries": ["TH"], "lr": 3}])
+        p = self.write([{"id": "C1", "kind": "script", "status": "read", "text": "Thai", "value": "Thai", "countries": ["TH"], "lr": 3, "seed": True}])
         self.board_cmd("ingest", str(p), "--clues-only")
         b = json.loads(self.board.read_text(encoding="utf-8"))
         self.assertEqual((len(b["clues"]), b["evidence"], b["candidates"]), (1, [], {}))
