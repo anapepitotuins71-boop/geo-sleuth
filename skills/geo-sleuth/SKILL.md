@@ -53,11 +53,13 @@ The fast path never skips confirmation: a famous landmark has copies (replicas, 
 ### Step 1: metadata, OCR and reverse search in one command
 
 ```bash
-uv run ${CLAUDE_SKILL_DIR}/scripts/intake.py photo.jpg --out-dir intake/ [--box x0,y0,x1,y1 ...]
 uv run ${CLAUDE_SKILL_DIR}/scripts/board.py init --photo photo.jpg
+uv run ${CLAUDE_SKILL_DIR}/scripts/intake.py photo.jpg --out-dir intake/ --board board.json [--box x0,y0,x1,y1 ...]
 ```
 
-**Pick the engines by where the photo probably is**, not by habit:
+`--board` runs `board.py ingest intake/intake.json` at the end: every clue intake found goes on the board with an honest status (metadata and image-search tags inferred, text read cleanly read, the sun check computed), calling codes read in the photo are looked up, and country hints (writing system, country-code domain, currency, the UTC offset of the capture time) become capped evidence on the country candidates. Nothing is excluded by it. Without `--board`, run `board.py ingest intake/intake.json` yourself (`--clues-only` records the clues without evidence).
+
+**Engines**: `--engines auto` (default) picks them from the text read and the GPS fix, following this table; name them yourself when you know better:
 
 | Likely region | `intake.py --engines` | Also do |
 |---|---|---|
@@ -69,7 +71,7 @@ Google Lens and Bing international cover Western sources (TripAdvisor, Google Ma
 
 `intake.py` usually takes 1–2 minutes, longer on the first run because it installs dependencies: give the command a generous timeout (10+ minutes) or run it in the background. If a command timeout interrupts it, the reverse-image-search subprocesses may still be writing into `rev/`, but `intake.md` won't be generated; don't treat it as finished.
 
-`intake.md` contains: metadata, OCR text (lines read from upscaled/tiled passes are marked pass=up/tile and are hypotheses), Baidu similar images (source-site counts + numbered contact sheet), reverse-image-search labels with tiered vote counts, likely residential compound/development names, the list of edge crops, and failed items. Then you do four things:
+`intake.md` contains: metadata (GPS with its warnings, XMP/IPTC place fields, drone telemetry, editing and AI-generation traces, the EXIF thumbnail when the photo was cropped); the capture time with its UTC offset and where that offset came from, the countries whose clocks showed it that day, the time hidden in the file name, and the **sun check** (where the sun and the shadows had to be if the metadata is true: compare with the photo, a mismatch means the clock, the time zone or the position is wrong); OCR text with the number of passes and backends that agree (pass=up/tile with agree 1 is a hypothesis) and what the text points to (writing system, language letters, calling codes, country-code domains, currency, street words, place names); Baidu similar images (source-site counts + numbered contact sheet); reverse-image-search labels with tiered vote counts (country, city, place) and the country-code domains of the result pages; keyword-search results for the domains and sign names read; a coverage table (which image went to which engine; what was not searched); the clue list for the board; the list of edge crops, and failed items. Search variants are the tight crops, then crops around the signs OCR found, then the flipped image. Then you do four things:
 
 - **Look at the image**: go through every crop in `edges/` (four edges, four corners); run through the checklist in `references/observe.md`; log each clue with `board.py clue "<text>" --kind <kind> --status observed|read|inferred|computed --file <zoomed crop>`. Be honest about status: text you read is read; "the building is probably 8 floors", "the road goes uphill" are inferred.
 - **Read the patterns** while the country is open: `patterns.py checklist` lists designs you can recognize without reading a word (letters and diacritics, plate design, roadside bollards, warning-sign shape, stop-sign word, utility poles, road-line colors, post boxes, roof habits). Go through it with the crops, then `patterns.py search <words>` for an id and `patterns.py show <id>` for its counterexamples. Record only what you clearly see: `board.py pattern <id> [<id> ...] --file <zoomed crop>` adds one observed clue per pattern and country evidence (capped at 5, never excludes). `patterns.py match <ids>` ranks countries before the board has any; `patterns.py country <cc>` lists what a candidate country should show, for falsification conditions.
@@ -194,7 +196,7 @@ Report skeleton (in the user's language; Spanish shown):
 
 - Python 3.10+, `uv`, and `curl`. Always use `uv run ${CLAUDE_SKILL_DIR}/scripts/xxx.py`; each script declares its dependencies. `scripts/` in references is relative to this skill directory.
 - On first setup or after a runtime failure, run `uv run ${CLAUDE_SKILL_DIR}/scripts/doctor.py`; add `--network` to check service reachability. Read the English checks and fixes before starting an expensive scan. It uploads no photos and does not load ML models.
-- Reverse image search uses local Google Chrome, with automatic fallback to Playwright Chromium (`uvx playwright install chromium`). If neither starts, use `intake.py --no-rev` and report the skipped search. OCR prefers Apple Vision on macOS and uses RapidOCR elsewhere or as a fallback.
+- Reverse image search uses local Google Chrome, with automatic fallback to Playwright Chromium (`uvx playwright install chromium`). If neither starts, use `intake.py --no-rev` and report the skipped search. OCR prefers Apple Vision on macOS and uses RapidOCR elsewhere or as a fallback; when Tesseract is installed it reads the languages the first backend can't (Cyrillic, Thai, Arabic, Greek, Korean, accented Latin): `doctor.py` lists its languages.
 - `match.py` and `sat_scan.py` install ML dependencies and download model weights on first use. Allow extra time and disk space.
 - Cache goes to `.geo-cache/` in the current directory; the candidate board is `board.json` in the current directory. Script list and data sources: `references/data-sources.md`.
 - macOS has no `timeout` command; in zsh `$var` doesn't word-split, so use `bash -c` or `${=var}` in loops. A province-wide Overpass query can take several minutes; run it in the background.

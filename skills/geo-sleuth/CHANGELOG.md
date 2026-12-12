@@ -1,13 +1,50 @@
 # Changelog
 
-## Unreleased
+## v2.2 (unreleased)
 
-New
+### Intake
+
+Step 1 is more accurate and its clues reach the board on their own.
+
+Metadata and time (`exif.py`, new `scripts/_timeclues.py`)
+- Capture time with its UTC offset: from OffsetTimeOriginal, else derived from the GPS clock (rejected when it isn't an offset any time zone used, e.g. a stale fix), else the time zone nearest the GPS point (marked approximate). `capture.utc` is ready for `sun.py`.
+- The countries whose clocks showed that offset on that date (daylight saving included), from the IANA zone tables (`tzdata` on Windows).
+- Capture/export times hidden in file names: camera names, Pixel, screenshots, WhatsApp, Telegram, Signal, WeChat `mmexport` epoch milliseconds, DJI.
+- GPS checks: null island, void fix, non-WGS84 datum, network/Wi-Fi fixes, magnetic image direction; accuracy, speed, track; inside China the GCJ-02 reading is offered for phones that store it.
+- XMP and IPTC: typed place names (City/State/Country/Sub-location), captions, keywords; DJI drone telemetry (position, gimbal yaw/pitch, relative altitude); GPano heading.
+- Editing software, modification after capture, AI-generation markers (C2PA digital source type, generator names, Stable Diffusion PNG parameters), Content Credentials; the EXIF thumbnail is saved when its shape shows the photo was cropped; recompression and screenshot hints for files without camera metadata.
+
+OCR (`ocr.py`)
+- Every line records the passes that saw it and how many read the same text (`agree`); a zoomed reading confirmed by a second pass is no longer just a hypothesis. Tile fragments fold into their line.
+- New contrast-enhanced pass; junk readings (punctuation, runs of one character) dropped; accents kept when one backend reads them.
+- Tesseract, when installed, reads the requested languages the first backend can't (Cyrillic, Thai, Arabic, Greek, Korean, accented Latin ...); `--backend` picks backends explicitly; Apple Vision gets only languages it supports plus automatic language detection. `doctor.py` lists Tesseract's languages.
+- Each line carries its writing system.
+
+Text clues (new `scripts/_textclues.py`)
+- From the text read: writing systems (Hangul, Kana, Thai, Georgian ...; Simplified vs Traditional Chinese), language-specific letters (Vietnamese, Polish, Turkish, Ukrainian, Kazakh ...), phone numbers with a calling code, country-code domains and e-mail addresses (generic-use ccTLDs like .io ignored), currencies, the Japanese postal mark, street words, Chinese place names. Each says which countries it points to and how strongly.
+
+Reverse image search (`intake.py`)
+- `--engines auto` (default): Chinese/Japanese/Korean text, a GPS fix in China or a WeChat file name → Baidu + Yandex; other text or GPS elsewhere → Yandex, with Baidu on the original when Yandex comes back empty; no hint → Baidu + Yandex as before.
+- Search variants cropped around the signs OCR found; better variant order (tight crops, sign crops, flip, then colour fixes).
+- Keyword search of the domains and sign names read (`revimg.py --query`, Bing China/Baidu Images for CJK text, international Bing otherwise).
+- Country tier in the tag vote, country-code domains of the result pages, a coverage table per image and engine, and what was not searched (Lens, Bing Visual Search, TinEye).
+
+Chronolocation
+- Sun check in intake: with position and UTC time, the sun's azimuth and elevation, shadow bearing and length ratio the photo must show (`sun.json`); with a position and a date only, an hourly sun table; with a time but no position, the ready `sun.py locate` command.
+
+Board
+- `board.py ingest intake.json` (or `intake.py --board board.json`): records every intake clue with its status, looks up calling codes, applies country hints as evidence capped by status (read hints can create up to three country candidates; nothing is excluded), lists follow-ups (EXIF point to test, place names for `poi.py`). Only strong hints read cleanly (writing system, country-code domain, postal mark) may create country candidates; street words, letters, currencies and the UTC offset only weigh existing ones. A clue already on the board (same kind and value) is skipped, so re-running intake never counts evidence twice.
+- intake.json gains `clues`, `time`, `sun`, `engines`, `text_search`.
+
+Tests: `tests/test_intake_clues.py` (33 offline tests, including the false positives a cross-review found: prices and times read as phone numbers, "Check.in" as a domain, "Gate"/"via" as street words, "RM 101" as money, French â as Romanian).
+
+### Pattern reading
+
 - Pattern reading: `patterns.py` with a catalog of 100+ visual patterns (`data/patterns.json`) that point to countries without reading a word: writing systems and diacritics, plate designs, bollards, warning-sign shapes and stop-sign words, utility poles, road-line colors, post boxes, roof habits. Each entry has strength, counterexamples and a compare image search. `checklist`, `search`, `show`, `match` (several patterns → country ranking), `country` (what a candidate should show).
 - `board.py pattern <id> ...`: one observed clue per pattern plus country evidence (observed cap 5; closed lists down-weight other country candidates; never excludes; warns when the board's country isn't listed).
 - `references/observe.md` section 7b and a Step 1 bullet in SKILL.md.
 
-Fixes (critical-bug audit, each with a regression test; 231 → 328 tests)
+### Fixes (critical-bug audit, each with a regression test; 231 → 328 tests)
 - `board.py`: the main answer could be a fine candidate inside a lower-ranked or excluded parent. `next`, `check` and `report` now walk levels coarse to fine.
 - `board.py evidence`: `--against A:4` was recorded as support (and `--for A:0.3` as opposition); wrong-direction ratios are now rejected.
 - `board.py apply`: ratio clamped to the clue status's cap (hard rule 9); `--lr` must be > 1; running the same lookup twice no longer counts twice; parents typed without their suffix now receive their children's support (old boards too).

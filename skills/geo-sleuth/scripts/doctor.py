@@ -110,6 +110,23 @@ async def browser_check(proxy: str | None) -> dict:
                      "Install Chrome or run `uvx playwright install chromium`. Until then, use intake.py --no-rev.")
 
 
+def tesseract_check() -> dict:
+    """Tesseract is the optional second OCR reader for scripts the first backend can't read (Cyrillic, Thai, Arabic, accented Latin ...)."""
+    exe = shutil.which("tesseract")
+    if not exe:
+        return check("Tesseract OCR", "INFO", "Not installed: text in Cyrillic, Thai, Arabic, Greek, Korean ... is read only where the first OCR backend can.",
+                     "Optional: install Tesseract with the language packs you need (apt install tesseract-ocr tesseract-ocr-rus ..., "
+                     "brew install tesseract tesseract-lang, or the UB Mannheim installer on Windows).")
+    try:
+        r = subprocess.run([exe, "--list-langs"], capture_output=True, text=True, timeout=10)
+        langs = [ln.strip() for ln in (r.stdout + r.stderr).splitlines()[1:] if ln.strip() and " " not in ln.strip() and ln.strip() != "osd"]
+    except (OSError, subprocess.TimeoutExpired):
+        langs = []
+    return check("Tesseract OCR", "PASS" if langs else "WARN",
+                 f"Second OCR reader, languages: {', '.join(langs)}." if langs else "Installed but lists no languages.",
+                 "" if langs else "Install language packs (tesseract-ocr-<lang>).")
+
+
 def diagnose(network: bool, proxy: str | None) -> dict:
     rows = [check("Python", "PASS" if sys.version_info >= (3, 10) else "FAIL",
                   platform.python_version(), "Use Python 3.10 or later." if sys.version_info < (3, 10) else "")]
@@ -150,8 +167,9 @@ def diagnose(network: bool, proxy: str | None) -> dict:
     route = "configured proxy" if resolve_proxy(proxy) else "direct"
     rows.append(check("Service connection", "PASS", f"Using {route}."))
     rows.append(asyncio.run(browser_check(proxy)))
-    rows.append(check("OCR", "INFO", "Apple Vision preferred; RapidOCR fallback." if sys.platform == "darwin" else "RapidOCR backend.",
+    rows.append(check("OCR", "INFO", "Apple Vision preferred; RapidOCR fallback." if sys.platform == "darwin" else "RapidOCR backend (Chinese and English).",
                       "uv run ocr.py <photo> tests recognition; this check does not install or run OCR."))
+    rows.append(tesseract_check())
     rows.append(check("ML models", "INFO", "Not loaded. match.py and sat_scan.py download model weights on first use; allow time and disk space."))
     if network and shutil.which("curl"):
         with ThreadPoolExecutor(max_workers=8) as pool:
