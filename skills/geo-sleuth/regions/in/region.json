@@ -1,0 +1,29 @@
+{
+ "code": "IN",
+ "name": "India",
+ "names": [
+  "India",
+  "भारत",
+  "Bharat",
+  "Republic of India",
+  "IN"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@anapepitotuins71-boop"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "in"
+  },
+  "street_view": "gsv.py"
+ },
+ "tips": {
+  "municipal": "Read fixed place names and telephone prefixes before comparing roadside fixtures; generic pole and bollard shapes are weak evidence.",
+  "network": "Read the complete signed road number and destinations, then resolve the corridor with osm.py route --ref <ID>."
+ }
+}
