@@ -148,7 +148,9 @@ EMAIL_RX = re.compile(r"[a-z0-9._%+\-]+@((?:[a-z0-9\-]+\.)+([a-z]{2,12}))")
 PHONE_INTL_RX = re.compile(r"(?:(?<![\w+])(\+)|(?<![\w.,:/\-])(00)(?=[1-9]))\s?\(?(\d{1,3})\)?[\s.\-/]*(\d[\d\s.\-/()]{5,16}\d)")
 PHONE_LOCAL_RX = re.compile(r"(?<![\d+])(\(?0\d{1,4}\)?[\s.\-/]?\d{2,4}[\s.\-]?\d{2,4}(?:[\s.\-]?\d{2,4})?)(?!\d)")
 PHONE_CUE = re.compile(r"(?i)\b(?:tel|tél|telf?|teléfono|telefone?|phone|ph|mob|mobile|fax|tlf|тел|факс)\b\.?|☎|📞|电话|電話|手机|携帯|전화")
-DATE_TIME_RX = re.compile(r"\b\d{1,4}[./\-]\d{1,2}[./\-]\d{1,4}\b|\b\d{1,2}:\d{2}(?::\d{2})?\b")
+# Dates and clock times (blanked before looking for phone numbers); "123-45-67" is a phone number, not a date
+DATE_TIME_RX = re.compile(r"\b(?:\d{1,2}[./\-]\d{1,2}[./\-](?:19|20)\d{2}|(?:19|20)\d{2}[./\-]\d{1,2}[./\-]\d{1,2}|\d{1,2}\.\d{1,2}\.\d{2})\b"
+                          r"|\b\d{1,2}:\d{2}(?::\d{2})?\b")
 # ccTLDs that are also ordinary words: a bare "Check.in", "Tel.no", "Open.It" is not a domain
 WORDY_TLD = {"in", "it", "no", "by", "at", "be", "us", "de", "me", "to", "is", "as", "am", "do", "go", "so", "my", "on", "an", "or",
              "id", "il", "la", "ma", "mo", "na", "ne", "nu", "pe", "re", "se", "si", "st", "tv", "us", "we"}

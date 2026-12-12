@@ -151,6 +151,10 @@ class TextClueTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(txc.from_ocr([item(text)]), [])
 
+    def test_dashed_numbers_are_phones_not_dates(self):
+        k = self.kinds([item("Tel. +7 495 123-45-67"), item("тел. 8 (495) 123-45-67")])
+        self.assertIn(("calling-code", "+74951234567"), k)
+
     def test_weak_and_strong_country_hints(self):
         k = self.kinds([item("info@yandex.ru"), item("Tel. 0034 91 523 45 67"), item("Fax 0034 91 523 45 68".replace("Fax", "Ref"))])
         self.assertEqual(k[("domain", "yandex.ru")]["lr"], 2)              # free-mail host: weak, can't seed candidates
