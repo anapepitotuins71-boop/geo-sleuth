@@ -58,6 +58,7 @@ from _net import PROXY_HELP
 import json
 import math
 import os
+import shlex
 import shutil
 import re
 import subprocess
@@ -139,10 +140,10 @@ def _log(b: dict, text: str) -> None:
     b.setdefault("log", []).append(f"{datetime.now():%H:%M} {text}")
 
 
-def _run(cmd: list[str], live: bool = False) -> subprocess.CompletedProcess:
+def _run(cmd: list[str], live: bool = False, timeout: int | None = None) -> subprocess.CompletedProcess:
     """Run gazetteer.py, clues.py. Child scripts and this one both use UTF-8: Chinese Windows reads and writes GBK by default, and if the two sides differ you get mojibake or crashes.
     live=True passes the child's stderr straight through: Overpass retries can take many minutes, and captured they look like a hang."""
-    return subprocess.run(cmd, text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE,
+    return subprocess.run(cmd, timeout=timeout, text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE,
                           stderr=None if live else subprocess.PIPE, env={**os.environ, "PYTHONUTF8": "1"})
 
 
@@ -486,6 +487,24 @@ def cmd_move(args, p: Path) -> None:
 
 def cmd_children(args, p: Path) -> None:
     b = _load(p)
+    pack = regions.resolve(args.parent)
+    if pack and not args.within:
+        items = regions.admin_items(pack)
+        roots = [it for it in items if not it.get("parent")]
+        if args.level is not None:
+            roots = [it for it in items if it.get("level") == args.level]
+        if roots:
+            for it in roots:
+                level = args.as_level or pack.get("admin_levels", {}).get(str(it.get("level")), "admin1")
+                name = it["name"]
+                cid = "/".join([pack["code"], *regions.admin_chain(pack, it)])
+                key = _ensure(b, level, name, args.parent, pack["code"], cid, "regional admin table")
+                if it.get("bbox") and not b["candidates"][key].get("bbox"):
+                    b["candidates"][key]["bbox"] = it["bbox"]
+            _log(b, f"children {args.parent}: {len(roots)} rows from regional admin table")
+            _save(p, b)
+            print(f"{len(roots)} children from {pack['code']} regional admin table (offline)")
+            return
     cmd = [*RUN, str(HERE / "gazetteer.py"), "children", args.parent, "--out", str(p.parent / ".gz_children.json")]
     if args.level:
         cmd += ["--level", str(args.level)]
@@ -493,7 +512,12 @@ def cmd_children(args, p: Path) -> None:
         cmd += ["--within", args.within]
     if args.proxy:
         cmd += ["--proxy", args.proxy]
-    r = _run(cmd, live=True)
+    cmd += ["--cache", str(p.parent / ".geo-cache/osm")]
+    print(f"OSM fallback (cached, {args.timeout} s wall-clock timeout)", flush=True)
+    try:
+        r = _run(cmd, live=True, timeout=args.timeout)
+    except subprocess.TimeoutExpired:
+        sys.exit(f"OSM children timed out after {args.timeout} s; retry with the same cache.")
     out = r.stdout.strip(); print(out if len(out) < 1800 else out[:1800].rsplit('\n', 1)[0] + '\n  …')
     if r.returncode != 0:
         sys.exit("gazetteer failed; its messages are above")
@@ -763,11 +787,35 @@ def cmd_next(args, p: Path) -> None:
     b = _load(p)
     pend = _corridor_pending(b)
     if pend:
-        print(f"→ First: infrastructure clue {', '.join(pend)} has no linked corridor result yet. `osm.py geom '<filter>' --bbox <region> --out lines.geojson` → "
-              f"`terrain.py scan --lines lines.geojson` (mountains fill the frame: add `--flat-run 0 --min-low-deg 0`) → `terrain.py fit`; "
-              f"two or three kinds of infrastructure: `osm.py near`. Record a result that actually tests the clue with "
-              f"`board.py clue '<result>' --kind corridor --status computed --file <output> --resolves <clue-id>` "
-              f"(repeat --resolves for each clue tested).")
+        print(f"BLOCKED: infrastructure clue {', '.join(pend)} needs a linked test before scanning by share/pages.")
+        _, front, _ = _frontier_rows(b, args.prior_by)
+        top = front[0] if front else None
+        bbox = top and (top["c"].get("scan_bbox") or top["c"].get("bbox"))
+        area = top["name"] if top else b.get("country")
+        scope = "--bbox " + ",".join(map(str, bbox)) if bbox else "--area " + shlex.quote(area) if area else None
+        for kid in pend:
+            desc = b["clues"][kid]["text"].lower()
+            filt = next((f for terms,f in [(("power","pylon","electric","torre","eléctric"),"[power~'^(line|minor_line)$']"),
+                         (("rail","tren","ferro"),"[railway=rail]"), (("river","río"),"[waterway=river]"),
+                         (("road","carretera"),"[highway]")] if any(t in desc for t in terms)), None)
+            if not scope or not filt:
+                print(f"{kid}: record the candidate region and observed OSM line type first.")
+                continue
+            print(f"osm.py geom {shlex.quote(filt.replace(chr(39), chr(34)))} {scope} --out lines-{kid}.geojson")
+            print(f"terrain.py scan --lines lines-{kid}.geojson --flat-run 0 --min-low-deg 0 --out hits-{kid}.json")
+            sector = "left" if "left" in desc or "izquier" in desc else "right" if "right" in desc or "derech" in desc else None
+            if sector:
+                print(f"Single-edge sensitivity test (example broad distance band; verify frame angles): "
+                      f"terrain.py fit --hits hits-{kid}.json --ridge ridge.json --line lines-{kid}.geojson "
+                      f"--line-sector {sector} --line-min 0 --line-dist 0-3000:0-3000:0-3000 --out fit-{kid}.json")
+            else:
+                print(f"Broad-frame sensitivity test (assumes 60 degree field; adjust to the image): "
+                      f"terrain.py fit --hits hits-{kid}.json --ridge ridge.json --line lines-{kid}.geojson "
+                      f"--line-sector center --line-win=-90:-30,-30:30,30:90 --line-min 0 "
+                      f"--line-dist 0-3000:0-3000:0-3000 --out fit-{kid}.json")
+            print(f"After inspecting the output: board.py clue 'Tested {kid} corridor' --kind corridor --status computed "
+                  f"--file hits-{kid}.json --resolves {kid}")
+        return
     lv, rows, _ = _frontier_rows(b, args.prior_by)
     if not lv:
         print("No candidates. First do Step 1 (lookup clues) or Step 2 (coarse location from the environment) and list the candidates in full (board.py children)")
@@ -938,7 +986,7 @@ def _skip_hint(b: dict, name: str) -> str | None:
             f"its evidence never reaches the {lv} ranking: {where}")
 
 
-def cmd_check(args, p: Path) -> None:
+def cmd_check(args, p: Path) -> bool:
     b = _load(p)
     ok = True
     print("Pre-conclusion check:")
@@ -974,7 +1022,11 @@ def cmd_check(args, p: Path) -> None:
     lv, rows, alive = _frontier_rows(b, args.prior_by)
     if lv:
         top = rows[0]
-        if top["n_support"] == 0:
+        tied = [r for r in rows if math.isclose(r["share"], top["share"])]
+        if len(tied) > 1 and all(r["n_ev"] == 0 for r in tied):
+            ok = False
+            print("  FAIL no leader: candidates tied without evidence")
+        elif top["n_support"] == 0:
             ok = False
             print(f"  FAIL main answer {top['name']} has no read/computed evidence supporting it, only observations, inferences or opposition: you can't claim this level or finer")
         else:
@@ -1013,7 +1065,79 @@ def cmd_check(args, p: Path) -> None:
     for name in [n for n, c in b["candidates"].items() if c.get("status") != "excluded"]:
         if b["falsify"].get(name):
             print(f"  ok   {name} falsification condition: {'; '.join(b['falsify'][name])}")
+    if not lv or _corridor_pending(b):
+        ok = False
+        print("  FAIL no open candidates or an unresolved infrastructure clue")
     print("Result: " + ("pass" if ok else "has FAIL, fix those first"))
+    return ok
+
+
+def cmd_from_fit(args, p):
+    b = _load(p)
+    path = args.fit.resolve()
+    data = json.loads(path.read_text())
+    consensus = data.get("consensus")
+    if not consensus or not consensus.get("components") or data.get("dem_failed_clusters"):
+        sys.exit("A completed fit with a non-empty consensus is required")
+    kid = next((k for k,c in b["clues"].items() if c.get("source") == "terrain fit" and c.get("file") == str(path)), None)
+    if not kid:
+        kid = f"K{len(b['clues']) + 1}"
+    b["clues"][kid] = dict(text="Skyline consensus from sampled terrain", kind="terrain", status="computed",
+                           file=str(path), source="terrain fit", used=True)
+    b["evidence"] = [e for e in b["evidence"] if not (e["clue"] == kid and e.get("cmd") == "terrain.py fit")]
+    for part in consensus["components"]:
+        lat,lon = part["centroid"]
+        radius = part["radius90_m"]
+        name = f"Skyline area {lat:.5f},{lon:.5f}"
+        key = _ensure(b, "area", name, args.parent, b.get("country"), None, "terrain fit consensus")
+        b["candidates"][key]["bbox"] = _bbox_around(lat, lon, max(radius, data["params"]["grid_m"]/2))
+        _put_evidence(b, dict(clue=kid, candidate=key, lr=2 if data["discriminating"] else 1,
+                              why="Compatible skyline footprint; tied fits have neutral weight", file=str(path), cmd="terrain.py fit"))
+    b["terrain_consensus"] = {k:v for k,v in consensus.items() if k != "members"}
+    b["terrain_consensus"]["discriminating"] = data["discriminating"]
+    _log(b, f"Imported terrain fit {path}")
+    _save(p,b)
+    print(f"Imported {len(consensus['components'])} area hypotheses with computed evidence {kid}")
+
+
+def cmd_finalize(args,p):
+    ok = cmd_check(args,p)
+    b = _load(p)
+    lv,rows,alive = _frontier_rows(b,args.prior_by)
+    c = b.get("terrain_consensus") or {}
+    print("Conclusion:", rows[0]["name"] if ok and rows else "location unverified")
+    unique_point = (ok and lv == "point" and rows[0]["c"].get("center")
+                    and (len(rows) == 1 or rows[0]["share"] > rows[1]["share"]))
+    if unique_point and args.point_radius and math.isfinite(args.point_radius) and args.point_radius > 0:
+        print(f"Verified candidate: {rows[0]['c']['center']} WGS84 ± {args.point_radius:g} m (operator uncertainty)")
+    elif c and c["radius90_m"] > 0:
+        print(f"Maps search centre (sampled area only): {c['centroid']} WGS84; R90 {c['radius90_m']} m; "
+              f"heading arc {c['heading_arc_deg']} degrees. Inspect separate components if multimodal.")
+    else:
+        print("Coordinates withheld: no measured spatial spread.")
+    for part in c.get("components", []):
+        if part["radius90_m"] > 0:
+            print(f"  Component {part['hit']}: {part['centroid']} ± {part['radius90_m']} m (sample R90); "
+                  f"heading {part['heading_arc_deg']} degrees, focal {part['focal_px']} px")
+        else:
+            print(f"  Component {part['hit']}: single sampled position; spatial uncertainty unmeasured")
+    print("Confidence by level (conservative computed summary):")
+    for level in ("city","area","road","point","floor"):
+        tier = [r for r in _scores(b,level,args.prior_by) if not r["excluded"]] if level in LEVELS else []
+        verified = ok and tier and tier[0]["n_support"] and (len(tier) == 1 or tier[0]["share"] > tier[1]["share"])
+        print(f"  {level}: " + ("medium" if verified else "unverified"))
+    print("Evidence image:", args.evidence or p.parent / "evidence.jpg")
+    print("Tests recorded:")
+    for k,clue in b["clues"].items():
+        if clue["status"] == "computed":
+            print(f"  {k}: {clue['text']} ({clue.get('file') or 'no file'})")
+    for e in b["evidence"]:
+        print(f"  {e['clue']} → {e['why']} → {e.get('cmd','')} {e.get('file','')}")
+    print("Alternatives:", ", ".join(r["name"] for r in alive if not ok or r != rows[0]) or "none recorded")
+    print("Exclusions:", ", ".join(f"{n}: {v.get('excluded_by', {}).get('why', 'reason unrecorded')}" for n,v in b["candidates"].items() if v.get("status") == "excluded") or "none recorded")
+    print("Unresolved clues:", ", ".join(k for k,v in b["clues"].items() if not v["used"] or k in _corridor_pending(b)) or "none recorded")
+    print("Photo uploads (operator record):", ", ".join(args.uploaded or []) or "not recorded")
+    print("Next test: verify an independent sight line or ground-level view of each surviving area.")
 
 
 def cmd_report(args, p: Path) -> None:
@@ -1648,6 +1772,7 @@ def main() -> None:
     ch.add_argument("--within")
     ch.add_argument("--as-level", help=f"level to record the candidates as: {'/'.join(LEVELS)}. Automatic if omitted: parent is a country → admin1, "
                                         "parent already on the candidate board → its next level, otherwise district")
+    ch.add_argument("--timeout", type=int, default=120, help="OSM fallback deadline in seconds")
     ch.add_argument("--proxy", default=os.environ.get("GEO_PROXY"), help=PROXY_HELP)
 
     c = sub.add_parser("clue")
@@ -1698,6 +1823,14 @@ def main() -> None:
     rank_opts(k)
     k.add_argument("--evidence", help="evidence image path (default: evidence.jpg next to board.json)")
 
+    imp = sub.add_parser("from-fit")
+    imp.add_argument("fit", type=Path)
+    imp.add_argument("--parent")
+    fin = sub.add_parser("finalize")
+    rank_opts(fin)
+    fin.add_argument("--evidence")
+    fin.add_argument("--point-radius", type=float, help="independently established point uncertainty, metres")
+    fin.add_argument("--uploaded", action="append", help="actual service used; repeat, or give none")
     rp = sub.add_parser("report")
     rank_opts(rp)
     rp.add_argument("--merge", help="merge into an existing result.json")
@@ -1732,7 +1865,7 @@ def main() -> None:
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     p = args.board
-    fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
+    fn = {"from-fit": cmd_from_fit, "finalize": cmd_finalize, "init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
           "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}

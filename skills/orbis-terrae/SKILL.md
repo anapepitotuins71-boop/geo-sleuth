@@ -54,6 +54,8 @@ For generic streets with sparse clues, read `references/streets.md` before Step 
 
 ### Step 1: metadata, OCR and reverse search in one command
 
+Before a browser upload to Lens or another service, inspect the active account on that service. Ask once before using a signed-in account for this case, or open a fresh signed-out window and verify its session state. Record actual photo and crop uploads by service, including automated Yandex/Baidu uploads, in the final report.
+
 ```bash
 uv run ${CLAUDE_SKILL_DIR}/scripts/board.py init --photo photo.jpg
 uv run ${CLAUDE_SKILL_DIR}/scripts/intake.py photo.jpg --out-dir intake/ --board board.json [--box x0,y0,x1,y1 ...]
@@ -106,6 +108,8 @@ Open `references/branches.md` and pick every row that matches the photo; each ro
 
 ### Step 4: finding the spot in satellite imagery — the machine ranks first
 
+After fitting a skyline, run `terrain.py viewpoints fit.json --out viewpoints.json` and `board.py add --from viewpoints.json --level point`. Compare the RMS at each mapped position and check the photographs or site geometry independently. A polygon centre may fall outside the accessible lookout. Import the original areas with `board.py from-fit fit.json`.
+
 ```bash
 uv run ${CLAUDE_SKILL_DIR}/scripts/sat_scan.py grid --bbox <scan_bbox> --zoom 17 --preset track --multi-scale --top 30 --out sat.json --sheet sat_top.jpg --heat heat.jpg
 uv run ${CLAUDE_SKILL_DIR}/scripts/poi.py "<district> <school, in the local language>" --city <city> --region <cc> --out schools.json      # seeds: --seeds schools.json boosts nearby cells
@@ -134,6 +138,8 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/match.py rank --query photo.jpg --items aroun
 - **Before moving on, run the checks in `references/verify.md`** (mandatory): what to compare and what not to, independence of features, the self-check of falsification conditions, and the counter-test of looking for a second place that also fits.
 
 ### Step 6: fix the camera position and write the output
+
+Read `discriminating` and `consensus` before citing a camera position. When the skyline cannot distinguish the clusters, report each surviving component, its centre, sampled R90, heading arc and focal range. For Google Maps, give the cluster centre as a search reference together with radius and confidence. R90 measures the spread of the accepted grid samples; one sampled point cannot establish a zero-error location. Run `board.py finalize` and supply `--uploaded SERVICE` for each actual image upload (or `--uploaded none`). If the check fails, withhold a point fix.
 
 - Look back: at the matching street-view point, turn 180° and see what's on the photographer's side.
 - A camera position needs two independent constraints (`geo.py intersect` sight-line intersection, `geo.py line` alignment line, `pose.py` multi-point solve, camera height, reverse street view); with only one, building-level confidence is at most "medium".

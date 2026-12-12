@@ -78,6 +78,51 @@ class FocalTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_separation_and_consensus_before_keep(self):
+        rows = [dict(hit=i, rms_px=px, total=px/10, cam=[41.826,-1.723+i*.01], H=h, f=1200+i)
+                for i,px,h in [(0,1,359),(1,3,2),(2,10,40)]]
+        report = terrain.fit_summary(rows,3,.3)
+        self.assertFalse(report["discriminating"])
+        self.assertEqual(report["clusters_within_margin"],2)
+        c = report["consensus"]
+        self.assertEqual(c["members"],rows[:2])
+        self.assertEqual(c["heading_arc_deg"],[359,2])
+        self.assertGreater(c["radius90_m"],400)
+        self.assertEqual(c["focal_px"],[1200,1201])
+        self.assertTrue(terrain.fit_summary(rows,1,.1)["discriminating"])
+        self.assertFalse(terrain.fit_summary(rows[:1],1,.1)["discriminating"])
+
+    def test_sparse_free_focal_and_nearby_hill(self):
+        synth_ridge(self.d/"ridge.json",26,270,False)
+        ridge=json.loads((self.d/"ridge.json").read_text())
+        ridge["ridge"]=ridge["ridge"][::3]
+        (self.d/"ridge.json").write_text(json.dumps(ridge))
+        stdout=io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            result,_=fit(self.d/"ridge.json",self.d/"fit.json","--keep","0")
+            terrain.nearby_warning(np.array([[2,1,-1.0]]), np.array([69,180,1200]))
+        self.assertIn("free focal",stdout.getvalue())
+        self.assertIn("SKYLINE CANNOT SEPARATE",stdout.getvalue())
+        self.assertIn("terrain at 69 m",stdout.getvalue())
+        self.assertTrue(result["consensus"]["members"])
+        self.assertFalse(result["cams"])
+
+    def test_view_hill_lift_through_cli(self):
+        class Hill(FakeDEM):
+            def sample(self, lat, lon):
+                # Raised rim 70 m south of a hilltop platform, then open ground.
+                metres = (41.826 - np.asarray(lat)) * 110540
+                return 730 + 8*np.exp(-((metres-70)/15)**2)
+
+        argv = ["terrain.py","view","--at","41.826,-1.723","--heading","180","--hfov","25",
+                "--range","2000","--width","100","--out",str(self.d/"view.png")]
+        for lift, expected in [(0,True),(25,False)]:
+            out=io.StringIO()
+            with patch.object(terrain,"DEM",Hill), patch.object(sys,"argv",argv+["--lift",str(lift)]), contextlib.redirect_stdout(out):
+                terrain.main()
+            self.assertEqual("WARNING: camera is below nearby DEM cells" in out.getvalue(),expected)
+            self.assertTrue((self.d/"view.png").exists())
+
     def test_assumed_focal_searches_wide_and_finds_telephoto(self):
         synth_ridge(self.d / "r.json", 60, 270, two_layer=False)
         res, _ = fit(self.d / "r.json", self.d / "f.json")

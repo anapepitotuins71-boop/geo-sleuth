@@ -738,7 +738,7 @@ def _fit_sheet(recs: list[dict], ridge: dict, photo: Path | None, out: Path, arg
             d.ellipse([x * s - 2, y * s - 2, x * s + 2, y * s + 2], fill=(0, 220, 255))
         for x0, x1, row in ridge.get("near_clear") or []:
             d.line([(x0 * s, row * s), (x1 * s, row * s)], fill=(0, 220, 255), width=2)
-        line_txt = f"  L/C/R {r['dL']:.0f}/{r['dC']:.0f}/{r['dR']:.0f} pen {r['line_pen']:.2f}" if "line_pen" in r else ""
+        line_txt = f"  L/C/R {r['dL']}/{r['dC']}/{r['dR']} pen {r['line_pen']:.2f}" if "line_pen" in r else ""
         txt = (f"#{i + 1} hit{r['hit']} {r['name'] or '-'}  {r['cam'][0]:.5f},{r['cam'][1]:.5f}\n"
                f"H {r['H']:.1f}  f {f:.0f} ({r.get('f35', 0):.0f}mm)  cc {r['cc']:+.2f}  rms {r['rms']:.3f}  flat {r['flatpen']:.3f}{line_txt}\n"
                f"total {r['total']:.3f}")
@@ -748,6 +748,52 @@ def _fit_sheet(recs: list[dict], ridge: dict, photo: Path | None, out: Path, arg
     sheet.save(out, quality=88)
     print(f"overlay → {out} (red line = synthetic skyline, orange line = synthetic near layer, yellow dots = photo ridge points, "
           "cyan dots/lines = photo near points / near-clear rows, blue line = hrow, cyan line on hrow = flat-horizon columns)", file=sys.stderr)
+
+
+def _footprint(rows):
+    ll = np.radians([r["cam"] for r in rows])
+    xyz = np.column_stack((np.cos(ll[:, 0]) * np.cos(ll[:, 1]), np.cos(ll[:, 0]) * np.sin(ll[:, 1]), np.sin(ll[:, 0])))
+    x, y, z = xyz.mean(axis=0)
+    center = [math.degrees(math.atan2(z, math.hypot(x, y))), math.degrees(math.atan2(y, x))] if len(rows) > 1 else rows[0]["cam"]
+    distances = sorted(_haversine(center, r["cam"]) for r in rows)
+    headings = sorted(r["H"] % 360 for r in rows)
+    gaps = np.diff(headings + [headings[0] + 360])
+    i = int(np.argmax(gaps))
+    return {"centroid": center, "radius90_m": math.ceil(distances[math.ceil(.9 * len(rows)) - 1]),
+            "heading_arc_deg": [headings[(i + 1) % len(rows)], headings[i]],
+            "focal_px": [min(r["f"] for r in rows), max(r["f"] for r in rows)], "count": len(rows)}
+
+
+def fit_summary(rows, margin_px, total_margin, incomplete=False):
+    if not rows:
+        return {"discriminating": False, "clusters_within_margin": 0, "consensus": None,
+                "margin_px": margin_px, "median_gap_px": None}
+    best = min(rows, key=lambda r: r["total"])
+    minima = {}
+    for r in rows:
+        minima[r["hit"]] = min(r["rms_px"], minima.get(r["hit"], math.inf))
+    lowest = min(minima.values())
+    close = [k for k, v in minima.items() if v <= lowest + margin_px]
+    members = [r for r in rows if r["total"] <= best["total"] + total_margin]
+    groups = {}
+    for r in members:
+        groups.setdefault(r["hit"], []).append(r)
+    return {"discriminating": len(minima) > 1 and close == [best["hit"]] and len(groups) == 1 and not incomplete,
+            "clusters_within_margin": len(close), "margin_px": margin_px,
+            "median_gap_px": float(np.median(list(minima.values())) - lowest),
+            "consensus": {**_footprint(members), "margin_total": total_margin, "members": members,
+                          "components": [dict(hit=k, **_footprint(group)) for k, group in groups.items()]}}
+
+
+def nearby_warning(ang, dist):
+    sky = dist[np.argmax(ang, axis=1)]
+    close = sky[(sky < 300) & (ang.max(axis=1) > -90)]
+    above = dist[(dist < 300) & (ang.max(axis=0) > 0)]
+    if close.size or above.size:
+        distance = min(close) if close.size else min(above)
+        reason = "skyline dominated by terrain" if close.size else "foreground rises above eye level"
+        print(f"WARNING: camera is below nearby DEM cells or locally occluded; {reason} at {distance:.0f} m. "
+              "Compare --lift M against the unlifted view.")
 
 
 def _cmd_fit(args) -> None:
@@ -798,6 +844,8 @@ def _cmd_fit(args) -> None:
     else:
         fscales = [0.9, 1.0, 1.12]
         focal_how = f"focal from {'EXIF' if f_src == 'exif' else '--f0'} × 0.9–1.12"
+    if RX.size < 15 and len(set(fscales)) > 1:
+        print(f"WARNING: sparse ridge ({RX.size} points) with free focal length; check a fixed-focal fit.")
     px_metric = args.focal_metric == "px" or (args.focal_metric == "auto" and focal_how.endswith("steps"))
     print(f"focal ladder: {focal_how}, compared in {'pixels' if px_metric else 'degrees'} → " + ", ".join(f"{f35_0 * x:.0f}" for x in fscales) + " mm"
           + (f"; two-layer: {NX.size} near points, {NCX.size} near-clear columns, near distance {args.near_dist} m" if two else ""),
@@ -833,6 +881,8 @@ def _cmd_fit(args) -> None:
     # linear infrastructure sample points (optional)
     LP = None
     if args.line:
+        if args.line_sector != "all" and args.line_order != "none":
+            sys.exit("A partial line cannot constrain three-sector distance ordering")
         if not args.line_dist:
             sys.exit("--line requires --line-dist L:C:R (three distance intervals, e.g. 350-750:550-900:800-1700)")
         wins = _parse_pairs(args.line_win, "--line-win", 3, ",", ":")
@@ -890,7 +940,10 @@ def _cmd_fit(args) -> None:
             dx, dy = float(dx), float(dy)
             clat = lat + dy / 110540
             clon = lon + dx / kx
-            key = (round(clat * 110540 / args.grid), round(clon * kx / args.grid))
+            key = ((clat, clon) if args.radius == 0 else
+                   (round(clat * 110540 / args.grid), round(clon * kx / args.grid)))
+            if "massif" in c:
+                key = (*key, tuple(c["massif"]))
             if key in done:
                 skipped["dup"] += 1
                 continue
@@ -957,7 +1010,9 @@ def _cmd_fit(args) -> None:
                     mm = (off > lo_) & (off < hi_) & far[None, :]
                     dmins.append(np.where(mm, bd[None, :], np.inf).min(axis=1))
                 line_pen = np.zeros(naz)
-                for dm, (dlo, dhi), sc in zip(dmins, dwin, scales):
+                for wi, (dm, (dlo, dhi), sc) in enumerate(zip(dmins, dwin, scales)):
+                    if args.line_sector != "all" and wi != ("left", "center", "right").index(args.line_sector):
+                        continue
                     line_pen += np.maximum(0, dlo - dm) / sc + np.maximum(0, dm - dhi) / sc
                 if args.line_order == "asc":
                     line_pen += ((dmins[0] >= dmins[1]) | (dmins[1] >= dmins[2])) * 1.0
@@ -1008,6 +1063,10 @@ def _cmd_fit(args) -> None:
                 # real photo every candidate ran to the longest rung. Within ×0.9–1.12 degrees stay: there pixels pushed focal short and camera positions farther
                 score = (rms + args.flat_w * pen + args.near_clear_w * ncpen) * (fs if px_metric else 1.0)
                 total = score + args.line_w * line_pen if line_pen is not None else score
+                if "massif" in c:
+                    summit_heading = geo.bearing((clat, clon), c["massif"])
+                    total = np.where(np.abs((AZ - summit_heading + 180) % 360 - 180)
+                                     <= math.degrees(math.atan(W / (2 * f))), total, np.inf)
                 if h_ok is not None:
                     total = np.where(h_ok, total, np.inf)
                 k = int(np.argmin(total))
@@ -1031,7 +1090,7 @@ def _cmd_fit(args) -> None:
                     if line_brg is not None:
                         best["line_brg"] = round(line_brg, 1)
                     if line_pen is not None:
-                        best.update({"dL": round(float(dmins[0][k])), "dC": round(float(dmins[1][k])), "dR": round(float(dmins[2][k])),
+                        best.update({"dL": int(round(dmins[0][k])) if np.isfinite(dmins[0][k]) else None, "dC": int(round(dmins[1][k])) if np.isfinite(dmins[1][k]) else None, "dR": int(round(dmins[2][k])) if np.isfinite(dmins[2][k]) else None,
                                      "line_pen": round(float(line_pen[k]), 3)})
                     best["total"] = round(float(total[k]), 3)
             if best is None:
@@ -1081,6 +1140,19 @@ def _cmd_fit(args) -> None:
         "clusters": clusters_out,
         "cams": recs[:args.keep],
     }
+    margin = args.margin_px if args.margin_px is not None else max(3.0, ridge.get("sampling_error_px", 0))
+    if not math.isfinite(margin) or margin < 0:
+        sys.exit("margin must be finite and non-negative")
+    # Total uses angular units at f0 in px mode, at the winning focal otherwise.
+    scale = f0 if px_metric or not recs else recs[0]["f"]
+    out.update(fit_summary(recs, margin, math.degrees(margin / scale), bool(dem_failed or skipped["missing_dem"])))
+    if not out["discriminating"]:
+        print(f"SKYLINE CANNOT SEPARATE: {out['clusters_within_margin']} clusters within {margin:g} px")
+    out["fit_options"] = {k: str(v.resolve()) if isinstance(v, Path) else v for k, v in vars(args).items()
+                          if k not in ("proxy", "cache", "out", "sheet", "photo", "hits", "at", "select", "cmd")}
+    for opt in ("line", "perp_line"):
+        if out["fit_options"].get(opt):
+            out["fit_options"][opt] = str(Path(out["fit_options"][opt]).resolve())
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"clusters {len(clusters_out)}, camera positions {len(recs)}, skipped {skipped} → {args.out}", file=sys.stderr)
     if skipped["missing_dem"]:
@@ -1178,6 +1250,7 @@ def main() -> None:
 
     v = sub.add_parser("view")
     common(v)
+    v.add_argument("--lift", type=float, default=0, help="additional camera height above the selected eye altitude in metres")
     v.add_argument("--pitch", type=float, default=0, help="pitch of the frame center, looking up is positive: a photo whose horizon sits below its middle was shot looking up (positive pitch)")
     v.add_argument("--vfov", type=float, help="vertical field of view; default derived from hfov for a 3:2 frame")
     v.add_argument("--photo", type=Path, help="scale the photo to the same width and place it above the render for comparison")
@@ -1382,6 +1455,7 @@ cyan dots = photo near points.""")
     ft.add_argument("--flat-w", type=float, default=1.5, help="flatpen weight (default 1.5)")
     ft.add_argument("--flat-step", type=float, default=20, help="take one column every this many pixels in the flat-horizon column range (default 20)")
     ft.add_argument("--line", help="linear infrastructure GeoJSON (output of osm.py geom); if given, adds the left/center/right distance constraint")
+    ft.add_argument("--line-sector", choices=("all","left","center","right"), default="all", help="constrain only the observed sector for a partial line")
     ft.add_argument("--line-dist", help="three distance intervals left:center:right m, e.g. 350-750:550-900:800-1700 (required with --line)")
     ft.add_argument("--line-win", default="-27:-21,-3:3,18:27",
                     help="three bearing windows left/center/right, offset angle ° from the frame center (default -27:-21,-3:3,18:27, set for a 53° horizontal field of view; "
@@ -1395,6 +1469,7 @@ cyan dots = photo near points.""")
     ft.add_argument("--line-reach", type=float, default=3000, help="only consider infrastructure points within this distance of the camera position m (default 3000)")
     ft.add_argument("--skip-tag", action="append", help="in --line, skip lines carrying this tag, key=value, repeatable (default electrified=no; none means skip none)")
     ft.add_argument("--top", type=int, default=20, help="how many top entries to print in the terminal and draw in --sheet (default 20)")
+    ft.add_argument("--margin-px", type=float, help="skyline ambiguity tolerance in pixels")
     ft.add_argument("--keep", type=int, default=5000, help="maximum number of entries written to the cams list (default 5000)")
     ft.add_argument("--sheet", help="overlay sheet jpg of the top --top")
     ft.add_argument("--overlay", "--photo", dest="photo", help="photo for the overlay; if omitted, uses the path recorded in ridge.json")
@@ -1402,7 +1477,12 @@ cyan dots = photo near points.""")
     ft.add_argument("--sheet-width", type=int, default=360, help="width of each overlay image px (default 360)")
     ft.add_argument("--allow-missing", action="store_true", help=MISSING_HELP)
 
+    from _terrain_search import add_commands, search
+    add_commands(sub)
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    if args.cmd in ("massifs", "viewpoints"):
+        search(args, ap, sys.modules[__name__])
+        return
     if args.cmd == "scan":
         _cmd_scan(args)
         return
@@ -1426,6 +1506,10 @@ cyan dots = photo near points.""")
     if math.isnan(ground):
         sys.exit("no elevation at the camera position: the tile under it failed to download")
     eye = args.alt if args.alt is not None else ground + args.height
+    lift = getattr(args, "lift", 0)
+    if not math.isfinite(lift) or lift < 0:
+        sys.exit("--lift must be finite and non-negative")
+    eye += lift
     az = np.linspace(args.heading - args.hfov / 2, args.heading + args.hfov / 2, args.width)
     if eye < ground + 1:
         print(f"note: eye height {eye:.0f} m is below the ground at this point {ground:.0f} m, so nearby terrain will be taken as the skyline (--alt is wrong, or you should use --height)")
@@ -1441,6 +1525,7 @@ cyan dots = photo near points.""")
         print(f"ground {ground:.0f} m, eye height {eye:.0f} m → {args.out}")
         return
 
+    nearby_warning(ang, dist)
     vfov = args.vfov or 2 * math.degrees(math.atan(math.tan(math.radians(args.hfov / 2)) * 2 / 3))
     height = int(args.width * vfov / args.hfov)
     im, sky_ang, sky_dist = render(ang, dist, az, args.pitch, vfov, height)

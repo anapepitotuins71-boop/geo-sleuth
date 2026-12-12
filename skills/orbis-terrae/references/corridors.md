@@ -166,3 +166,8 @@ Features like river islands, whether rivers meet, and river width exclude at a g
 - Using an unverified interpretation as a hard filter: "the angle tower must be on the outer side of the crossing" — the true point was in the batch that got filtered out. Interpretations only rank; when nothing matches, first go back to the filtered-out ones.
 - Excluding because OSM has no result: missing lines are common in Chinese data.
 - Declaring failure when no candidate matches, without going back to check the filter conditions (hard rule 9).
+
+
+### A single tower cropped at the left edge
+
+Record the observation with `board.py clue 'electric tower cropped at left edge' --kind infra --status observed`. With a bounded candidate area, `board.py next` supplies the geometry and scan commands. Compare a skyline-only fit against the suggested left-sector fit. Set the window from the crop and focal length, and vary the assumed distance band. One visible fragment gives neither a tower spacing nor a perpendicular view direction. Inspect the results, including missing OSM coverage, then link the tested artifact with `--resolves`.

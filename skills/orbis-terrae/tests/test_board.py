@@ -49,6 +49,26 @@ class CorridorPendingTests(unittest.TestCase):
     def pending(self):
         return board._corridor_pending(self.read_board())
 
+    def test_fit_import_check_finalize_and_offline_country(self):
+        self.run_board("children","Spain","--timeout","1")
+        self.assertIn("Aragón", self.read_board()["candidates"])
+        checked = self.run_board("check").stdout
+        self.assertIn("no leader",checked)
+        self.assertNotIn("FAIL main answer",checked)
+        part = dict(hit=0,centroid=[41.826,-1.723],radius90_m=400,heading_arc_deg=[358,2],focal_px=[900,925])
+        self.output.write_text(json.dumps(dict(discriminating=False,params=dict(grid_m=100),
+                                               consensus=dict(**part,components=[part]))))
+        for _ in range(2):
+            self.run_board("from-fit",str(self.output))
+        b=self.read_board()
+        self.assertEqual(len(b["evidence"]),1)
+        self.assertEqual(b["clues"][b["evidence"][0]["clue"]]["status"],"computed")
+        self.assertEqual(b["evidence"][0]["lr"],1)
+        out=self.run_board("finalize","--uploaded","none").stdout
+        self.assertIn("location unverified",out)
+        self.assertIn("R90 400 m",out)
+        self.assertIn("area: unverified",out)
+
     def test_alias_is_normalized_when_recorded(self):
         self.clue("infrastructure")
         self.assertEqual(self.read_board()["clues"]["K1"]["kind"], "infra")
