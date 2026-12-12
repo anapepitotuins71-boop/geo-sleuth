@@ -7,6 +7,26 @@ New
 - `board.py pattern <id> ...`: one observed clue per pattern plus country evidence (observed cap 5; closed lists down-weight other country candidates; never excludes; warns when the board's country isn't listed).
 - `references/observe.md` section 7b and a Step 1 bullet in SKILL.md.
 
+Fixes (critical-bug audit, each with a regression test; 231 → 328 tests)
+- `board.py`: the main answer could be a fine candidate inside a lower-ranked or excluded parent. `next`, `check` and `report` now walk levels coarse to fine.
+- `board.py evidence`: `--against A:4` was recorded as support (and `--for A:0.3` as opposition); wrong-direction ratios are now rejected.
+- `board.py apply`: ratio clamped to the clue status's cap (hard rule 9); `--lr` must be > 1; running the same lookup twice no longer counts twice; parents typed without their suffix now receive their children's support (old boards too).
+- `board.py`: southern-hemisphere `--bbox`/`--covers`/`scan-bbox` values were parsed as options; `--covers` far from a candidate counted as coverage and could exclude it; board.json and result.json are written atomically; admin areas without geometry are no longer dropped by `add --from`; `check` needs verified *support* for the main answer.
+- `regions.py`: a `+CC` number matched other countries' area-code tables (+44 20 → Erzurum, +86 10 → Valencia); it is now `not_applicable` there.
+- `clues.py`: `territories --continent "North America"` returned nothing for France/US; Spanish continent names; driving-side words in several languages (any non-"l" word meant right); bare calling codes such as +599.
+- `pose.py`: the horizon/pitch self-check had the sign inverted and told correct cameras to recalibrate; it now also models sea-horizon dip.
+- `geo.py`, `sun.py`: negative coordinates inside compound arguments (`lat,lon:lat,lon`, `@bearing`, elevation ranges) crashed argparse.
+- `terrain.py`: DEM bilinear sampling was half a cell off (10–40 m) and disagreed with the mosaic sampler.
+- `geo.py`: alignment rays used the bearing at the far object instead of the back-bearing at the near one (meridian convergence).
+- `sun.py locate --time-tol`: tolerances under 5 min were ignored and others clipped; `ratio 0` divided by zero. `pose.py check` ignored a fixed roll.
+- `tiles.py`: the scan grid dropped the south/east edge strip and returned zero cells for small bboxes (crashing `sat_scan.py`); x wraps across the antimeridian; invalid y near the poles is skipped.
+- `tiles.py`, `gsv.py`, `baidu_pano.py`: HTTP error bodies and truncated downloads were cached as valid images and served forever.
+- `osm.py intersect` ignored regex and negated tag filters (so crossings were never found); quotes in route queries are escaped; swapped bboxes are rejected instead of returning "nothing found"; truncated cache entries are refetched.
+- `gazetteer.py children --out`: same-name siblings overwrote each other (dropped candidates).
+- `poi.py`: unnamed results swallowed named ones in dedupe; error JSON objects crashed.
+- `match.py`: failed renders (grey placeholders) were ranked as candidates; an empty `--items` crashed.
+- `imgprep.py`: boxes past the edge were padded with black (read as content by OCR); now clamped. `ocr.py` keeps the first pass label for identical text, and `--draw` works on palette/CMYK photos.
+
 ## v2.1 (2026-12-12)
 
 Fixes
