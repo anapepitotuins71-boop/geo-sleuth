@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = []
+# ///
+"""Visual pattern reading: designs you can recognize in a photo without reading a word, and the countries they point to.
+
+The catalog (data/patterns.json) covers writing systems and diacritics, plate designs, roadside bollards, road-sign shapes
+and colors, utility poles, road markings, post boxes and roof habits. Each entry says what to look for, which countries it
+points to, how strong it is, when it misleads, and an image search to compare against. Nothing goes online.
+
+  checklist [--category c]      what to look for in the photo, grouped by category (go through it with the edge crops)
+  list [--category c]           one line per pattern: id, strength, countries
+  search <words>                find pattern ids from a description ("yellow center line", "orange reflector")
+  show <id>                     full entry
+  match <id> [<id> ...]         combine several observed patterns into a country ranking (likelihood ratios multiply)
+  country <cc|name>             what the catalog expects to see in a country: use it to write falsification conditions
+
+Recording on the board: `board.py pattern <id> [<id> ...] --file crop.png` adds one observed clue per pattern and
+country-level evidence (observed: likelihood ratio capped at 5, can rank but never exclude).
+
+Scoring (shared with board.py): listed countries strong 5 / medium 3 / weak 1.5; 'also' countries the square root of that;
+'against' countries, and for a 'closed' pattern every other country, 1/3 (strong), 1/2 (medium), 1/1.5 (weak).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+DATA = Path(__file__).parent.parent / "data"
+LR_FOR = {"strong": 5.0, "medium": 3.0, "weak": 1.5}
+LR_AGAINST = {"strong": 3.0, "medium": 2.0, "weak": 1.5}
+EXTRA_NAMES = {"XK": "Kosovo"}   # not in ISO 3166-1, so not in country_names.json
+
+_CAT: dict | None = None
+_NAMES: dict | None = None
+
+
+def catalog() -> dict:
+    global _CAT
+    if _CAT is None:
+        f = DATA / "patterns.json"
+        if not f.exists():
+            sys.exit(f"{f} not found: reinstall the skill folder")
+        _CAT = json.loads(f.read_text(encoding="utf-8"))
+    return _CAT
+
+
+def patterns() -> list[dict]:
+    return catalog()["patterns"]
+
+
+def _names() -> dict:
+    global _NAMES
+    if _NAMES is None:
+        f = DATA / "country_names.json"
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        _NAMES = {"iso": d.get("iso3166") or {}, "aliases": d.get("aliases") or {}}
+    return _NAMES
+
+
+def country_name(code: str) -> str:
+    return EXTRA_NAMES.get(code) or (_names()["iso"].get(code) or [code])[0]
+
+
+def _fold(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s or "")
+    return re.sub(r"[^a-z0-9]", "", "".join(ch for ch in s if not unicodedata.combining(ch)).lower())
+
+
+def country_code(name: str) -> str | None:
+    """ISO alpha-2 code for a code, English name or alias; None when unknown."""
+    n = (name or "").strip().split(" (")[0]
+    if not n:
+        return None
+    if len(n) == 2 and n.isalpha():
+        up = n.upper()
+        if up in _names()["iso"] or up in EXTRA_NAMES:
+            return up
+    n = _names()["aliases"].get(n, n)
+    f = _fold(n)
+    for code, names in list(_names()["iso"].items()) + [(k, [v]) for k, v in EXTRA_NAMES.items()]:
+        if any(_fold(x) == f for x in names):
+            return code
+    return None
+
+
+def get(pid: str) -> dict:
+    for p in patterns():
+        if p["id"] == pid:
+            return p
+    close = [p["id"] for p in search(pid.replace("-", " "))][:5]
+    sys.exit(f"No pattern '{pid}'." + (f" Did you mean: {', '.join(close)}?" if close else " `patterns.py search <words>` finds ids."))
+
+
+def search(text: str) -> list[dict]:
+    words = [_fold(w) for w in text.split() if _fold(w)]
+    scored = []
+    for p in patterns():
+        hay = _fold(" ".join([p["id"], p["name"], p["look_for"], p["category"], p.get("within", "")]))
+        hits = sum(1 for w in words if w in hay)
+        if hits:
+            scored.append((hits, p))
+    scored.sort(key=lambda t: -t[0])
+    return [p for _, p in scored]
+
+
+def weights(p: dict, universe: set[str] | None = None) -> dict[str, float]:
+    """Likelihood ratio per country code for one observed pattern. `universe`: the other countries a closed pattern down-weights."""
+    s = p["strength"]
+    w: dict[str, float] = {}
+    for c in p.get("countries", []):
+        w[c] = LR_FOR[s]
+    for c in p.get("also", []):
+        w.setdefault(c, math.sqrt(LR_FOR[s]))
+    for c in p.get("against", []):
+        w[c] = 1 / LR_AGAINST[s]
+    if p.get("closed"):
+        for c in universe or ():
+            w.setdefault(c, 1 / LR_AGAINST[s])
+    return w
+
+
+def match(ids: list[str]) -> dict:
+    ps = [get(i) for i in ids]
+    universe = {c for p in ps for c in p.get("countries", []) + p.get("also", []) + p.get("against", [])}
+    score = {c: 1.0 for c in universe}
+    support: dict[str, list[str]] = {c: [] for c in universe}
+    oppose: dict[str, list[str]] = {c: [] for c in universe}
+    for p in ps:
+        for c, lr in weights(p, universe).items():
+            score[c] *= lr
+            (support if lr > 1 else oppose)[c].append(p["id"])
+    ranking = sorted(universe, key=lambda c: (-score[c], c))
+    return {"patterns": [{"id": p["id"], "name": p["name"], "strength": p["strength"], "closed": p.get("closed", False),
+                          "within": p.get("within", "")} for p in ps],
+            "ranking": [{"code": c, "name": country_name(c), "lr": round(score[c], 3), "support": support[c], "oppose": oppose[c]}
+                        for c in ranking]}
+
+
+def _fmt_countries(p: dict) -> str:
+    out = ", ".join(p.get("countries", []))
+    if p.get("also"):
+        out += (" + also " if out else "also ") + ", ".join(p["also"])
+    if p.get("against"):
+        out += ("; " if out else "") + "against " + ", ".join(p["against"])
+    return out + (" (closed)" if p.get("closed") else "")
+
+
+def cmd_checklist(args) -> None:
+    cats = catalog()["_meta"].get("categories", {})
+    for cat, desc in cats.items():
+        if args.category and cat != args.category:
+            continue
+        print(f"## {cat}: {desc}")
+        for p in patterns():
+            if p["category"] == cat:
+                print(f"- [{p['id']}] {p['name']}: {p['look_for']}")
+        print()
+    print("Record each pattern you actually see: `board.py pattern <id> --file <zoomed crop>`. Seen but unsure → describe it with "
+          "`board.py clue --status observed` instead; a wrong id is worse than none.")
+
+
+def cmd_list(args) -> None:
+    for p in patterns():
+        if args.category and p["category"] != args.category:
+            continue
+        print(f"{p['id']:36} {p['strength']:6} {_fmt_countries(p)}")
+
+
+def cmd_search(args) -> None:
+    hits = search(" ".join(args.words))
+    if not hits:
+        print("No pattern matches; describe the object with `board.py clue --status observed` instead.")
+    for p in hits[: args.limit]:
+        print(f"{p['id']:36} {p['name']}  →  {_fmt_countries(p)}")
+
+
+def cmd_show(args) -> None:
+    p = get(args.id)
+    if args.json:
+        print(json.dumps(p, ensure_ascii=False, indent=1))
+        return
+    print(f"{p['id']}  [{p['category']}, {p['strength']}]  {p['name']}")
+    print(f"  Look for: {p['look_for']}")
+    print(f"  Points to: {', '.join(f'{c} {country_name(c)}' for c in p.get('countries', [])) or '—'}")
+    for key, label in (("also", "Also (half weight)"), ("against", "Against")):
+        if p.get(key):
+            print(f"  {label}: {', '.join(f'{c} {country_name(c)}' for c in p[key])}")
+    if p.get("closed"):
+        print("  Closed list: other country candidates are down-weighted")
+    if p.get("within"):
+        print(f"  Within the country: {p['within']}")
+    print(f"  Counterexamples: {p['counterexamples']}")
+    if p.get("compare"):
+        print(f"  Compare: image search \"{p['compare']}\" (replace <…>) and put the result next to your crop before recording")
+    print(f"  Sources: {'; '.join(p.get('sources', []))}")
+
+
+def cmd_match(args) -> None:
+    r = match(args.ids)
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return
+    print(f"{len(r['patterns'])} patterns: " + ", ".join(f"{p['id']} ({p['strength']})" for p in r["patterns"]))
+    for row in r["ranking"][: args.limit]:
+        line = f"  {row['code']} {row['name']:28} ×{row['lr']:<7g} for: {', '.join(row['support']) or '—'}"
+        if row["oppose"]:
+            line += f"  against: {', '.join(row['oppose'])}"
+        print(line)
+    if len(r["ranking"]) > args.limit:
+        print(f"  … {len(r['ranking'])} countries in total; raise --limit")
+    for p in r["patterns"]:
+        if p["within"]:
+            print(f"  {p['id']}: {p['within']}")
+    print("Patterns are observations: they rank countries, they never exclude one. Countries no pattern mentions are left at ×1, not ruled out.")
+
+
+def cmd_country(args) -> None:
+    code = country_code(args.name)
+    if not code:
+        sys.exit(f"Unknown country '{args.name}': use the ISO code (ES, JP) or the English name")
+    print(f"{code} {country_name(code)}")
+    for key, label in (("countries", "expected"), ("also", "possible"), ("against", "unexpected")):
+        rows = [p for p in patterns() if code in p.get(key, [])]
+        if rows:
+            print(f"  {label}:")
+            for p in rows:
+                print(f"    [{p['id']}] {p['name']} ({p['strength']})" + (f"  {p['within']}" if key == "countries" and p.get("within") else ""))
+    closed = [p for p in patterns() if p.get("closed") and code not in p.get("countries", []) + p.get("also", [])]
+    other = [p["id"] for p in closed if p["category"] != "script"]
+    if closed:
+        print(f"  unexpected (closed patterns that don't list it): {', '.join(other) or '—'}"
+              + (f" + {len(closed) - len(other)} script patterns" if len(closed) > len(other) else ""))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("checklist")
+    c.add_argument("--category")
+    ls = sub.add_parser("list")
+    ls.add_argument("--category")
+    s = sub.add_parser("search")
+    s.add_argument("words", nargs="+")
+    s.add_argument("--limit", type=int, default=10)
+    sh = sub.add_parser("show")
+    sh.add_argument("id")
+    sh.add_argument("--json", action="store_true")
+    m = sub.add_parser("match")
+    m.add_argument("ids", nargs="+")
+    m.add_argument("--json", action="store_true")
+    m.add_argument("--limit", type=int, default=15)
+    co = sub.add_parser("country")
+    co.add_argument("name")
+    args = ap.parse_args()
+    {"checklist": cmd_checklist, "list": cmd_list, "search": cmd_search, "show": cmd_show, "match": cmd_match,
+     "country": cmd_country}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    main()
