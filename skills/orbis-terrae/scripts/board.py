@@ -97,6 +97,10 @@ def _norm(s: str) -> str:
     return re.sub(r"[\s（）()]", "", s or "").rstrip("市省区县自治州自治县自治区特别行政区")
 
 
+def _next_clue_id(b):
+    return "K" + str(max((int(k[1:]) for k in b["clues"] if re.fullmatch(r"K\d+", k)), default=0) + 1)
+
+
 def _clue_kind(kind: str) -> str:
     # Accept the long spelling in new clues and in boards written by older versions.
     return "infra" if kind.strip().lower() in ("infra", "infrastructure") else kind
@@ -221,7 +225,7 @@ PATTERN_FAMILIES = {"plates": "vehicles", "markings": "road", "bollards": "road"
 def evidence_log_weight(b, evidence):
     """Bound correlated observations before adding verified evidence and priors."""
     import patterns
-    groups = {}
+    observations = {}
     verified = 0.0
     for item in evidence:
         clue = b["clues"][item["clue"]]
@@ -230,12 +234,20 @@ def evidence_log_weight(b, evidence):
             verified += value
             continue
         kind = clue["kind"]
+        identity = clue.get("feature", item["clue"])
         if kind == "pattern":
             pid = clue["text"].partition(":")[0].removeprefix("pattern ")
+            identity = pid
             kind = (patterns.get_or_none(pid) or {}).get("category", kind)
         family = PATTERN_FAMILIES.get(kind, {"infra": "infrastructure", "driving-side": "vehicles",
                                              "plate": "vehicles", "letters": "script",
                                              "language": "script"}.get(kind, kind))
+        key = (family, identity)
+        # A pattern recorded through both entry points is still one observation.
+        if abs(value) > abs(observations.get(key, 0)):
+            observations[key] = value
+    groups = {}
+    for (family, _), value in observations.items():
         groups[family] = groups.get(family, 0) + value
     weak = sum(max(-math.log(5), min(math.log(5), v)) for v in groups.values())
     return verified + max(-math.log(12), min(math.log(12), weak))
@@ -576,7 +588,7 @@ def _child_level(b: dict, args, gz_out: str) -> tuple[str, str]:
 
 def cmd_clue(args, p: Path) -> None:
     b = _load(p)
-    kid = f"K{len(b['clues']) + 1}"
+    kid = _next_clue_id(b)
     if args.status not in STATUS:
         sys.exit(f"--status must be one of {STATUS}: observed=shape/color seen directly in the image, read=text/numbers read, inferred=inference (building about 8 floors, road going uphill), computed=computed by a script")
     resolves = list(dict.fromkeys(getattr(args, "resolves", None) or []))
@@ -1049,12 +1061,15 @@ def cmd_report(args, p: Path) -> None:
         if args.merge:
             sys.exit("Private interior: use the standalone coarse report; merging a coordinate report is disabled.")
         rows = [r for r in _scores(b, "country", args.prior_by) if not r["excluded"]]
-        print(json.dumps({"privacy": "Private interior: maximum precision is city or neighbourhood.",
+        print(json.dumps({"scene_first_pass": b.get("coarse_first_pass"),
+                          "privacy": "Private interior: maximum precision is city or neighbourhood.",
                           "countries": [r["name"] for r in rows[:3]]}, ensure_ascii=False))
         return
     lv, rows, alive = _frontier_rows(b, args.prior_by)
     rep = {"candidate_levels": {}, "main": None, "alternatives": [], "excluded": [], "unused_clues": [],
            "downweighted_not_excluded": [], "falsify": b["falsify"]}
+    if "coarse_first_pass" in b:
+        rep = {"scene_first_pass": b["coarse_first_pass"], **rep}
     for l2 in LEVELS:
         lrows = _scores(b, l2, args.prior_by)
         if lrows:
@@ -1226,7 +1241,7 @@ def cmd_apply(args, p: Path) -> str:
             if args.file and not b["clues"][kid].get("file"):
                 b["clues"][kid]["file"] = args.file
     if not kid:
-        kid = f"K{len(b['clues']) + 1}"
+        kid = _next_clue_id(b)
         b["clues"][kid] = {"text": text, "kind": args.kind, "status": "read",
                            "file": args.file or "", "source": d.get("source", ""), "used": False}
     if not matches:
@@ -1361,7 +1376,7 @@ def cmd_pattern(args, p: Path) -> None:
             if args.file:
                 b["clues"][kid]["file"] = args.file
         else:
-            kid = f"K{len(b['clues']) + 1}"
+            kid = _next_clue_id(b)
             b["clues"][kid] = {"text": f"pattern {pid}: {pt['name']}", "kind": "pattern", "status": "observed",
                                "file": args.file or "", "source": args.source or "", "used": False}
         listed, also = pt["countries"], pt["also"]
@@ -1518,7 +1533,7 @@ def cmd_ingest(args, p: Path) -> None:
         if not new and LR_CAP[status] > LR_CAP.get(b["clues"][kid].get("status"), 3.0):
             b["clues"][kid]["status"] = status    # a later intake read it better (a second OCR reader agreed)
         if new:
-            kid = f"K{len(b['clues']) + 1}"
+            kid = _next_clue_id(b)
             while kid in b["clues"]:
                 kid = f"K{int(kid[1:]) + 1}"
         have = set(applied_ok.get(kid, []))
