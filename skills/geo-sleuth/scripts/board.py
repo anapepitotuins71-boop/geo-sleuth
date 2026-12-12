@@ -1260,10 +1260,12 @@ def cmd_pattern(args, p: Path) -> None:
     ctx = ((regions.resolve(b["country"]) or {}).get("code") or patterns.country_code(b["country"])) if b.get("country") else None
     cap = LR_CAP["observed"]
     pts = [patterns.get(pid) for pid in dict.fromkeys(args.ids)]
-    # Pass 1: narrow patterns create their country candidates, so broad patterns given in the same call score them too
+    if len(pts) < len(args.ids):
+        print("Repeated ids counted once: one observation is one piece of evidence.")
+    # Pass 1: narrow patterns create their country candidates (listed and 'also'), so broad patterns given in the same call score them too
     for pt in pts:
-        if len(pt["countries"]) <= args.add_max:
-            for code in pt["countries"]:
+        if len(pt["countries"]) + len(pt["also"]) <= args.add_max:
+            for code in pt["countries"] + pt["also"]:
                 if not _country_cand(b, code):
                     _ensure(b, "country", patterns.country_name(code), None, code, None, f"from pattern {pt['id']}")
     for pt in pts:
@@ -1283,7 +1285,7 @@ def cmd_pattern(args, p: Path) -> None:
         same_cat = {k for k, c in b["clues"].items() if k != kid and c.get("kind") == "pattern"
                     and (patterns.get_or_none(c["text"].split(":")[0][len("pattern "):]) or {}).get("category") == pt["category"]}
         touched = []
-        for code, lr in patterns.weights(pt, universe).items():
+        for code, lr in patterns.weights(pt, universe, args.official).items():
             k = _country_cand(b, code)
             if not k or b["candidates"][k].get("status") == "excluded":
                 continue
@@ -1297,9 +1299,12 @@ def cmd_pattern(args, p: Path) -> None:
             b["clues"][kid]["used"] = True
         _log(b, f"pattern {pid} → {touched}")
         print(f"{kid}: {pid} [{pt['strength']}] → {', '.join(touched) or 'no country candidates touched'}")
-        if not touched and len(listed) > args.add_max:
-            print(f"  {len(listed)} countries listed (more than --add-max {args.add_max}): none added. Put the country candidates on the board first "
-                  f"(`patterns.py match <ids>` ranks them) and re-run: the clue {kid} is updated, not duplicated. Or pass --add-max {len(listed)}.")
+        if pt.get("closed") and not patterns.closed(pt, args.official):
+            print("  Scored as an open list: other countries were not down-weighted. If the writing is on official/public signs or "
+                  f"repeated across the scene, re-run with --official (the clue {kid} is updated).")
+        if not touched and len(listed) + len(also) > args.add_max:
+            print(f"  {len(listed) + len(also)} countries listed (more than --add-max {args.add_max}): none added. Put the country candidates on the board first "
+                  f"(`patterns.py match <ids>` ranks them) and re-run: the clue {kid} is updated, not duplicated. Or pass --add-max {len(listed) + len(also)}.")
         conflict = ctx in pt["against"] if not (listed or also) else (ctx in pt["against"] or ctx not in listed + also)
         if ctx and conflict:
             print(f"  Warning: the board's country is {ctx}, which this pattern "
@@ -1578,7 +1583,8 @@ def main() -> None:
     pt_.add_argument("ids", nargs="+", help="pattern ids from `patterns.py checklist` / `search`")
     pt_.add_argument("--file", help="zoomed crop showing the pattern")
     pt_.add_argument("--source", help="where in the image")
-    pt_.add_argument("--add-max", type=int, default=8, help="add missing country candidates only when the pattern lists at most this many (default 8)")
+    pt_.add_argument("--add-max", type=int, default=8, help="add missing country candidates (listed and 'also') only when the pattern names at most this many (default 8)")
+    pt_.add_argument("--official", action="store_true", help="the writing is on official/public signage or repeated across the scene: script patterns' closed lists down-weight other countries")
 
     ig = sub.add_parser("ingest", help="record the clues intake.py found (intake.json) and apply calling-code lookups and country hints")
     ig.add_argument("intake", help="intake.json, or the intake output folder")

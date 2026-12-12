@@ -41,7 +41,7 @@ Tests: `tests/test_intake_clues.py` (33 offline tests, including the false posit
 ### Pattern reading
 
 - Pattern reading: `patterns.py` with a catalog of 100+ visual patterns (`data/patterns.json`) that point to countries without reading a word: writing systems and diacritics, plate designs, bollards, warning-sign shapes and stop-sign words, utility poles, road-line colors, post boxes, roof habits. Each entry has strength, counterexamples and a compare image search. `checklist`, `search`, `show`, `match` (several patterns → country ranking), `country` (what a candidate should show).
-- `board.py pattern <id> ...`: one observed clue per pattern plus country evidence (observed cap 5, also per category, so related patterns don't stack; closed lists down-weight other country candidates; never excludes; re-running a pattern updates its clue; warns when the board's country isn't listed or is argued against).
+- `board.py pattern <id> ...`: one observed clue per pattern plus country evidence (observed cap 5, also per category, so related patterns don't stack; closed lists down-weight other country candidates; never excludes; re-running a pattern updates its clue; repeated ids count once; 'also' countries are created too; script patterns down-weight other countries only with `--official` (official/public signage); warns when the board's country isn't listed or is argued against).
 - `references/observe.md` section 7b and a Step 1 bullet in SKILL.md.
 
 ### Fixes (critical-bug audit, each with a regression test; 231 → 328 tests)

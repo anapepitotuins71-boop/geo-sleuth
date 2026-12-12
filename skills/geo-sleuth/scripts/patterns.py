@@ -22,7 +22,8 @@ country-level evidence (observed: likelihood ratio capped at 5, can rank but nev
 updates its clue; patterns that list few countries create those candidates first, so the order of ids doesn't matter.
 
 Scoring (shared with board.py): listed countries strong 5 / medium 3 / weak 1.5; 'also' countries the square root of that;
-'against' countries, and for a 'closed' pattern every other country, 1/3 (strong), 1/2 (medium), 1/1.5 (weak).
+'against' countries, and for a 'closed' pattern every other country, 1/3 (strong), 1/2 (medium), 1/1.5 (weak). Script patterns
+are closed only with --official (seen on official/public signage or repeated): writing travels with restaurants and diaspora shops.
 """
 from __future__ import annotations
 
@@ -124,7 +125,13 @@ def search(text: str) -> list[dict]:
     return [p for _, p in scored]
 
 
-def weights(p: dict, universe: set[str] | None = None) -> dict[str, float]:
+def closed(p: dict, official: bool = False) -> bool:
+    """Does the closed list down-weight other countries? Writing is carried abroad (restaurants, diaspora shops, imported goods),
+    so a script pattern counts as closed only when it was seen on official or public signage, or repeated across the scene."""
+    return bool(p.get("closed")) and (p["category"] != "script" or official)
+
+
+def weights(p: dict, universe: set[str] | None = None, official: bool = False) -> dict[str, float]:
     """Likelihood ratio per country code for one observed pattern. `universe`: the other countries a closed pattern down-weights."""
     s = p["strength"]
     w: dict[str, float] = {}
@@ -134,24 +141,25 @@ def weights(p: dict, universe: set[str] | None = None) -> dict[str, float]:
         w.setdefault(c, math.sqrt(LR_FOR[s]))
     for c in p.get("against", []):
         w[c] = 1 / LR_AGAINST[s]
-    if p.get("closed"):
+    if closed(p, official):
         for c in universe or ():
             w.setdefault(c, 1 / LR_AGAINST[s])
     return w
 
 
-def match(ids: list[str]) -> dict:
-    ps = [get(i) for i in ids]
+def match(ids: list[str], official: bool = False) -> dict:
+    ps = [get(i) for i in dict.fromkeys(ids)]   # one observation counts once
     universe = {c for p in ps for c in p.get("countries", []) + p.get("also", []) + p.get("against", [])}
     score = {c: 1.0 for c in universe}
     support: dict[str, list[str]] = {c: [] for c in universe}
     oppose: dict[str, list[str]] = {c: [] for c in universe}
     for p in ps:
-        for c, lr in weights(p, universe).items():
+        for c, lr in weights(p, universe, official).items():
             score[c] *= lr
             (support if lr > 1 else oppose)[c].append(p["id"])
     ranking = sorted(universe, key=lambda c: (-score[c], c))
-    return {"patterns": [{"id": p["id"], "name": p["name"], "strength": p["strength"], "closed": p.get("closed", False),
+    return {"others_lr": 1.0, "official": official,
+            "patterns": [{"id": p["id"], "name": p["name"], "strength": p["strength"], "closed": closed(p, official),
                           "within": p.get("within", "")} for p in ps],
             "ranking": [{"code": c, "name": country_name(c), "lr": round(score[c], 3), "support": support[c], "oppose": oppose[c]}
                         for c in ranking]}
@@ -217,18 +225,29 @@ def cmd_show(args) -> None:
 
 
 def cmd_match(args) -> None:
-    r = match(args.ids)
+    if len(set(args.ids)) < len(args.ids):
+        print("Repeated ids counted once: one observation is one piece of evidence.")
+    r = match(args.ids, args.official)
     if args.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return
     print(f"{len(r['patterns'])} patterns: " + ", ".join(f"{p['id']} ({p['strength']})" for p in r["patterns"]))
+    others_shown = False
     for row in r["ranking"][: args.limit]:
+        if not others_shown and row["lr"] < 1:
+            print("  -- every country not listed here ×1 --")
+            others_shown = True
         line = f"  {row['code']} {row['name']:28} ×{row['lr']:<7g} for: {', '.join(row['support']) or '—'}"
         if row["oppose"]:
             line += f"  against: {', '.join(row['oppose'])}"
         print(line)
     if len(r["ranking"]) > args.limit:
         print(f"  … {len(r['ranking'])} countries in total; raise --limit")
+    if not others_shown and len(r["ranking"]) <= args.limit:
+        print("  -- every country not listed here ×1 --")
+    skipped = [p["id"] for p in map(get, dict.fromkeys(args.ids)) if p.get("closed") and not closed(p, args.official)]
+    if skipped:
+        print(f"  Script patterns scored as open lists ({', '.join(skipped)}): pass --official if the writing is on official/public signs or repeated across the scene.")
     for p in r["patterns"]:
         if p["within"]:
             print(f"  {p['id']}: {p['within']}")
@@ -270,6 +289,7 @@ def main() -> None:
     m.add_argument("ids", nargs="+")
     m.add_argument("--json", action="store_true")
     m.add_argument("--limit", type=int, default=15)
+    m.add_argument("--official", action="store_true", help="the writing is on official/public signage or repeated: script patterns' closed lists apply")
     co = sub.add_parser("country")
     co.add_argument("name")
     args = ap.parse_args()
