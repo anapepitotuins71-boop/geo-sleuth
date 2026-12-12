@@ -50,6 +50,22 @@
     <p class="small">Este modo rápido incluye el método y respuestas breves; las tablas completas se añaden con la opción de abajo.</p>
   </section>
 
+  <section class="card" aria-labelledby="update-title">
+    <span class="tag">Si ya tienes Orbis Terrae</span>
+    <h2 id="update-title">Actualizar sin descargar todo</h2>
+    <p class="hint" id="update-hint">Sin volver a descargar el archivo de 1,9 MB: copia este aviso breve y pégalo en Gemini para actualizar tu skill guardada con el módulo «marcas y modelos» (o añade solo 05-brands.md, 85 kB).</p>
+    <div class="actions">
+      <button id="copy-update" type="button">Actualizar: copiar solo novedades</button>
+      <a id="download-module" class="button secondary" href="novedades/05-brands.md" download="05-brands.md">Descargar solo módulo nuevo · 85 kB</a>
+    </div>
+    <p class="status" id="update-status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Qué incluye esta actualización</summary>
+      <p class="small">Añade la pista <strong>«marcas y modelos»</strong> (120 marcas de calzado, ropa y uniformes en <code>05-brands.md</code>), con regla fija de privacidad (solo prendas y logotipos, nunca personas ni caras), peso limitado (≤×3) y sin exclusión de países. También puedes <a id="download-update-text" href="actualizacion/gemini.txt" download>descargar el aviso de actualización en texto</a>.</p>
+      <p class="small">Una página web no puede modificar tu cuenta de IA por sí sola: este botón copia únicamente las novedades para pegarlas en tu chat, Proyecto o skill existente. En Gemini, si importaste el <code>SKILL.md</code> completo y tu cuenta no edita skills desde el chat, reemplázalo cuando quieras o adjunta solo <code>05-brands.md</code>.</p>
+    </details>
+  </section>
+
   <section class="card" aria-labelledby="complete-title">
     <p class="step">Opcional · con todas las tablas</p>
     <h2 id="complete-title">Guardar para las próximas fotos</h2>
@@ -100,6 +116,9 @@
     open.textContent = '2. Abrir ' + spec.label + ' ↗';
     instructions.value = spec.prompt;
     document.getElementById('download-text').href = 'instrucciones/' + active + '.txt';
+    document.getElementById('update-hint').textContent = spec.update_hint;
+    document.getElementById('download-update-text').href = 'actualizacion/' + active + '.txt';
+    document.getElementById('download-module').style.display = spec.update_download ? 'flex' : 'none';
     document.getElementById('save-title').textContent = spec.saved;
     const steps = document.getElementById('save-steps');
     steps.replaceChildren();
@@ -108,8 +127,10 @@
     }
     document.getElementById('platform-source').href = spec.source;
     copy.textContent = '1. Copiar instrucciones';
+    document.getElementById('copy-update').textContent = 'Actualizar: copiar solo novedades';
     document.getElementById('copy-save').textContent = 'Copiar texto para guardar';
     status.textContent = '';
+    document.getElementById('update-status').textContent = '';
     document.getElementById('save-status').textContent = '';
   }
   async function copyText(text, button, message) {
@@ -127,6 +148,8 @@
     }
   }
   copy.addEventListener('click', () => copyText(platforms[active].prompt, copy, status));
+  const updateBtn = document.getElementById('copy-update');
+  updateBtn.addEventListener('click', () => copyText(platforms[active].update_text, updateBtn, document.getElementById('update-status')));
   const save = document.getElementById('copy-save');
   save.addEventListener('click', () => copyText(platforms[active].saved_text, save, document.getElementById('save-status')));
   selector.addEventListener('change', () => {

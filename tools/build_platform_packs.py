@@ -296,12 +296,31 @@ def mobile_files(out: Path, knowledge: list[Path]) -> None:
               "que no has instalado nada. Después pídeme una foto.\n\n" + body)
     (out / "instalar-en-gemini.txt").write_text(prompt, encoding="utf-8")
     platforms = load_json(PLAT / "mobile-platforms.json")
+    brands_delta = (
+        "## Novedad: pista «marcas y modelos» (calzado, ropa y uniformes)\n\n"
+        "- **Regla fija de privacidad:** inspecciona únicamente prendas, calzado, uniformes y logotipos visibles. "
+        "Nunca identifiques a personas, infieras rasgos personales ni uses la cara.\n"
+        "- **Peso limitado y sin exclusión:** trata las marcas y uniformes como lista abierta y pista blanda "
+        "(tope combinado ≤×3 por país; entradas `unverified` ≤×1,3). Nunca penalices ni excluyas países no listados, "
+        "ni confirmes una ubicación solo con ropa o uniformes.\n"
+        "- **Cautelas:** la ropa viaja (turistas, e-commerce, segunda mano, diáspora); comprueba el emblema o texto "
+        "(no solo el color del uniforme) y revisa homónimos o salidas de mercado (Munich es español, Woolworths AU≠ZA, "
+        "Migros CH≠TR, Penneys solo IE, Getir/Deliveroo/Glovo cambiaron mercados).\n"
+        "- **Acotado con coordenadas:** si ya hay zona o coordenadas candidatas, busca tiendas, sucursales o sedes "
+        "cercanas de esa marca en mapas/OpenStreetMap (Overpass); que no aparezca una tienda nunca descarta la zona.\n"
+        "- **Catálogo de referencia:** si adjunto `05-brands.md`, consúltalo antes de responder de memoria "
+        "(en entornos con código usa `scripts/brands.py` y `board.py brand`)."
+    )
     install = out / "mobile-install"
     install.mkdir()
+    updates = out / "mobile-update"
+    updates.mkdir()
     for key, spec in platforms.items():
         spec["prompt"] = spec["lead"] + ("" if spec.get("repository") else "\n\n" + body)
         spec["saved_text"] = spec["lead"] if spec.get("repository") else body
+        spec["update_text"] = spec["update_lead"] + ("" if spec.get("repository") else "\n\n" + brands_delta)
         (install / f"{key}.txt").write_text(spec["prompt"], encoding="utf-8")
+        (updates / f"{key}.txt").write_text(spec["update_text"], encoding="utf-8")
     (out / "mobile-platforms.json").write_text(json.dumps(platforms, ensure_ascii=False), encoding="utf-8")
     complete = out / "gemini-single-file"
     complete.mkdir()

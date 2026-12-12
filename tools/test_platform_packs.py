@@ -65,6 +65,9 @@ class PortablePackages(unittest.TestCase):
         self.assertIn("navigator.clipboard.writeText", page)
         self.assertIn("instructions.setSelectionRange", page)
         self.assertIn("aria-live=\"polite\"", page)
+        self.assertIn('id="copy-update"', page)
+        self.assertIn('href="novedades/05-brands.md"', page)
+        self.assertEqual((self.site / "novedades/05-brands.md").read_bytes(), (self.packs / "knowledge/05-brands.md").read_bytes())
         self.assertNotIn("<script src=", page)
         self.assertTrue((self.site / ".nojekyll").exists())
 
@@ -73,7 +76,10 @@ class PortablePackages(unittest.TestCase):
         self.assertEqual(set(configs), {"gemini", "chatgpt", "claude", "deepseek", "codex", "antigravity"})
         for key, spec in configs.items():
             self.assertEqual((self.site / "instrucciones" / f"{key}.txt").read_text(), spec["prompt"])
+            self.assertEqual((self.site / "actualizacion" / f"{key}.txt").read_text(), spec["update_text"])
             self.assertIn("Orbis Terrae", spec["prompt"])
+            self.assertIn("marcas y modelos", spec["update_text"].lower())
+            self.assertTrue(spec["update_hint"])
             self.assertTrue(spec["url"].startswith("https://"))
             self.assertGreaterEqual(len(spec["steps"]), 3)
             self.assertTrue(spec["saved_text"])

@@ -1,0 +1,9 @@
+Actualización incremental de Orbis Terrae (añadir al final de las instrucciones de tu Proyecto sin sustituir lo anterior):
+
+## Novedad: pista «marcas y modelos» (calzado, ropa y uniformes)
+
+- **Regla fija de privacidad:** inspecciona únicamente prendas, calzado, uniformes y logotipos visibles. Nunca identifiques a personas, infieras rasgos personales ni uses la cara.
+- **Peso limitado y sin exclusión:** trata las marcas y uniformes como lista abierta y pista blanda (tope combinado ≤×3 por país; entradas `unverified` ≤×1,3). Nunca penalices ni excluyas países no listados, ni confirmes una ubicación solo con ropa o uniformes.
+- **Cautelas:** la ropa viaja (turistas, e-commerce, segunda mano, diáspora); comprueba el emblema o texto (no solo el color del uniforme) y revisa homónimos o salidas de mercado (Munich es español, Woolworths AU≠ZA, Migros CH≠TR, Penneys solo IE, Getir/Deliveroo/Glovo cambiaron mercados).
+- **Acotado con coordenadas:** si ya hay zona o coordenadas candidatas, busca tiendas, sucursales o sedes cercanas de esa marca en mapas/OpenStreetMap (Overpass); que no aparezca una tienda nunca descarta la zona.
+- **Catálogo de referencia:** si adjunto `05-brands.md`, consúltalo antes de responder de memoria (en entornos con código usa `scripts/brands.py` y `board.py brand`).

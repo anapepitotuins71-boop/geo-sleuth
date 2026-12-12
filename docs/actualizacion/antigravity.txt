@@ -1,0 +1,1 @@
+Actualiza el repositorio adjunto anapepitotuins71-boop/orbis-terrae (git pull en la rama activa o master cuando se fusione) sin volver a adjuntarlo y utiliza el nuevo módulo «marcas y modelos» (skills/orbis-terrae/scripts/brands.py, data/brands.json y board.py brand). No hagas push ni cambies archivos salvo que yo lo pida.
