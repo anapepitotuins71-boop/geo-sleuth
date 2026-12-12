@@ -29,6 +29,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -50,7 +51,7 @@ def _get(url: str, path: Path, proxy: str | None) -> bool:
     a timed-out transfer or an HTTP error page used to be left at `path` and then served from the cache forever."""
     if path.exists() and path.stat().st_size > 1000:
         return True
-    tmp = path.with_name(f"{path.name}.{os.getpid()}.part")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.part")   # unique per thread: fetch runs 16 workers
     cmd = ["curl", "-q", "-s", "-f", "-m", "60", "-o", str(tmp), url]
     cmd += curl_args(proxy)
     try:

@@ -1,0 +1,71 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^[A-Z](?=[A-Z]{2}\\d{3,4}$)",
+  "usage": "standard Philippine 4-wheel plate (3 letters + 3–4 digits): NBC 1234, GAC 123",
+  "note": "First letter designates the LTO regional office of registration. S is reserved for government vehicles nationwide and omitted here. F, G and Y also cover Negros Island Region (split from Regions VI and VII under RA 12000 in 2024).",
+  "miss_note": "S (government vehicle), O/Q (unused), motorcycle plate format, or foreign plate",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Philippines"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 23
+ },
+ "entries": {
+  "A": [
+   {"admin1": "Ilocos Region"},
+   {"admin1": "Cordillera Administrative Region"}
+  ],
+  "B": [{"admin1": "Cagayan Valley"}],
+  "C": [{"admin1": "Central Luzon"}],
+  "D": [
+   {"admin1": "Calabarzon"},
+   {"admin1": "Mimaropa"}
+  ],
+  "E": [{"admin1": "Bicol Region"}],
+  "F": [
+   {"admin1": "Western Visayas"},
+   {"admin1": "Negros Island Region", "note": "Negros Occidental"}
+  ],
+  "G": [
+   {"admin1": "Central Visayas"},
+   {"admin1": "Negros Island Region", "note": "Negros Oriental and Siquijor"}
+  ],
+  "H": [{"admin1": "Eastern Visayas"}],
+  "I": [{"admin1": "Ilocos Region", "note": "2018+ series for Region I"}],
+  "J": [
+   {"admin1": "Zamboanga Peninsula"},
+   {"admin1": "Bangsamoro"}
+  ],
+  "K": [
+   {"admin1": "Northern Mindanao"},
+   {"admin1": "Caraga"}
+  ],
+  "L": [{"admin1": "Davao Region"}],
+  "M": [{"admin1": "Soccsksargen"}],
+  "N": [{"admin1": "National Capital Region"}],
+  "P": [{"admin1": "National Capital Region"}],
+  "R": [{"admin1": "Central Luzon", "note": "overflow series"}],
+  "T": [{"admin1": "National Capital Region"}],
+  "U": [{"admin1": "National Capital Region"}],
+  "V": [
+   {"admin1": "Mimaropa"},
+   {"admin1": "Calabarzon", "note": "overflow series"}
+  ],
+  "W": [{"admin1": "National Capital Region"}],
+  "X": [{"admin1": "National Capital Region"}],
+  "Y": [
+   {"admin1": "Central Visayas", "note": "overflow series"},
+   {"admin1": "Negros Island Region", "note": "Negros Oriental and Siquijor"}
+  ],
+  "Z": [
+   {"admin1": "National Capital Region"},
+   {"admin1": "Caraga", "note": "2018+ regional series"}
+  ]
+ }
+}

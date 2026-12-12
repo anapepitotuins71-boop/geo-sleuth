@@ -1,0 +1,77 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "strip": " -()",
+   "drop_prefix": ["+27", "0027"],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[1-5]\\d(?=\\d{7}$)",
+  "usage": "full 10-digit South African landline in national or +27 form: 011 234 5678, (021) 456-7890, +27 31 234 5678. Bare codes are rejected so other countries do not collide",
+  "note": "South Africa uses a closed 10-digit numbering plan: 01x–05x are geographic landlines (010/011 Johannesburg, 012 Pretoria, 021 Cape Town, 031 Durban, 041 Gqeberha, 051 Bloemfontein). Mobile numbers start with 06x, 07x or 081–084; 087 is non-geographic VoIP.",
+  "miss_note": "mobile number (06x/07x/081–084), VoIP/toll-free (080/086/087), unassigned code (055), or non-South African number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_South_Africa"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 36
+ },
+ "entries": {
+  "010": [{"admin1": "Gauteng", "note": "Johannesburg metro overlay"}],
+  "011": [{"admin1": "Gauteng", "note": "Johannesburg and Witwatersrand"}],
+  "012": [
+   {"admin1": "Gauteng", "note": "Pretoria (Tshwane)"},
+   {"admin1": "North West", "note": "Brits and Hartbeespoort"}
+  ],
+  "013": [{"admin1": "Mpumalanga", "note": "Mbombela, eMalahleni, Middelburg, Ermelo"}],
+  "014": [
+   {"admin1": "North West", "note": "Rustenburg"},
+   {"admin1": "Limpopo", "note": "Waterberg, Bela-Bela, Thabazimbi"}
+  ],
+  "015": [{"admin1": "Limpopo", "note": "Polokwane, Tzaneen, Makhado"}],
+  "016": [
+   {"admin1": "Gauteng", "note": "Vereeniging and Vanderbijlpark (Vaal Triangle)"},
+   {"admin1": "Free State", "note": "Sasolburg"}
+  ],
+  "017": [{"admin1": "Mpumalanga", "note": "Secunda, Standerton, Ermelo"}],
+  "018": [{"admin1": "North West", "note": "Mahikeng, Potchefstroom, Klerksdorp"}],
+  "021": [{"admin1": "Western Cape", "note": "Cape Town, Stellenbosch, Paarl, Somerset West"}],
+  "022": [{"admin1": "Western Cape", "note": "West Coast and Swartland (Malmesbury, Saldanha, Vredenburg)"}],
+  "023": [{"admin1": "Western Cape", "note": "Worcester, Ceres, Beaufort West, Central Karoo"}],
+  "027": [
+   {"admin1": "Northern Cape", "note": "Namaqualand (Springbok, Calvinia)"},
+   {"admin1": "Western Cape", "note": "Vredendal and far north-western coast"}
+  ],
+  "028": [{"admin1": "Western Cape", "note": "Overberg (Hermanus, Caledon, Swellendam, Bredasdorp)"}],
+  "031": [{"admin1": "KwaZulu-Natal", "note": "Durban (eThekwini)"}],
+  "032": [{"admin1": "KwaZulu-Natal", "note": "North Coast (Ballito, KwaDukuza, Tongaat, Verulam)"}],
+  "033": [{"admin1": "KwaZulu-Natal", "note": "Pietermaritzburg and Midlands"}],
+  "034": [{"admin1": "KwaZulu-Natal", "note": "Northern KZN (Newcastle, Vryheid, Dundee)"}],
+  "035": [{"admin1": "KwaZulu-Natal", "note": "Zululand (Richards Bay, Empangeni, Ulundi)"}],
+  "036": [{"admin1": "KwaZulu-Natal", "note": "uThukela and Drakensberg (Ladysmith, Estcourt)"}],
+  "039": [
+   {"admin1": "KwaZulu-Natal", "note": "South Coast (Port Shepstone, Margate)"},
+   {"admin1": "Eastern Cape", "note": "Eastern Pondoland"}
+  ],
+  "041": [{"admin1": "Eastern Cape", "note": "Gqeberha (Port Elizabeth) and Kariega (Nelson Mandela Bay)"}],
+  "042": [{"admin1": "Eastern Cape", "note": "Kouga and Tsitsikamma (Jeffreys Bay, Humansdorp)"}],
+  "043": [{"admin1": "Eastern Cape", "note": "East London and Qonce (Buffalo City)"}],
+  "044": [{"admin1": "Western Cape", "note": "Garden Route (George, Knysna, Mossel Bay, Oudtshoorn)"}],
+  "045": [{"admin1": "Eastern Cape", "note": "Komani (Queenstown) and Chris Hani district"}],
+  "046": [{"admin1": "Eastern Cape", "note": "Makhanda (Grahamstown) and Port Alfred"}],
+  "047": [{"admin1": "Eastern Cape", "note": "Mthatha and former Transkei"}],
+  "048": [{"admin1": "Eastern Cape", "note": "Cradock and Karoo Midlands"}],
+  "049": [{"admin1": "Eastern Cape", "note": "Graaff-Reinet and Sarah Baartman interior"}],
+  "051": [{"admin1": "Free State", "note": "Bloemfontein and southern/central Free State"}],
+  "053": [
+   {"admin1": "Northern Cape", "note": "Kimberley, Kuruman, Kathu"},
+   {"admin1": "North West", "note": "Vryburg and Taung"}
+  ],
+  "054": [{"admin1": "Northern Cape", "note": "Upington and Lower Orange River"}],
+  "056": [{"admin1": "Free State", "note": "Kroonstad, Parys, Heilbron"}],
+  "057": [{"admin1": "Free State", "note": "Welkom, Virginia, Odendaalsrus (Goldfields)"}],
+  "058": [{"admin1": "Free State", "note": "Bethlehem, Harrismith, Phuthaditjhaba"}]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "code": "TH",
+ "name": "Thailand",
+ "names": [
+  "Thailand",
+  "ประเทศไทย",
+  "Prathet Thai",
+  "Kingdom of Thailand",
+  "Siam",
+  "TH"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@gemini"
+ ],
+ "admin_levels": {
+  "4": "admin1",
+  "6": "admin2"
+ },
+ "level_names": {
+  "admin1": "changwat (province)",
+  "admin2": "amphoe / khet (district)"
+ },
+ "name_suffixes": [
+  " Province",
+  " Changwat"
+ ],
+ "admin_table": "data/admin.json",
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  },
+  "postal-code": {
+   "file": "data/postal_codes.json"
+  }
+ },
+ "docs": [
+  "clues.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "th"
+  },
+  "street_view": "gsv.py"
+ },
+ "tips": {
+  "plate/area-code/calling-code": "5-digit postal code (first two digits = province) or 9-digit landline (`02`, `03x`, `04x`, `05x`, `07x`) → `clues.py lookup postal-code|area-code <value> --country th` + `board.py apply`; on vehicle plates, read the Thai province name on the bottom line and look it up via `clues.py lookup admin <thai-name> --country th`",
+  "municipal": "blue-and-white or green-and-white street/soi signs (often naming the amphoe or tambon), Buddhist Era (BE) years (subtract 543 for CE), and local songthaew liveries → `gsv.py sheet --points` per candidate",
+  "network": "highway route shields (Garuda-topped white shields for national highways): first digit of 2–4 digit routes gives the region (1 North, 2 Northeast/Isan, 3 Central/East, 4 South) → `osm.py route --ref <number>`"
+ }
+}
