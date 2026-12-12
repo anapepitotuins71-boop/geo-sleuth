@@ -1,0 +1,254 @@
+{
+  "eu-white": {
+    "group": "plates",
+    "label": "Long white plates, EU stars on blue at left",
+    "countries": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LV",
+      "MT",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "weight": 1.5
+  },
+  "short-plate": {
+    "group": "plates",
+    "label": "Short wide rectangular plate",
+    "countries": [
+      "US",
+      "CA",
+      "MX"
+    ],
+    "weight": 1.3
+  },
+  "pickup": {
+    "group": "fleet",
+    "label": "Large pickup trucks",
+    "countries": [
+      "US",
+      "CA",
+      "MX",
+      "AU"
+    ],
+    "weight": 1.2
+  },
+  "tsuru": {
+    "group": "fleet",
+    "label": "Nissan Tsuru taxi fleet",
+    "countries": [
+      "MX"
+    ],
+    "weight": 2
+  },
+  "strada": {
+    "group": "fleet",
+    "label": "Fiat Strada pickups",
+    "countries": [
+      "BR",
+      "AR",
+      "UY"
+    ],
+    "weight": 1.6
+  },
+  "kei-van": {
+    "group": "fleet",
+    "label": "Very compact box-shaped kei vans",
+    "countries": [
+      "JP"
+    ],
+    "weight": 2
+  },
+  "black-yellow-auto": {
+    "group": "fleet",
+    "label": "Black and yellow motor rickshaws",
+    "countries": [
+      "IN",
+      "PK"
+    ],
+    "weight": 1.6
+  },
+  "yellow-taxi": {
+    "group": "plates",
+    "label": "Yellow commercial taxi plates",
+    "countries": [
+      "IN",
+      "CO",
+      "NL"
+    ],
+    "weight": 1.4
+  },
+  "bench-pickup": {
+    "group": "fleet",
+    "label": "Covered passenger pickups with facing benches",
+    "countries": [
+      "TH",
+      "LA"
+    ],
+    "weight": 2
+  },
+  "quantum": {
+    "group": "fleet",
+    "label": "Toyota Quantum minibus taxis",
+    "countries": [
+      "ZA",
+      "NA",
+      "BW"
+    ],
+    "weight": 2
+  },
+  "dacia-taxi": {
+    "group": "fleet",
+    "label": "Fleet of small Dacia taxis in matching livery",
+    "countries": [
+      "MA",
+      "RO"
+    ],
+    "weight": 1.7
+  },
+  "red-cycleway": {
+    "group": "fixtures",
+    "label": "Red cycle paths",
+    "countries": [
+      "NL",
+      "BE",
+      "DK"
+    ],
+    "weight": 1.5
+  },
+  "mailbox": {
+    "group": "fixtures",
+    "label": "Individual roadside delivery boxes",
+    "countries": [
+      "US",
+      "CA",
+      "AU",
+      "NZ"
+    ],
+    "weight": 1.3
+  },
+  "wave-paving": {
+    "group": "fixtures",
+    "label": "Black and white wave mosaic pavement",
+    "countries": [
+      "BR",
+      "PT"
+    ],
+    "weight": 1.6
+  },
+  "electric-wall": {
+    "group": "fixtures",
+    "label": "Electric wires atop residential perimeter walls",
+    "countries": [
+      "ZA",
+      "NA",
+      "BR"
+    ],
+    "weight": 1.4
+  },
+  "berlingo": {
+    "group": "fleet",
+    "label": "Citroën Berlingo",
+    "countries": [],
+    "weight": 1
+  },
+  "sportage": {
+    "group": "fleet",
+    "label": "Kia Sportage",
+    "countries": [],
+    "weight": 1
+  },
+  "green-bin": {
+    "group": "fixtures",
+    "label": "Green recycling container",
+    "countries": [],
+    "weight": 1
+  },
+  "led-post": {
+    "group": "fixtures",
+    "label": "LED lamp on post",
+    "countries": [],
+    "weight": 1
+  },
+  "wooden-bench": {
+    "group": "fixtures",
+    "label": "Wooden park bench",
+    "countries": [],
+    "weight": 1
+  },
+  "eu-letter-e": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign E",
+    "countries": [
+      "ES"
+    ],
+    "weight": 3
+  },
+  "eu-letter-p": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign P",
+    "countries": [
+      "PT"
+    ],
+    "weight": 3
+  },
+  "eu-letter-d": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign D",
+    "countries": [
+      "DE"
+    ],
+    "weight": 3
+  },
+  "eu-letter-f": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign F",
+    "countries": [
+      "FR"
+    ],
+    "weight": 3
+  },
+  "eu-letter-i": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign I",
+    "countries": [
+      "IT"
+    ],
+    "weight": 3
+  },
+  "eu-letter-nl": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign NL",
+    "countries": [
+      "NL"
+    ],
+    "weight": 3
+  },
+  "eu-letter-b": {
+    "group": "plates",
+    "label": "EU plate with clearly visible registration sign B",
+    "countries": [
+      "BE"
+    ],
+    "weight": 3
+  }
+}

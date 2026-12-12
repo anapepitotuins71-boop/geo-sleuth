@@ -1730,9 +1730,14 @@ def main() -> None:
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)
 
+    import vehicles
+    street = sub.add_parser("street", help="first-pass country hypotheses from street observations")
+    street.add_argument("features", nargs="*")
+    street.add_argument("--list", action="store_true", help="list observable feature IDs")
+
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     p = args.board
-    fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
+    fn = {"street": vehicles.command, "init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
           "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}
