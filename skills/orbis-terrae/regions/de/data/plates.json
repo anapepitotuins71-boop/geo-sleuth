@@ -23,12 +23,13 @@
     {
      "admin1": "Bayern",
      "admin2": "Landkreis Mühldorf am Inn",
-     "note": "named in Wikipedia's list of codes, not in the KBA-derived CSV",
+     "note": "en.wikipedia's list gives series VIB-G for Mühldorf am Inn, but the KBA-derived CSV does not; checked 2026-12-12, sources disagree, so it stays out of entries",
      "unverified": true
     }
    ]
   },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "A": [

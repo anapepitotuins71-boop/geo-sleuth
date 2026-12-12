@@ -4,7 +4,8 @@
   "Kept because the formats genuinely collide, and the board keeps every country as a hypothesis: bare numeric postcodes (5 digits fit FR, DE, IT, ES, PL, UA, ID, BR), bare 2-digit plate region codes (FR, RU, TR, KZ, KG, TJ, UZ), area codes typed with a leading 0, short letter codes typed on their own (AB, SS, KK).",
   "Do not add a row without checking that the other country's table really accepts that format.",
   "Regenerated at v2.2 integration (us/ca/mx/pt/th/ph/vn/za added; foreign +CC values no longer match any table, checked).",
-  "Reviewed at the data-review fix pass: ES plate CAS-1234 no longer matches ZA (ZA plate key_pattern now accepts only listed prefixes); IN 396/362 PINs (Valsad, Silvassa, Daman, Diu) fit RU's 6-digit postal format, UA 49000/69001 and IT 47900 are 5-digit postcodes shared with FR, DE, ES, PL and others."
+  "Reviewed at the data-review fix pass: ES plate CAS-1234 no longer matches ZA (ZA plate key_pattern now accepts only listed prefixes); IN 396/362 PINs (Valsad, Silvassa, Daman, Diu) fit RU's 6-digit postal format, UA 49000/69001 and IT 47900 are 5-digit postcodes shared with FR, DE, ES, PL and others.",
+  "Reviewed in the 2026-12-12 data-verification pass: IT plate SU (Sud Sardegna, now confirmed) is a bare two-letter code like AB or SS, so BR, DE and GB plate tables accept it too; the board keeps every country as a hypothesis."
  ],
  "overlaps": {
   "AR area-code (0221) 456-7890": [
@@ -759,6 +760,11 @@
   ],
   "IT plate SS": [
    "ES",
+   "GB"
+  ],
+  "IT plate SU": [
+   "BR",
+   "DE",
    "GB"
   ],
   "IT postal-code 09": [

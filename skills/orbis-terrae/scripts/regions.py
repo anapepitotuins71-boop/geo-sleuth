@@ -610,6 +610,10 @@ def _lint_table(pack: dict, kind: str, spec: dict, errs: list, warns: list) -> N
             errs.append(f"{spec['file']}: _meta.{k} is required (where the data comes from, when, under which license)")
     if meta.get("fetched") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(meta["fetched"])):
         errs.append(f"{spec['file']}: _meta.fetched must be YYYY-MM-DD")
+    srcs = meta.get("source")
+    srcs = [srcs] if isinstance(srcs, str) else (srcs or [])
+    if srcs and not any(isinstance(x, str) and re.match(r"https?://", x.strip()) for x in srcs):
+        errs.append(f"{spec['file']}: _meta.source must name at least one http(s) URL, not only a description")
     if meta.get("key_pattern"):
         try:
             re.compile(meta["key_pattern"])
@@ -626,11 +630,30 @@ def _lint_table(pack: dict, kind: str, spec: dict, errs: list, warns: list) -> N
         errs.append(f"{spec['file']}: _meta.count {meta['count']} != {len(entries)} entries")
     if f.stat().st_size > 8 * 1024 * 1024:
         warns.append(f"{spec['file']}: over 8 MB")
+    # Row provenance: a row that was once in doubt lives in _meta.unverified_rows, never in entries; a row that was
+    # promoted out of doubt names its sources, and _meta.row_sources_required lists the keys that must keep doing so.
+    need = meta.get("row_sources_required") or []
+    if not (isinstance(need, list) and all(isinstance(x, str) for x in need)):
+        errs.append(f"{spec['file']}: _meta.row_sources_required must be a list of entry keys")
+        need = []
+    for key in need:
+        if key not in entries:
+            errs.append(f"{spec['file']}: _meta.row_sources_required names '{key}', which is not in entries")
+    for key, rows in (meta.get("unverified_rows") or {}).items():
+        if not (isinstance(rows, list) and rows and all(isinstance(r, dict) and r.get("unverified") is True and r.get("note") for r in rows)):
+            errs.append(f"{spec['file']}: _meta.unverified_rows['{key}'] needs rows with \"unverified\": true and a note saying why")
     for key, rows in entries.items():
         if not isinstance(rows, list) or not rows:
             errs.append(f"{spec['file']}: '{key}' must map to a non-empty list (several places → several matches, never one merged name)")
             continue
         for r in rows:
+            if isinstance(r, dict) and r.get("unverified"):
+                errs.append(f"{spec['file']}: '{key}' carries unverified in entries; move the row to _meta.unverified_rows or confirm it with `sources`")
+                break
+            srow = r.get("sources") if isinstance(r, dict) else None
+            if isinstance(r, dict) and "sources" in r and not (isinstance(srow, list) and srow and all(isinstance(u, str) and re.fullmatch(r"https?://\S+", u) for u in srow)):
+                errs.append(f"{spec['file']}: '{key}' has `sources` that is not a non-empty list of http(s) URLs")
+                break
             if not isinstance(r, dict) or not any(r.get(lv) for lv in MATCH_LEVELS):
                 errs.append(f"{spec['file']}: '{key}' has a match without any of {MATCH_LEVELS}")
                 break
@@ -649,6 +672,8 @@ def _lint_table(pack: dict, kind: str, spec: dict, errs: list, warns: list) -> N
             if extra:
                 errs.append(f"{spec['file']}: '{key}' uses {extra}; a match names admin levels only")
                 break
+        if key in need and not any(isinstance(r, dict) and r.get("sources") for r in rows):
+            errs.append(f"{spec['file']}: '{key}' is in _meta.row_sources_required but none of its rows has `sources` (URLs where the row was confirmed)")
 
 
 def _lint_admin(pack: dict, errs: list) -> None:

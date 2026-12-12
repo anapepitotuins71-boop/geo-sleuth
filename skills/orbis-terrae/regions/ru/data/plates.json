@@ -19,24 +19,21 @@
   ],
   "fetched": "2026-12-12",
   "license": "Derived from Wikipedia, CC BY-SA 4.0",
-  "count": 159,
+  "count": 160,
   "unverified_rows": {
    "188": [
     {
      "admin1": "Харківська область",
      "unverified": true,
-     "note": "listed by the source as initially assigned to Russian-occupied parts of Kharkiv Oblast, very few plates issued; Ukraine's Kharkiv Oblast is not in this admin table"
-    }
-   ],
-   "91": [
-    {
-     "admin1": "Калининградская область",
-     "unverified": true,
-     "note": "the source writes 91 in parentheses next to 39"
+     "note": "Russian-issued plates for occupied Kupiansk (Kharkiv Oblast) in 2022, very few issued: confirmed by en.wikipedia and RBC (https://www.rbc.ru/politics/26/08/2022/63088dae9a7947e64120749f), but the row names a Ukrainian oblast that is not in this pack's admin table, so it stays out of entries"
     }
    ]
   },
-  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source."
+  "unverified_note": "Rows kept here because no source backed them; lookups never return them. Move one into entries only with a source.",
+  "row_sources_required": [
+   "91"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "01": [
@@ -945,6 +942,16 @@
   "997": [
    {
     "admin1": "Москва"
+   }
+  ],
+  "91": [
+   {
+    "admin1": "Калининградская область",
+    "note": "second Kaliningrad code beside 39 (en.wikipedia footnote: issued on transit plates)",
+    "sources": [
+     "https://www.sravni.ru/osago/info/avtomobilnye-kody-regionov/",
+     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia"
+    ]
    }
   ]
  }

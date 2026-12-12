@@ -6,10 +6,13 @@
    "https://infolada.com.mx/ladas/ (claves LADA 222-999 with one state per code; used for 758-999 and to cross-check; where the page adds 'y otros' the note says other states appear too)",
    "https://github.com/google/libphonenumber (resources/geocoding/en/52.txt, ITU numbering data; Apache-2.0; used only to cross-check the states of 758-999)",
    "https://www.tusbuenasnoticias.com/amp/noticias/mexico/2025/09/02/49859-claves-lada-en-mexico-por-estado-actualizada-2025 (state-capital codes: 220/221, 440, 446, 720, 990)",
-   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Mexico (10-digit numbers since 2019, two-digit 33/55/56/81, overlay pairs, city examples)"
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Mexico (10-digit numbers since 2019, two-digit 33/55/56/81, overlay pairs, city examples)",
+   "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+   "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/52.txt",
+   "https://en.wikipedia.org/wiki/Area_codes_in_Mexico (per-hundred pages 200-999 list localities by code)"
   ],
   "fetched": "2026-12-12",
-  "license": "Facts from public numbering directories; Apache-2.0 (libphonenumber); CC BY-SA 4.0 (Wikipedia). Compiled by hand from several web pages: see unverified flags",
+  "license": "Facts from public numbering directories; Apache-2.0 (libphonenumber); CC BY-SA 4.0 (Wikipedia). Compiled by hand from several web pages: rows checked on 2026-12-12 cite their second source in `sources`",
   "normalize": {
    "strip": " ()-.",
    "drop_prefix": [
@@ -26,15 +29,42 @@
   "key_pattern": "^(?:(?:33|55|56|81)(?=\\d{8}$|$)|[2-9]\\d\\d(?=\\d{7}$|$))",
   "prefix_keys": true,
   "usage": "a Mexican phone number with its clave LADA (55 1234 5678, (33) 1234-5678, 222 123 4567, +52 1 81 …, +52 81 …, 01-998-…) or just the 2- or 3-digit LADA (55, 33, 81 are the two-digit ones)",
-  "note": "Since August 2019 every number has 10 digits (a 2-digit LADA + 8 digits, or a 3-digit LADA + 7 digits); the old 01 long-distance and 044/045 mobile prefixes and the '1' after +52 are accepted and dropped. The LADA names a metro area or region, not an address; one code can cover localities of two or three states (listed as several places) and big cities have overlay pairs (55/56, 221/222, 663/664, 477/479, 722/729). Cell numbers keep the LADA of where they were activated and can be ported, so they are weaker evidence than a landline. Rows with unverified: true come from sources that disagree on the state.",
+  "note": "Since August 2019 every number has 10 digits (a 2-digit LADA + 8 digits, or a 3-digit LADA + 7 digits); the old 01 long-distance and 044/045 mobile prefixes and the '1' after +52 are accepted and dropped. The LADA names a metro area or region, not an address; one code can cover localities of two or three states (listed as several places) and big cities have overlay pairs (55/56, 221/222, 663/664, 477/479, 722/729). Cell numbers keep the LADA of where they were activated and can be ported, so they are weaker evidence than a landline. Rows with a `sources` list were checked against a second source on 2026-12-12 (libphonenumber numbering data and the Wikipedia locality lists).",
   "miss_note": "800 and 900 are toll-free/premium, 01 800 and 01 900 likewise; 044/045 mobile prefixes are not places; a LADA that none of the sources lists (many 3-digit values are unassigned), a code new since 2026-12, or a foreign number",
-  "count": 405
+  "count": 405,
+  "row_sources_required": [
+   "220",
+   "359",
+   "440",
+   "446",
+   "657",
+   "663",
+   "720",
+   "761",
+   "767",
+   "776",
+   "789",
+   "867",
+   "873",
+   "913",
+   "917",
+   "924",
+   "934",
+   "990",
+   "994",
+   "997"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "220": [
    {
     "admin1": "Puebla",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list, libphonenumber)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(200%E2%80%93299)",
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt"
+    ]
    }
   ],
   "221": [
@@ -466,7 +496,10 @@
   "359": [
    {
     "admin1": "Michoacán",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(300%E2%80%93399)"
+    ]
    }
   ],
   "371": [
@@ -719,7 +752,10 @@
   "440": [
    {
     "admin1": "San Luis Potosí",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(400%E2%80%93499)"
+    ]
    }
   ],
   "441": [
@@ -754,7 +790,10 @@
    {
     "admin1": "Querétaro",
     "city": "Querétaro",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(400%E2%80%93499)"
+    ]
    }
   ],
   "447": [
@@ -1261,7 +1300,11 @@
    {
     "admin1": "Chihuahua",
     "city": "Ciudad Juárez",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list, libphonenumber)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(600%E2%80%93699)",
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt"
+    ]
    }
   ],
   "659": [
@@ -1284,7 +1327,10 @@
    {
     "admin1": "Baja California",
     "city": "Tijuana",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(600%E2%80%93699)"
+    ]
    }
   ],
   "664": [
@@ -1438,7 +1484,11 @@
   "720": [
    {
     "admin1": "Estado de México",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list, libphonenumber)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)",
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt"
+    ]
    }
   ],
   "721": [
@@ -1623,13 +1673,25 @@
   "761": [
    {
     "admin1": "Hidalgo",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    },
    {
     "admin1": "Estado de México",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
+   },
+   {
+    "admin1": "Querétaro",
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    }
   ],
   "762": [
@@ -1660,13 +1722,18 @@
   "767": [
    {
     "admin1": "Guerrero",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    },
    {
     "admin1": "Estado de México",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    }
   ],
   "768": [
@@ -1709,13 +1776,18 @@
   "776": [
    {
     "admin1": "Puebla",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    },
    {
     "admin1": "Hidalgo",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    }
   ],
   "777": [
@@ -1766,13 +1838,18 @@
   "789": [
    {
     "admin1": "Veracruz",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    },
    {
     "admin1": "Hidalgo",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(700%E2%80%93799)"
+    ]
    }
   ],
   "791": [
@@ -1908,13 +1985,26 @@
   "867": [
    {
     "admin1": "Tamaulipas",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(800%E2%80%93899)"
+    ]
    },
    {
     "admin1": "Coahuila",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(800%E2%80%93899)"
+    ]
+   },
+   {
+    "admin1": "Nuevo León",
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/es/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(800%E2%80%93899)"
+    ]
    }
   ],
   "868": [
@@ -1943,13 +2033,18 @@
   "873": [
    {
     "admin1": "Nuevo León",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(800%E2%80%93899)"
+    ]
    },
    {
     "admin1": "Coahuila",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(800%E2%80%93899)"
+    ]
    }
   ],
   "877": [
@@ -1990,13 +2085,18 @@
   "913": [
    {
     "admin1": "Tabasco",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    },
    {
     "admin1": "Campeche",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    }
   ],
   "914": [
@@ -2013,13 +2113,18 @@
   "917": [
    {
     "admin1": "Tabasco",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    },
    {
     "admin1": "Chiapas",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    }
   ],
   "918": [
@@ -2051,13 +2156,18 @@
   "924": [
    {
     "admin1": "Veracruz",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    },
    {
     "admin1": "Oaxaca",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    }
   ],
   "932": [
@@ -2074,13 +2184,18 @@
   "934": [
    {
     "admin1": "Tabasco",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    },
    {
     "admin1": "Chiapas",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    }
   ],
   "936": [
@@ -2223,7 +2338,11 @@
    {
     "admin1": "Yucatán",
     "city": "Mérida",
-    "note": "code listed by one secondary source only (see _meta.source)"
+    "note": "second source confirms the state (Wikipedia locality list, libphonenumber)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)",
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt"
+    ]
    }
   ],
   "991": [
@@ -2244,13 +2363,18 @@
   "994": [
    {
     "admin1": "Oaxaca",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    },
    {
     "admin1": "Chiapas",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    }
   ],
   "995": [
@@ -2266,13 +2390,18 @@
   "997": [
    {
     "admin1": "Yucatán",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list and by libphonenumber's numbering data",
+    "sources": [
+     "https://raw.githubusercontent.com/google/libphonenumber/master/resources/geocoding/en/52.txt",
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    },
    {
     "admin1": "Quintana Roo",
-    "unverified": true,
-    "note": "two directory sources name different states for this code"
+    "note": "this clave LADA serves localities of several states; state confirmed by the Wikipedia locality list",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Area_codes_in_Mexico_by_code_(900%E2%80%93999)"
+    ]
    }
   ],
   "998": [

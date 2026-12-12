@@ -3,7 +3,7 @@
   "kind": "area-code",
   "source": [
    "https://github.com/google/libphonenumber (resources/geocoding/en/1.txt for the area code → state name; resources/PhoneNumberMetadata.xml territories US, PR, GU, MP, VI, AS for which codes are US; Apache-2.0)",
-   "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes (overlays in service 2023–2026 that libphonenumber lacks; rows from this list alone carry unverified: true)",
+   "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes (overlays in service 2023–2026 that libphonenumber lacks; each overlay row cites its regulator page and this list in `sources`)",
    "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-reminds-consumers-of-the-new-dialing-procedure-and-the-new-357-area-code (357)",
    "https://abc7ny.com/post/new-465-area-code-goes-effect-york-city-covers-bronx-brooklyn-queens-staten-island-marble-hill/19326120/ (465)"
   ],
@@ -23,7 +23,20 @@
   "usage": "a US phone number (+1 212 555 0100, (212) 555-0100, 1-212-555-0100) or just its 3-digit area code (212)",
   "note": "A NANP area code names a state; cities are only named where the source labels the code with one city. Overlays (212/646/332, 213/323/738, ...) share a region, so the newest overlay says little more than the old code. Cell numbers keep their code when the owner moves, so a mobile number is weaker evidence than a landline or a business line. Canadian codes (416, 604, ...) and the Caribbean NANP countries (242, 876, ...) use the same +1 and are not in this table: lookups without --country return them from the Canada pack when it has them. Puerto Rico, Guam, the US Virgin Islands, American Samoa and the Northern Marianas are listed as admin1 because they sit in the US numbering plan.",
   "miss_note": "not an assigned US geographic code: 8xx toll-free (800, 833, 844, 855, 866, 877, 888), 900 premium, 5xx personal-communication/SAC codes (500, 521-529, 532, 533, 544, 566, 577, 588) and 988 are non-geographic; Canadian (416, 604 ...) and Caribbean NANP codes belong to other countries; a code newer than the table (in service after 2026-12) or a misread digit",
-  "count": 377
+  "count": 377,
+  "row_sources_required": [
+   "436",
+   "457",
+   "471",
+   "483",
+   "621",
+   "624",
+   "679",
+   "729",
+   "837",
+   "924"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "201": [
@@ -621,8 +634,12 @@
   "436": [
    {
     "admin1": "Ohio",
-    "note": "overlay on 440, 2024",
-    "unverified": true
+    "note": "overlay on 440, in service 2024-03-01",
+    "sources": [
+     "https://occ.ohio.gov/factsheet/ohio-area-code-update",
+     "https://www.nationalnanpa.com/press_releases/OH_440-436_Press_Release_02.21.24.pdf",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "440": [
@@ -659,8 +676,11 @@
   "457": [
    {
     "admin1": "Louisiana",
-    "note": "overlay on 318, 2025",
-    "unverified": true
+    "note": "overlay on 318, in service 2025-09-25",
+    "sources": [
+     "https://lpsc.louisiana.gov/docs/press/318%20457%20Press%20release.pdf",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "458": [
@@ -697,8 +717,11 @@
   "471": [
    {
     "admin1": "Mississippi",
-    "note": "overlay on 662, 2026",
-    "unverified": true
+    "note": "overlay on 662, in service 2026-01-30",
+    "sources": [
+     "https://www.psc.ms.gov/sites/default/files/PressRelease_MPSCIntroduces471AreaCodeforGrowing662Region.pdf",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "472": [
@@ -729,8 +752,11 @@
   "483": [
    {
     "admin1": "Alabama",
-    "note": "overlay on 334, 2026",
-    "unverified": true
+    "note": "overlay on 334, in service 2026-02-23",
+    "sources": [
+     "https://psc.alabama.gov/wp-content/uploads/2024/03/NEW-483-AREA-CODE-ANNOUNCED-FOR-CENTRAL_SOUTHEAST-ALABAMA.pdf",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "484": [
@@ -1026,8 +1052,11 @@
   "621": [
    {
     "admin1": "Texas",
-    "note": "overlay on 713/281/832/346 (Houston), 2025",
-    "unverified": true
+    "note": "overlay on 713/281/832/346 (Houston), in service 2025-01-23",
+    "sources": [
+     "https://www.nanpa.com/sites/default/files/2025-01/TX_621AreaCodePressRelease_01.15.2025.pdf",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "623": [
@@ -1038,8 +1067,11 @@
   "624": [
    {
     "admin1": "New York",
-    "note": "overlay on 716 (Buffalo area), 2023",
-    "unverified": true
+    "note": "overlay on 716 (Buffalo area), in service 2023-11-16",
+    "sources": [
+     "https://dps.ny.gov/system/files/documents/2023/09/pr23085.pdf",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "626": [
@@ -1162,8 +1194,11 @@
   "679": [
    {
     "admin1": "Michigan",
-    "note": "overlay on 313 (Detroit), 2025",
-    "unverified": true
+    "note": "overlay on 313 (Detroit), in service 2025-11-07",
+    "sources": [
+     "https://www.michigan.gov/mpsc/commission/news-releases/2025/03/17/new-10-digit-dialing-requirement-coming-for-phone-customers-in-michigans-313-area-code",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "680": [
@@ -1307,8 +1342,11 @@
   "729": [
    {
     "admin1": "Tennessee",
-    "note": "overlay on 423, 2025",
-    "unverified": true
+    "note": "overlay on 423 (East Tennessee), in service 2025-09-05",
+    "sources": [
+     "https://www.tn.gov/tpuc/news/2024/3/28/423-729-area-code-news.html",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "730": [
@@ -1571,8 +1609,11 @@
   "837": [
    {
     "admin1": "California",
-    "note": "overlay on 530, 2025",
-    "unverified": true
+    "note": "overlay on 530, in service 2025-01-31",
+    "sources": [
+     "https://www.cpuc.ca.gov/industries-and-topics/internet-and-phone/area-codes-and-numbering/530-area-code",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "838": [
@@ -1769,8 +1810,11 @@
   "924": [
    {
     "admin1": "Minnesota",
-    "note": "overlay on 507, 2024",
-    "unverified": true
+    "note": "overlay on 507, in service 2024-08-30",
+    "sources": [
+     "https://mn.gov/puc/consumers/new-area-code/",
+     "https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes"
+    ]
    }
   ],
   "925": [

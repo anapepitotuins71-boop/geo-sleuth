@@ -18,7 +18,20 @@
   ],
   "fetched": "2026-12-12",
   "license": "Spanish government document (reuse permitted under Ley 37/2007 with attribution)",
-  "count": 116
+  "count": 116,
+  "unverified_rows": {
+   "956": [
+    {
+     "admin1": "Ceuta",
+     "note": "tuexperto.com gives 956 for Ceuta, elgrupoinformatico.com gives 951/952/851 (probably a copy error): two secondary sources disagree, no regulator page was reachable",
+     "unverified": true
+    }
+   ]
+  },
+  "row_sources_required": [
+   "952"
+  ],
+  "verified_pass": "2026-12-12"
  },
  "entries": {
   "81": [
@@ -567,7 +580,10 @@
    {
     "admin1": "Melilla",
     "note": "Melilla is inside the Málaga numbering zone (952)",
-    "unverified": true
+    "sources": [
+     "https://www.xatakamovil.com/listas/todos-prefijos-espana-asi-sabras-que-provincia-te-llaman",
+     "https://www.tuexperto.com/2019/05/29/numeros-prefijos-telefonicos-espana-provincia/"
+    ]
    }
   ],
   "953": [
@@ -592,11 +608,6 @@
    {
     "admin1": "Andalucía",
     "admin2": "Cádiz"
-   },
-   {
-    "admin1": "Ceuta",
-    "note": "Ceuta is inside the Cádiz numbering zone (956)",
-    "unverified": true
    }
   ],
   "957": [
