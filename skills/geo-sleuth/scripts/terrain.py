@@ -152,8 +152,10 @@ class DEM:
 
     def sample(self, lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
         n = 256 * 2 ** self.z
-        x = (lon + 180) / 360 * n - self.tx0 * 256
-        y = (1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * n - self.ty0 * 256
+        # pixel-is-area (as _Mosaic.sample): cell (r, c) is the value at its centre (c + 0.5, r + 0.5), so interpolate from the centres;
+        # without the -0.5 every sample read half a cell (~10–40 m per axis at z13–z11, less toward the poles) to the south-east
+        x = (lon + 180) / 360 * n - self.tx0 * 256 - 0.5
+        y = (1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * n - self.ty0 * 256 - 0.5
         x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
         fx, fy = x - x0, y - y0
         H, W = self.h.shape

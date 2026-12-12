@@ -117,7 +117,7 @@ def shadow_ratio(elev: float) -> float:
 
 
 def elev_from_ratio(ratio: float) -> float:
-    return _D(math.atan(1 / ratio))
+    return _D(math.atan2(1, ratio))                                  # ratio 0 (no shadow) = sun overhead, not a ZeroDivisionError
 
 
 def _ang_diff(a: float, b: float) -> float:
@@ -221,13 +221,21 @@ def _matches(lat, lon, times, tel, tol, taz, az_tol) -> bool:
     return False
 
 
+def _tol_times(t0: datetime, tol_min: float) -> list[datetime]:
+    """Times covering t0 ± tol_min, at most 5 minutes apart and including both ends.
+    (The old 5-minute grid dropped any tolerance under 5 min entirely and cut e.g. ±12 down to ±10.)"""
+    if not tol_min or tol_min <= 0:
+        return [t0]
+    n = math.ceil(tol_min / 5)
+    return [t0 + timedelta(minutes=tol_min * i / n) for i in range(-n, n + 1)]
+
+
 def cmd_locate(args) -> None:
     tel, taz = _target_elev(args), _target_az(args)
     if tel is None and taz is None:
         sys.exit("Need at least one of --elev / --ratio or --shadow-bearing / --sun-azimuth")
     t0 = _to_utc(args.time, args.tz)
-    k = max(0, int(args.time_tol // 5))
-    times = [t0 + timedelta(minutes=5 * i) for i in range(-k, k + 1)] if args.time_tol else [t0]
+    times = _tol_times(t0, args.time_tol)
     s, w, n, e = args.bbox
     step = args.step
     pts = []
@@ -508,8 +516,9 @@ def cmd_compass(args) -> None:
 
 
 def _neg_coords(argv: list[str]) -> list[str]:
-    """argparse treats negative coordinates like -1.45,-48.5 as option names; a leading space makes them plain values (float ignores the space). Every southern- or western-hemisphere case needs this."""
-    return [" " + a if re.match(r"^-\d[\d.]*(,-?[\d.]+)+$", a) else a for a in argv]
+    """argparse treats negative coordinates like -1.45,-48.5 as option names; a leading space makes them plain values (float ignores the space). Every southern- or western-hemisphere case needs this.
+    Covers every value that starts with '-<digit>' (no option name does), e.g. compass --elev -2:5 as well as lat,lon pairs."""
+    return [" " + a if re.match(r"^-\d", a) else a for a in argv]
 
 
 def main() -> None:

@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import sys
 import unittest
+import unittest.mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import sun
@@ -92,6 +93,51 @@ class ExifTimeInput(unittest.TestCase):
 
     def test_iso_forms_are_unchanged(self):
         self.assertEqual(sun._to_utc("2024-06-06T15:39+08:00", None).hour, 7)
+
+
+class SolarGeometry(unittest.TestCase):
+    def test_equinox_noon_elevation_is_90_minus_latitude(self):
+        from datetime import datetime, timedelta, timezone
+        t0 = datetime(2024, 3, 20, 10, 0, tzinfo=timezone.utc)
+        for lat in (0.0, 23.4, 40.0, -35.0, 60.0):
+            az, el = max((sun.sun_position(lat, 0.0, t0 + timedelta(minutes=i), refraction=False) for i in range(240)),
+                         key=lambda t: t[1])
+            self.assertAlmostEqual(el, 90 - abs(lat), delta=0.6, msg=lat)
+            if lat > 1:
+                self.assertAlmostEqual(az, 180, delta=1.0)
+            elif lat < -1:
+                self.assertLess(min(az, 360 - az), 1.0)
+
+    def test_sun_is_overhead_at_the_subsolar_point(self):
+        from datetime import datetime, timezone
+        t = datetime(2024, 6, 21, 3, 17, tzinfo=timezone.utc)
+        lat, lon = sun.subsolar_point(t)
+        self.assertGreater(sun.sun_position(lat, lon, t, refraction=False)[1], 89.9)
+
+    def test_zero_shadow_ratio_means_overhead_sun(self):
+        self.assertEqual(sun.elev_from_ratio(0), 90.0)
+
+
+class LocateTimeTolerance(unittest.TestCase):
+    def test_short_tolerance_reaches_its_ends(self):
+        from datetime import datetime, timedelta, timezone
+        t0 = datetime(2024, 6, 1, 8, 0, tzinfo=timezone.utc)
+        ts = sun._tol_times(t0, 3)
+        self.assertEqual((min(ts), max(ts)), (t0 - timedelta(minutes=3), t0 + timedelta(minutes=3)))
+        ts = sun._tol_times(t0, 12)
+        self.assertEqual((min(ts), max(ts)), (t0 - timedelta(minutes=12), t0 + timedelta(minutes=12)))
+        self.assertLessEqual(max(b - a for a, b in zip(ts, ts[1:])), timedelta(minutes=5))
+        self.assertEqual(sun._tol_times(t0, 0), [t0])
+
+
+class NegativeValueCli(unittest.TestCase):
+    def test_negative_elevation_range(self):
+        argv = ["sun.py", "compass", "--at", "-33.9,151.2", "--tz", "Australia/Sydney", "--dates", "2024-06-01:2024-06-03",
+                "--sun-x", "100", "--width", "1000", "--elev", "-2:5"]
+        buf = io.StringIO()
+        with unittest.mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(buf):
+            sun.main()
+        self.assertIn("sun azimuth", buf.getvalue())
 
 
 if __name__ == "__main__":
