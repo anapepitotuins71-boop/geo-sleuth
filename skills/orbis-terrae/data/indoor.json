@@ -1,0 +1,2736 @@
+{
+ "_meta": {
+  "version": "2.3-indoor",
+  "count": 93,
+  "categories": [
+   "bathroom-kitchen",
+   "brands",
+   "building",
+   "electrical",
+   "floor-wall",
+   "heating",
+   "language-paper",
+   "lighting",
+   "regulation",
+   "view",
+   "window-door"
+  ],
+  "note": "Indoor and window clues are WEAK: they rank countries and regions, they never exclude. Output stops at city or neighbourhood for private interiors."
+ },
+ "clues": [
+  {
+   "id": "socket-g",
+   "category": "electrical",
+   "name": "Type G socket (three rectangular pins, switch beside it)",
+   "look_for": "Square faceplate, three rectangular holes in a triangle (top one is the earth), often a small switch on each socket; shuttered holes",
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "also": [
+    "MT",
+    "CY",
+    "SG",
+    "HK",
+    "MY"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Also common in Gulf states, Nigeria, Kenya, Ghana, Jordan and Iraq (British legacy); travel-adapter and hotel faceplates abroad",
+   "compare": "UK 13A socket with switch",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-i",
+   "category": "electrical",
+   "name": "Type I socket (two slanted flat pins, optional earth)",
+   "look_for": "Two flat blades in an inverted V, a vertical third earth blade; switch beside the socket in AU/NZ",
+   "countries": [
+    "AU",
+    "NZ",
+    "CN"
+   ],
+   "also": [
+    "AR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Argentina uses it with its own dimensions; Chinese sockets are usually multi-standard (also take type A/C pins); Fiji, Papua New Guinea",
+   "compare": "Australian power point",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-e-f-french",
+   "category": "electrical",
+   "name": "Type E socket (round with a protruding earth pin)",
+   "look_for": "Round recess, two round holes and a male earth pin sticking out of the faceplate",
+   "countries": [
+    "FR",
+    "BE",
+    "PL",
+    "CZ",
+    "SK"
+   ],
+   "also": [
+    "TN",
+    "MA"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Combined E/F sockets are also sold in Germany, Spain and Eastern Europe; Schuko plugs fit them",
+   "compare": "French prise de courant earth pin",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-f-schuko",
+   "category": "electrical",
+   "name": "Type F Schuko socket (round, two earth clips on the sides)",
+   "look_for": "Round recess, two round holes, two metal earth clips on the rim, no protruding pin",
+   "countries": [
+    "DE",
+    "AT",
+    "NL",
+    "ES",
+    "SE",
+    "FI",
+    "NO",
+    "RU",
+    "UA",
+    "BY",
+    "PT",
+    "GR",
+    "TR"
+   ],
+   "also": [
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "BG",
+    "RS",
+    "HR",
+    "SI",
+    "EE",
+    "LV",
+    "LT",
+    "IS"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Used across about 40 countries: it narrows Europe/Eurasia only; also Indonesia, Korea and Iran",
+   "compare": "Schuko socket",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-j",
+   "category": "electrical",
+   "name": "Type J socket (Swiss, three round pins, earth off-centre)",
+   "look_for": "Round pin holes with the earth hole shifted to one side, small recessed faceplate",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Rare variants in Rwanda and the Maldives; Swiss tourist adapters",
+   "compare": "Swiss Typ 13 socket",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-k",
+   "category": "electrical",
+   "name": "Type K socket (Danish, earth pin plus two round holes)",
+   "look_for": "Round holes with an earth pin protruding from the bottom/side, Danish design",
+   "countries": [
+    "DK",
+    "GL"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Danish sockets usually also take Schuko plugs; Faroe Islands use it",
+   "compare": "Danish stikkontakt",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-l",
+   "category": "electrical",
+   "name": "Type L socket (Italian, three in-line round holes)",
+   "look_for": "Three round holes in a row, large faceplate often marked 10 A / 16 A, bipasso (accepts two pin sizes)",
+   "countries": [
+    "IT"
+   ],
+   "also": [
+    "CL",
+    "UY"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Also Ethiopia, Tunisia and Libya in older installations; Chile uses its own variant",
+   "compare": "Italian bipasso socket",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-h",
+   "category": "electrical",
+   "name": "Type H socket (Israeli, three flat pins in a Y)",
+   "look_for": "Three flat blades in a Y or triangular arrangement; also takes type C plugs",
+   "countries": [
+    "IL"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Palestinian territories; old-style sockets that take C plugs only",
+   "compare": "Israeli socket type H",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-m-za",
+   "category": "electrical",
+   "name": "Type M / old type D socket (three large round pins)",
+   "look_for": "Large round pins in a triangle, a big square faceplate (15 A)",
+   "countries": [
+    "ZA"
+   ],
+   "also": [
+    "NA",
+    "SZ",
+    "LS",
+    "BW"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "India and Sri Lanka use a type D with smaller pins and 5 A / 15 A markings",
+   "compare": "South African type M socket",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-d-india",
+   "category": "electrical",
+   "name": "Type D / multi-pin socket (three round pins, 5 A or 6 A)",
+   "look_for": "Three round pins in a triangle, small faceplate, switch next to each socket, often a 5-in-1 socket",
+   "countries": [
+    "IN",
+    "NP",
+    "LK"
+   ],
+   "also": [
+    "NA",
+    "PK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Type M in South Africa is larger; Indian sockets often take C and A plugs",
+   "compare": "Indian 5A 3-pin socket",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-n-br",
+   "category": "electrical",
+   "name": "Type N socket (Brazilian 2007+ standard, hexagon recess)",
+   "look_for": "Three round holes in a triangle inside a hexagonal-ish recess, marked 10A or 20A, NBR 14136",
+   "countries": [
+    "BR"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Older Brazilian houses and cheap sockets still use type A/C; Mercosur sockets in Paraguay/Uruguay are similar",
+   "compare": "tomada padrão brasileira NBR 14136",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-a-b",
+   "category": "electrical",
+   "name": "Type A/B socket (two flat parallel slots, round earth)",
+   "look_for": "Two parallel flat slots, optional round earth hole below; GFCI sockets with test and reset buttons in kitchens and bathrooms",
+   "countries": [
+    "US",
+    "CA",
+    "MX",
+    "JP",
+    "TW"
+   ],
+   "also": [
+    "PR",
+    "CO",
+    "VE",
+    "PH",
+    "SA",
+    "CU",
+    "DO",
+    "GT",
+    "HN",
+    "SV",
+    "CR",
+    "PA",
+    "KR",
+    "TH"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Large region; Thailand, the Philippines and Saudi Arabia often use multi-standard sockets; an ungrounded two-slot socket is also common in Japan",
+   "compare": "NEMA 5-15 outlet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "socket-gfci",
+   "category": "electrical",
+   "name": "GFCI outlet with TEST and RESET buttons",
+   "look_for": "Rectangular outlet with two small buttons labelled TEST and RESET, near sinks",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Tourist hotels abroad aimed at US guests; Japan has similar earth-leakage outlets with a different look",
+   "compare": "GFCI outlet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "switch-us-toggle",
+   "category": "electrical",
+   "name": "Light switch: toggle or wide Decora rocker, vertical, ON up",
+   "look_for": "Slim vertical rectangular plate, a small toggle or a wide flat rocker; ON means up",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [
+    "MX",
+    "PR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Philippines, Colombia and some Latin American countries share the look; old apartments elsewhere",
+   "compare": "US light switch plate",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Light_switch"
+   ]
+  },
+  {
+   "id": "switch-uk-square",
+   "category": "electrical",
+   "name": "Light switch: large square rocker plate, ON down",
+   "look_for": "Square white plate (86 mm), large rocker, ON is pressed DOWN; dimmers as round dials; pull-cord switches in bathrooms",
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "also": [
+    "HK",
+    "SG",
+    "MY",
+    "MT",
+    "CY"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Commonwealth countries use similar plates; ON-down is also seen in Ireland and Australia (where the switch is often on the socket)",
+   "compare": "UK light switch",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Light_switch"
+   ]
+  },
+  {
+   "id": "switch-eu-rocker",
+   "category": "electrical",
+   "name": "Light switch: wide square rocker in a square frame, flush mounted",
+   "look_for": "Square or rectangular rocker the width of the plate, installed flush in a plastered wall; brands such as Legrand, Gira, Berker, Busch-Jaeger, Simon, Vimar",
+   "countries": [
+    "FR",
+    "DE",
+    "AT",
+    "CH",
+    "ES",
+    "IT",
+    "PT",
+    "BE",
+    "NL"
+   ],
+   "also": [
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "DK",
+    "SE",
+    "NO",
+    "FI",
+    "TR",
+    "GR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Used across most of Europe, Latin America and the Middle East: only separates it from the US and UK styles",
+   "compare": "interrupteur encastré",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Light_switch"
+   ]
+  },
+  {
+   "id": "switch-jp-wide",
+   "category": "electrical",
+   "name": "Light switch: wide thin rocker in a multi-module plate, with a pilot light",
+   "look_for": "Narrow rocker with a small glowing lamp, several modules on one plate, round pull cords from the ceiling light",
+   "countries": [
+    "JP"
+   ],
+   "also": [
+    "TW",
+    "KR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Taiwan and Korea use similar modular switches",
+   "compare": "Japanese wall switch",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Light_switch"
+   ]
+  },
+  {
+   "id": "socket-cn-86",
+   "category": "electrical",
+   "name": "Chinese-style 86 mm multi-hole socket with five-hole combination and rocker switch",
+   "look_for": "Combined socket with 2+3 holes and a rocker next to it, wall plate 86 mm square",
+   "countries": [
+    "CN"
+   ],
+   "also": [
+    "HK",
+    "TW",
+    "SG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Exported by Chinese suppliers to Southeast Asia and Africa",
+   "compare": "五孔插座",
+   "sources": [
+    "https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets"
+   ]
+  },
+  {
+   "id": "bulb-b22",
+   "category": "lighting",
+   "name": "Bayonet bulb socket (B22)",
+   "look_for": "Light bulb with two pins on the base, pushed in and twisted; pendant lampshades with a bayonet ring",
+   "countries": [
+    "GB",
+    "IE",
+    "AU",
+    "NZ",
+    "IN"
+   ],
+   "also": [
+    "HK",
+    "SG",
+    "MY",
+    "PK",
+    "ZA",
+    "KE",
+    "NG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Many countries sell both; Australia, UK and India mostly use B22, SE Asia mixes B22 and E27",
+   "compare": "bayonet cap B22 bulb",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bayonet_mount"
+   ]
+  },
+  {
+   "id": "bulb-e26",
+   "category": "lighting",
+   "name": "Screw base E26 / E12 bulb in a lamp",
+   "look_for": "Screw base with a thinner thread than E27; American standard A19 bulbs and candelabra E12",
+   "countries": [
+    "US",
+    "CA",
+    "MX",
+    "JP",
+    "TW"
+   ],
+   "also": [
+    "CO",
+    "PE",
+    "VE",
+    "PH",
+    "KR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "E26 and E27 are nearly identical and cannot be told apart by eye: the label on the bulb (120 V or 230 V) is the clue",
+   "compare": "E26 bulb",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Edison_screw"
+   ]
+  },
+  {
+   "id": "bulb-e27",
+   "category": "lighting",
+   "name": "Screw base E27 / E14 bulb in a lamp",
+   "look_for": "Large screw base with a 27 mm thread; candle E14 in chandeliers",
+   "countries": [
+    "DE",
+    "FR",
+    "ES",
+    "IT",
+    "NL",
+    "PL",
+    "RU",
+    "UA",
+    "TR",
+    "CN",
+    "KR"
+   ],
+   "also": [
+    "SE",
+    "NO",
+    "FI",
+    "DK",
+    "AT",
+    "CH",
+    "PT",
+    "GR",
+    "CZ",
+    "HU",
+    "RO",
+    "BR",
+    "AR",
+    "TH",
+    "VN",
+    "ID"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Used everywhere 220–240 V is used; only separates from the bayonet-bulb countries",
+   "compare": "E27 bulb",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Edison_screw"
+   ]
+  },
+  {
+   "id": "mark-ukca",
+   "category": "regulation",
+   "name": "UKCA mark on an appliance label",
+   "look_for": "Letters UKCA in a box, with CE sometimes beside it; 'Made for Great Britain' text",
+   "countries": [
+    "GB"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Product sold in Great Britain: a purchase abroad is rare; CE-only labels say nothing",
+   "compare": "UKCA marking",
+   "sources": [
+    "https://en.wikipedia.org/wiki/UKCA_marking"
+   ]
+  },
+  {
+   "id": "mark-ce",
+   "category": "regulation",
+   "name": "CE mark only (no other country marks)",
+   "look_for": "CE logo and a 230 V ~ 50 Hz rating on the label",
+   "countries": [
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "PL",
+    "SE",
+    "FI",
+    "AT",
+    "BE",
+    "PT",
+    "GR"
+   ],
+   "also": [
+    "TR",
+    "CH",
+    "NO",
+    "IE",
+    "RS",
+    "UA",
+    "RU",
+    "HR",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "BG",
+    "DK",
+    "SI",
+    "LT",
+    "LV",
+    "EE",
+    "IS"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "CE appears on goods sold in the EU/EEA and on many exports to Asia, Africa and the Middle East",
+   "compare": "CE marking",
+   "sources": [
+    "https://en.wikipedia.org/wiki/CE_marking"
+   ]
+  },
+  {
+   "id": "mark-ccc",
+   "category": "regulation",
+   "name": "CCC mark (China Compulsory Certification)",
+   "look_for": "Round CCC logo on the rating plate; Chinese text, '额定电压 220V~ 50Hz'",
+   "countries": [
+    "CN"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Exported Chinese goods keep the plate; a CCC label only says it was sold or made for China",
+   "compare": "China Compulsory Certificate",
+   "sources": [
+    "https://en.wikipedia.org/wiki/China_Compulsory_Certificate"
+   ]
+  },
+  {
+   "id": "mark-pse",
+   "category": "regulation",
+   "name": "PSE diamond / round PSE mark, 100 V rating",
+   "look_for": "Diamond-shaped PSE on a plug or label with '100V' and '50/60Hz'",
+   "countries": [
+    "JP"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Imported Japanese goods keep the label; Japan is the only 100 V country besides a few Pacific/Americas islands",
+   "compare": "PSEマーク",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Conformity_mark"
+   ]
+  },
+  {
+   "id": "mark-rcm",
+   "category": "regulation",
+   "name": "RCM tick mark (Regulatory Compliance Mark)",
+   "look_for": "Tick inside a triangle on the label; 230 V ~ 50 Hz",
+   "countries": [
+    "AU",
+    "NZ"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Goods sold under the Trans-Tasman scheme in both countries; a label alone can't separate AU from NZ",
+   "compare": "RCM compliance mark",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Regulatory_Compliance_Mark"
+   ]
+  },
+  {
+   "id": "mark-ul",
+   "category": "regulation",
+   "name": "UL / cUL / ETL listing and '120 V ~ 60 Hz' rating",
+   "look_for": "Round UL listed mark or ETL on the plate, 120 V 60 Hz or 'Input: 120V'",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [
+    "MX",
+    "PR",
+    "KR",
+    "TW",
+    "PH",
+    "SA",
+    "CO"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "cUL/CSA with French text means Canada; many 60 Hz countries sell UL goods",
+   "compare": "UL mark",
+   "sources": [
+    "https://en.wikipedia.org/wiki/UL_(safety_organization)"
+   ]
+  },
+  {
+   "id": "mark-inmetro",
+   "category": "regulation",
+   "name": "INMETRO seal (Brazil)",
+   "look_for": "Blue-and-white INMETRO seal and Portuguese energy label (ENCE) on appliances",
+   "countries": [
+    "BR"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Goods sold into Brazil only",
+   "compare": "selo Inmetro",
+   "sources": [
+    "https://en.wikipedia.org/wiki/INMETRO"
+   ]
+  },
+  {
+   "id": "mark-eac",
+   "category": "regulation",
+   "name": "EAC mark (Eurasian Conformity)",
+   "look_for": "Letters EAC in a box on the label, Cyrillic specifications",
+   "countries": [
+    "RU",
+    "BY",
+    "KZ",
+    "AM",
+    "KG"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Eurasian Economic Union members only, mark required on regulated goods",
+   "compare": "EAC mark",
+   "sources": [
+    "https://en.wikipedia.org/wiki/EAC_mark"
+   ]
+  },
+  {
+   "id": "mark-bis-isi",
+   "category": "regulation",
+   "name": "BIS / ISI mark (India), MRP price stickers",
+   "look_for": "ISI or BIS logo, 'MRP ₹' price and 'Rs.' with inclusive of all taxes",
+   "countries": [
+    "IN"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Indian goods exported to Nepal, Gulf states and diaspora shops",
+   "compare": "BIS standard mark",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bureau_of_Indian_Standards"
+   ]
+  },
+  {
+   "id": "mark-kc",
+   "category": "regulation",
+   "name": "KC mark (Korea Certification)",
+   "look_for": "KC in a circle on the plate, Hangul text, 220 V 60 Hz",
+   "countries": [
+    "KR"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Goods sold in Korea only; Korean diaspora shops abroad",
+   "compare": "KC 마크",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Conformity_mark"
+   ]
+  },
+  {
+   "id": "mark-jis-nutrition",
+   "category": "regulation",
+   "name": "Japanese food label layout (栄養成分表示 and 賞味期限)",
+   "look_for": "Nutrition panel titled 栄養成分表示, expiry as 賞味期限 / 消費期限, recycling marks 'プラ'",
+   "countries": [
+    "JP"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Japanese groceries abroad; Taiwan's labels are similar but in Traditional Chinese",
+   "compare": "栄養成分表示",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nutrition_facts_label"
+   ]
+  },
+  {
+   "id": "label-nutrition-us",
+   "category": "regulation",
+   "name": "'Nutrition Facts' panel with %DV and 'Serving size'",
+   "look_for": "Boxed black-and-white panel titled Nutrition Facts, Calories in big type, 'Total Fat', 'Daily Value'",
+   "countries": [
+    "US"
+   ],
+   "also": [
+    "CA",
+    "MX",
+    "PH",
+    "PR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Canadian panel is bilingual EN/FR; Philippines and Puerto Rico adopt similar panels; imports",
+   "compare": "Nutrition Facts label",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nutrition_facts_label"
+   ]
+  },
+  {
+   "id": "label-bilingual-ca",
+   "category": "regulation",
+   "name": "Bilingual English/French packaging (product names and ingredients in both)",
+   "look_for": "Every product with EN and FR text, Valeur nutritive / Nutrition Facts",
+   "countries": [
+    "CA"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Other bilingual EN/FR spaces: Belgium, Switzerland, Cameroon; Quebec labels are French only",
+   "compare": "Canada bilingual packaging",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nutrition_facts_label"
+   ]
+  },
+  {
+   "id": "label-eu-100g",
+   "category": "regulation",
+   "name": "Nutrition table per 100 g with energy in kJ/kcal",
+   "look_for": "Table with 'Energy kJ/kcal, per 100 g', allergens in bold in the ingredient list",
+   "countries": [
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "PL",
+    "SE",
+    "FI",
+    "GB",
+    "IE",
+    "AT"
+   ],
+   "also": [
+    "AU",
+    "NZ",
+    "CH",
+    "NO",
+    "DK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Used almost worldwide outside the US; the language of the text carries the information",
+   "compare": "nutrition per 100g label",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nutrition_facts_label"
+   ]
+  },
+  {
+   "id": "barcode-gs1",
+   "category": "regulation",
+   "name": "EAN-13 barcode prefix (first 2–3 digits)",
+   "look_for": "Read the first digits under the barcode: they name the country where the manufacturer registered it, not where it was made (e.g. 400-440 DE, 30-37 FR, 45/49 JP, 690-699 CN, 50 GB, 00-13 US/CA)",
+   "countries": [],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Registration country only: store-brand goods and imports share a prefix; useful only with several products pointing to the same country",
+   "compare": "GS1 prefix list",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_GS1_country_codes"
+   ]
+  },
+  {
+   "id": "paper-letter",
+   "category": "language-paper",
+   "name": "Letter-size paper, 3-hole punched, 'legal pad' yellow",
+   "look_for": "Wider and shorter pages (8.5×11 in), yellow legal pads, binders with three rings",
+   "countries": [
+    "US",
+    "CA",
+    "MX"
+   ],
+   "also": [
+    "PH",
+    "CO",
+    "CL",
+    "VE",
+    "CR",
+    "GT",
+    "DO",
+    "PA"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "International schools and US companies use Letter anywhere",
+   "compare": "Letter paper",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Paper_size"
+   ]
+  },
+  {
+   "id": "paper-a4",
+   "category": "language-paper",
+   "name": "A4 paper, two-hole punched files",
+   "look_for": "Tall narrow pages, ring binders with two (Europe) or four holes, ISO 216 envelope shapes",
+   "countries": [
+    "DE",
+    "FR",
+    "GB",
+    "IT",
+    "ES",
+    "PL",
+    "RU",
+    "CN",
+    "JP",
+    "IN",
+    "AU",
+    "BR",
+    "ZA",
+    "TR"
+   ],
+   "also": [],
+   "against": [
+    "US",
+    "CA"
+   ],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Almost the whole world: it argues mildly against the US/Canada",
+   "compare": "A4 paper",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Paper_size"
+   ]
+  },
+  {
+   "id": "calendar-era",
+   "category": "language-paper",
+   "name": "Calendar with a non-Gregorian year (Buddhist, ROC, Hijri, Persian, Japanese era)",
+   "look_for": "Year 2569/2570 (Thailand), 民國 ... (Taiwan), 令和 (Japan), 1448/1449 AH (Hijri, Gulf, Iran 1405)",
+   "countries": [
+    "TH",
+    "TW",
+    "JP",
+    "SA",
+    "IR",
+    "AF",
+    "KH",
+    "LA"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Hijri calendars hang in Muslim households in many countries; Persian calendar also in Afghanistan",
+   "compare": "Buddhist era calendar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Buddhist_calendar"
+   ]
+  },
+  {
+   "id": "emergency-number",
+   "category": "language-paper",
+   "name": "Emergency numbers on stickers, fridge magnets or hotel phones",
+   "look_for": "Read 112 (EU), 911 (US/CA), 999 (UK, HK, SG), 110/119 (JP, CN), 000 (AU), 15/17/18 (FR)",
+   "countries": [],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Many numbers are shared across several countries and hotels print foreign numbers: look it up with `clues.py lookup` and treat it as read text",
+   "compare": "emergency telephone numbers by country",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers"
+   ]
+  },
+  {
+   "id": "heat-radiator-panel",
+   "category": "heating",
+   "name": "Hydronic panel radiators under windows, thermostat valves",
+   "look_for": "White steel panel radiators (or cast-iron fins) fed by pipes, a knob with numbers 1–5 on each",
+   "countries": [
+    "DE",
+    "FR",
+    "GB",
+    "PL",
+    "RU",
+    "UA",
+    "CZ",
+    "SE",
+    "FI",
+    "NL",
+    "AT",
+    "CH",
+    "DK",
+    "NO",
+    "BY",
+    "LV",
+    "LT",
+    "EE"
+   ],
+   "also": [
+    "IT",
+    "ES",
+    "RO",
+    "BG",
+    "HU",
+    "SK",
+    "RS",
+    "HR",
+    "SI",
+    "TR",
+    "KR",
+    "CN",
+    "CA",
+    "US"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Cold-climate Europe; central heating also in northern China and US old apartments; useless against the south of Europe",
+   "compare": "radiator thermostat knob",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Radiator_(heating)"
+   ]
+  },
+  {
+   "id": "heat-district-pipes",
+   "category": "heating",
+   "name": "Radiators without boiler, large unregulated cast-iron fins, hot even in spring",
+   "look_for": "Wall radiators with no valve (or valves painted shut), 'Danfoss' badges on the pipe",
+   "countries": [
+    "RU",
+    "UA",
+    "BY",
+    "PL",
+    "RO",
+    "BG",
+    "LT",
+    "LV",
+    "EE",
+    "SK",
+    "CZ",
+    "RS",
+    "KZ",
+    "MD"
+   ],
+   "also": [
+    "DE",
+    "FI",
+    "SE",
+    "DK",
+    "MN",
+    "CN"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "District heating exists in Nordic and German cities too; the clue is the apartment-block style",
+   "compare": "district heating radiator",
+   "sources": [
+    "https://en.wikipedia.org/wiki/District_heating"
+   ]
+  },
+  {
+   "id": "heat-tile-stove",
+   "category": "heating",
+   "name": "Tiled stove (Kachelofen / kafelkowy / pech)",
+   "look_for": "Floor-to-ceiling stove clad in ceramic tiles in a corner",
+   "countries": [
+    "DE",
+    "AT",
+    "CH",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SE",
+    "FI",
+    "EE",
+    "LV",
+    "LT",
+    "RU",
+    "UA"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Replicas in Mediterranean rustic houses and ski chalets",
+   "compare": "Kachelofen",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tiled_stove"
+   ]
+  },
+  {
+   "id": "heat-kotatsu",
+   "category": "heating",
+   "name": "Kotatsu or ondol floor heating",
+   "look_for": "Low table with a quilt over heater (kotatsu) or heated stone floor in a bedroom and no radiators (ondol); sitting on the floor",
+   "countries": [
+    "JP",
+    "KR"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Tatami and zabuton rooms also in Japanese restaurants abroad",
+   "compare": "kotatsu",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kotatsu"
+   ]
+  },
+  {
+   "id": "heat-baseboard-ducts",
+   "category": "heating",
+   "name": "Ducted forced-air register in floor/ceiling, baseboard electric heaters, thermostat on wall",
+   "look_for": "Floor or ceiling metal grilles with louvers, wall-mounted round thermostat (Honeywell), hot-air smell",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Modern US-style construction in the Gulf and Latin America",
+   "compare": "forced air register",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning"
+   ]
+  },
+  {
+   "id": "heat-split-ac",
+   "category": "heating",
+   "name": "Wall-mounted split AC units in every room, no radiators",
+   "look_for": "White box high on the wall with a vent and a remote; condensing units on the façade",
+   "countries": [
+    "JP",
+    "KR",
+    "CN",
+    "TW",
+    "TH",
+    "VN",
+    "ID",
+    "MY",
+    "SG",
+    "PH",
+    "IN",
+    "AU",
+    "ES",
+    "IT",
+    "GR",
+    "TR",
+    "IL",
+    "SA",
+    "AE",
+    "KW",
+    "QA",
+    "BR",
+    "MX"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Widespread in the warm half of the world; suggests warm climate, never a country alone",
+   "compare": "split air conditioner",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Air_conditioning"
+   ]
+  },
+  {
+   "id": "heat-ceiling-fan",
+   "category": "heating",
+   "name": "Ceiling fans in living areas, mosquito nets over beds",
+   "look_for": "Large ceiling fan with a regulator knob on the wall; bed with a net; no heating",
+   "countries": [
+    "IN",
+    "TH",
+    "VN",
+    "ID",
+    "PH",
+    "BD",
+    "LK",
+    "NG",
+    "KE",
+    "GH"
+   ],
+   "also": [
+    "MY",
+    "SG",
+    "US",
+    "AU",
+    "MX",
+    "BR",
+    "CO",
+    "TZ",
+    "UG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Tropical and subtropical belt; rented flats in southern US and Australia too",
+   "compare": "ceiling fan",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ceiling_fan"
+   ]
+  },
+  {
+   "id": "heat-window-ac",
+   "category": "heating",
+   "name": "Window or through-wall air conditioner",
+   "look_for": "Box unit sticking out of a window frame or through a hole in the wall",
+   "countries": [
+    "US",
+    "CA",
+    "HK",
+    "JP"
+   ],
+   "also": [
+    "TW",
+    "KR",
+    "IL",
+    "SA",
+    "EG",
+    "IN",
+    "CN",
+    "MX"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Hong Kong and older Chinese apartments, Cairo and the Gulf also use them",
+   "compare": "window air conditioner",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Air_conditioning"
+   ]
+  },
+  {
+   "id": "heat-rooftank",
+   "category": "heating",
+   "name": "Solar water heater / roof water tank visible",
+   "look_for": "Flat solar panel with a horizontal tank on the roof or balcony, plastic black tanks on roofs",
+   "countries": [
+    "IL",
+    "GR",
+    "CY",
+    "TR",
+    "IN",
+    "CN",
+    "JO",
+    "LB",
+    "EG",
+    "PK",
+    "BD",
+    "NP"
+   ],
+   "also": [
+    "MX",
+    "BR",
+    "AU",
+    "ZA",
+    "ES",
+    "MA",
+    "TN"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Mediterranean and South Asia; tanks also on hillside houses in Latin America",
+   "compare": "solar water heater roof",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Solar_water_heating"
+   ]
+  },
+  {
+   "id": "window-sash",
+   "category": "window-door",
+   "name": "Vertical sliding sash windows",
+   "look_for": "Two panes sliding up and down in a timber or uPVC frame, glazing bars",
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "also": [
+    "US",
+    "CA",
+    "HK",
+    "AU",
+    "NZ"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Old buildings in the US Northeast, Boston, Philadelphia and Montreal; Sydney terraces",
+   "compare": "sash windows",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sash_window"
+   ]
+  },
+  {
+   "id": "window-tilt-turn",
+   "category": "window-door",
+   "name": "Tilt-and-turn windows with a single handle",
+   "look_for": "Window with a handle that tilts inward from the top or swings fully open (Dreh-Kipp)",
+   "countries": [
+    "DE",
+    "AT",
+    "CH",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SE",
+    "FI",
+    "NO",
+    "DK",
+    "NL",
+    "EE",
+    "LV",
+    "LT",
+    "RU",
+    "UA",
+    "BY"
+   ],
+   "also": [
+    "BE",
+    "SI",
+    "HR",
+    "RS",
+    "RO",
+    "BG",
+    "TR",
+    "IT",
+    "ES",
+    "FR",
+    "PT",
+    "GR",
+    "KR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Fitted everywhere from new builds; typical of German-influenced Europe",
+   "compare": "tilt and turn window",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Window"
+   ]
+  },
+  {
+   "id": "window-roller-shutter",
+   "category": "window-door",
+   "name": "External roller shutters (persianas / volets roulants / Rollladen)",
+   "look_for": "Slats in a box above the window, strap or crank; closed daylight bars",
+   "countries": [
+    "ES",
+    "IT",
+    "DE",
+    "FR",
+    "PT",
+    "GR",
+    "TR",
+    "PL",
+    "CZ",
+    "HR",
+    "RO",
+    "BG",
+    "IL",
+    "LB"
+   ],
+   "also": [
+    "AT",
+    "CH",
+    "SK",
+    "HU",
+    "SI",
+    "RS",
+    "AL",
+    "MK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Southern and central Europe plus the Levant; some Australian houses",
+   "compare": "persiana enrollable",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Window_shutter"
+   ]
+  },
+  {
+   "id": "window-louvre-shutter",
+   "category": "window-door",
+   "name": "Louvered wooden or painted shutters on hinges",
+   "look_for": "Hinged slatted shutters folded open beside the window, painted green/blue/grey",
+   "countries": [
+    "FR",
+    "IT",
+    "ES",
+    "GR",
+    "PT",
+    "HR",
+    "MT"
+   ],
+   "also": [
+    "US",
+    "CH",
+    "AT",
+    "DE",
+    "LB",
+    "MX",
+    "CO"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Decorative shutters in the US South; Mediterranean houses elsewhere",
+   "compare": "volets battants",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Window_shutter"
+   ]
+  },
+  {
+   "id": "window-bars",
+   "category": "window-door",
+   "name": "Metal security grilles over windows, interior gates inside the apartment",
+   "look_for": "Welded steel bars, folding collapsible gate at the entrance, many padlocks",
+   "countries": [
+    "IN",
+    "PK",
+    "ZA",
+    "KE",
+    "NG",
+    "BR",
+    "MX",
+    "AR",
+    "CO",
+    "PE",
+    "VE",
+    "GT",
+    "HN",
+    "SV",
+    "JM"
+   ],
+   "also": [
+    "BD",
+    "LK",
+    "PH",
+    "EG",
+    "ID",
+    "TH",
+    "GH",
+    "TZ",
+    "UG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Common in high-crime or monsoon regions; heritage Spanish colonial grilles in Madrid/Seville",
+   "compare": "reja de seguridad",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Window"
+   ]
+  },
+  {
+   "id": "window-aluminium-slider",
+   "category": "window-door",
+   "name": "Horizontally sliding aluminium windows with mosquito mesh",
+   "look_for": "Anodised aluminium frames, one pane slides sideways, mesh screen on a track",
+   "countries": [
+    "AU",
+    "HK",
+    "SG",
+    "MY",
+    "TH",
+    "VN",
+    "ID",
+    "IN",
+    "AE",
+    "SA",
+    "US",
+    "CA"
+   ],
+   "also": [
+    "TW",
+    "KR",
+    "CN",
+    "PH",
+    "BR",
+    "ZA",
+    "EG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "The type itself is common worldwide; mesh screens mean insects",
+   "compare": "aluminium sliding window",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Window"
+   ]
+  },
+  {
+   "id": "door-genkan",
+   "category": "window-door",
+   "name": "Entrance with a step down (genkan), shoe rack and slippers",
+   "look_for": "Lowered tiled entry, step up to the floor, shoe cabinet (getabako), slippers for guests",
+   "countries": [
+    "JP",
+    "KR"
+   ],
+   "also": [
+    "TW",
+    "CN",
+    "TH",
+    "VN",
+    "MY",
+    "SG",
+    "FI",
+    "SE",
+    "NO",
+    "DK",
+    "EE",
+    "IR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Shoes-off households are common from Nordic countries to Iran and Southeast Asia",
+   "compare": "genkan",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Genkan"
+   ]
+  },
+  {
+   "id": "door-armoured",
+   "category": "window-door",
+   "name": "Heavy armoured door with several locks and a peephole",
+   "look_for": "Steel-faced door with 3-5 locking points, a thick frame, a spy hole",
+   "countries": [
+    "IT",
+    "ES",
+    "IL",
+    "RU",
+    "UA",
+    "BG",
+    "RO",
+    "TR",
+    "AR",
+    "BR",
+    "EG"
+   ],
+   "also": [
+    "GR",
+    "PT",
+    "HR",
+    "RS",
+    "KR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Apartments in many large cities; the style (porta blindata, puerta acorazada) is regional but not unique",
+   "compare": "porta blindata",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Door"
+   ]
+  },
+  {
+   "id": "door-mail-slot",
+   "category": "window-door",
+   "name": "Letter slot in the front door",
+   "look_for": "Brass or plastic flap in the door where post is pushed through, no mailbox on the wall",
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "also": [
+    "AU",
+    "NZ",
+    "HK",
+    "IN"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Used in older houses in the US Northeast and Germany; apartments in Europe use building mailboxes",
+   "compare": "letterbox door slot",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Letter_box"
+   ]
+  },
+  {
+   "id": "balcony-glazed-loggia",
+   "category": "building",
+   "name": "Glazed-in loggia / balcony enclosure",
+   "look_for": "Balcony walls made by panels of glass or wood, often used as storage",
+   "countries": [
+    "RU",
+    "UA",
+    "BY",
+    "BG",
+    "RO",
+    "RS",
+    "HR",
+    "TR",
+    "PL",
+    "KZ"
+   ],
+   "also": [
+    "CZ",
+    "SK",
+    "LT",
+    "LV",
+    "EE",
+    "GE",
+    "AM",
+    "CN",
+    "KR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Soviet-bloc apartment blocks and Turkey; also Chinese high-rises",
+   "compare": "застекленный балкон",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Balcony"
+   ]
+  },
+  {
+   "id": "balcony-laundry-line",
+   "category": "building",
+   "name": "Clothes drying on external racks or lines from the window",
+   "look_for": "Poles sticking out of balconies, pulleys with clotheslines across the street",
+   "countries": [
+    "IT",
+    "ES",
+    "PT",
+    "GR",
+    "HK",
+    "CN",
+    "JP",
+    "TW",
+    "VN",
+    "TH",
+    "ID",
+    "IN",
+    "BR"
+   ],
+   "also": [
+    "PH",
+    "MY",
+    "SG",
+    "KR",
+    "MX",
+    "AR",
+    "EG",
+    "TR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Dryers are rare in the south of Europe and most of Asia; the US and Northern Europe use dryers",
+   "compare": "laundry poles balcony",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Clothes_line"
+   ]
+  },
+  {
+   "id": "balcony-awning",
+   "category": "building",
+   "name": "Retractable awnings over balconies or windows",
+   "look_for": "Striped canvas awnings on arms above the windows",
+   "countries": [
+    "ES",
+    "IT",
+    "FR",
+    "PT",
+    "GR",
+    "AU"
+   ],
+   "also": [
+    "IL",
+    "CY",
+    "AR",
+    "UY",
+    "CL",
+    "MX"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Used worldwide on sunny façades",
+   "compare": "toldo balcón",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Awning"
+   ]
+  },
+  {
+   "id": "building-concrete-frame",
+   "category": "building",
+   "name": "Exposed reinforced-concrete frame with brick infill and rebar on the roof",
+   "look_for": "Concrete columns, brick walls unpainted or rendered, rebars sticking up from the top floor",
+   "countries": [
+    "IN",
+    "PK",
+    "BD",
+    "NP",
+    "TR",
+    "EG",
+    "NG",
+    "KE",
+    "ET",
+    "TZ",
+    "PH",
+    "ID",
+    "MX",
+    "PE",
+    "BO",
+    "HT"
+   ],
+   "also": [
+    "BR",
+    "CO",
+    "GH",
+    "UG",
+    "LK",
+    "AF"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Self-build neighbourhoods in many middle-income countries",
+   "compare": "unfinished concrete house rebar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reinforced_concrete"
+   ]
+  },
+  {
+   "id": "floor-terrazzo-tile",
+   "category": "floor-wall",
+   "name": "Glazed ceramic or terrazzo tiles throughout the home",
+   "look_for": "Large polished floor tiles, tile skirting, no carpet",
+   "countries": [
+    "ES",
+    "IT",
+    "PT",
+    "GR",
+    "TR",
+    "EG",
+    "MA",
+    "IL",
+    "LB",
+    "SA",
+    "AE",
+    "IN",
+    "BR",
+    "MX",
+    "AR",
+    "CO",
+    "PE",
+    "PH",
+    "VN"
+   ],
+   "also": [
+    "TH",
+    "ID",
+    "MY",
+    "KR",
+    "CN"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Hot climate floors; also kitchens and bathrooms in cold countries",
+   "compare": "terrazzo floor apartment",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Terrazzo"
+   ]
+  },
+  {
+   "id": "floor-herringbone-parquet",
+   "category": "floor-wall",
+   "name": "Herringbone oak parquet with tall plaster mouldings and marble fireplace",
+   "look_for": "Chevron-pattern wood, 3 m ceilings, cornice, mirror above a fireplace (Haussmann style)",
+   "countries": [
+    "FR"
+   ],
+   "also": [
+    "BE",
+    "DE",
+    "AT",
+    "IT",
+    "ES",
+    "RU",
+    "PL",
+    "HU",
+    "CZ"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Old apartments in Vienna, Budapest, Prague, St Petersburg; staged hotels",
+   "compare": "parquet point de Hongrie",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Parquet"
+   ]
+  },
+  {
+   "id": "floor-wall-carpet",
+   "category": "floor-wall",
+   "name": "Fitted wall-to-wall carpet in living rooms and bedrooms",
+   "look_for": "Carpet up to the walls and the stairs, carpeted bedrooms, shoe-on households",
+   "countries": [
+    "GB",
+    "US",
+    "CA",
+    "AU",
+    "NZ",
+    "IE"
+   ],
+   "also": [
+    "NL",
+    "NO",
+    "SE",
+    "FI",
+    "DK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Rugs and wall-to-wall in Gulf villas; hotels worldwide",
+   "compare": "wall to wall carpet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Carpet"
+   ]
+  },
+  {
+   "id": "floor-tatami",
+   "category": "floor-wall",
+   "name": "Tatami mat room with sliding shōji/fusuma doors",
+   "look_for": "Rectangular straw mats with dark woven edges, paper screens, futon cupboard",
+   "countries": [
+    "JP"
+   ],
+   "also": [
+    "KR",
+    "TW"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Japanese restaurants and Japanophile homes abroad",
+   "compare": "tatami",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tatami"
+   ]
+  },
+  {
+   "id": "floor-linoleum-wallpaper",
+   "category": "floor-wall",
+   "name": "Linoleum, patterned wallpaper, carpet on the wall, 'Soviet wall unit' shelf",
+   "look_for": "Brown wall unit with glass doors (stenka), carpet hung on a wall, flowered wallpaper",
+   "countries": [
+    "RU",
+    "UA",
+    "BY",
+    "KZ",
+    "LT",
+    "LV",
+    "EE",
+    "BG",
+    "RO",
+    "RS",
+    "MD",
+    "AM",
+    "GE"
+   ],
+   "also": [
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "MN",
+    "KG",
+    "UZ"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "A generation clue: the style says born in the Eastern bloc, not today's country",
+   "compare": "советская стенка",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Soviet_Union"
+   ]
+  },
+  {
+   "id": "floor-popcorn-ceiling",
+   "category": "floor-wall",
+   "name": "Popcorn ceiling, drywall walls, hollow white doors, wood-grain veneer cabinets",
+   "look_for": "Textured spray on the ceiling, light switch on a plastic box in drywall, hollow-core doors",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [
+    "AU",
+    "NZ",
+    "MX"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Wood-frame and drywall houses are also built in Japan, Scandinavia and Australia",
+   "compare": "popcorn ceiling",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Popcorn_ceiling"
+   ]
+  },
+  {
+   "id": "floor-exposed-plaster",
+   "category": "floor-wall",
+   "name": "Solid brick or masonry walls with deep window reveals, 40–60 cm thick",
+   "look_for": "Window sits deep in the wall, no drywall seams, plaster painted lime white",
+   "countries": [
+    "GR",
+    "IT",
+    "ES",
+    "PT",
+    "MT",
+    "CY",
+    "MA",
+    "TN",
+    "TR",
+    "IL",
+    "LB",
+    "SY",
+    "IN"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Rendered stone houses all over the Mediterranean",
+   "compare": "thick stone walls window reveal",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Masonry"
+   ]
+  },
+  {
+   "id": "bath-bidet",
+   "category": "bathroom-kitchen",
+   "name": "Bidet or bidet-style fixtures in the bathroom",
+   "look_for": "Low separate basin next to the toilet, or a small tap next to it",
+   "countries": [
+    "IT",
+    "ES",
+    "PT",
+    "AR",
+    "UY",
+    "PY",
+    "GR",
+    "TR",
+    "LB",
+    "SA",
+    "AE",
+    "EG",
+    "BR"
+   ],
+   "also": [
+    "FR",
+    "BG",
+    "RO",
+    "AL",
+    "HR",
+    "KR",
+    "JP",
+    "TH",
+    "ID",
+    "MY",
+    "VN",
+    "IN",
+    "PK",
+    "CO",
+    "VE",
+    "PE",
+    "CL"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "New builds drop bidets; hose sprays (health faucet) are the same clue family for South and Southeast Asia",
+   "compare": "bidet bathroom",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bidet"
+   ]
+  },
+  {
+   "id": "bath-hose-spray",
+   "category": "bathroom-kitchen",
+   "name": "Hose spray (health faucet / bidet shower) next to the toilet, bucket and jug",
+   "look_for": "Small handheld shower head on a hose beside the toilet; plastic mug and bucket; no toilet paper roll",
+   "countries": [
+    "IN",
+    "PK",
+    "BD",
+    "NP",
+    "LK",
+    "TH",
+    "ID",
+    "MY",
+    "VN",
+    "PH",
+    "AE",
+    "SA",
+    "EG",
+    "TR",
+    "MA",
+    "SN",
+    "NG",
+    "ET"
+   ],
+   "also": [
+    "IR",
+    "IQ",
+    "JO",
+    "LB",
+    "OM",
+    "KW",
+    "QA",
+    "KH",
+    "LA",
+    "SG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Muslim-majority and South/Southeast Asian countries; bidet sprayers in luxury hotels worldwide",
+   "compare": "bidet spray toilet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bidet_shower"
+   ]
+  },
+  {
+   "id": "bath-squat",
+   "category": "bathroom-kitchen",
+   "name": "Squat toilet",
+   "look_for": "Floor-level ceramic pan with footrests, a tap and a bucket",
+   "countries": [
+    "CN",
+    "IN",
+    "PK",
+    "BD",
+    "KR",
+    "JP",
+    "TR",
+    "EG",
+    "ID",
+    "VN",
+    "TH"
+   ],
+   "also": [
+    "FR",
+    "IT",
+    "GR",
+    "MA",
+    "SA",
+    "IR",
+    "ET",
+    "KE",
+    "NG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Mixed with Western toilets even within one building; train stations and public toilets in France/Italy",
+   "compare": "squat toilet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Squat_toilet"
+   ]
+  },
+  {
+   "id": "bath-washlet",
+   "category": "bathroom-kitchen",
+   "name": "Warm-seat toilet with control panel (washlet)",
+   "look_for": "Panel with buttons next to the toilet, power cord to a socket by the tank, a sink on top of the cistern",
+   "countries": [
+    "JP"
+   ],
+   "also": [
+    "KR",
+    "TW",
+    "CN",
+    "TH",
+    "HK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "counterexamples": "Hotels and upscale homes across Asia; some in Gulf hotels",
+   "compare": "washlet toilet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Toilet"
+   ]
+  },
+  {
+   "id": "bath-washing-machine",
+   "category": "bathroom-kitchen",
+   "name": "Washing machine in the bathroom",
+   "look_for": "Front-loader next to the toilet or under the sink, no dryer",
+   "countries": [
+    "IT",
+    "ES",
+    "PT",
+    "FR",
+    "JP",
+    "KR",
+    "GR",
+    "TR",
+    "HK",
+    "TW",
+    "IL",
+    "BR"
+   ],
+   "also": [
+    "CN",
+    "CH",
+    "BE",
+    "NL",
+    "RO",
+    "BG",
+    "RU",
+    "UA",
+    "VN"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "UK, Germany and Nordic homes put it in the kitchen or a utility room; Japan puts it near the bath",
+   "compare": "lavadora en baño",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Washing_machine"
+   ]
+  },
+  {
+   "id": "bath-separate-taps",
+   "category": "bathroom-kitchen",
+   "name": "Separate hot and cold taps on the basin",
+   "look_for": "Two cross-head taps on a basin, a plug and chain",
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "also": [
+    "MT",
+    "AU",
+    "NZ",
+    "HK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Old-fashioned fixtures elsewhere; hotels abroad",
+   "compare": "hot and cold taps basin",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tap_(valve)"
+   ]
+  },
+  {
+   "id": "bath-tub-curtain",
+   "category": "bathroom-kitchen",
+   "name": "Bathtub with shower curtain rod and a glass-free stall",
+   "look_for": "Tub/shower combo, vinyl shower curtain, no door",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [
+    "JP",
+    "KR",
+    "GB",
+    "AU",
+    "MX"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Rental flats in the UK and Ireland also have a bath-over-shower with a curtain",
+   "compare": "tub shower curtain",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bathtub"
+   ]
+  },
+  {
+   "id": "bath-wetroom-japan",
+   "category": "bathroom-kitchen",
+   "name": "Japanese bath unit (separate soaking tub, drain floor, washing stool)",
+   "look_for": "Prefab plastic 'unit bath', stool, shower head on a bar, deep tub with heater cover",
+   "countries": [
+    "JP"
+   ],
+   "also": [
+    "KR",
+    "TW"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "strong",
+   "counterexamples": "Spas and ryokan worldwide",
+   "compare": "unit bath japan",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bathing"
+   ]
+  },
+  {
+   "id": "kitchen-lpg-cylinder",
+   "category": "bathroom-kitchen",
+   "name": "LPG gas cylinder connected to the cooker",
+   "look_for": "Orange/red/blue steel bottle under or next to the hob with a rubber hose and regulator",
+   "countries": [
+    "IN",
+    "PK",
+    "BD",
+    "LK",
+    "NP",
+    "ID",
+    "PH",
+    "VN",
+    "TH",
+    "NG",
+    "KE",
+    "GH",
+    "BR",
+    "MX",
+    "CO",
+    "PE",
+    "BO",
+    "MA",
+    "EG"
+   ],
+   "also": [
+    "FR",
+    "ES",
+    "PT",
+    "RO",
+    "BG",
+    "GR",
+    "AR",
+    "CL",
+    "ZA"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "The colour and valve of the cylinder are national (e.g. Spanish orange butane bottle, Indian red cylinder, Indonesian green 3 kg); look at them closely",
+   "compare": "gas cylinder kitchen colour",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Liquefied_petroleum_gas"
+   ]
+  },
+  {
+   "id": "kitchen-top-loader",
+   "category": "bathroom-kitchen",
+   "name": "Top-loading washing machine",
+   "look_for": "Washer with a lid on top, agitator, sometimes a stacked dryer",
+   "countries": [
+    "US",
+    "CA",
+    "JP",
+    "KR",
+    "AU",
+    "NZ",
+    "IN",
+    "CN",
+    "BR",
+    "MX"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Front-loaders dominate Europe: a top-loader there is a Chinese import or a mini-washer",
+   "compare": "top-loading washing machine",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Washing_machine"
+   ]
+  },
+  {
+   "id": "kitchen-us-fridge",
+   "category": "bathroom-kitchen",
+   "name": "Very large American-style kitchen: wide side-by-side fridge, disposal, dishwasher, island",
+   "look_for": "Fridge over 90 cm wide with ice dispenser, a sink with a disposal switch, wall oven",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [
+    "MX",
+    "AU",
+    "AE",
+    "SA",
+    "KR"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Gulf villas, Australian new builds and staged hotel apartments",
+   "compare": "American kitchen island",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Refrigerator"
+   ]
+  },
+  {
+   "id": "kitchen-rice-kettle",
+   "category": "bathroom-kitchen",
+   "name": "Electric rice cooker, thermos pot, kettle on the counter",
+   "look_for": "Rice cooker as the main appliance, an electric thermos/pot with a spout, no oven",
+   "countries": [
+    "JP",
+    "KR",
+    "CN",
+    "TW",
+    "TH",
+    "VN",
+    "MY",
+    "SG",
+    "ID",
+    "PH",
+    "IN"
+   ],
+   "also": [
+    "HK",
+    "BD",
+    "LK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Present in the diaspora everywhere",
+   "compare": "rice cooker kitchen",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rice_cooker"
+   ]
+  },
+  {
+   "id": "kitchen-moka-samovar",
+   "category": "bathroom-kitchen",
+   "name": "Stovetop moka pot, samovar, tea glasses with holders",
+   "look_for": "Aluminium moka pot on the hob; metal samovar; tulip tea glasses on saucers",
+   "countries": [
+    "IT",
+    "ES",
+    "PT",
+    "GR"
+   ],
+   "also": [
+    "TR",
+    "RU",
+    "IR",
+    "AZ",
+    "UA",
+    "BY",
+    "GE",
+    "AM"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Not a locator alone: just a cultural region (southern Europe vs Turkey/Russia/Iran)",
+   "compare": "samovar kitchen",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Samovar"
+   ]
+  },
+  {
+   "id": "kitchen-dish-cabinet",
+   "category": "bathroom-kitchen",
+   "name": "Dish-drying cabinet above the sink",
+   "look_for": "Open-bottom upper cabinet with rails to drain washed dishes",
+   "countries": [
+    "RU",
+    "UA",
+    "BY",
+    "PL",
+    "CZ",
+    "SK",
+    "DE",
+    "AT",
+    "CH",
+    "SE",
+    "FI",
+    "NO",
+    "DK",
+    "BG",
+    "RO"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Nordic and German kitchens; replaced by dishwashers in new builds",
+   "compare": "dish drying cabinet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dish_drying_cabinet"
+   ]
+  },
+  {
+   "id": "brand-appliance-ee",
+   "category": "brands",
+   "name": "Appliance brands Gorenje, Bosch/Siemens, Beko/Arçelik, Atlant, Indesit, Candy",
+   "look_for": "Read the badge: Gorenje (SI/HR/RS/BA), Beko-Arçelik (TR), Atlant (BY), Biryusa (RU), Indesit/Candy (IT/UK), Miele (DE/AT/CH)",
+   "countries": [],
+   "also": [
+    "SI",
+    "HR",
+    "RS",
+    "BA",
+    "TR",
+    "BY",
+    "RU",
+    "DE",
+    "AT",
+    "CH",
+    "IT",
+    "GB"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Brands are sold well beyond their home market: regional and mild; look for a cluster of badges, not one",
+   "compare": "Gorenje Atlant Beko appliance",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Home_appliance"
+   ]
+  },
+  {
+   "id": "brand-appliance-asia",
+   "category": "brands",
+   "name": "Appliance brands Panasonic, Sharp, Hitachi, Toshiba, Daikin, Zojirushi, Midea, Haier, Gree, LG, Samsung",
+   "look_for": "Read the badge on the AC, fridge, TV or rice cooker; Daikin, Mitsubishi on split ACs",
+   "countries": [],
+   "also": [
+    "JP",
+    "KR",
+    "CN",
+    "TW",
+    "TH",
+    "VN",
+    "IN",
+    "ID",
+    "MY",
+    "SG"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Global brands; useless alone, mild when two or three are all local brands",
+   "compare": "Panasonic Daikin Haier badge",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Home_appliance"
+   ]
+  },
+  {
+   "id": "brand-appliance-americas",
+   "category": "brands",
+   "name": "Appliance brands Whirlpool, GE, Maytag, Frigidaire, Kenmore, Mabe, Brastemp, Consul, Electrolux",
+   "look_for": "Read the badge: Brastemp and Consul (BR), Mabe (MX/LatAm), Frigidaire, Whirlpool (US/CA/MX)",
+   "countries": [],
+   "also": [
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "AR",
+    "CO",
+    "CL"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Exported across the Americas; regional only",
+   "compare": "Brastemp Mabe Frigidaire",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Home_appliance"
+   ]
+  },
+  {
+   "id": "brand-store-label",
+   "category": "brands",
+   "name": "Store brands and private labels on products (Hacendado, Mercadona, Migros, Albert Heijn, Tesco, Biedronka, Pyaterochka, Woolworths, Coles, Kroger)",
+   "look_for": "Read the name of the supermarket or its private label printed on the package",
+   "countries": [],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Only locates the chain's country; chains such as Carrefour, Aldi, Lidl, Auchan, Walmart and Costco span countries, so also read the language and currency on the pack",
+   "compare": "supermarket private label brand",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Private_label"
+   ]
+  },
+  {
+   "id": "brand-local-products",
+   "category": "brands",
+   "name": "Everyday goods: cereal, soft drink flavors, snacks, instant noodles, cleaning products",
+   "look_for": "Read the shelves: languages, flavors (e.g. Japanese Calpis, Indonesian Indomie, Polish Żywiec), prices with a currency symbol",
+   "countries": [],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Imported food shops and diaspora supermarkets stock them: use only if several are consistent",
+   "compare": "local brands groceries",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fast-moving_consumer_goods"
+   ]
+  },
+  {
+   "id": "view-overhead-wires",
+   "category": "view",
+   "name": "Overhead cables on poles outside the window",
+   "look_for": "Cross-arms, pole transformers on top, or a mess of bundled wires and slack cables",
+   "countries": [
+    "US",
+    "CA"
+   ],
+   "also": [
+    "IN",
+    "PK",
+    "BD",
+    "VN",
+    "TH",
+    "PH",
+    "ID",
+    "BR",
+    "MX",
+    "CO",
+    "KE",
+    "NG",
+    "GH",
+    "TW",
+    "HK",
+    "JP"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Counts only with `patterns.py checklist` poles entries; underground in most of north-western Europe",
+   "compare": "overhead lines street",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Overhead_power_line"
+   ]
+  },
+  {
+   "id": "view-flat-roofs-tanks",
+   "category": "view",
+   "name": "Flat concrete roofs with water tanks, parabolic dishes and laundry",
+   "look_for": "Roofs with black plastic tanks, dishes, antennas, drying clothes, rebar stubs",
+   "countries": [
+    "IN",
+    "PK",
+    "BD",
+    "EG",
+    "IL",
+    "TR",
+    "JO",
+    "LB",
+    "MA",
+    "MX",
+    "PE",
+    "BO",
+    "HT",
+    "ET",
+    "KE",
+    "NG"
+   ],
+   "also": [
+    "GR",
+    "ES",
+    "MT",
+    "CY",
+    "BR",
+    "CO",
+    "VE",
+    "PH",
+    "ID"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Mediterranean and tropical houses; flat roofs also in Texas and the Middle East",
+   "compare": "flat roof water tanks",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roof"
+   ]
+  },
+  {
+   "id": "view-red-tile-pitched",
+   "category": "view",
+   "name": "Pitched roofs with red/orange clay tiles",
+   "look_for": "Terracotta tile roofs with low pitch and rounded tiles (Roman/Spanish)",
+   "countries": [
+    "ES",
+    "IT",
+    "PT",
+    "FR",
+    "GR",
+    "HR",
+    "MT",
+    "MX"
+   ],
+   "also": [
+    "DE",
+    "AT",
+    "CH",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "PL",
+    "RO",
+    "BG",
+    "TR",
+    "CL",
+    "AR",
+    "CO"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Central Europe uses flatter-tile red roofs; Mediterranean tile style appears in US Sun Belt developments",
+   "compare": "clay tile roof",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roof"
+   ]
+  },
+  {
+   "id": "view-ac-condensers",
+   "category": "view",
+   "name": "Dense outdoor AC units on the façades of apartment blocks",
+   "look_for": "Rows of white boxes on balconies or stuck to walls on cages",
+   "countries": [
+    "JP",
+    "KR",
+    "CN",
+    "TW",
+    "HK",
+    "SG",
+    "TH",
+    "VN",
+    "ID",
+    "MY",
+    "PH",
+    "IN",
+    "AE",
+    "SA",
+    "KW",
+    "IL",
+    "ES",
+    "IT",
+    "GR",
+    "TR",
+    "AU",
+    "BR"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Warm-climate sign: it narrows to the warm half of the world",
+   "compare": "apartment block AC units",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Air_conditioning"
+   ]
+  },
+  {
+   "id": "view-cranes-towers",
+   "category": "view",
+   "name": "Dense new high-rises and cranes in the skyline",
+   "look_for": "Clusters of 30+ storey towers in the distance, rows of identical slabs",
+   "countries": [
+    "CN",
+    "HK",
+    "SG",
+    "AE",
+    "KR",
+    "SA",
+    "TH",
+    "MY",
+    "VN",
+    "ID",
+    "TR",
+    "IN",
+    "PH",
+    "PA",
+    "BR",
+    "CO"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "counterexamples": "Large cities in every region; weak by itself, strong only when the skyline can be matched with `geo.py bearings` against OSM",
+   "compare": "skyline high rise cranes",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Skyscraper"
+   ]
+  }
+ ]
+}

@@ -129,3 +129,22 @@ Las respuestas para móvil muestran primero lugar probable, confianza, hasta tre
 La instalación guiada también ofrece ChatGPT, Claude, DeepSeek, Codex y Antigravity. Las opciones de chat no se presentan como instalaciones permanentes; las instrucciones distinguen Proyectos, Skills y repositorios. No se ha verificado la instalación dentro de las cuentas de esas plataformas.
 
 Comprobación de esta publicación: 409 tests del núcleo y cinco pruebas de integración de paquetes en verde. La página se ha comprobado con Chromium en anchos de 320, 390, 430 y 1280 píxeles: selección de las seis IAs, copia al portapapeles, alternativa manual cuando el navegador lo bloquea, acceso sin JavaScript y descarga íntegra del archivo completo. Esto es una prueba de navegador, no una instalación en la app real de cada proveedor.
+
+## 8. Interiores y vistas desde ventanas (modo interior)
+
+El modo interior (`indoor.py`, `board.py indoor`, `references/indoor.md`) añade un catálogo de unos 90 indicios de interiores (enchufes, interruptores, bombillas, marcas de certificación, calefacción, ventanas y puertas, suelos, baño y cocina, marcas de electrodomésticos y productos), un clasificador de modo (privado, ventana, público, calle) y un flujo para vistas desde ventana. Esta sección separa lo medido de lo estimado.
+
+**Medido (hay un test detrás):** el catálogo es completo y sin duplicados, todos los códigos de país son válidos, ninguna entrada es una lista cerrada; los límites de puntuación (×4 en total, ×3 por categoría, nunca por debajo de ÷3) se cumplen incluso con todas las pistas a la vez; el tablero rechaza candidatos más finos que un barrio en modo privado o ventana; `report` toma la respuesta del nivel de barrio o más grueso, redondea las coordenadas a dos decimales, sube el radio a 800 m como mínimo y añade la línea de privacidad; `check` falla si quedan candidatos más finos. Son 27 tests nuevos (`tests/test_indoor.py`).
+
+**Estimado, sin medir:**
+- Con fotos de interiores de verdad no se ha medido ningún porcentaje de acierto. Las razones de verosimilitud (×1,3 / ×1,8 / ×2,5) son un juicio de prudencia, no una calibración.
+- **País:** una sola pista de interior estrecha una región, no un país: la mayoría de enchufes e interruptores se comparten entre 20 y 50 países. Con varias pistas de categorías distintas que coinciden, o con una etiqueta legible, el país es razonable; con pistas aisladas, la confianza es baja.
+- **Ciudad:** sin ventana, o sin texto legible, lo normal es quedarse en el país o la región. Con ventana, la ciudad es alcanzable si hay un punto de referencia nombrable, un perfil de colinas o mar, o texto legible.
+- **Barrio:** solo cuando la vista da una calle o un perfil urbano que se pueda cotejar (orientación con `sun.py`, contornos con `osm.py` y `geo.py bearings`, calle a nivel de suelo con `match.py`). Es lo más difícil y lo menos fiable; una foto a la altura de un 20.º piso sobre tejados anónimos no lo alcanza.
+
+**Dónde falla más:** casas amuebladas con productos importados, pisos turísticos o de alquiler con enchufes y electrodomésticos de otro país, hoteles de cadena iguales en todo el mundo, interiores decorados al gusto de otra cultura, fotos recortadas sin ventana, y el prefijo del código de barras, que indica dónde se registró la empresa, no dónde está la casa. Una pista que contradice al país no lo excluye nunca: el tablero solo la baja (÷3 como mínimo).
+
+**Límite deliberado (no es un fallo):** en interiores privados la respuesta termina en la ciudad o el barrio. No se da dirección, edificio, planta ni vivienda y no se identifica a quien vive allí; el límite está en el código (`board.py indoor --mode private|window`) y en la salida (línea de privacidad en el informe). Quien necesite más precisión para una foto propia puede usar el flujo normal marcando la foto como espacio público solo si lo es de verdad; el flujo pide `--confirm-public` para salir del modo privado.
+
+**No probado:** nadie ha ejecutado el flujo completo de ventana (`indoor.py window-plan`) con fotos reales ni con las herramientas de mapas de otros hilos en este entorno; los pasos que dependen de la red (OSM, teselas, street view) se describen, no se han medido aquí. Tampoco se ha comprobado cómo lo usan las adaptaciones para Gemini, ChatGPT y otras: el catálogo viaja en `data/indoor.json`, pero los paquetes de plataforma no se han regenerado en esta rama.
+
