@@ -21,6 +21,7 @@
 | `intake.py` | Step 1 in one command: exif + edge crops + variants + OCR + Baidu/Yandex reverse image search in parallel; outputs intake.md (tiered vote count, possible place names) |
 | `ocr.py` | Reads text in the photo (Apple Vision, falls back to RapidOCR): full image + zoomed + tiles, merged; text read only after zooming is marked in `pass` |
 | `clues.py` | Lookup tables: country calling codes, driving side, overseas territories (`data/`); plates, area codes, admin hierarchy and other country tables from region packs (`--country`) |
+| `patterns.py` | Visual pattern reading: `checklist` (what to look for, by category), `search`, `show`, `match` (several observed patterns → country ranking), `country` (what to expect in a country); catalog in `data/patterns.json` (scripts, plate designs, bollards, sign shapes, poles, road markings, post boxes, roofs). `board.py pattern` records them |
 | `regions.py` | Region packs: `list`, `show <cc>` (lookups, services, tips, clue index with line numbers), `lint` (pack contract) |
 | `refresh.py` | Maintainers: re-fetch the global tables and the China pack's tables from their sources |
 | `board.py` | Candidate board: candidates, clues, evidence likelihood ratios, exclusions (require a computed file), ranking, scan cost, next step, pre-conclusion check, generates result.json fields |

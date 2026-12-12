@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+New
+- Pattern reading: `patterns.py` with a catalog of 100+ visual patterns (`data/patterns.json`) that point to countries without reading a word: writing systems and diacritics, plate designs, bollards, warning-sign shapes and stop-sign words, utility poles, road-line colors, post boxes, roof habits. Each entry has strength, counterexamples and a compare image search. `checklist`, `search`, `show`, `match` (several patterns → country ranking), `country` (what a candidate should show).
+- `board.py pattern <id> ...`: one observed clue per pattern plus country evidence (observed cap 5; closed lists down-weight other country candidates; never excludes; warns when the board's country isn't listed).
+- `references/observe.md` section 7b and a Step 1 bullet in SKILL.md.
+
 ## v2.1 (2026-12-12)
 
 Fixes
