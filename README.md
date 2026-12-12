@@ -1,5 +1,44 @@
 # Orbis Terrae
 
+*Español abajo · [English first](#english)*
+
+## English
+
+**Orbis Terrae** is an open-source skill that helps an AI work out **where and when a photo was taken**. It does not guess: it lists the visible clues (text, signs, plates, vehicles, buildings, vegetation, terrain, shadows), proposes alternatives, looks for counter-examples and states what has and has not been verified.
+
+- **Method:** three passes (inventory, candidates, counter-examples), a candidate board with evidence caps per status, and answers from coarse to fine (country, region, city, street).
+- **Data:** 34 country packs (plates, phone prefixes, postal codes), a catalogue of 100+ visual patterns, global tables (driving side, dialling codes).
+- **Tools (Python 3.10+):** EXIF/XMP and OCR intake, OpenStreetMap/Overpass/Nominatim, satellite and street-view comparison, sun/shadow and terrain geometry, image similarity (CLIP, DINOv2, OpenCV).
+- **Platforms:** Claude (plugin), Codex, Antigravity, ChatGPT, Gemini and DeepSeek. The [guided installer](https://anapepitotuins71-boop.github.io/orbis-terrae/) generates the instructions for each one.
+
+### Install
+
+| Platform | How |
+|---|---|
+| Claude | Use `skills/orbis-terrae/` as a plugin/skill folder. |
+| Codex | Follow [platforms/codex/GUIA.md](platforms/codex/GUIA.md) (`setup.sh`). |
+| Antigravity | Follow [platforms/antigravity/GUIA.md](platforms/antigravity/GUIA.md). |
+| ChatGPT / DeepSeek | Upload the pack from the [releases](https://github.com/anapepitotuins71-boop/orbis-terrae/releases) or paste the instructions from the installer. |
+| Gemini | Import the single `SKILL.md` in *Customize → Skills → Create → Upload* (see [platforms/gemini-web/GUIA.md](platforms/gemini-web/GUIA.md)). |
+
+Code-capable environments: `uv run skills/orbis-terrae/scripts/doctor.py` checks what is available.
+
+### Example
+
+Attach a street photo and ask: *"Where was this taken? Check clues and give alternatives."* You get a ranked list of candidates, the evidence for and against each, what is still unchecked and map links to verify.
+
+### Limits (please read)
+
+Accuracy has **not** been measured on real photos. Passing tests and table coverage are not the same as geolocation accuracy. In plain chat, without scripts, results are less reliable: treat them as hypotheses and confirm with independent sources. Photos of people or private places: use responsibly and lawfully. See [KNOWN_LIMITS.md](KNOWN_LIMITS.md).
+
+### License
+
+[MIT](LICENSE). Region tables are built from public third-party sources (see [data-sources](skills/orbis-terrae/references/data-sources.md) and `tools/region-build/`); each source keeps its own license.
+
+---
+
+## Español
+
 **Orbis Terrae** es una skill para investigar dónde y cuándo se tomó una foto, con pistas, alternativas y comprobaciones. Disponible como plugin de Claude y con adaptaciones para otras IAs.
 
 ## Empezar desde el móvil
@@ -44,12 +83,16 @@ El modelo de la IA interpreta la foto y propone hipótesis. El método organiza 
 
 El entorno con código usa **Python 3.10+, uv, NumPy y Pillow**; según el paso, añade **Playwright/Chromium, PyTorch, Transformers u OpenCV**. Los modelos de comparación se descargan desde Hugging Face al necesitarlos. La instalación de Gemini carga los archivos de instrucciones y conocimiento.
 
-Los servicios externos pueden bloquear consultas, cambiar o tener cobertura incompleta. Una coincidencia de tabla o una puntuación de semejanza es una pista; la respuesta debe explicar su alcance y las comprobaciones pendientes. El [inventario de scripts y fuentes](https://github.com/anapepitotuins71-boop/orbis-terrae/blob/codex/prueba-v22/skills/orbis-terrae/references/data-sources.md) detalla cada componente.
+Los servicios externos pueden bloquear consultas, cambiar o tener cobertura incompleta. Una coincidencia de tabla o una puntuación de semejanza es una pista; la respuesta debe explicar su alcance y las comprobaciones pendientes. El [inventario de scripts y fuentes](skills/orbis-terrae/references/data-sources.md) detalla cada componente.
 
 ## Estado y límites
 
-La versión actual del núcleo, las adaptaciones y la instalación móvil se publican en `master`. El [paquete móvil actual](https://github.com/anapepitotuins71-boop/orbis-terrae/releases/tag/v2.2-gemini-preview.3) usa el nombre **Orbis Terrae** en las instrucciones, carpetas, plugin y archivos generados.
+La versión actual del núcleo, las adaptaciones y la instalación móvil se publican en `master`. El [paquete móvil actual](https://github.com/anapepitotuins71-boop/orbis-terrae/releases) usa el nombre **Orbis Terrae** en las instrucciones, carpetas, plugin y archivos generados.
 
 No se ha medido la precisión con fotos reales. El número de tests y la cobertura de tablas no equivalen a precisión de geolocalización. Consulta el [informe de fallos y estimaciones](KNOWN_LIMITS.md) antes de interpretar una respuesta como confirmada.
 
 Las instrucciones de cada plataforma están en [platforms/](platforms/README.md). Las fotos se usan dentro de tu sesión de Gemini; no hace falta subirlas a este repositorio público.
+
+## Licencia
+
+[MIT](LICENSE). Las tablas por región se generan a partir de fuentes públicas de terceros (ver el [inventario](skills/orbis-terrae/references/data-sources.md) y `tools/region-build/`); cada fuente conserva su licencia.
