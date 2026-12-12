@@ -34,7 +34,7 @@ Board
 - `board.py ingest intake.json` (or `intake.py --board board.json`): records every intake clue with its status, looks up calling codes, applies country hints as evidence capped by status (read hints can create up to three country candidates; nothing is excluded), lists follow-ups (EXIF point to test, place names for `poi.py`). Only strong hints read cleanly (writing system, country-code domain, postal mark) may create country candidates; street words, letters, currencies and the UTC offset only weigh existing ones. A clue already on the board (same kind and value) is skipped, so re-running intake never counts evidence twice.
 - intake.json gains `clues`, `time`, `sun`, `engines`, `text_search`.
 
-Tests: `tests/test_intake_clues.py` (32 offline tests, including the false positives a cross-review found: prices and times read as phone numbers, "Check.in" as a domain, "Gate"/"via" as street words, "RM 101" as money, French â as Romanian).
+Tests: `tests/test_intake_clues.py` (33 offline tests, including the false positives a cross-review found: prices and times read as phone numbers, "Check.in" as a domain, "Gate"/"via" as street words, "RM 101" as money, French â as Romanian).
 
 ## v2.1 (2026-12-12)
 
