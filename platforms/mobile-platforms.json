@@ -1,0 +1,87 @@
+{
+  "gemini": {
+    "label": "Gemini",
+    "url": "https://gemini.google.com/",
+    "hint": "Pide a Gemini guardar la skill. Si tu cuenta no permite crearlas, usará el método en ese chat y te lo dirá.",
+    "lead": "Crea y guarda una skill llamada orbis-terrae, con nombre visible Orbis Terrae, usando las instrucciones siguientes. Confirma que está guardada solo si la herramienta de creación lo confirma. Si no puedes crear Skills en esta cuenta, aplica el método en este chat y explica que no has instalado nada. Después pídeme una foto.\n\nAnaliza la foto en tres pasadas: (1) inventario de pistas visuales concretas, separando texto leído, observaciones e inferencias; (2) hasta tres candidatos y contraste de pistas a favor y en contra; (3) intenta refutar al candidato principal con una alternativa, un contraejemplo y un rasgo que debería verse si es correcto. Aplica el mismo cuidado con y sin búsqueda web: la web solo añade comprobaciones externas. Sin web, usa el conocimiento disponible y marca como sin verificar lo que no puedas comprobar. No prometas triplicar la precisión: no está medido. No muestres razonamiento privado; resume pistas, comprobaciones, alternativa e incertidumbre.",
+    "saved": "Guardar la skill en Gemini",
+    "steps": [
+      "Puedes pedir que cree la skill pegando el texto del botón principal en un chat nuevo.",
+      "Para importar el archivo completo, usa Gemini en el navegador: Personalizar → Skills → Crear → Subir y selecciona SKILL.md.",
+      "Revisa el nombre orbis-terrae, pulsa Crear y elige esa skill en un chat nuevo. Si ya tenías una copia, reemplázala o desactívala antes de crear la nueva."
+    ],
+    "source": "https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DAndroid"
+  },
+  "chatgpt": {
+    "label": "ChatGPT",
+    "url": "https://chatgpt.com/",
+    "hint": "Para probarlo, pega el texto en un chat. Para conservarlo, guárdalo en las instrucciones de un Proyecto con los pasos de abajo.",
+    "lead": "Aplica Orbis Terrae en este chat usando las instrucciones siguientes y pídeme una foto. No afirmes haber instalado una skill ni creado un Proyecto: pegar texto solo configura este chat. Si adjunto SKILL.md, úsalo como método y conocimiento de referencia.\n\nAnaliza la foto en tres pasadas: (1) inventario de pistas visuales concretas, separando texto leído, observaciones e inferencias; (2) hasta tres candidatos y contraste de pistas a favor y en contra; (3) intenta refutar al candidato principal con una alternativa, un contraejemplo y un rasgo que debería verse si es correcto. Aplica el mismo cuidado con y sin búsqueda web: la web solo añade comprobaciones externas. Sin web, usa el conocimiento disponible y marca como sin verificar lo que no puedas comprobar. No prometas triplicar la precisión: no está medido. No muestres razonamiento privado; resume pistas, comprobaciones, alternativa e incertidumbre.",
+    "saved": "Guardarlo en un Proyecto de ChatGPT",
+    "steps": [
+      "Crea un Proyecto llamado Orbis Terrae en ChatGPT.",
+      "Abre el menú del Proyecto → Configuración del proyecto → Instrucciones y pega el texto del botón Copiar texto para guardar.",
+      "Opcional: descarga el archivo completo de esta página y añádelo a los archivos del Proyecto como conocimiento.",
+      "Abre los casos dentro de ese Proyecto y adjunta cada foto. La disponibilidad y los límites dependen de la cuenta."
+    ],
+    "source": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+  },
+  "claude": {
+    "label": "Claude",
+    "url": "https://claude.ai/",
+    "hint": "Pega el texto para probarlo en un chat. Puedes conservar el método en las instrucciones de un Proyecto si esa opción está disponible.",
+    "lead": "Aplica Orbis Terrae en este chat con las instrucciones siguientes y pídeme una foto. No afirmes haber instalado una skill ni creado un Proyecto sin hacerlo. Si adjunto SKILL.md, úsalo como método y conocimiento de referencia.\n\nAnaliza la foto en tres pasadas: (1) inventario de pistas visuales concretas, separando texto leído, observaciones e inferencias; (2) hasta tres candidatos y contraste de pistas a favor y en contra; (3) intenta refutar al candidato principal con una alternativa, un contraejemplo y un rasgo que debería verse si es correcto. Aplica el mismo cuidado con y sin búsqueda web: la web solo añade comprobaciones externas. Sin web, usa el conocimiento disponible y marca como sin verificar lo que no puedas comprobar. No prometas triplicar la precisión: no está medido. No muestres razonamiento privado; resume pistas, comprobaciones, alternativa e incertidumbre.",
+    "saved": "Guardarlo en un Proyecto de Claude",
+    "steps": [
+      "Crea o abre un Proyecto de Claude llamado Orbis Terrae.",
+      "En las instrucciones del Proyecto pega el texto del botón Copiar texto para guardar.",
+      "Opcional: añade el archivo completo SKILL.md al conocimiento del Proyecto.",
+      "Abre los casos dentro del Proyecto. Si tu cuenta no ofrece esa configuración, utiliza el texto en cada chat. En Claude Code puedes usar el plugin del repositorio."
+    ],
+    "source": "https://support.claude.com/en/articles/9517075-what-are-projects"
+  },
+  "deepseek": {
+    "label": "DeepSeek",
+    "url": "https://chat.deepseek.com/",
+    "hint": "El modo ofrecido es por chat: pega las instrucciones al empezar cada conversación. No se presenta como una instalación permanente.",
+    "lead": "Aplica Orbis Terrae en este chat usando las instrucciones siguientes. Si puedes interpretar imágenes, pídeme una foto. Si no puedes ver imágenes y solo extraes texto, explica esa limitación antes de inferir un lugar. No afirmes haber instalado una skill permanente. Si adjunto SKILL.md, úsalo como conocimiento de referencia.\n\nAnaliza la foto en tres pasadas: (1) inventario de pistas visuales concretas, separando texto leído, observaciones e inferencias; (2) hasta tres candidatos y contraste de pistas a favor y en contra; (3) intenta refutar al candidato principal con una alternativa, un contraejemplo y un rasgo que debería verse si es correcto. Aplica el mismo cuidado con y sin búsqueda web: la web solo añade comprobaciones externas. Sin web, usa el conocimiento disponible y marca como sin verificar lo que no puedas comprobar. No prometas triplicar la precisión: no está medido. No muestres razonamiento privado; resume pistas, comprobaciones, alternativa e incertidumbre.",
+    "saved": "Usarlo en DeepSeek",
+    "steps": [
+      "Copia las instrucciones y pégalas en un chat nuevo.",
+      "Adjunta la foto solo si tu cuenta permite interpretar imágenes; si solo extrae texto, esa limitación debe quedar clara.",
+      "Puedes adjuntar el archivo completo como referencia si tu cuenta lo admite.",
+      "Repite el texto al empezar otro chat. No se ha comprobado una instalación persistente en DeepSeek."
+    ],
+    "source": "https://github.com/anapepitotuins71-boop/orbis-terrae/blob/master/platforms/deepseek/GUIA.md"
+  },
+  "codex": {
+    "label": "Codex",
+    "url": "https://chatgpt.com/codex",
+    "hint": "Conecta el repositorio una vez y elige master. El proyecto ya contiene AGENTS.md y la skill; no necesitas importar un ZIP.",
+    "lead": "Usa el repositorio https://github.com/anapepitotuins71-boop/orbis-terrae en la rama master para trabajar con Orbis Terrae. Si no está conectado a este entorno, indícalo; no afirmes haberlo instalado. Si está disponible, lee AGENTS.md y skills/orbis-terrae/SKILL.md y sigue el método según las herramientas reales del entorno. Comprueba si hay una foto accesible como archivo; si falta, pide una ruta o una subida. Responde en español, no inventes comprobaciones y no publiques fotos ni abras un PR de casos salvo que yo lo pida.\n\nAnaliza la foto en tres pasadas: (1) inventario de pistas visuales concretas, separando texto leído, observaciones e inferencias; (2) hasta tres candidatos y contraste de pistas a favor y en contra; (3) intenta refutar al candidato principal con una alternativa, un contraejemplo y un rasgo que debería verse si es correcto. Aplica el mismo cuidado con y sin búsqueda web: la web solo añade comprobaciones externas. Sin web, usa el conocimiento disponible y marca como sin verificar lo que no puedas comprobar. No prometas triplicar la precisión: no está medido. No muestres razonamiento privado; resume pistas, comprobaciones, alternativa e incertidumbre.",
+    "repository": true,
+    "saved": "Conectar Orbis Terrae a Codex",
+    "steps": [
+      "Abre Codex y conecta GitHub al repositorio anapepitotuins71-boop/orbis-terrae.",
+      "Crea o elige un entorno para ese repositorio y selecciona la rama master.",
+      "Para ejecutar los scripts, configura el entorno con bash platforms/codex/setup.sh y permite la red si quieres usar mapas y búsquedas.",
+      "Pega el texto del botón principal en una tarea y aporta una foto que el entorno pueda leer. El archivo AGENTS.md carga el método del proyecto."
+    ],
+    "source": "https://github.com/anapepitotuins71-boop/orbis-terrae/blob/master/platforms/codex/GUIA.md"
+  },
+  "antigravity": {
+    "label": "Antigravity",
+    "url": "https://antigravity.google.com/",
+    "hint": "Adjunta el repositorio al proyecto una vez. La skill y las instrucciones ya están dentro; la disponibilidad del agente web depende de tu cuenta.",
+    "lead": "Usa el repositorio https://github.com/anapepitotuins71-boop/orbis-terrae en la rama master con Orbis Terrae. Si no está adjunto al proyecto, explica que hay que conectarlo; no afirmes haberlo instalado. Si está disponible, lee AGENTS.md y skills/orbis-terrae/SKILL.md, usa solo las herramientas reales del entorno y solicita la foto si no está accesible. Responde en español y no publiques imágenes ni cambios en GitHub salvo que yo lo pida.\n\nAnaliza la foto en tres pasadas: (1) inventario de pistas visuales concretas, separando texto leído, observaciones e inferencias; (2) hasta tres candidatos y contraste de pistas a favor y en contra; (3) intenta refutar al candidato principal con una alternativa, un contraejemplo y un rasgo que debería verse si es correcto. Aplica el mismo cuidado con y sin búsqueda web: la web solo añade comprobaciones externas. Sin web, usa el conocimiento disponible y marca como sin verificar lo que no puedas comprobar. No prometas triplicar la precisión: no está medido. No muestres razonamiento privado; resume pistas, comprobaciones, alternativa e incertidumbre.",
+    "repository": true,
+    "saved": "Conectar Orbis Terrae a Antigravity",
+    "steps": [
+      "Abre Antigravity y crea o abre un proyecto.",
+      "Adjunta el repositorio de GitHub anapepitotuins71-boop/orbis-terrae y elige master cuando te permita elegir rama.",
+      "Las instrucciones están en AGENTS.md y la skill en .agents/skills/orbis-terrae. Si no se detecta, pide leer skills/orbis-terrae/SKILL.md.",
+      "Pega el texto del botón principal y adjunta la foto al proyecto. Si tu cuenta no dispone del agente web, sigue la guía de Antigravity del repositorio para el entorno que tengas."
+    ],
+    "source": "https://antigravity.google/docs/skills/"
+  }
+}
