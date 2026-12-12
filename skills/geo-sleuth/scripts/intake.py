@@ -796,8 +796,9 @@ def main() -> None:
                 L.append("")
     L += ["## Clues for the board", ""]
     if clues:
-        L.append(f"`board.py ingest {out / 'intake.json'}` records these (status as shown) and applies calling-code lookups and country hints as evidence "
-                 "(capped by status; nothing is excluded). Add `--clues-only` to only record them.")
+        L.append(f"`board.py ingest {out / 'intake.json'}` records these (status as shown) and applies country hints as evidence (capped by status; nothing is excluded) "
+                 "and the calling-code lookups two OCR readers agree on; a number one reader read is a follow-up to check by eye. "
+                 "Add `--clues-only` to only record them (a later ingest applies the rest).")
         L.append("")
         for c in clues:
             L.append(f"- {c['id']} [{c['kind']}/{c['status']}] {c['text']}")

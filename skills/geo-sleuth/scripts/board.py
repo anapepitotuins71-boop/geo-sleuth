@@ -1003,7 +1003,8 @@ def _country_key(b: dict, m: dict) -> str | None:
     return None
 
 
-def cmd_apply(args, p: Path) -> None:
+def cmd_apply(args, p: Path) -> str:
+    """Look a value up and add the evidence. Returns the lookup status (ok, not_applicable, unsupported, error, none)."""
     b = _load(p)
     cl = HERE / "clues.py"
     country = args.country or b.get("country")
@@ -1030,7 +1031,7 @@ def cmd_apply(args, p: Path) -> None:
                 "error": "Lookup error"}.get(d.get("status"), "Lookup returned nothing")
         print(f"{what}: {d.get('note', '')}. Clue {kid} recorded, no evidence added.")
         _save(p, b)
-        return
+        return d.get("status") or "none"
     lr = args.lr
     touched: dict[tuple[str, str], None] = {}
     why = f"lookup {args.kind}={args.value}"
@@ -1094,6 +1095,7 @@ def cmd_apply(args, p: Path) -> None:
           + (f"\n  Matches in several countries ({', '.join(countries)}): all kept as hypotheses. If the country is known, `board.py country <cc>` and re-apply." if len(countries) > 1 else ""))
     if d.get("note") and len(countries) <= 1:
         print(f"  Note: {d['note'][:300]}")
+    return "ok"
 
 
 _ISO_NAMES: dict | None = None
@@ -1127,10 +1129,10 @@ def _iso_of(b: dict, key: str) -> str | None:
     return None
 
 
-def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int, closed: bool = True) -> list[str]:
-    """A clue that points to a set of countries: lr for country candidates in the set; 1/lr for the others only when the hint is
-    closed (a writing system, a country-code domain: outside the set it really argues against), never an exclusion. Open hints
-    (currency, street word, image-search tag, UTC offset) only raise the set. With no country candidates yet and a set of at most
+def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int, closed: bool = False) -> list[str]:
+    """A clue that points to a set of countries: lr for country candidates in the set; 1/lr for the others only when the clue
+    marks the hint closed (a predominant writing system, the 〒 mark: outside the list it really argues against), never an
+    exclusion. Lists of languages and domains cross borders or leave countries out, so by default a hint only raises its list. With no country candidates yet and a set of at most
     add_max countries, the set becomes the country candidates."""
     want = {c.upper() for c in countries}
     rows = [k for k, c in b["candidates"].items() if c["level"] == "country" and c.get("status") != "excluded"]
@@ -1153,8 +1155,10 @@ def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, wh
 
 
 def cmd_ingest(args, p: Path) -> None:
-    """Record the clues of an intake.json; apply calling-code lookups and country hints. A clue already ingested (same kind and
-    value, from this or an earlier intake run) is skipped, so re-running intake and ingest never counts evidence twice."""
+    """Record the clues of an intake.json; apply calling-code lookups and country hints. Recording a clue and applying its
+    evidence are tracked apart: a clue already on the board (same kind and value) is not recorded again, and an action already
+    applied is not applied again, but an action still pending (after --clues-only, or a lookup that failed) runs on the next
+    ingest. So re-running intake and ingest never counts evidence twice and never loses it."""
     src = Path(args.intake)
     if src.is_dir():
         src = src / "intake.json"
@@ -1164,11 +1168,19 @@ def cmd_ingest(args, p: Path) -> None:
     clues = data.get("clues")
     if clues is None:
         sys.exit(f"{src} has no clues list: it was written by an older intake.py; run intake.py again")
+    if not clues:
+        print(f"No clues in {src}: every clue has to come from looking at the image")
+        return
     b = _load(p)
-    # One clue per (kind, value) however often intake runs: a re-run adds only what is new, and evidence never stacks
-    done = b.setdefault("ingested", {})
+    done = b.setdefault("ingested", {})          # kind|value → clue id: the clue is on the board
+    if "ingest_applied" not in b:
+        # boards from before actions were tracked: a clue with evidence had its actions applied then
+        with_ev = {e["clue"] for e in b.get("evidence", [])}
+        b["ingest_applied"] = {k: ["lookup", "countries"] for k in done.values() if k in with_ev}
+    applied_ok = b["ingest_applied"]             # clue id → actions applied ("lookup", "countries")
+    this_run: set = set()
     mapping: dict = {}
-    applied, sets, hints, follow = [], [], [], []
+    lookups, sets, hints, follow, resumed = [], [], [], [], []
     n_place, skipped = 0, 0
     for c in clues:
         status = c.get("status") if c.get("status") in STATUS else "inferred"
@@ -1177,23 +1189,50 @@ def cmd_ingest(args, p: Path) -> None:
             if n_place > args.max_text:
                 continue
         ident = f"{c.get('kind')}|{c.get('value')}"
-        if ident in done and done[ident] in b["clues"]:
-            skipped += 1
+        if ident in this_run:                     # the same clue twice in one intake (two engines, two lines): once
             continue
-        kid = f"K{len(b['clues']) + 1}"
-        while kid in b["clues"]:
-            kid = f"K{int(kid[1:]) + 1}"
-        b["clues"][kid] = {"text": c.get("text") or str(c.get("value")), "kind": _clue_kind(c.get("kind") or "text"), "status": status,
-                           "file": c.get("file") or "", "source": f"intake {c.get('id', '')}: {c.get('source', '')}".strip(), "used": False}
-        mapping[c.get("id") or kid] = kid
-        done[ident] = kid
-        if c.get("at"):
-            b["clues"][kid]["at"] = c["at"]
-        if c.get("countries") and c.get("lr"):
-            sets.append((kid, c, status))
+        this_run.add(ident)
+        kid = done.get(ident)
+        new = not (kid and kid in b["clues"])
+        if not new and LR_CAP[status] > LR_CAP.get(b["clues"][kid].get("status"), 3.0):
+            b["clues"][kid]["status"] = status    # a later intake read it better (a second OCR reader agreed)
+        if new:
+            kid = f"K{len(b['clues']) + 1}"
+            while kid in b["clues"]:
+                kid = f"K{int(kid[1:]) + 1}"
+        have = set(applied_ok.get(kid, []))
+        pend_lookup = pend_set = None
         lk = c.get("lookup")
-        if lk and status == "read":
-            applied.append((kid, lk))
+        if lk and "lookup" not in have:
+            if status == "read" and c.get("corroborated"):
+                pend_lookup = (kid, lk)
+            elif status == "read" and new:
+                # one OCR reader (or several passes of it) is not an independent check: a person confirms it first
+                follow.append(f"{kid}: read by one OCR reader only: zoom in, and if it really says {lk['value']}, "
+                              f"`board.py apply --kind {lk['kind']} --value {lk['value']} --clue {kid}`")
+        if c.get("countries") and c.get("lr") and "countries" not in have:
+            pend_set = (kid, c, status)
+        if args.clues_only:
+            pend_lookup = pend_set = None
+        if not new:
+            if pend_lookup or pend_set:
+                resumed.append(kid)
+            else:
+                skipped += 1
+                continue
+        else:
+            b["clues"][kid] = {"text": c.get("text") or str(c.get("value")), "kind": _clue_kind(c.get("kind") or "text"), "status": status,
+                               "file": c.get("file") or "", "source": f"intake {c.get('id', '')}: {c.get('source', '')}".strip(), "used": False}
+            mapping[c.get("id") or kid] = kid
+            done[ident] = kid
+            if c.get("at"):
+                b["clues"][kid]["at"] = c["at"]
+        if pend_lookup:
+            lookups.append(pend_lookup)
+        if pend_set:
+            sets.append(pend_set)
+        if not new:
+            continue
         kind = c.get("kind")
         if kind in ("exif-gps", "drone") and c.get("at"):
             lat, lon = c["at"]
@@ -1209,40 +1248,60 @@ def cmd_ingest(args, p: Path) -> None:
             follow.append(f"{kid}: AI-generation markers: tell the user before spending effort on a place that may not exist")
         elif kind == "sun":
             follow.append(f"{kid}: compare the shadows in the photo with {c.get('text')}; a match or mismatch is a computed result on the metadata")
-    if args.clues_only:
-        applied, sets = [], []
-    if not clues:
-        print(f"No clues in {src}: every clue has to come from looking at the image")
-        return
-    if not mapping:
+    if not mapping and not resumed:
         print(f"Nothing new in {src}: its {skipped} clues are already on the board")
         return
-    _log(b, f"ingest {src} → {len(mapping)} clues")
+    _log(b, f"ingest {src} → {len(mapping)} clues" + (f", {len(resumed)} pending actions" if resumed else ""))
     _save(p, b)
+
+    def mark(kid: str, action: str) -> None:
+        bb = _load(p)
+        acts = bb.setdefault("ingest_applied", {}).setdefault(kid, [])
+        if action not in acts:
+            acts.append(action)
+        _save(p, bb)
+
     # Lookups first (they name places and can create the country candidates), then country hints, strongest first,
-    # so a hint read from text can create the candidates that weaker hints (UTC offset, image-search tags) then weigh
-    for kid, lk in applied:
-        ns = argparse.Namespace(kind=lk["kind"], value=lk["value"], country=None, clue=kid, file=b["clues"][kid]["file"], lr=args.lr)
+    # so a hint read from text can create the candidates that weaker hints (UTC offset, image-search tags) then weigh.
+    # Each action is marked applied only once it has run, so a failure is retried on the next ingest.
+    for kid, lk in lookups:
+        ns = argparse.Namespace(kind=lk["kind"], value=lk["value"], country=None, clue=kid, file=_load(p)["clues"][kid]["file"], lr=args.lr)
         try:
-            cmd_apply(ns, p)
+            res = cmd_apply(ns, p)
         except SystemExit as e:
-            print(f"{kid}: lookup {lk['kind']} {lk['value']} failed: {e}")
+            res, why = "error", str(e)
+        else:
+            why = "lookup error"
+        if res == "error":
+            print(f"{kid}: lookup {lk['kind']} {lk['value']} failed: {why} (it runs again on the next ingest)")
+            continue
+        mark(kid, "lookup")
     if sets:
         b = _load(p)
         rank = {"read": 0, "computed": 0, "observed": 1, "inferred": 2}
         for kid, c, status in sorted(sets, key=lambda t: (rank[t[2]], len(t[1]["countries"]))):
             lr = min(max(float(c["lr"]), 1.0), LR_CAP[status])
             if lr <= 1:
+                b.setdefault("ingest_applied", {}).setdefault(kid, []).append("countries")
                 continue
-            # Only strong kinds read cleanly (writing system, country-code domain, postal mark) may create the country candidates
+            # Only strong kinds read cleanly (a predominant writing system, country-code domain, postal mark) may create the
+            # country candidates; only closed hints lower the countries outside their list
             seed = 3 if status in ("read", "computed") and c.get("seed") else 0
-            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed, closed=bool(c.get("seed")))
+            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed, closed=bool(c.get("closed")))
             if t:
                 b["clues"][kid]["used"] = True
                 hints.append(f"{kid} {c.get('kind')} {c.get('value')} → {', '.join(t[:8])}{' …' if len(t) > 8 else ''}")
+            # with no country candidate to weigh yet, the hint stays pending and applies once there are some
+            if t or any(x["level"] == "country" for x in b["candidates"].values()):
+                b.setdefault("ingest_applied", {}).setdefault(kid, []).append("countries")
         _save(p, b)
-    print(f"Ingested {len(mapping)} clues from {src}: {', '.join(f'{v}={k}' for k, v in list(mapping.items())[:30])}"
-          + (f" ({skipped} already on the board, skipped)" if skipped else ""))
+    if mapping:
+        print(f"Ingested {len(mapping)} clues from {src}: {', '.join(f'{v}={k}' for k, v in list(mapping.items())[:30])}"
+              + (f" ({skipped} already on the board, skipped)" if skipped else ""))
+    if resumed:
+        print(f"Ran the pending actions of {len(resumed)} clues already on the board: {', '.join(resumed[:20])}")
+    if args.clues_only:
+        print("Recorded only (--clues-only): run `board.py ingest` again to apply the lookups and country hints")
     for h in hints:
         print(f"  country hint: {h}")
     if follow:

@@ -13,7 +13,8 @@ requested languages the first backend can't read (Cyrillic, Thai, Korean, Arabic
 picks one explicitly. `doctor.py` lists the Tesseract languages installed.
 
 Each item: text, conf, box, pass (the pass whose reading was kept: full / enh / up / tile), passes (every pass that saw a
-line there), agree (how many passes read the same text), backend, script (main writing system of the text).
+line there), agree (how many passes read the same text), backends (how many different OCR readers read it the same way: passes
+of one reader share its errors, two readers are an independent check), backend, script (main writing system of the text).
 Text read only after upscaling or tiling (pass = up / tile) and seen by one pass is just an assumption; go back to the
 original image and zoom in to take a look. A line that two passes read the same way is much more reliable.
 
@@ -221,12 +222,20 @@ def backend(langs: list[str], which: str = "auto") -> list:
     """The OCR backends to run, primary first. auto = Vision on macOS (else RapidOCR) + Tesseract for the requested languages
     the primary can't read, when Tesseract is installed."""
     bes: list = []
-    if which in ("auto", "vision", "all") and sys.platform == "darwin":
+    if which == "vision":
+        # An explicit choice is that backend or an error, never a silent substitute
+        if sys.platform != "darwin":
+            sys.exit("Apple Vision OCR runs only on macOS: use --backend auto, rapidocr or tesseract")
+        try:
+            return [VisionOCR(langs)]
+        except Exception as e:  # noqa: BLE001
+            sys.exit(f"Apple Vision unavailable ({str(e)[:160]})")
+    if which in ("auto", "all") and sys.platform == "darwin":
         try:
             bes.append(VisionOCR(langs))
         except Exception as e:  # noqa: BLE001
             print(f"Apple Vision unavailable ({str(e)[:120]}), using RapidOCR instead", file=sys.stderr)
-    if which in ("rapidocr", "all") or (which in ("auto", "vision") and not bes):
+    if which in ("rapidocr", "all") or (which == "auto" and not bes):
         try:
             bes.append(RapidOCRBackend(langs))
         except Exception as e:  # noqa: BLE001
@@ -342,7 +351,9 @@ def recognize(im: Image.Image, be, upscale: float, tiles: tuple[int, int], min_c
                     crop = im.crop((x0, y0, x1, y1)).resize((int((x1 - x0) * s), int((y1 - y0) * s)), Image.LANCZOS)
                     add(b.run(crop), "tile", b.name, ox=x0, oy=y0, scale=s)
     for f in found:
-        f["agree"] = len(f.pop("_agree"))
+        ag = f.pop("_agree")
+        f["agree"] = len(ag)                                    # passes that read the same text (correlated if one reader)
+        f["backends"] = len({a.split("/")[0] for a in ag})      # different readers that read it: the independent check
         f["passes"].sort(key=lambda p: PASS_RANK[p])
         sc = main_script(f["text"])
         if sc:
