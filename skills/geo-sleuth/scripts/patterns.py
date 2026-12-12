@@ -17,7 +17,9 @@ points to, how strong it is, when it misleads, and an image search to compare ag
   country <cc|name>             what the catalog expects to see in a country: use it to write falsification conditions
 
 Recording on the board: `board.py pattern <id> [<id> ...] --file crop.png` adds one observed clue per pattern and
-country-level evidence (observed: likelihood ratio capped at 5, can rank but never exclude).
+country-level evidence (observed: likelihood ratio capped at 5, can rank but never exclude). Patterns of one category
+(two bollard designs, two script hints) are related, so together they are capped at 5 per country too. Re-running a pattern
+updates its clue; patterns that list few countries create those candidates first, so the order of ids doesn't matter.
 
 Scoring (shared with board.py): listed countries strong 5 / medium 3 / weak 1.5; 'also' countries the square root of that;
 'against' countries, and for a 'closed' pattern every other country, 1/3 (strong), 1/2 (medium), 1/1.5 (weak).
@@ -90,6 +92,10 @@ def country_code(name: str) -> str | None:
     return None
 
 
+def get_or_none(pid: str) -> dict | None:
+    return next((p for p in patterns() if p["id"] == pid), None)
+
+
 def get(pid: str) -> dict:
     for p in patterns():
         if p["id"] == pid:
@@ -99,11 +105,19 @@ def get(pid: str) -> dict:
 
 
 def search(text: str) -> list[dict]:
-    words = [_fold(w) for w in text.split() if _fold(w)]
+    """Rank entries by how many query words they contain. A word is matched inside the entry's words, so it never spans two of
+    them; letters such as ł, ß, ø, ъ, 止まれ, 한 are matched as written, Latin words also without accents."""
+    words = [w for w in text.lower().split() if w.strip()]
     scored = []
     for p in patterns():
-        hay = _fold(" ".join([p["id"], p["name"], p["look_for"], p["category"], p.get("within", "")]))
-        hits = sum(1 for w in words if w in hay)
+        raw = " ".join([p["id"], p["name"], p["look_for"], p["category"], p.get("within", "")]).lower()
+        tokens = re.findall(r"\w+", raw)
+        folded = [_fold(t) for t in tokens]
+        hits = 0
+        for w in words:
+            fw = _fold(w)
+            if any(w in t for t in tokens) or (fw and any(fw in t for t in folded if t)):
+                hits += 1
         if hits:
             scored.append((hits, p))
     scored.sort(key=lambda t: -t[0])
