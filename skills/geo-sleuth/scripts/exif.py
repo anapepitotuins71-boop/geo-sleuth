@@ -52,7 +52,7 @@ except ImportError:  # without pillow-heif, HEIC can't be read; other formats wo
 EDITORS = ("photoshop", "lightroom", "gimp", "snapseed", "picsart", "meitu", "美图", "醒图", "vsco", "facetune", "canva", "pixelmator",
            "affinity", "luminar", "capture one", "darktable", "rawtherapee", "afterlight", "lightx", "faceapp", "b612", "inshot", "polarr")
 AI_MARKERS = (b"trainedAlgorithmicMedia", b"compositeWithTrainedAlgorithmicMedia", b"Stable Diffusion", b"stable-diffusion", b"Midjourney",
-              b"DALL-E", b"DALL\xc2\xb7E", b"Firefly", b"ComfyUI", b"NovelAI", b"Imagen")
+              b"DALL-E", b"DALL\xc2\xb7E", b"Adobe Firefly", b"ComfyUI", b"NovelAI", b"Google Imagen")   # never bare words like "Imagen" (Spanish for image)
 # XMP fields worth reading: (key in output, regex alternatives for the element/attribute name)
 XMP_FIELDS = {
     "city": ("photoshop:City",), "state": ("photoshop:State",), "country": ("photoshop:Country", "Iptc4xmpCore:CountryName"),

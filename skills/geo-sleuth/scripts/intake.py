@@ -138,8 +138,10 @@ def _collect_rev(rev_dir: Path) -> tuple[list[dict], dict]:
                 if len(tag) < 2:
                     continue
                 k = _classify(tag)
-                if k == "country":
-                    votes["country"].setdefault(tag, set()).add(e["engine"])
+                if k == "country":       # "Spain" from Yandex and "西班牙" from Baidu are one country, two engines
+                    cc = _country_of_tag(tag)
+                    key = (txc.iso_names().get(cc) or [tag])[0]
+                    votes["country"].setdefault(key, set()).add(e["engine"])
                 elif k == "city":
                     key = tag
                     if (e["engine"], key) in seen_city:      # several variants from one engine naming the same city count as one vote

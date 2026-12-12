@@ -52,7 +52,10 @@ class TimeClueTests(unittest.TestCase):
 
     def test_file_name_times(self):
         self.assertEqual(tmc.filename_time("IMG_20240815_162011.jpg")["time"], "2024-08-15T16:20:11")
-        self.assertEqual(tmc.filename_time("PXL_20240815_162011123.jpg")["kind"], "capture")
+        pxl = tmc.filename_time("PXL_20240815_162011123.jpg")
+        self.assertEqual((pxl["time"], pxl["clock"]), ("2024-08-15T16:20:11+00:00", "utc"))   # Pixel names are UTC
+        self.assertEqual(tmc.filename_time("DJI_20240815_162011_0001.JPG")["kind"], "capture (DJI)")
+        self.assertEqual(tmc.filename_time("DJI_20240815162011_0001.JPG")["kind"], "capture (DJI)")
         wa = tmc.filename_time("IMG-20240815-WA0003.jpg")
         self.assertEqual((wa["time"], wa["clock"]), ("2024-08-15", "local (date only)"))
         mm = tmc.filename_time("mmexport1723710011123.jpg")
@@ -86,8 +89,13 @@ class TimeClueTests(unittest.TestCase):
         r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11"}, "gps_wgs84": [40.42, -3.70]})
         self.assertEqual((r["offset"], r["offset_source"], r["zone"]), ("+02:00", "gps-zone", "Europe/Madrid"))
         r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11", "gps_date": "2024:08:15", "gps_time": [8, 3, 0]}})
-        self.assertEqual(r["offset_source"], "none")                    # +08:15 is no time zone's offset: one clock is wrong
+        self.assertEqual(r["offset_source"], "gps-clock-only")          # +08:15 is no time zone's offset: one clock is wrong
+        self.assertEqual(r["utc"], "2024-08-15T08:03:00+00:00")          # ... so UTC comes from the GPS clock
         self.assertTrue(r["notes"])
+        # a clock conflict with a GPS position must not be papered over by the nearest time zone
+        r = tmc.resolve_utc({"time": {"original": "2024:08:15 16:20:11", "gps_date": "2024:08:15", "gps_time": [8, 3, 0]},
+                             "gps_wgs84": [39.9, 116.4]})
+        self.assertEqual((r["offset_source"], r["offset"]), ("gps-clock-only", None))
         r = tmc.resolve_utc({"time": {"original": "2024:03:10 03:30:00"}, "gps_wgs84": [0.0, 0.0]})
         self.assertEqual((r["offset_source"], r["utc"]), ("none", None))   # null island never picks a time zone
 
@@ -97,6 +105,9 @@ class TimeClueTests(unittest.TestCase):
         self.assertTrue(200 < s["sun_azimuth"] < 270)                  # afternoon: sun to the south-west
         self.assertAlmostEqual(s["shadow_bearing"], (s["sun_azimuth"] + 180) % 360, places=1)
         self.assertEqual(s["phase"], "day")
+        # Los Angeles, 16:00 local = 23:00 UTC: solar noon is that same local day (about 20:00 UTC), not the UTC day's
+        la = tmc.sun_check(34.05, -118.24, datetime(2023, 8, 15, 23, 0, tzinfo=timezone.utc))
+        self.assertTrue(la["solar_noon_utc"].startswith("2023-08-15T19") or la["solar_noon_utc"].startswith("2023-08-15T20"), la["solar_noon_utc"])
         night = tmc.sun_check(39.9042, 116.4074, datetime(2023, 8, 15, 18, 0, tzinfo=timezone.utc))
         self.assertEqual(night["phase"], "night")
         self.assertNotIn("shadow_bearing", night)
@@ -147,7 +158,7 @@ class TextClueTests(unittest.TestCase):
         # Prices, times, dates, English words and abbreviations that earlier versions read as phones, domains, streets or money
         for text in ("Menu 10.00 12.50 13.75", "09:30-18:00 2023.12.01", "12.03.2024 14:30", "Tel 12/03/2024 08:30", "Gate B12", "Navigate",
                      "SORTIE DE SECOURS", "Pay via app", "CHECK.IN", "Sign.in here", "Stand.By", "Tel.no 123", "Room RM 101", "GEL hair",
-                     "PHP developer", "pâtisserie", "Investigate now"):
+                     "PHP developer", "pâtisserie", "Investigate now", "Mo.-Fr. 08:00-18:00", "Fr. 15.08.", "2024 р."):
             with self.subTest(text=text):
                 self.assertEqual(txc.from_ocr([item(text)]), [])
 
@@ -210,6 +221,14 @@ class OcrMergeTests(unittest.TestCase):
                                       installed=["jpn", "fra", "spa", "por", "deu", "ita", "rus", "tha", "ara", "ell", "eng"])
         self.assertEqual(be.codes, ["jpn", "rus", "tha", "ara", "ell", "fra"])
 
+    def test_agreed_line_survives_one_other_reading(self):
+        import ocr
+        im = Image.new("RGB", (200, 100), "white")
+        line = {"text": "HOTEL SOL", "conf": 0.9, "box": [10, 10, 190, 30]}
+        be = self.Fake("rapidocr", [line], [{"text": "HOTEL SOLARIUM", "conf": 0.88, "box": [20, 20, 380, 60]}])
+        found = ocr.recognize(im, be, 2, (1, 1), 0.3, enhance_pass=True)
+        self.assertEqual([(f["text"], f["pass"], f["agree"]) for f in found], [("HOTEL SOL", "full", 2)])
+
     def test_tesseract_tsv_lines(self):
         import ocr
         tsv = ("level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
@@ -263,7 +282,7 @@ class IntakeHelperTests(unittest.TestCase):
                 {"url": "https://foo.io/a"}]}), encoding="utf-8")
             (rev / "photo_baidu.json").write_text(json.dumps({"guess": ["图中可能是：西班牙"], "links": []}), encoding="utf-8")
             _, votes = intake._collect_rev(rev)
-        self.assertEqual(votes["country"], {"Spain": ["yandex"], "西班牙": ["baidu"]})
+        self.assertEqual(votes["country"], {"Spain": ["baidu", "yandex"]})   # one country, two engines: one vote each
         self.assertEqual(votes["link_tld"], {"ES": ["turismo.madrid.es", "www.elpais.es"]})
 
 
@@ -315,6 +334,12 @@ class ExifTests(unittest.TestCase):
         out = self.read(self.d / "dji.jpg")
         self.assertEqual(out["xmp"]["dji_wgs84"], [22.5431, 114.0579])
         self.assertEqual((out["xmp"]["city"], out["xmp"]["dji_gimbal_yaw"]), ("Shenzhen", "-87.3"))
+
+    def test_spanish_imagen_is_not_an_ai_marker(self):
+        ex = Image.Exif()
+        ex[0x010E] = "Imagen de la plaza mayor"
+        Image.new("RGB", (40, 30)).save(self.d / "es.jpg", exif=ex)
+        self.assertNotIn("ai", self.read(self.d / "es.jpg"))
 
     def test_ai_parameters_in_png_text(self):
         from PIL import PngImagePlugin
@@ -414,7 +439,8 @@ class IngestTests(unittest.TestCase):
         ev = {(e["clue"], b["candidates"][e["candidate"]]["country"]): e["lr"] for e in b["evidence"]}
         self.assertEqual(ev[("K3", "KR")], 3)
         self.assertEqual(ev[("K2", "KR")], 2)                            # the inferred offset then weighs them
-        self.assertEqual(ev[("K2", "KP")], 0.5)
+        self.assertNotIn(("K2", "KP"), ev)                               # an open hint (UTC offset) only raises its set
+        self.assertEqual(ev[("K3", "KP")], 3)
         self.assertIn("Follow-ups", out)
         n_ev = len(b["evidence"])
         again = self.board_cmd("ingest", str(p))
@@ -441,6 +467,9 @@ class IngestTests(unittest.TestCase):
         self.assertIn("Japan", b["candidates"])
         self.assertTrue(b["clues"]["K1"]["used"])
         self.assertEqual([e["lr"] for e in b["evidence"] if e["candidate"] == "Japan"], [10.0])
+
+    def test_empty_clue_list(self):
+        self.assertIn("No clues", self.board_cmd("ingest", str(self.write([]))))
 
     def test_clues_only_adds_no_evidence(self):
         p = self.write([{"id": "C1", "kind": "script", "status": "read", "text": "Thai", "value": "Thai", "countries": ["TH"], "lr": 3, "seed": True}])

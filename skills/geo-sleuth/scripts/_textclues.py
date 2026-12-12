@@ -114,7 +114,7 @@ def _code(c: str) -> str:
 # (regex, currency, countries)
 CURRENCIES = [
     (rf"€|{_code('EUR')}", "euro", EURO), (rf"£|{_code('GBP')}", "pound sterling", ["GB", "GI", "IM", "JE", "GG", "FK"]),
-    (rf"₩|{_code('KRW')}|\d\s?원", "won", ["KR", "KP"]), (rf"₽|\d\s?(?:руб\.?|р\.)|{_code('RUB')}", "rouble", ["RU", "BY"]),
+    (rf"₩|{_code('KRW')}|\d\s?원", "won", ["KR", "KP"]), (rf"₽|\d\s?руб\.?|{_code('RUB')}", "rouble", ["RU", "BY"]),
     (rf"₹|\bRs\.?\s?\d|{_code('INR')}", "rupee", ["IN", "PK", "LK", "NP"]),
     (rf"₺|\d\s?TL\b|{_code('TRY')}", "Turkish lira", ["TR", "CY"]), (rf"₫|{_code('VND')}|\d\s?đ\b", "dong", ["VN"]), (r"฿|\d\s?บาท", "baht", ["TH"]),
     (rf"₱|\bPHP\s?\d[\d,]*\.\d\d\b", "peso (PH)", ["PH"]),
@@ -126,7 +126,7 @@ CURRENCIES = [
     (r"NT\$\s?\d|新台幣", "New Taiwan dollar", ["TW"]), (r"HK\$\s?\d|港[币幣]", "Hong Kong dollar", ["HK"]), (r"\bMOP\$?\s?\d|澳門元", "pataca", ["MO"]),
     (r"\bRM\s?\d[\d,]*(?:\.\d\d)\b", "ringgit", ["MY"]), (r"\bRp\.?\s?\d", "rupiah", ["ID"]), (r"₦", "naira", ["NG"]), (r"₵|\bGH₵", "cedi", ["GH"]),
     (r"₲", "guaraní", ["PY"]), (r"₡", "colón", ["CR", "SV"]), (r"₭", "kip", ["LA"]), (r"៛", "riel", ["KH"]), (r"₮", "tögrög", ["MN"]),
-    (rf"{_code('CHF')}|\bFr\.\s?\d", "Swiss franc", ["CH", "LI"]),
+    (rf"{_code('CHF')}|\bFr\.\s?\d+[.,](?:\d\d|–|-)(?![.\d])", "Swiss franc", ["CH", "LI"]),
     (rf"\d\s?kr\b|{_code('SEK')}|{_code('NOK')}|{_code('DKK')}|{_code('ISK')}", "krona/krone", ["SE", "NO", "DK", "IS", "FO", "GL"]),
 ]
 _CUR_RX = [(re.compile(rx), n, c) for rx, n, c in CURRENCIES]
@@ -322,7 +322,8 @@ def from_ocr(items: list[dict]) -> list[dict]:
     total = sum(sc.values()) or 1
     for n, rx, countries in _SCRIPT_RX:
         k = sc.get(n, 0)
-        if not k or n == "Latin":
+        # one lone letter is usually an OCR look-alike (Latin p read as Cyrillic р), not a writing system
+        if k < 2 or n == "Latin":
             continue
         if n == "Han" and "Kana" in sc:
             continue

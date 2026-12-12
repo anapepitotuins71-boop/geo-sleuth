@@ -1127,9 +1127,11 @@ def _iso_of(b: dict, key: str) -> str | None:
     return None
 
 
-def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int) -> list[str]:
-    """A clue that points to a set of countries: lr for country candidates in the set, 1/lr for the others (never an exclusion).
-    With no country candidates yet and a set of at most add_max countries, the set becomes the country candidates."""
+def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, why: str, add_max: int, closed: bool = True) -> list[str]:
+    """A clue that points to a set of countries: lr for country candidates in the set; 1/lr for the others only when the hint is
+    closed (a writing system, a country-code domain: outside the set it really argues against), never an exclusion. Open hints
+    (currency, street word, image-search tag, UTC offset) only raise the set. With no country candidates yet and a set of at most
+    add_max countries, the set becomes the country candidates."""
     want = {c.upper() for c in countries}
     rows = [k for k, c in b["candidates"].items() if c["level"] == "country" and c.get("status") != "excluded"]
     if not rows and len(want) <= add_max:
@@ -1142,6 +1144,8 @@ def _country_set_evidence(b: dict, kid: str, countries: list[str], lr: float, wh
         if not iso:
             continue
         inside = iso in want
+        if not inside and not closed:
+            continue
         _put_evidence(b, {"clue": kid, "candidate": k, "lr": lr if inside else 1 / lr,
                           "why": why if inside else f"{why}: not one of them", "file": "", "cmd": "board.py ingest"})
         touched.append(f"{k}:{lr if inside else 1 / lr:.2g}")
@@ -1207,6 +1211,9 @@ def cmd_ingest(args, p: Path) -> None:
             follow.append(f"{kid}: compare the shadows in the photo with {c.get('text')}; a match or mismatch is a computed result on the metadata")
     if args.clues_only:
         applied, sets = [], []
+    if not clues:
+        print(f"No clues in {src}: every clue has to come from looking at the image")
+        return
     if not mapping:
         print(f"Nothing new in {src}: its {skipped} clues are already on the board")
         return
@@ -1229,7 +1236,7 @@ def cmd_ingest(args, p: Path) -> None:
                 continue
             # Only strong kinds read cleanly (writing system, country-code domain, postal mark) may create the country candidates
             seed = 3 if status in ("read", "computed") and c.get("seed") else 0
-            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed)
+            t = _country_set_evidence(b, kid, c["countries"], lr, f"{c.get('kind')} {c.get('value')}", seed, closed=bool(c.get("seed")))
             if t:
                 b["clues"][kid]["used"] = True
                 hints.append(f"{kid} {c.get('kind')} {c.get('value')} → {', '.join(t[:8])}{' …' if len(t) > 8 else ''}")

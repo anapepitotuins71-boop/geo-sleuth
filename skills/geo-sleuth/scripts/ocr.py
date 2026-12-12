@@ -312,6 +312,8 @@ def recognize(im: Image.Image, be, upscale: float, tiles: tuple[int, int], min_c
                             old["pass"], old["box"] = pass_name, box
                     elif k_new and k_new in k_old:
                         pass                                            # a fragment of a line already read
+                    elif len(old["_agree"]) >= 2:
+                        pass                                            # two passes agreed: one other reading doesn't overturn them
                     elif new["conf"] > old["conf"] + 0.05 or (len(text) > len(old["text"]) and new["conf"] >= old["conf"] - 0.1):
                         old.update(new)
                         old["_agree"] = {f"{bname}/{pass_name}"}
