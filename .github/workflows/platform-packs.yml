@@ -1,0 +1,39 @@
+name: Platform packs
+
+on:
+  push:
+    paths:
+      - "skills/geo-sleuth/**"
+      - "platforms/**"
+      - "tools/build_platform_packs.py"
+      - ".github/workflows/platform-packs.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the packages
+        run: python3 tools/build_platform_packs.py
+      - name: Smoke-test the offline scripts without network
+        run: |
+          set -e
+          pip install --quiet pillow numpy
+          mkdir -p /tmp/oz && cd /tmp/oz
+          unzip -q "$GITHUB_WORKSPACE/dist/platform-packs/geo-sleuth-offline.zip"
+          python3 -c "from PIL import Image; Image.new('RGB',(64,48),'gray').save('p.jpg')"
+          G=geo-sleuth/scripts
+          python3 $G/board.py init --photo p.jpg
+          python3 $G/clues.py lookup calling-code +351
+          python3 $G/board.py apply --kind postal-code --value 50001
+          python3 $G/sun.py pos --at 41.65,-0.88 --time 2024-06-01T12:00+02:00
+          python3 $G/board.py report > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-sleuth-platform-packs
+          path: dist/platform-packs/
+          retention-days: 90

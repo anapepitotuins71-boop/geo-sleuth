@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Build the per-platform packages of geo-sleuth from the Claude skill.
+
+Reads skills/geo-sleuth (SKILL.md, references, data, regions, scripts) and platforms/ (core and adapters) and writes
+dist/platform-packs/:
+
+  knowledge/                     text files for chat-only platforms (no code needed to use them)
+    00-core.md  01-chat-mode.md  02-observe-and-global-clues.md  03-patterns.md  04-global-tables.md
+    regions-<continent>.md       country clues + lookup tables flattened to text, grouped by continent
+  geo-sleuth-gemini-skill.zip    folder geo-sleuth/ with SKILL.md + knowledge, for Gemini web (Customize > Skills)
+  chatgpt-project/               instructions.txt + knowledge files, for a ChatGPT Project (<= 20 files)
+  geo-sleuth-chatgpt-skill.zip   folder geo-sleuth/ with SKILL.md + knowledge, for ChatGPT Skills where available
+  geo-sleuth-offline.zip         scripts + data + region packs, to run with plain python3 in a sandbox without internet
+  countries/region-<cc>.md       the same region text, one file per country
+  deepseek/                      PROMPT.md + the core knowledge files + paises/region-<cc>.md (attach only the country you need)
+
+Only the Python standard library is used. Usage: python3 tools/build_platform_packs.py [--out dist/platform-packs]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skills" / "geo-sleuth"
+PLAT = ROOT / "platforms"
+
+CONTINENT = {
+    "europe": ["es", "pt", "fr", "it", "de", "pl", "gb", "ru", "ua", "tr", "nl", "be", "ie", "se", "no", "fi", "dk",
+               "at", "ch", "cz", "gr", "ro", "hu"],
+    "asia": ["cn", "jp", "kr", "in", "id", "il", "kz", "kg", "tj", "tm", "uz", "lk", "mm", "th", "vn", "ph", "my",
+             "tw", "bd", "pk", "sa", "ae"],
+    "americas": ["us", "ca", "mx", "br", "ar", "cl", "co", "pe", "uy", "ec", "bo", "py", "ve", "gt", "cr", "cu"],
+    "oceania-africa": ["au", "nz", "za", "eg", "ma", "ng", "ke", "et", "tz", "gh", "dz", "tn"],
+}
+CHATGPT_INSTRUCTIONS_MAX = 7500   # project instruction fields are limited; keep a margin
+DEEPSEEK_PROMPT_MAX = 6000
+
+
+def read(p: Path) -> str:
+    return p.read_text(encoding="utf-8")
+
+
+def continent_of(cc: str) -> str:
+    for name, codes in CONTINENT.items():
+        if cc in codes:
+            return name
+    return "other"
+
+
+def load_json(p: Path):
+    return json.loads(read(p))
+
+
+def fmt_entry(v) -> str:
+    """One lookup value → short text."""
+    if isinstance(v, list):
+        return " | ".join(fmt_entry(x) for x in v)
+    if isinstance(v, dict):
+        parts = [str(v[k]) for k in ("country", "admin1", "admin2", "admin3", "city", "name") if v.get(k)]
+        extra = [f"{k}: {v[k]}" for k in v if k not in ("country", "admin1", "admin2", "admin3", "city", "name") and v[k]]
+        return " / ".join(parts) + (f" ({'; '.join(map(str, extra))})" if extra else "")
+    return str(v)
+
+
+def table_lines(d: dict) -> list[str]:
+    entries = d.get("entries", d)
+    out = []
+    for k, v in entries.items():
+        if k.startswith("_"):
+            continue
+        out.append(f"- `{k}` → {fmt_entry(v)}")
+    return out
+
+
+def region_text(rdir: Path) -> str:
+    man = load_json(rdir / "region.json")
+    cc = man["code"]
+    lines = [f"# {cc} {man['name']}", ""]
+    if man.get("names"):
+        lines.append("Names: " + ", ".join(man["names"]))
+    if man.get("level_names"):
+        lines.append("Admin levels: " + "; ".join(f"{k} = {v}" for k, v in man["level_names"].items()))
+    svc = man.get("services", {})
+    if svc.get("datum"):
+        lines.append(f"Datum: {svc['datum']}")
+    if svc.get("street_view"):
+        lines.append(f"Street view source in the full skill: {svc['street_view']}")
+    if man.get("tips"):
+        lines += ["", "## Discriminating tests for this country", ""]
+        lines += [f"- **{k}**: {v}" for k, v in man["tips"].items()]
+    for kind, spec in man.get("lookups", {}).items():
+        f = rdir / spec["file"]
+        if not f.exists():
+            continue
+        d = load_json(f)
+        meta = d.get("_meta", {})
+        lines += ["", f"## Lookup table: {kind}", ""]
+        if meta.get("usage"):
+            lines.append(f"Input: {meta['usage']}")
+        if meta.get("normalize"):
+            lines.append(f"Normalize before matching: {json.dumps(meta['normalize'], ensure_ascii=False)}")
+        src = meta.get("source")
+        if src:
+            lines.append("Source: " + (", ".join(src) if isinstance(src, list) else str(src))
+                         + (f" (fetched {meta['fetched']})" if meta.get("fetched") else ""))
+        lines.append("Match the longest key that is a prefix of the normalized value.")
+        lines.append("")
+        lines += table_lines(d)
+    for doc in man.get("docs", ["clues.md"]):
+        p = rdir / doc
+        if p.exists():
+            body = read(p)
+            # demote headings so each country stays one top-level section
+            body = "\n".join(("#" + ln) if ln.startswith("#") else ln for ln in body.splitlines())
+            lines += ["", f"## From {doc}", "", body]
+    return "\n".join(lines).strip() + "\n"
+
+
+def patterns_text() -> str:
+    d = load_json(SKILL / "data" / "patterns.json")
+    meta = d["_meta"]
+    out = ["# Visual patterns (catalog of data/patterns.json)", "",
+           "Designs you can recognize without reading a word. Record only what you clearly see, as an observed clue "
+           "with the pattern id. 'also' countries count at half weight. 'closed: yes' means the country list is meant "
+           "to be complete, so other countries are down-weighted. Always read the counterexamples.", "",
+           f"Sources: {'; '.join(meta.get('source', []))}. {meta.get('license', '')}", ""]
+    cats = meta.get("categories", {})
+    for cat, label in cats.items():
+        out += [f"## {cat}: {label}", ""]
+        for p in d["patterns"]:
+            if p["category"] != cat:
+                continue
+            out.append(f"### [{p['id']}] {p['name']}")
+            out.append(f"- Look for: {p['look_for']}")
+            out.append(f"- Countries: {', '.join(p['countries'])}" + (f"; also (half weight): {', '.join(p['also'])}" if p.get("also") else "")
+                       + (f"; down-weights: {', '.join(p['against'])}" if p.get("against") else ""))
+            out.append(f"- Strength: {p.get('strength', '?')}; closed list: {'yes' if p.get('closed') else 'no'}")
+            if p.get("within"):
+                out.append(f"- Within the country: {p['within']}")
+            if p.get("counterexamples"):
+                out.append(f"- Counterexamples: {p['counterexamples']}")
+            if p.get("compare"):
+                out.append(f"- Image search to compare: \"{p['compare']}\"")
+            out.append("")
+    return "\n".join(out)
+
+
+def global_tables_text() -> str:
+    data = SKILL / "data"
+    out = ["# Global lookup tables", "",
+           "Calling codes, driving side and overseas territories. Values are computed evidence when the input was read "
+           "cleanly. Longest matching calling-code prefix wins.", ""]
+    cc = load_json(data / "calling_codes.json")
+    out += ["## Calling codes", "", f"Source: {', '.join(cc['_meta']['source'])} (fetched {cc['_meta']['fetched']})", ""]
+    out += [f"- `+{k}` → {fmt_entry(v)}" for k, v in cc.items() if not k.startswith("_")]
+    ds = load_json(data / "driving_side.json")
+    out += ["", "## Driving side", "", f"Source: {', '.join(ds['_meta']['source'])} (fetched {ds['_meta']['fetched']})", ""]
+    for k, v in ds.items():
+        if k.startswith("_"):
+            continue
+        extra = [f"switched {v['switched']}" if v.get("switched") else "", v.get("note", "")]
+        extra = "; ".join(x for x in extra if x)
+        out.append(f"- {k}: {v.get('side', '?')}" + (f" ({extra})" if extra else ""))
+    te = load_json(data / "territories.json")
+    out += ["", "## Overseas and dependent territories", "", f"Source: {', '.join(te['_meta']['source'])}", ""]
+    if te.get("note"):
+        out.append(str(te["note"]))
+    for sov, items in te["by_sovereign"].items():
+        out.append(f"- **{sov}**: " + "; ".join(f"{t['name']} ({t.get('region', '')}/{t.get('subregion', '')}, {t.get('status', '')})" for t in items))
+    return "\n".join(out) + "\n"
+
+
+def observe_text() -> str:
+    ref = SKILL / "references"
+    parts = ["# How to look at the photo, cross-country clues, and how to confirm", "",
+             "Three references of the full skill in one file. Commands like `board.py`, `osm.py` refer to the full "
+             "skill; in chat mode do the equivalent by hand (01-chat-mode.md) or mark the step as not done.", ""]
+    for name in ("observe.md", "clues/global.md", "verify.md"):
+        body = read(ref / name)
+        body = "\n".join(("#" + ln) if ln.startswith("#") else ln for ln in body.splitlines())
+        parts += [f"# references/{name}", "", body, ""]
+    return "\n".join(parts)
+
+
+def build_knowledge(out: Path) -> list[Path]:
+    k = out / "knowledge"
+    k.mkdir(parents=True)
+    files = {
+        "00-core.md": read(PLAT / "core" / "CORE.md"),
+        "01-chat-mode.md": read(PLAT / "core" / "CHAT-MODE.md"),
+        "02-observe-and-global-clues.md": observe_text(),
+        "03-patterns.md": patterns_text(),
+        "04-global-tables.md": global_tables_text(),
+    }
+    groups: dict[str, list[str]] = {}
+    for rdir in sorted((SKILL / "regions").iterdir()):
+        if not rdir.is_dir() or rdir.name.startswith("_") or not (rdir / "region.json").exists():
+            continue
+        groups.setdefault(continent_of(rdir.name), []).append(region_text(rdir))
+    for cont, texts in groups.items():
+        head = (f"# Region packs: {cont}\n\nOne section per country (# CC Name). Each has its discriminating tests, "
+                "lookup tables (plates, area codes, postal codes) and clue entries.\n\n")
+        files[f"regions-{cont}.md"] = head + "\n\n".join(texts)
+    paths = []
+    for name, text in files.items():
+        p = k / name
+        p.write_text(text, encoding="utf-8")
+        paths.append(p)
+    # one file per country too, for platforms where a whole continent is too much to attach (DeepSeek)
+    per = out / "countries"
+    per.mkdir()
+    for rdir in sorted((SKILL / "regions").iterdir()):
+        if rdir.is_dir() and not rdir.name.startswith("_") and (rdir / "region.json").exists():
+            (per / f"region-{rdir.name}.md").write_text(region_text(rdir), encoding="utf-8")
+    return paths
+
+
+def frontmatter(name: str, description: str, body: str) -> str:
+    return f"---\nname: {name}\ndescription: {json.dumps(description, ensure_ascii=False)}\n---\n\n{body.strip()}\n"
+
+
+def skill_zip(out: Path, adapter: Path, knowledge: list[Path], zip_name: str) -> Path:
+    """geo-sleuth/SKILL.md + geo-sleuth/<knowledge files>, zipped with the folder at the top."""
+    tmp = out / ("_" + zip_name.replace(".zip", ""))
+    folder = tmp / "geo-sleuth"
+    folder.mkdir(parents=True)
+    shutil.copy(adapter, folder / "SKILL.md")
+    for p in knowledge:
+        shutil.copy(p, folder / p.name)
+    z = out / zip_name
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(folder.rglob("*")):
+            zf.write(f, f.relative_to(tmp))
+    shutil.rmtree(tmp)
+    return z
+
+
+def offline_zip(out: Path) -> Path:
+    z = out / "geo-sleuth-offline.zip"
+    skip = {"__pycache__", ".geo-cache", "tests"}
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(SKILL.rglob("*")):
+            rel = f.relative_to(SKILL)
+            if f.is_dir() or skip & set(rel.parts) or f.suffix == ".pyc":
+                continue
+            zf.write(f, Path("geo-sleuth") / rel)
+        zf.write(PLAT / "core" / "SCRIPTS.md", "geo-sleuth/SCRIPTS-por-plataforma.md")
+    return z
+
+
+def check_len(path: Path, limit: int) -> None:
+    n = len(read(path))
+    if n > limit:
+        sys.exit(f"{path.relative_to(ROOT)} has {n} characters; the platform field takes about {limit}. Shorten it.")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=str(ROOT / "dist" / "platform-packs"))
+    args = ap.parse_args()
+    out = Path(args.out)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    knowledge = build_knowledge(out)
+
+    # Gemini web: skill folder zip
+    skill_zip(out, PLAT / "gemini-web" / "SKILL.md", knowledge, "geo-sleuth-gemini-skill.zip")
+
+    # ChatGPT: project folder (instructions + knowledge) and skill zip
+    check_len(PLAT / "chatgpt" / "INSTRUCCIONES.md", CHATGPT_INSTRUCTIONS_MAX)
+    cp = out / "chatgpt-project"
+    cp.mkdir()
+    shutil.copy(PLAT / "chatgpt" / "INSTRUCCIONES.md", cp / "instrucciones-del-proyecto.txt")
+    for p in knowledge:
+        shutil.copy(p, cp / p.name)
+    if len(knowledge) > 20:
+        sys.exit(f"ChatGPT project would get {len(knowledge)} files; Plus allows 25 and 10 per upload. Merge some.")
+    skill_zip(out, PLAT / "chatgpt" / "SKILL.md", knowledge, "geo-sleuth-chatgpt-skill.zip")
+
+    # Code sandbox without internet
+    offline_zip(out)
+
+    # DeepSeek: prompt + knowledge
+    check_len(PLAT / "deepseek" / "PROMPT.md", DEEPSEEK_PROMPT_MAX)
+    ds = out / "deepseek"
+    ds.mkdir()
+    shutil.copy(PLAT / "deepseek" / "PROMPT.md", ds / "PROMPT.md")
+    for p in knowledge:
+        if not p.name.startswith("regions-"):
+            shutil.copy(p, ds / p.name)
+    shutil.copytree(out / "countries", ds / "paises")
+
+    total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
+    print(f"Built {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({total / 1e6:.1f} MB):")
+    for f in sorted(out.iterdir()):
+        size = f.stat().st_size if f.is_file() else sum(x.stat().st_size for x in f.rglob('*') if x.is_file())
+        print(f"  {f.name:<34} {size / 1e3:8.0f} kB")
+
+
+if __name__ == "__main__":
+    main()
