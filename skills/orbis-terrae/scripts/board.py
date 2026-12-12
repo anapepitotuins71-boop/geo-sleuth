@@ -28,6 +28,7 @@ Rules are written as code, not left to self-discipline:
   next       suggested next step
   check      checklist before the conclusion
   report     generate the candidates/alternatives/excluded/unused-clues fields of result.json
+  sun        multiple shadows → date/time/latitude uncertainty clue (family weight ≤2, never excludes)
   pattern    observed visual patterns (patterns.py) add a clue and country-level evidence (capped as observed)
   apply      lookup clues (calling code, driving side, territories; plates, area codes… from region packs) add candidates and evidence automatically (uses clues.py)
   move       put a candidate under another candidate (a point under its road) so its supporting evidence counts there
@@ -81,6 +82,7 @@ COVERS_MIN = 0.5  # --covers must cover at least this fraction of the candidate'
 STATUS = ["observed", "read", "inferred", "computed"]
 # Likelihood ratio caps: inferences can only rank; only text read and computed results can move the score a lot
 LR_CAP = {"inferred": 3.0, "observed": 5.0, "read": 50.0, "computed": 50.0}
+SOFT_CLUE_CAP = {"sun-estimate": 2.0}  # heuristic families never become hard exclusions
 INGEST_SCRIPT_KINDS = ("script", "language", "letters")   # ingest clue kinds that read the writing system, as script patterns do
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")   # clues.py tables in data/, not region packs
 CHEAP_OPS = [
@@ -226,12 +228,20 @@ def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
         logit = math.log(prior) + math.log(max(c.get("prior", 1.0), 1e-9))
         ev = [e for e in b["evidence"] if e["candidate"] == name]
         ev += _inherited(b, name, {e["clue"] for e in ev}, parents)
+        soft_logs = {}
         for e in ev:
-            logit += math.log(max(e["lr"], 1e-9))
+            kind = b["clues"][e["clue"]].get("kind")
+            if kind in SOFT_CLUE_CAP:
+                soft_logs[kind] = soft_logs.get(kind, 0) + math.log(max(e["lr"], 1e-9))
+            else:
+                logit += math.log(max(e["lr"], 1e-9))
+        for kind, value in soft_logs.items():
+            limit = math.log(SOFT_CLUE_CAP[kind])
+            logit += min(max(value, -limit), limit)
         rows.append({"name": name, "logit": logit, "n_ev": len(ev),
-                     "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")),
+                     "n_verified": sum(1 for e in ev if b["clues"][e["clue"]].get("kind") not in SOFT_CLUE_CAP and b["clues"][e["clue"]]["status"] in ("read", "computed")),
                      # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support
-                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed")),
+                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]].get("kind") not in SOFT_CLUE_CAP and b["clues"][e["clue"]]["status"] in ("read", "computed")),
                      "excluded": c.get("status") == "excluded", "c": c, "ev": ev})
     open_rows = [r for r in rows if not r["excluded"]]
     if open_rows:
@@ -593,6 +603,12 @@ def _parse_lr(items: list[str] | None, default: float | None) -> list[tuple[str,
 
 def _put_evidence(b: dict, rec: dict) -> dict | None:
     """Revise one clue/candidate pair, including duplicate entries in older boards."""
+    kind = b["clues"][rec["clue"]].get("kind")
+    if kind in SOFT_CLUE_CAP:
+        cap = SOFT_CLUE_CAP[kind]
+        if not math.isfinite(rec["lr"]) or rec["lr"] <= 0:
+            sys.exit("Soft clue likelihood ratios must be finite and positive")
+        rec = {**rec, "lr": min(max(rec["lr"], 1 / cap), cap)}
     key = (rec["clue"], rec["candidate"])
     old = next((e for e in b["evidence"] if (e["clue"], e["candidate"]) == key), None)
     if old is not None:
@@ -610,7 +626,7 @@ def cmd_evidence(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}; run `board.py clue` first")
     cl = b["clues"][args.clue]
-    cap = LR_CAP[cl["status"]]
+    cap = min(LR_CAP[cl["status"]], SOFT_CLUE_CAP.get(cl.get("kind"), math.inf))
     fors, againsts = _parse_lr(args.for_, 3.0), _parse_lr(args.against, 1 / 3)
     # The direction is in the flag: --against X:4 used to be recorded as support ×4, --for X:0.3 as opposition
     wrong = [f"--for {n}:{v:g}" for n, v in fors if v < 1] + [f"--against {n}:{v:g}" for n, v in againsts if v > 1]
@@ -652,6 +668,8 @@ def cmd_exclude(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}")
     cl = b["clues"][args.clue]
+    if cl.get("kind") in SOFT_CLUE_CAP:
+        sys.exit(f"Clue {args.clue} is {cl['kind']}: it can only rank, never exclude")
     if cl["status"] not in ("read", "computed"):
         sys.exit(f"Clue {args.clue} is \"{cl['status']}\" (inferred/observed): it can't exclude, only `evidence --against {cname}:0.34`. "
                  f"Hard rule 9: exclusion and confirmation use the same standard.")
@@ -1599,6 +1617,24 @@ def cmd_ingest(args, p: Path) -> None:
             print(f"  - {f}")
 
 
+def cmd_sun(args, p: Path) -> None:
+    """Compute and retain the whole uncertainty result, without inventing country bounds."""
+    import sun
+    result = sun.shadows_from_args(args)
+    b = _load(p)
+    source = str(args.observations.resolve())
+    kid = next((k for k, c in b["clues"].items() if c.get("kind") == "sun-estimate"
+                and c.get("source") == source), f"K{len(b['clues']) + 1}")
+    # Replacing a measurement invalidates evidence assigned to its earlier solution.
+    b["evidence"] = [e for e in b["evidence"] if e["clue"] != kid]
+    b["clues"][kid] = {"text": f"Multiple shadows: {result['solution_count']} compatible grid samples; {result['time_basis']}",
+                       "kind": "sun-estimate", "status": "inferred", "file": source, "source": source,
+                       "used": False, "estimate": result}
+    _log(b, f"sun → {kid}; likelihood ratio cap 2; never excludes")
+    _save(p, b)
+    print(f"{kid}: {result['status']}; full uncertainty saved in the board. Use evidence --clue {kid}; total sun-estimate weight capped at 2; never excludes.")
+
+
 def cmd_log(args, p: Path) -> None:
     b = _load(p)
     print("\n".join(b.get("log", [])[-args.n:]))
@@ -1727,6 +1763,10 @@ def main() -> None:
     ig.add_argument("--lr", type=float, default=10.0, help="likelihood ratio for calling-code lookups from text read (default 10)")
     ig.add_argument("--max-text", type=int, default=8, help="at most this many place-name clues from OCR")
 
+    from sun import add_shadow_arguments
+    su = sub.add_parser("sun", help="estimate date/time/latitude from multiple shadows; capped clue, never excludes")
+    add_shadow_arguments(su)
+
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)
 
@@ -1735,7 +1775,7 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}
+          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest, "sun": cmd_sun}
     fn[args.cmd](args, p)
 
 
