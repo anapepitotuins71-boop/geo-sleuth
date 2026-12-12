@@ -1,0 +1,84 @@
+[
+ {
+  "kind": "area-code",
+  "value": "601 222 5555",
+  "expect": [
+   {
+    "admin1": "Bogotá"
+   },
+   {
+    "admin1": "Cundinamarca"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+57 604 322 1234",
+  "expect": [
+   {
+    "admin1": "Antioquia"
+   },
+   {
+    "admin1": "Chocó"
+   },
+   {
+    "admin1": "Córdoba"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "6082345678",
+  "expect": [
+   {
+    "admin1": "Boyacá"
+   },
+   {
+    "admin1": "Tolima"
+   },
+   {
+    "admin1": "Huila"
+   },
+   {
+    "admin1": "San Andrés y Providencia"
+   },
+   {
+    "admin1": "Meta"
+   },
+   {
+    "admin1": "Caquetá"
+   },
+   {
+    "admin1": "Casanare"
+   },
+   {
+    "admin1": "Vichada"
+   },
+   {
+    "admin1": "Guainía"
+   },
+   {
+    "admin1": "Vaupés"
+   },
+   {
+    "admin1": "Guaviare"
+   },
+   {
+    "admin1": "Amazonas"
+   },
+   {
+    "admin1": "Putumayo"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "300 222 5555",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "603 222 5555",
+  "expect": []
+ }
+]

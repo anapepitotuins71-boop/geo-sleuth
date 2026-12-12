@@ -1,0 +1,2431 @@
+{
+ "_meta": {
+  "kind": "plate",
+  "source": [
+   "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway (table of registration series by area; cites Statens vegvesen 'Skiltserier')"
+  ],
+  "fetched": "2026-12-12",
+  "data_as_of": "undated table; its only citation is the Statens vegvesen prefix list accessed 2005-12-31 (archived 2006-06-24); county column uses the 2024 counties, so it has been edited since",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "normalize": {
+   "strip": " -·.",
+   "upper": true
+  },
+  "key_pattern": "^[A-Z]{2}(?=[1-9]\\d{3,4}$)",
+  "prefix_keys": true,
+  "count": 391,
+  "usage": "Norwegian ordinary plate as read: two letters then 4-5 digits, e.g. 'DP 70231' or 'SN12345'. Only the two letters are looked up. They give where the vehicle was FIRST registered, not where it is now",
+  "miss_note": "letters not in the table: electric-vehicle series (EL, EK, EV, EB-ER ...), special series (CD diplomatic, FE, GA, HY), personalised plates, or not a Norwegian plate. Denmark also uses 2 letters + 5 digits, so a Danish plate may match here by format",
+  "note": "Prefix is fixed by the first registration and never changes when the owner moves; Norwegian plates are not tied to current location. Codes shared by two areas list both. E-prefixed codes ES, ET, EX, EY, EZ are held in unverified_rows because the same source lists the electric-vehicle series under E-letters. Source gives no snapshot date for the table; series opened after the cited 2005 list may be missing or assigned elsewhere.",
+  "unverified_rows": {
+   "ES": [
+    {
+     "admin1": "Østfold",
+     "admin2": "Hafslund",
+     "note": "E-prefixed series overlaps the electric-vehicle series; geographic use not confirmed"
+    }
+   ],
+   "ET": [
+    {
+     "admin1": "Innlandet",
+     "admin2": "Hamar",
+     "note": "E-prefixed series overlaps the electric-vehicle series; geographic use not confirmed"
+    }
+   ],
+   "EZ": [
+    {
+     "admin1": "Nordland",
+     "admin2": "Bodø",
+     "note": "E-prefixed series overlaps the electric-vehicle series; geographic use not confirmed"
+    }
+   ],
+   "EX": [
+    {
+     "admin1": "Troms",
+     "admin2": "Finnsnes",
+     "note": "E-prefixed series overlaps the electric-vehicle series; geographic use not confirmed"
+    },
+    {
+     "admin1": "Finnmark",
+     "admin2": "Hammerfest",
+     "note": "E-prefixed series overlaps the electric-vehicle series; geographic use not confirmed"
+    }
+   ],
+   "EY": [
+    {
+     "admin1": "Finnmark",
+     "admin2": "Kirkenes",
+     "note": "E-prefixed series overlaps the electric-vehicle series; geographic use not confirmed"
+    }
+   ]
+  }
+ },
+ "entries": {
+  "AA": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Halden"
+   }
+  ],
+  "AB": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Halden"
+   }
+  ],
+  "AC": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Halden"
+   }
+  ],
+  "AD": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AR": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AS": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AT": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AU": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AV": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AW": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "DW": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "FL": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Hafslund"
+   }
+  ],
+  "AX": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Moss"
+   }
+  ],
+  "AY": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Moss"
+   }
+  ],
+  "AZ": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Moss"
+   }
+  ],
+  "BA": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Moss"
+   }
+  ],
+  "AJ": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "AK": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "AL": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "AN": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "AP": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "FN": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "BW": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Mysen"
+   }
+  ],
+  "AE": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Sarpsborg"
+   }
+  ],
+  "AF": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Sarpsborg"
+   }
+  ],
+  "AH": [
+   {
+    "admin1": "Østfold",
+    "admin2": "Sarpsborg"
+   }
+  ],
+  "BL": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BN": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BP": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BR": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BS": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BT": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BU": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BV": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BX": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BY": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BZ": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "CA": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "CB": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Asker and Bærum"
+   }
+  ],
+  "BC": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "BD": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "BE": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "BF": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "BH": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "BJ": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "BK": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Drøbak"
+   }
+  ],
+  "CV": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Jessheim"
+   }
+  ],
+  "CX": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Jessheim"
+   }
+  ],
+  "CY": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Jessheim"
+   }
+  ],
+  "CZ": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Jessheim"
+   }
+  ],
+  "CU": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Jessheim"
+   },
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CC": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CE": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CF": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CH": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CJ": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CK": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CL": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CN": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CP": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CR": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CS": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "CT": [
+   {
+    "admin1": "Akershus",
+    "admin2": "Lillestrøm"
+   }
+  ],
+  "KE": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KF": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KH": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KJ": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KK": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KL": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KN": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KP": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KR": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KS": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Drammen"
+   }
+  ],
+  "KB": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Gol"
+   }
+  ],
+  "KC": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Gol"
+   }
+  ],
+  "KD": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Gol"
+   }
+  ],
+  "JU": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Hønefoss"
+   }
+  ],
+  "JV": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Hønefoss"
+   }
+  ],
+  "JX": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Hønefoss"
+   }
+  ],
+  "JY": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Hønefoss"
+   }
+  ],
+  "JZ": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Hønefoss"
+   }
+  ],
+  "KA": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Hønefoss"
+   }
+  ],
+  "KT": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Kongsberg"
+   }
+  ],
+  "KU": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Kongsberg"
+   }
+  ],
+  "KV": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Kongsberg"
+   }
+  ],
+  "KX": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Kongsberg"
+   }
+  ],
+  "KY": [
+   {
+    "admin1": "Buskerud",
+    "admin2": "Kongsberg"
+   }
+  ],
+  "DA": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DB": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DC": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DD": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DE": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DF": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DH": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DJ": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DK": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DL": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DN": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DP": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DR": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DS": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DT": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DU": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DV": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DX": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DY": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "DZ": [
+   {
+    "admin1": "Oslo",
+    "admin2": "Oslo"
+   }
+  ],
+  "HB": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   }
+  ],
+  "HC": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   }
+  ],
+  "HD": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   }
+  ],
+  "HE": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   }
+  ],
+  "HA": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   }
+  ],
+  "FZ": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Elverum"
+   },
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "JR": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Fagernes"
+   }
+  ],
+  "JS": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Fagernes"
+   }
+  ],
+  "JT": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Fagernes"
+   }
+  ],
+  "JC": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JD": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JE": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JF": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JH": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JJ": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JK": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JL": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JN": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "JP": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Gjøvik"
+   }
+  ],
+  "FS": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "FT": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "FU": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "FV": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "FX": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "FY": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "FW": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Hamar"
+   }
+  ],
+  "HJ": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Kongsvinger"
+   }
+  ],
+  "HK": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Kongsvinger"
+   }
+  ],
+  "HL": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Kongsvinger"
+   }
+  ],
+  "HN": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Kongsvinger"
+   }
+  ],
+  "HP": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Kongsvinger"
+   }
+  ],
+  "HR": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Kongsvinger"
+   }
+  ],
+  "HS": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Lillehammer"
+   }
+  ],
+  "HT": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Lillehammer"
+   }
+  ],
+  "HU": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Lillehammer"
+   }
+  ],
+  "HV": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Lillehammer"
+   }
+  ],
+  "HX": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Lillehammer"
+   }
+  ],
+  "FB": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Lillehammer"
+   }
+  ],
+  "HZ": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Otta"
+   }
+  ],
+  "JA": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Otta"
+   }
+  ],
+  "JB": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Otta"
+   }
+  ],
+  "HF": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Tynset"
+   }
+  ],
+  "HH": [
+   {
+    "admin1": "Innlandet",
+    "admin2": "Tynset"
+   }
+  ],
+  "KZ": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Horten"
+   }
+  ],
+  "LA": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Horten"
+   }
+  ],
+  "LB": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Horten"
+   }
+  ],
+  "LC": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Horten"
+   }
+  ],
+  "LD": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Horten"
+   },
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LS": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "LT": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "LU": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "LV": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "LX": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "LZ": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "NA": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   },
+   {
+    "admin1": "Vestfold",
+    "admin2": "Sandefjord"
+   }
+  ],
+  "NB": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "NC": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Larvik"
+   }
+  ],
+  "LY": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Sandefjord"
+   }
+  ],
+  "LH": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LJ": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LK": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LL": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LN": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LP": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "LR": [
+   {
+    "admin1": "Vestfold",
+    "admin2": "Tønsberg"
+   }
+  ],
+  "NV": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Notodden"
+   }
+  ],
+  "NX": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Notodden"
+   }
+  ],
+  "NY": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Notodden"
+   }
+  ],
+  "NZ": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Notodden"
+   }
+  ],
+  "PA": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Rjukan"
+   }
+  ],
+  "PB": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Rjukan"
+   }
+  ],
+  "ND": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NE": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NF": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NH": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NJ": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NK": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NL": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NN": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NP": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NR": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NT": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "NU": [
+   {
+    "admin1": "Telemark",
+    "admin2": "Skien"
+   }
+  ],
+  "PC": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "PD": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "PE": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "PF": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "PH": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "PJ": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "PK": [
+   {
+    "admin1": "Agder",
+    "admin2": "Arendal"
+   }
+  ],
+  "RA": [
+   {
+    "admin1": "Agder",
+    "admin2": "Flekkefjord"
+   }
+  ],
+  "RB": [
+   {
+    "admin1": "Agder",
+    "admin2": "Flekkefjord"
+   }
+  ],
+  "PN": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PP": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PR": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PS": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PT": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PU": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PV": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PW": [
+   {
+    "admin1": "Agder",
+    "admin2": "Kristiansand"
+   }
+  ],
+  "PX": [
+   {
+    "admin1": "Agder",
+    "admin2": "Mandal"
+   }
+  ],
+  "PY": [
+   {
+    "admin1": "Agder",
+    "admin2": "Mandal"
+   }
+  ],
+  "PZ": [
+   {
+    "admin1": "Agder",
+    "admin2": "Mandal"
+   }
+  ],
+  "RC": [
+   {
+    "admin1": "Agder",
+    "admin2": "Mandal"
+   }
+  ],
+  "RD": [
+   {
+    "admin1": "Agder",
+    "admin2": "Mandal"
+   }
+  ],
+  "PL": [
+   {
+    "admin1": "Agder",
+    "admin2": "Setesdal"
+   }
+  ],
+  "LF": [
+   {
+    "admin1": "Agder",
+    "admin2": "Setesdal"
+   }
+  ],
+  "RZ": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Egersund"
+   }
+  ],
+  "SA": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Egersund"
+   }
+  ],
+  "SB": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Egersund"
+   }
+  ],
+  "SC": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SD": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SE": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SF": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SH": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SJ": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SK": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "SL": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Haugesund"
+   }
+  ],
+  "RE": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RF": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RH": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RJ": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RK": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RL": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RN": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RP": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RR": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RS": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RT": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RU": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RV": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RX": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RY": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "RW": [
+   {
+    "admin1": "Rogaland",
+    "admin2": "Stavanger"
+   }
+  ],
+  "SN": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SP": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SR": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SS": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "ST": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SU": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SV": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SX": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SY": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "SZ": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "TA": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "TB": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "TC": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "TD": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "TE": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "HW": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Bergen"
+   }
+  ],
+  "TV": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Førde"
+   }
+  ],
+  "TX": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Førde"
+   }
+  ],
+  "TY": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Førde"
+   }
+  ],
+  "TZ": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Førde"
+   }
+  ],
+  "UA": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Nordfjordeid"
+   }
+  ],
+  "UB": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Nordfjordeid"
+   }
+  ],
+  "TS": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Odda"
+   }
+  ],
+  "TT": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Odda"
+   }
+  ],
+  "TU": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Odda"
+   }
+  ],
+  "UC": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Sogndalsfjøra"
+   }
+  ],
+  "UD": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Sogndalsfjøra"
+   }
+  ],
+  "TL": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Stord"
+   }
+  ],
+  "TN": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Stord"
+   }
+  ],
+  "TP": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Stord"
+   }
+  ],
+  "TR": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Stord"
+   }
+  ],
+  "TF": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Voss"
+   }
+  ],
+  "TH": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Voss"
+   }
+  ],
+  "TJ": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Voss"
+   }
+  ],
+  "TK": [
+   {
+    "admin1": "Vestland",
+    "admin2": "Voss"
+   }
+  ],
+  "UX": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Kristiansund"
+   }
+  ],
+  "UY": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Kristiansund"
+   }
+  ],
+  "UZ": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Kristiansund"
+   }
+  ],
+  "VA": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Kristiansund"
+   }
+  ],
+  "UR": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Molde"
+   }
+  ],
+  "US": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Molde"
+   }
+  ],
+  "UT": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Molde"
+   }
+  ],
+  "UU": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Molde"
+   }
+  ],
+  "UV": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Molde"
+   }
+  ],
+  "VB": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Sunndalsøra"
+   }
+  ],
+  "VC": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Sunndalsøra"
+   }
+  ],
+  "UN": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ørsta"
+   }
+  ],
+  "UP": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ørsta"
+   }
+  ],
+  "BB": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ørsta"
+   }
+  ],
+  "UE": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ålesund"
+   }
+  ],
+  "UF": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ålesund"
+   }
+  ],
+  "UH": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ålesund"
+   }
+  ],
+  "UJ": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ålesund"
+   }
+  ],
+  "UK": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ålesund"
+   }
+  ],
+  "UL": [
+   {
+    "admin1": "Møre og Romsdal",
+    "admin2": "Ålesund"
+   }
+  ],
+  "XA": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Brekstad"
+   }
+  ],
+  "XB": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Brekstad"
+   }
+  ],
+  "XC": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Brekstad"
+   }
+  ],
+  "XK": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Levanger"
+   }
+  ],
+  "XL": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Levanger"
+   }
+  ],
+  "VW": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Levanger"
+   }
+  ],
+  "XR": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Namsos"
+   }
+  ],
+  "XS": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Namsos"
+   }
+  ],
+  "XT": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Namsos"
+   }
+  ],
+  "XU": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Namsos"
+   }
+  ],
+  "VX": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Orkdalen"
+   }
+  ],
+  "VY": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Orkdalen"
+   }
+  ],
+  "VZ": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Orkdalen"
+   }
+  ],
+  "XD": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Steinkjer"
+   }
+  ],
+  "XE": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Steinkjer"
+   }
+  ],
+  "XF": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Steinkjer"
+   }
+  ],
+  "XH": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Steinkjer"
+   }
+  ],
+  "XJ": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Steinkjer"
+   }
+  ],
+  "XW": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Steinkjer"
+   }
+  ],
+  "XN": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Stjørdal"
+   }
+  ],
+  "XP": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Stjørdal"
+   }
+  ],
+  "YW": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Stjørdal"
+   }
+  ],
+  "VS": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Støren"
+   },
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VT": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Støren"
+   }
+  ],
+  "FP": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VD": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VE": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VF": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VH": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VJ": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VK": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VL": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VN": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VP": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VR": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VU": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "VV": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "NW": [
+   {
+    "admin1": "Trøndelag",
+    "admin2": "Trondheim"
+   }
+  ],
+  "YE": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Bodø"
+   }
+  ],
+  "YF": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Bodø"
+   }
+  ],
+  "YH": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Bodø"
+   }
+  ],
+  "YJ": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Bodø"
+   }
+  ],
+  "FD": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Bodø"
+   }
+  ],
+  "YK": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Fauske"
+   }
+  ],
+  "YL": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Fauske"
+   }
+  ],
+  "YA": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mo i Rana"
+   }
+  ],
+  "YB": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mo i Rana"
+   }
+  ],
+  "YC": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mo i Rana"
+   }
+  ],
+  "YD": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mo i Rana"
+   }
+  ],
+  "XV": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mosjøen"
+   }
+  ],
+  "XX": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mosjøen"
+   }
+  ],
+  "XY": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mosjøen"
+   }
+  ],
+  "XZ": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mosjøen"
+   }
+  ],
+  "FA": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Mosjøen"
+   }
+  ],
+  "YN": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Narvik"
+   }
+  ],
+  "YP": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Narvik"
+   }
+  ],
+  "YR": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Narvik"
+   }
+  ],
+  "YS": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Narvik"
+   }
+  ],
+  "YU": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Sortland"
+   }
+  ],
+  "YV": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Sortland"
+   }
+  ],
+  "YX": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Sortland"
+   }
+  ],
+  "YT": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Svolvær"
+   }
+  ],
+  "YY": [
+   {
+    "admin1": "Nordland",
+    "admin2": "Svolvær"
+   }
+  ],
+  "ZD": [
+   {
+    "admin1": "Troms",
+    "admin2": "Finnsnes"
+   }
+  ],
+  "ZF": [
+   {
+    "admin1": "Troms",
+    "admin2": "Finnsnes"
+   }
+  ],
+  "ZJ": [
+   {
+    "admin1": "Troms",
+    "admin2": "Finnsnes"
+   }
+  ],
+  "YZ": [
+   {
+    "admin1": "Troms",
+    "admin2": "Harstad"
+   }
+  ],
+  "ZA": [
+   {
+    "admin1": "Troms",
+    "admin2": "Harstad"
+   }
+  ],
+  "ZB": [
+   {
+    "admin1": "Troms",
+    "admin2": "Harstad"
+   }
+  ],
+  "TW": [
+   {
+    "admin1": "Troms",
+    "admin2": "Harstad"
+   }
+  ],
+  "FK": [
+   {
+    "admin1": "Troms",
+    "admin2": "Storslett"
+   }
+  ],
+  "SW": [
+   {
+    "admin1": "Troms",
+    "admin2": "Storslett"
+   }
+  ],
+  "ZC": [
+   {
+    "admin1": "Troms",
+    "admin2": "Tromsø"
+   }
+  ],
+  "ZE": [
+   {
+    "admin1": "Troms",
+    "admin2": "Tromsø"
+   }
+  ],
+  "ZH": [
+   {
+    "admin1": "Troms",
+    "admin2": "Tromsø"
+   }
+  ],
+  "ZK": [
+   {
+    "admin1": "Troms",
+    "admin2": "Tromsø"
+   }
+  ],
+  "ZL": [
+   {
+    "admin1": "Troms",
+    "admin2": "Tromsø"
+   }
+  ],
+  "FC": [
+   {
+    "admin1": "Troms",
+    "admin2": "Tromsø"
+   }
+  ],
+  "ZT": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Alta"
+   }
+  ],
+  "ZU": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Alta"
+   }
+  ],
+  "ZV": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Alta"
+   }
+  ],
+  "ZY": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Alta"
+   }
+  ],
+  "ZW": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Alta"
+   }
+  ],
+  "UW": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Alta"
+   }
+  ],
+  "ZX": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Hammerfest"
+   }
+  ],
+  "FF": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Hammerfest"
+   }
+  ],
+  "ZS": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Kirkenes"
+   }
+  ],
+  "ZZ": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Lakselv"
+   }
+  ],
+  "CW": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Lakselv"
+   }
+  ],
+  "FR": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Vadsø"
+   }
+  ],
+  "ZP": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Vadsø"
+   }
+  ],
+  "ZR": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Vadsø"
+   }
+  ],
+  "LE": [
+   {
+    "admin1": "Finnmark",
+    "admin2": "Vadsø"
+   }
+  ],
+  "ZN": [
+   {
+    "admin1": "Svalbard",
+    "admin2": "Longyearbyen"
+   }
+  ],
+  "FH": [
+   {
+    "admin1": "Svalbard",
+    "admin2": "Longyearbyen"
+   }
+  ]
+ }
+}

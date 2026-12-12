@@ -1,0 +1,23 @@
+{
+ "code": "FI",
+ "name": "Finland",
+ "names": [
+  "Finland",
+  "Suomi",
+  "Finlandia",
+  "FI",
+  "Republic of Finland"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "fi"
+  },
+  "street_view": "gsv.py"
+ }
+}

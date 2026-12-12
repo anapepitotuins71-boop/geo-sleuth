@@ -1,0 +1,28 @@
+{
+ "code": "EC",
+ "name": "Ecuador",
+ "names": [
+  "Ecuador",
+  "República del Ecuador",
+  "EC"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "province"
+ },
+ "name_suffixes": [
+  " Province"
+ ],
+ "lookups": {
+  "plate": {
+   "file": "data/plates.json"
+  }
+ },
+ "docs": [
+  "clues.md"
+ ]
+}

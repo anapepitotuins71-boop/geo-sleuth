@@ -1,0 +1,14 @@
+{
+ "code": "CL",
+ "name": "Chile",
+ "names": [
+  "Chile",
+  "República de Chile",
+  "CL"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ]
+}

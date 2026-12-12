@@ -1,0 +1,14 @@
+{
+ "code": "RO",
+ "name": "Romania",
+ "names": ["Romania", "România", "Roumanie", "Rumänien", "RO", "ROU"],
+ "status": "stub",
+ "maintainers": [],
+ "docs": ["clues.md"],
+ "level_names": {"admin1": "județ (county; 41 counties plus the municipality of București)"},
+ "lookups": {"plate": {"file": "data/plates.json"}},
+ "tips": {
+  "plate/area-code/calling-code": "a plate like `CJ 12 ABC` or `B 123 ABC` → `clues.py lookup plate <value> --country ro`; the two-letter code is the county of registration. No landline area-code table is shipped (see clues.md)",
+  "network": "route-number colours: A motorway green, DN national road red, DJ county road blue (three digits, unique per county), DC local road yellow"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "code": "UY",
+ "name": "Uruguay",
+ "names": ["Uruguay", "República Oriental del Uruguay", "UY"],
+ "status": "stub",
+ "maintainers": [],
+ "lookups": {"plate": {"file": "data/plates.json"}},
+ "docs": ["clues.md"]
+}

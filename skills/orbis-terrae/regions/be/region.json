@@ -1,0 +1,30 @@
+{
+ "code": "BE",
+ "name": "Belgium",
+ "names": [
+  "Belgium",
+  "België",
+  "Belgique",
+  "Belgien",
+  "BE"
+ ],
+ "status": "community",
+ "maintainers": [
+  "@orbis-terrae-maintainers"
+ ],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "be"
+  },
+  "street_view": "gsv.py"
+ }
+}

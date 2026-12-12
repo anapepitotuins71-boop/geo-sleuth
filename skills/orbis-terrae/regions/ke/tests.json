@@ -1,0 +1,45 @@
+[
+ {
+  "kind": "area-code",
+  "value": "020 2345678",
+  "expect": [
+   {
+    "admin1": "Nairobi"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+254 46 1234567",
+  "expect": [
+   {
+    "admin1": "Garissa"
+   },
+   {
+    "admin1": "Wajir"
+   },
+   {
+    "admin1": "Mandera"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "041 2345678",
+  "expect": [
+   {
+    "admin1": "Mombasa"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0722 123456",
+  "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "063 1234567",
+  "expect": []
+ }
+]

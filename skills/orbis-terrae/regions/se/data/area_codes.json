@@ -1,0 +1,1534 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Sweden (Area codes table, wikitext fetched via action=raw; the page cites the PTS numbering plan of 2018-07-04)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "data_as_of": "2018-07-04",
+  "count": 264,
+  "normalize": {
+   "drop_prefix": [
+    "+46",
+    "0046"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[1-689]\\d{6,8}$",
+  "prefix_keys": true,
+  "usage": "full landline number in national form (8-10 digits): 08-123 456 78, 031 123 456, 0510-12345; +46 or 0046 may lead. 07x mobile numbers are not accepted. A bare code is not accepted, so other countries' 2-4 digit values don't match",
+  "note": "Geographic landline codes (2-4 digits including the leading 0), named after the main exchange town or towns of the area; a key joined by hyphens in the source lists every town. Larger towns have shorter codes. The source page is a 2018 snapshot (PTS numbering plan dated 2018-07-04); codes can have been merged since. It does not discuss number portability, so a ported or company-held landline may not match its location. 010 (geographically independent), 020/077 (toll-free/special), 07x mobile and the few mobile blocks that sit in the table are excluded.",
+  "miss_note": "not a Swedish geographic landline code in this table (010/020/077 non-geographic, a code merged or added after the 2018 snapshot, or a mobile number)"
+ },
+ "entries": {
+  "011": [
+   {
+    "city": "Norrköping"
+   }
+  ],
+  "0120": [
+   {
+    "city": "Åtvidaberg"
+   }
+  ],
+  "0121": [
+   {
+    "city": "Söderköping"
+   }
+  ],
+  "0122": [
+   {
+    "city": "Finspång"
+   }
+  ],
+  "0123": [
+   {
+    "city": "Valdemarsvik"
+   }
+  ],
+  "0125": [
+   {
+    "city": "Vikbolandet"
+   }
+  ],
+  "013": [
+   {
+    "city": "Linköping"
+   }
+  ],
+  "0140": [
+   {
+    "city": "Tranås"
+   }
+  ],
+  "0141": [
+   {
+    "city": "Motala"
+   }
+  ],
+  "0142": [
+   {
+    "city": "Mjölby"
+   },
+   {
+    "city": "Skänninge"
+   },
+   {
+    "city": "Boxholm"
+   }
+  ],
+  "0143": [
+   {
+    "city": "Vadstena"
+   }
+  ],
+  "0144": [
+   {
+    "city": "Ödeshög"
+   }
+  ],
+  "0150": [
+   {
+    "city": "Katrineholm"
+   }
+  ],
+  "0151": [
+   {
+    "city": "Vingåker"
+   }
+  ],
+  "0152": [
+   {
+    "city": "Strängnäs"
+   }
+  ],
+  "0155": [
+   {
+    "city": "Nyköping"
+   },
+   {
+    "city": "Oxelösund"
+   }
+  ],
+  "0156": [
+   {
+    "city": "Trosa"
+   },
+   {
+    "city": "Vagnhärad"
+   }
+  ],
+  "0157": [
+   {
+    "city": "Flen"
+   },
+   {
+    "city": "Malmköping"
+   }
+  ],
+  "0158": [
+   {
+    "city": "Gnesta"
+   }
+  ],
+  "0159": [
+   {
+    "city": "Mariefred"
+   },
+   {
+    "city": "Åkers styckebruk"
+   }
+  ],
+  "016": [
+   {
+    "city": "Eskilstuna"
+   },
+   {
+    "city": "Torshälla"
+   }
+  ],
+  "0171": [
+   {
+    "city": "Enköping"
+   }
+  ],
+  "0173": [
+   {
+    "city": "Öregrund"
+   },
+   {
+    "city": "Östhammar"
+   }
+  ],
+  "0174": [
+   {
+    "city": "Alunda"
+   }
+  ],
+  "0175": [
+   {
+    "city": "Hallstavik"
+   },
+   {
+    "city": "Rimbo"
+   }
+  ],
+  "0176": [
+   {
+    "city": "Norrtälje"
+   }
+  ],
+  "018": [
+   {
+    "city": "Uppsala"
+   }
+  ],
+  "019": [
+   {
+    "city": "Örebro"
+   },
+   {
+    "city": "Kumla"
+   }
+  ],
+  "021": [
+   {
+    "city": "Västerås"
+   }
+  ],
+  "0220": [
+   {
+    "city": "Hallstahammar"
+   },
+   {
+    "city": "Surahammar"
+   }
+  ],
+  "0221": [
+   {
+    "city": "Köping"
+   }
+  ],
+  "0222": [
+   {
+    "city": "Skinnskatteberg"
+   }
+  ],
+  "0223": [
+   {
+    "city": "Fagersta"
+   },
+   {
+    "city": "Norberg"
+   }
+  ],
+  "0224": [
+   {
+    "city": "Sala"
+   },
+   {
+    "city": "Heby"
+   }
+  ],
+  "0225": [
+   {
+    "city": "Hedemora"
+   },
+   {
+    "city": "Säter"
+   }
+  ],
+  "0226": [
+   {
+    "city": "Avesta"
+   },
+   {
+    "city": "Krylbo"
+   }
+  ],
+  "0227": [
+   {
+    "city": "Kungsör"
+   }
+  ],
+  "023": [
+   {
+    "city": "Falun"
+   }
+  ],
+  "0240": [
+   {
+    "city": "Ludvika"
+   },
+   {
+    "city": "Smedjebacken"
+   }
+  ],
+  "0241": [
+   {
+    "city": "Gagnef"
+   },
+   {
+    "city": "Floda"
+   }
+  ],
+  "0243": [
+   {
+    "city": "Borlänge"
+   }
+  ],
+  "0246": [
+   {
+    "city": "Svärdsjö"
+   },
+   {
+    "city": "Enviken"
+   }
+  ],
+  "0247": [
+   {
+    "city": "Leksand"
+   },
+   {
+    "city": "Insjön"
+   }
+  ],
+  "0248": [
+   {
+    "city": "Rättvik"
+   }
+  ],
+  "0250": [
+   {
+    "city": "Mora"
+   },
+   {
+    "city": "Orsa"
+   }
+  ],
+  "0251": [
+   {
+    "city": "Älvdalen"
+   }
+  ],
+  "0253": [
+   {
+    "city": "Idre"
+   },
+   {
+    "city": "Särna"
+   }
+  ],
+  "0258": [
+   {
+    "city": "Furudal"
+   }
+  ],
+  "026": [
+   {
+    "city": "Gävle"
+   },
+   {
+    "city": "Sandviken"
+   }
+  ],
+  "0270": [
+   {
+    "city": "Söderhamn"
+   }
+  ],
+  "0271": [
+   {
+    "city": "Alfta"
+   },
+   {
+    "city": "Edsbyn"
+   }
+  ],
+  "0278": [
+   {
+    "city": "Bollnäs"
+   }
+  ],
+  "0280": [
+   {
+    "city": "Malung"
+   }
+  ],
+  "0281": [
+   {
+    "city": "Vansbro"
+   }
+  ],
+  "0290": [
+   {
+    "city": "Hofors"
+   },
+   {
+    "city": "Storvik"
+   }
+  ],
+  "0291": [
+   {
+    "city": "Hedesunda"
+   },
+   {
+    "city": "Österfärnebo"
+   }
+  ],
+  "0292": [
+   {
+    "city": "Tärnsjö"
+   },
+   {
+    "city": "Östervåla"
+   }
+  ],
+  "0293": [
+   {
+    "city": "Tierp"
+   },
+   {
+    "city": "Söderfors"
+   }
+  ],
+  "0294": [
+   {
+    "city": "Karlholmsbruk"
+   },
+   {
+    "city": "Skärplinge"
+   }
+  ],
+  "0295": [
+   {
+    "city": "Örbyhus"
+   },
+   {
+    "city": "Dannemora"
+   }
+  ],
+  "0297": [
+   {
+    "city": "Ockelbo"
+   },
+   {
+    "city": "Hamrånge"
+   }
+  ],
+  "0300": [
+   {
+    "city": "Kungsbacka"
+   }
+  ],
+  "0301": [
+   {
+    "city": "Hindås"
+   }
+  ],
+  "0302": [
+   {
+    "city": "Lerum"
+   }
+  ],
+  "0303": [
+   {
+    "city": "Kungälv"
+   }
+  ],
+  "0304": [
+   {
+    "city": "Orust"
+   },
+   {
+    "city": "Tjörn"
+   }
+  ],
+  "031": [
+   {
+    "city": "Gothenburg"
+   }
+  ],
+  "0320": [
+   {
+    "city": "Kinna"
+   }
+  ],
+  "0321": [
+   {
+    "city": "Ulricehamn"
+   }
+  ],
+  "0322": [
+   {
+    "city": "Alingsås"
+   },
+   {
+    "city": "Vårgårda"
+   }
+  ],
+  "0325": [
+   {
+    "city": "Svenljunga"
+   },
+   {
+    "city": "Tranemo"
+   }
+  ],
+  "033": [
+   {
+    "city": "Borås"
+   }
+  ],
+  "0340": [
+   {
+    "city": "Varberg"
+   }
+  ],
+  "0345": [
+   {
+    "city": "Hyltebruk"
+   },
+   {
+    "city": "Torup"
+   }
+  ],
+  "0346": [
+   {
+    "city": "Falkenberg"
+   }
+  ],
+  "035": [
+   {
+    "city": "Halmstad"
+   }
+  ],
+  "036": [
+   {
+    "city": "Jönköping"
+   },
+   {
+    "city": "Huskvarna"
+   }
+  ],
+  "0370": [
+   {
+    "city": "Värnamo"
+   }
+  ],
+  "0371": [
+   {
+    "city": "Gislaved"
+   },
+   {
+    "city": "Anderstorp"
+   }
+  ],
+  "0372": [
+   {
+    "city": "Ljungby"
+   }
+  ],
+  "0380": [
+   {
+    "city": "Nässjö"
+   }
+  ],
+  "0381": [
+   {
+    "city": "Eksjö"
+   }
+  ],
+  "0382": [
+   {
+    "city": "Sävsjö"
+   }
+  ],
+  "0383": [
+   {
+    "city": "Vetlanda"
+   }
+  ],
+  "0390": [
+   {
+    "city": "Gränna"
+   }
+  ],
+  "0392": [
+   {
+    "city": "Mullsjö"
+   }
+  ],
+  "0393": [
+   {
+    "city": "Vaggeryd"
+   }
+  ],
+  "040": [
+   {
+    "city": "Malmö"
+   }
+  ],
+  "0410": [
+   {
+    "city": "Trelleborg"
+   }
+  ],
+  "0411": [
+   {
+    "city": "Ystad"
+   }
+  ],
+  "0413": [
+   {
+    "city": "Eslöv"
+   },
+   {
+    "city": "Höör"
+   }
+  ],
+  "0414": [
+   {
+    "city": "Simrishamn"
+   }
+  ],
+  "0415": [
+   {
+    "city": "Hörby"
+   }
+  ],
+  "0416": [
+   {
+    "city": "Sjöbo"
+   }
+  ],
+  "0417": [
+   {
+    "city": "Tomelilla"
+   }
+  ],
+  "0418": [
+   {
+    "city": "Landskrona"
+   },
+   {
+    "city": "Svalöv"
+   }
+  ],
+  "042": [
+   {
+    "city": "Helsingborg"
+   },
+   {
+    "city": "Höganäs"
+   }
+  ],
+  "0430": [
+   {
+    "city": "Laholm"
+   }
+  ],
+  "0431": [
+   {
+    "city": "Ängelholm"
+   },
+   {
+    "city": "Båstad"
+   }
+  ],
+  "0433": [
+   {
+    "city": "Markaryd"
+   },
+   {
+    "city": "Strömsnäsbruk"
+   }
+  ],
+  "0435": [
+   {
+    "city": "Klippan"
+   },
+   {
+    "city": "Perstorp"
+   }
+  ],
+  "044": [
+   {
+    "city": "Kristianstad"
+   }
+  ],
+  "0451": [
+   {
+    "city": "Hässleholm"
+   }
+  ],
+  "0454": [
+   {
+    "city": "Karlshamn"
+   },
+   {
+    "city": "Olofström"
+   }
+  ],
+  "0455": [
+   {
+    "city": "Karlskrona"
+   }
+  ],
+  "0456": [
+   {
+    "city": "Sölvesborg"
+   },
+   {
+    "city": "Bromölla"
+   }
+  ],
+  "0457": [
+   {
+    "city": "Ronneby"
+   }
+  ],
+  "0459": [
+   {
+    "city": "Ryd"
+   }
+  ],
+  "046": [
+   {
+    "city": "Lund"
+   }
+  ],
+  "0470": [
+   {
+    "city": "Växjö"
+   }
+  ],
+  "0471": [
+   {
+    "city": "Emmaboda"
+   }
+  ],
+  "0472": [
+   {
+    "city": "Alvesta"
+   },
+   {
+    "city": "Rydaholm"
+   }
+  ],
+  "0474": [
+   {
+    "city": "Åseda"
+   },
+   {
+    "city": "Lenhovda"
+   }
+  ],
+  "0476": [
+   {
+    "city": "Älmhult"
+   }
+  ],
+  "0477": [
+   {
+    "city": "Tingsryd"
+   }
+  ],
+  "0478": [
+   {
+    "city": "Lessebo"
+   }
+  ],
+  "0479": [
+   {
+    "city": "Osby"
+   }
+  ],
+  "0480": [
+   {
+    "city": "Kalmar"
+   }
+  ],
+  "0481": [
+   {
+    "city": "Nybro"
+   }
+  ],
+  "0485": [
+   {
+    "city": "Öland"
+   }
+  ],
+  "0486": [
+   {
+    "city": "Torsås"
+   }
+  ],
+  "0490": [
+   {
+    "city": "Västervik"
+   }
+  ],
+  "0491": [
+   {
+    "city": "Oskarshamn"
+   },
+   {
+    "city": "Högsby"
+   }
+  ],
+  "0492": [
+   {
+    "city": "Vimmerby"
+   }
+  ],
+  "0493": [
+   {
+    "city": "Gamleby"
+   }
+  ],
+  "0494": [
+   {
+    "city": "Kisa"
+   }
+  ],
+  "0495": [
+   {
+    "city": "Hultsfred"
+   },
+   {
+    "city": "Virserum"
+   }
+  ],
+  "0496": [
+   {
+    "city": "Mariannelund"
+   }
+  ],
+  "0498": [
+   {
+    "city": "Gotland"
+   }
+  ],
+  "0499": [
+   {
+    "city": "Mönsterås"
+   }
+  ],
+  "0500": [
+   {
+    "city": "Skövde"
+   }
+  ],
+  "0501": [
+   {
+    "city": "Mariestad"
+   }
+  ],
+  "0502": [
+   {
+    "city": "Tidaholm"
+   }
+  ],
+  "0503": [
+   {
+    "city": "Hjo"
+   }
+  ],
+  "0504": [
+   {
+    "city": "Tibro"
+   }
+  ],
+  "0505": [
+   {
+    "city": "Karlsborg"
+   }
+  ],
+  "0506": [
+   {
+    "city": "Töreboda"
+   },
+   {
+    "city": "Hova"
+   }
+  ],
+  "0510": [
+   {
+    "city": "Lidköping"
+   }
+  ],
+  "0511": [
+   {
+    "city": "Skara"
+   },
+   {
+    "city": "Götene"
+   }
+  ],
+  "0512": [
+   {
+    "city": "Vara"
+   },
+   {
+    "city": "Nossebro"
+   }
+  ],
+  "0513": [
+   {
+    "city": "Herrljunga"
+   }
+  ],
+  "0514": [
+   {
+    "city": "Grästorp"
+   }
+  ],
+  "0515": [
+   {
+    "city": "Falköping"
+   }
+  ],
+  "0520": [
+   {
+    "city": "Trollhättan"
+   }
+  ],
+  "0521": [
+   {
+    "city": "Vänersborg"
+   }
+  ],
+  "0522": [
+   {
+    "city": "Uddevalla"
+   }
+  ],
+  "0523": [
+   {
+    "city": "Lysekil"
+   }
+  ],
+  "0524": [
+   {
+    "city": "Munkedal"
+   }
+  ],
+  "0525": [
+   {
+    "city": "Grebbestad"
+   }
+  ],
+  "0526": [
+   {
+    "city": "Strömstad"
+   }
+  ],
+  "0528": [
+   {
+    "city": "Färgelanda"
+   }
+  ],
+  "0530": [
+   {
+    "city": "Mellerud"
+   }
+  ],
+  "0531": [
+   {
+    "city": "Bengtsfors"
+   }
+  ],
+  "0532": [
+   {
+    "city": "Åmål"
+   }
+  ],
+  "0533": [
+   {
+    "city": "Säffle"
+   }
+  ],
+  "0534": [
+   {
+    "city": "Ed"
+   }
+  ],
+  "054": [
+   {
+    "city": "Karlstad"
+   }
+  ],
+  "0550": [
+   {
+    "city": "Kristinehamn"
+   }
+  ],
+  "0551": [
+   {
+    "city": "Gullspång"
+   }
+  ],
+  "0552": [
+   {
+    "city": "Deje"
+   }
+  ],
+  "0553": [
+   {
+    "city": "Molkom"
+   }
+  ],
+  "0554": [
+   {
+    "city": "Kil"
+   }
+  ],
+  "0555": [
+   {
+    "city": "Grums"
+   }
+  ],
+  "0560": [
+   {
+    "city": "Torsby"
+   }
+  ],
+  "0563": [
+   {
+    "city": "Hagfors"
+   },
+   {
+    "city": "Munkfors"
+   }
+  ],
+  "0564": [
+   {
+    "city": "Sysslebäck"
+   }
+  ],
+  "0565": [
+   {
+    "city": "Sunne"
+   }
+  ],
+  "0570": [
+   {
+    "city": "Arvika"
+   }
+  ],
+  "0571": [
+   {
+    "city": "Charlottenberg"
+   },
+   {
+    "city": "Åmotfors"
+   }
+  ],
+  "0573": [
+   {
+    "city": "Årjäng"
+   }
+  ],
+  "0580": [
+   {
+    "city": "Kopparberg"
+   }
+  ],
+  "0581": [
+   {
+    "city": "Lindesberg"
+   }
+  ],
+  "0582": [
+   {
+    "city": "Hallsberg"
+   },
+   {
+    "city": "Pålsboda"
+   }
+  ],
+  "0583": [
+   {
+    "city": "Askersund"
+   }
+  ],
+  "0584": [
+   {
+    "city": "Laxå"
+   }
+  ],
+  "0585": [
+   {
+    "city": "Fjugesta"
+   },
+   {
+    "city": "Svartå"
+   }
+  ],
+  "0586": [
+   {
+    "city": "Karlskoga"
+   },
+   {
+    "city": "Degerfors"
+   }
+  ],
+  "0587": [
+   {
+    "city": "Nora"
+   }
+  ],
+  "0589": [
+   {
+    "city": "Arboga"
+   }
+  ],
+  "0590": [
+   {
+    "city": "Filipstad"
+   }
+  ],
+  "0591": [
+   {
+    "city": "Hällefors"
+   },
+   {
+    "city": "Grythyttan"
+   }
+  ],
+  "060": [
+   {
+    "city": "Sundsvall"
+   },
+   {
+    "city": "Timrå"
+   }
+  ],
+  "0611": [
+   {
+    "city": "Härnösand"
+   }
+  ],
+  "0612": [
+   {
+    "city": "Kramfors"
+   }
+  ],
+  "0613": [
+   {
+    "city": "Ullånger"
+   }
+  ],
+  "0620": [
+   {
+    "city": "Sollefteå"
+   }
+  ],
+  "0621": [
+   {
+    "city": "Junsele"
+   }
+  ],
+  "0622": [
+   {
+    "city": "Näsåker"
+   }
+  ],
+  "0623": [
+   {
+    "city": "Ramsele"
+   }
+  ],
+  "0624": [
+   {
+    "city": "Backe"
+   }
+  ],
+  "063": [
+   {
+    "city": "Östersund"
+   }
+  ],
+  "0640": [
+   {
+    "city": "Krokom"
+   }
+  ],
+  "0642": [
+   {
+    "city": "Lit"
+   }
+  ],
+  "0643": [
+   {
+    "city": "Hallen"
+   },
+   {
+    "city": "Oviken"
+   }
+  ],
+  "0644": [
+   {
+    "city": "Hammerdal"
+   }
+  ],
+  "0645": [
+   {
+    "city": "Föllinge"
+   }
+  ],
+  "0647": [
+   {
+    "city": "Åre"
+   },
+   {
+    "city": "Järpen"
+   }
+  ],
+  "0650": [
+   {
+    "city": "Hudiksvall"
+   }
+  ],
+  "0651": [
+   {
+    "city": "Ljusdal"
+   }
+  ],
+  "0652": [
+   {
+    "city": "Bergsjö"
+   }
+  ],
+  "0653": [
+   {
+    "city": "Delsbo"
+   }
+  ],
+  "0657": [
+   {
+    "city": "Los"
+   }
+  ],
+  "0660": [
+   {
+    "city": "Örnsköldsvik"
+   }
+  ],
+  "0661": [
+   {
+    "city": "Bredbyn"
+   }
+  ],
+  "0662": [
+   {
+    "city": "Björna"
+   }
+  ],
+  "0663": [
+   {
+    "city": "Husum"
+   }
+  ],
+  "0670": [
+   {
+    "city": "Strömsund"
+   }
+  ],
+  "0671": [
+   {
+    "city": "Hoting"
+   }
+  ],
+  "0672": [
+   {
+    "city": "Gäddede"
+   }
+  ],
+  "0680": [
+   {
+    "city": "Sveg"
+   }
+  ],
+  "0682": [
+   {
+    "city": "Rätan"
+   }
+  ],
+  "0684": [
+   {
+    "city": "Hede"
+   },
+   {
+    "city": "Funäsdalen"
+   }
+  ],
+  "0687": [
+   {
+    "city": "Svenstavik"
+   }
+  ],
+  "0690": [
+   {
+    "city": "Ånge"
+   }
+  ],
+  "0691": [
+   {
+    "city": "Torpshammar"
+   }
+  ],
+  "0692": [
+   {
+    "city": "Liden"
+   }
+  ],
+  "0693": [
+   {
+    "city": "Bräcke"
+   },
+   {
+    "city": "Gällö"
+   }
+  ],
+  "0695": [
+   {
+    "city": "Stugun"
+   }
+  ],
+  "0696": [
+   {
+    "city": "Hammarstrand"
+   }
+  ],
+  "08": [
+   {
+    "city": "Stockholm",
+    "note": "Greater Stockholm; includes subscribers of twelve former surrounding area codes (075x, 076x)"
+   }
+  ],
+  "090": [
+   {
+    "city": "Umeå"
+   }
+  ],
+  "0910": [
+   {
+    "city": "Skellefteå"
+   }
+  ],
+  "0911": [
+   {
+    "city": "Piteå"
+   }
+  ],
+  "0912": [
+   {
+    "city": "Byske"
+   }
+  ],
+  "0913": [
+   {
+    "city": "Lövånger"
+   }
+  ],
+  "0914": [
+   {
+    "city": "Burträsk"
+   }
+  ],
+  "0915": [
+   {
+    "city": "Bastuträsk"
+   }
+  ],
+  "0916": [
+   {
+    "city": "Jörn"
+   }
+  ],
+  "0918": [
+   {
+    "city": "Norsjö"
+   }
+  ],
+  "0920": [
+   {
+    "city": "Luleå"
+   }
+  ],
+  "0921": [
+   {
+    "city": "Boden"
+   }
+  ],
+  "0922": [
+   {
+    "city": "Haparanda"
+   }
+  ],
+  "0923": [
+   {
+    "city": "Kalix"
+   }
+  ],
+  "0924": [
+   {
+    "city": "Råneå"
+   }
+  ],
+  "0925": [
+   {
+    "city": "Lakaträsk"
+   }
+  ],
+  "0926": [
+   {
+    "city": "Överkalix"
+   }
+  ],
+  "0927": [
+   {
+    "city": "Övertorneå"
+   }
+  ],
+  "0928": [
+   {
+    "city": "Harads"
+   }
+  ],
+  "0929": [
+   {
+    "city": "Älvsbyn"
+   }
+  ],
+  "0930": [
+   {
+    "city": "Nordmaling"
+   }
+  ],
+  "0932": [
+   {
+    "city": "Bjurholm"
+   }
+  ],
+  "0933": [
+   {
+    "city": "Vindeln"
+   }
+  ],
+  "0934": [
+   {
+    "city": "Robertsfors"
+   }
+  ],
+  "0935": [
+   {
+    "city": "Vännäs"
+   }
+  ],
+  "0940": [
+   {
+    "city": "Vilhelmina"
+   }
+  ],
+  "0941": [
+   {
+    "city": "Åsele"
+   }
+  ],
+  "0942": [
+   {
+    "city": "Dorotea"
+   }
+  ],
+  "0943": [
+   {
+    "city": "Fredrika"
+   }
+  ],
+  "0950": [
+   {
+    "city": "Lycksele"
+   }
+  ],
+  "0951": [
+   {
+    "city": "Storuman"
+   }
+  ],
+  "0952": [
+   {
+    "city": "Sorsele"
+   }
+  ],
+  "0953": [
+   {
+    "city": "Malå"
+   }
+  ],
+  "0954": [
+   {
+    "city": "Tärnaby"
+   }
+  ],
+  "0960": [
+   {
+    "city": "Arvidsjaur"
+   }
+  ],
+  "0961": [
+   {
+    "city": "Arjeplog"
+   }
+  ],
+  "0970": [
+   {
+    "city": "Gällivare"
+   }
+  ],
+  "0971": [
+   {
+    "city": "Jokkmokk"
+   }
+  ],
+  "0973": [
+   {
+    "city": "Porjus"
+   }
+  ],
+  "0975": [
+   {
+    "city": "Hakkas"
+   }
+  ],
+  "0976": [
+   {
+    "city": "Vuollerim"
+   }
+  ],
+  "0977": [
+   {
+    "city": "Korpilombolo"
+   }
+  ],
+  "0978": [
+   {
+    "city": "Pajala"
+   }
+  ],
+  "0980": [
+   {
+    "city": "Kiruna"
+   }
+  ],
+  "0981": [
+   {
+    "city": "Vittangi"
+   }
+  ]
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+60",
+    "0060"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^(?:03(?=\\d{8}$)|0[4-79](?=\\d{7}$)|08[2-9](?=\\d{6}$))",
+  "usage": "full landline number in national form: 03-2xxx xxxx (10 digits) or 04-xxx xxxx / 082-xx xxxx (9 digits); drop a leading +60. A bare code is not accepted, so other countries' codes don't match",
+  "note": "14 geographic codes. Peninsular codes (03-07, 09) are shared by several states and roughly follow state borders, with a few places served from the neighbouring code (listed per row). East Malaysian codes 082-089 follow Sarawak divisions and Sabah towns/divisions as the source names them. Omitted on purpose: 02 (former access code to Singapore, discontinued 2017), 080 (access code to Brunei) and 081 (reserved), none of them a geographic area; mobile (01x) codes are also left out because of mobile number portability and operator-block assignment. Names follow the English Wikipedia spellings of the source (Penang, Malacca).",
+  "miss_note": "not a Malaysian geographic landline code: 01x mobile, 02/080/081 (not geographic), or a malformed number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Malaysia (section Landline area codes)"
+  ],
+  "fetched": "2026-12-12",
+  "data_as_of": "page text as of 2026-12-12; the page cites MCMC's Numbering and Electronic Addressing Plan (access date 2026-08-20)",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 14
+ },
+ "entries": {
+  "03": [
+   {
+    "admin1": "Selangor",
+    "note": "except Hulu Bernam (05)"
+   },
+   {
+    "admin1": "Kuala Lumpur"
+   },
+   {
+    "admin1": "Putrajaya"
+   },
+   {
+    "admin1": "Pahang",
+    "note": "Genting Highlands only"
+   }
+  ],
+  "04": [
+   {
+    "admin1": "Perlis"
+   },
+   {
+    "admin1": "Kedah"
+   },
+   {
+    "admin1": "Penang"
+   },
+   {
+    "admin1": "Perak",
+    "note": "Pengkalan Hulu only"
+   }
+  ],
+  "05": [
+   {
+    "admin1": "Perak",
+    "note": "except Pengkalan Hulu (04)"
+   },
+   {
+    "admin1": "Pahang",
+    "note": "Cameron Highlands only"
+   },
+   {
+    "admin1": "Selangor",
+    "note": "Hulu Bernam only"
+   }
+  ],
+  "06": [
+   {
+    "admin1": "Negeri Sembilan",
+    "note": "except Gemas (07)"
+   },
+   {
+    "admin1": "Malacca"
+   },
+   {
+    "admin1": "Johor",
+    "admin2": "Muar"
+   },
+   {
+    "admin1": "Johor",
+    "admin2": "Tangkak"
+   },
+   {
+    "admin1": "Johor",
+    "admin2": "Segamat",
+    "note": "Batu Anam only"
+   }
+  ],
+  "07": [
+   {
+    "admin1": "Johor",
+    "note": "except Muar, Tangkak and Batu Anam in Segamat (06)"
+   },
+   {
+    "admin1": "Negeri Sembilan",
+    "note": "Gemas only"
+   }
+  ],
+  "082": [
+   {
+    "admin1": "Sarawak",
+    "admin2": "Kuching Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Samarahan Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Serian Division"
+   }
+  ],
+  "083": [
+   {
+    "admin1": "Sarawak",
+    "admin2": "Sri Aman Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Betong Division"
+   }
+  ],
+  "084": [
+   {
+    "admin1": "Sarawak",
+    "admin2": "Sibu Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Sarikei Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Mukah Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Kapit Division"
+   }
+  ],
+  "085": [
+   {
+    "admin1": "Sarawak",
+    "admin2": "Miri Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Limbang Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Lawas",
+    "note": "named as a town/district in the source"
+   }
+  ],
+  "086": [
+   {
+    "admin1": "Sarawak",
+    "admin2": "Bintulu Division"
+   },
+   {
+    "admin1": "Sarawak",
+    "admin2": "Belaga",
+    "note": "named as a town/district in the source"
+   }
+  ],
+  "087": [
+   {
+    "admin1": "Labuan"
+   },
+   {
+    "admin1": "Sabah",
+    "admin2": "Interior Division"
+   }
+  ],
+  "088": [
+   {
+    "admin1": "Sabah",
+    "admin2": "Kota Kinabalu",
+    "note": "named as a town in the source"
+   },
+   {
+    "admin1": "Sabah",
+    "admin2": "Kudat",
+    "note": "named as a town in the source"
+   }
+  ],
+  "089": [
+   {
+    "admin1": "Sabah",
+    "admin2": "Lahad Datu",
+    "note": "named as a town in the source"
+   },
+   {
+    "admin1": "Sabah",
+    "admin2": "Sandakan",
+    "note": "named as a town in the source"
+   },
+   {
+    "admin1": "Sabah",
+    "admin2": "Tawau",
+    "note": "named as a town in the source"
+   }
+  ],
+  "09": [
+   {
+    "admin1": "Pahang"
+   },
+   {
+    "admin1": "Terengganu"
+   },
+   {
+    "admin1": "Kelantan"
+   }
+  ]
+ }
+}

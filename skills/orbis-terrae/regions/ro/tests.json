@@ -1,0 +1,39 @@
+[
+ {
+  "kind": "plate",
+  "value": "CJ 12 ABC",
+  "expect": [
+   {
+    "admin1": "Cluj"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "B 123 XYZ",
+  "expect": [
+   {
+    "admin1": "București"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "IF 45 DEF",
+  "expect": [
+   {
+    "admin1": "Ilfov"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "XX 12 ABC",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "1A2 3456",
+  "expect": []
+ }
+]

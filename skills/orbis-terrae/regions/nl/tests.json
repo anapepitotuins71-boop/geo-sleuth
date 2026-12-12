@@ -1,0 +1,40 @@
+[
+ {
+  "kind": "area-code",
+  "value": "020 123 4567",
+  "expect": [
+   {
+    "city": "Amsterdam"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "+31 118 123456",
+  "expect": [
+   {
+    "city": "Middelburg"
+   },
+   {
+    "city": "Vlissingen"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "0180-123456",
+  "expect": [
+   {
+    "city": "Ridderkerk"
+   },
+   {
+    "city": "Zuidplas"
+   }
+  ]
+ },
+ {
+  "kind": "area-code",
+  "value": "06 12345678",
+  "expect": []
+ }
+]

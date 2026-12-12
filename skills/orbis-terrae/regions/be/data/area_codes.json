@@ -1,0 +1,265 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Belgium (Landlines list; wikitext fetched via action=raw)"
+  ],
+  "fetched": "2026-12-12",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 40,
+  "normalize": {
+   "drop_prefix": [
+    "+32",
+    "0032"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0\\d{8}$",
+  "prefix_keys": true,
+  "usage": "full 9-digit landline number in national form: 02 123 45 67, 056/12 34 56, 04 123 45 67; +32 or 0032 may lead. 10-digit 04xx numbers are mobile and not accepted. A bare code is not accepted, so other countries' 2-3 digit values don't match",
+  "note": "Geographic landline codes (1 digit for big cities, 2 for smaller) named after the main exchange town; the code covers the surrounding exchange area, so the match is a town, not an exact location. 04 is shared by Liège and Voeren. 056 reaches Kortrijk, Comines-Warneton and Mouscron. Wikipedia notes that number portability exists for landlines and mobiles, so a code may no longer match an operator or local switch; whether a ported landline keeps its area is not stated in the source, so a business with a head office elsewhere or a ported number can mislead. Mobile numbers (04 plus 6x-9x, 10 digits) are not geographic and are not in the table.",
+  "miss_note": "not a Belgian geographic landline code in this table (mobile 04xx, 07x/0800/090x special numbers, or a code missing from the list)"
+ },
+ "entries": {
+  "010": [
+   {
+    "city": "Wavre"
+   }
+  ],
+  "011": [
+   {
+    "city": "Hasselt"
+   }
+  ],
+  "012": [
+   {
+    "city": "Tongeren"
+   }
+  ],
+  "013": [
+   {
+    "city": "Diest"
+   }
+  ],
+  "014": [
+   {
+    "city": "Geel"
+   },
+   {
+    "city": "Herentals"
+   },
+   {
+    "city": "Turnhout"
+   }
+  ],
+  "015": [
+   {
+    "city": "Mechelen"
+   }
+  ],
+  "016": [
+   {
+    "city": "Leuven"
+   },
+   {
+    "city": "Tienen"
+   }
+  ],
+  "019": [
+   {
+    "city": "Waremme"
+   }
+  ],
+  "02": [
+   {
+    "city": "Brussels"
+   }
+  ],
+  "03": [
+   {
+    "city": "Antwerp"
+   },
+   {
+    "city": "Sint-Niklaas"
+   }
+  ],
+  "04": [
+   {
+    "city": "Liège"
+   },
+   {
+    "city": "Voeren"
+   }
+  ],
+  "050": [
+   {
+    "city": "Bruges"
+   },
+   {
+    "city": "Zeebrugge"
+   }
+  ],
+  "051": [
+   {
+    "city": "Roeselare"
+   }
+  ],
+  "052": [
+   {
+    "city": "Dendermonde"
+   }
+  ],
+  "053": [
+   {
+    "city": "Aalst"
+   }
+  ],
+  "054": [
+   {
+    "city": "Ninove"
+   }
+  ],
+  "055": [
+   {
+    "city": "Ronse"
+   }
+  ],
+  "056": [
+   {
+    "city": "Kortrijk"
+   },
+   {
+    "city": "Comines-Warneton"
+   },
+   {
+    "city": "Mouscron"
+   }
+  ],
+  "057": [
+   {
+    "city": "Ypres"
+   }
+  ],
+  "058": [
+   {
+    "city": "Veurne"
+   }
+  ],
+  "059": [
+   {
+    "city": "Ostend"
+   },
+   {
+    "city": "Bredene"
+   },
+   {
+    "city": "Gistel"
+   }
+  ],
+  "060": [
+   {
+    "city": "Chimay"
+   }
+  ],
+  "061": [
+   {
+    "city": "Bastogne"
+   },
+   {
+    "city": "Libramont-Chevigny"
+   }
+  ],
+  "063": [
+   {
+    "city": "Arlon"
+   }
+  ],
+  "064": [
+   {
+    "city": "La Louvière"
+   }
+  ],
+  "065": [
+   {
+    "city": "Mons"
+   },
+   {
+    "city": "Casteau"
+   }
+  ],
+  "067": [
+   {
+    "city": "Nivelles"
+   },
+   {
+    "city": "Soignies"
+   }
+  ],
+  "068": [
+   {
+    "city": "Ath"
+   }
+  ],
+  "069": [
+   {
+    "city": "Tournai"
+   }
+  ],
+  "071": [
+   {
+    "city": "Charleroi"
+   }
+  ],
+  "080": [
+   {
+    "city": "Stavelot"
+   }
+  ],
+  "081": [
+   {
+    "city": "Namur"
+   }
+  ],
+  "082": [
+   {
+    "city": "Dinant"
+   }
+  ],
+  "083": [
+   {
+    "city": "Ciney"
+   }
+  ],
+  "084": [
+   {
+    "city": "Marche-en-Famenne"
+   }
+  ],
+  "085": [
+   {
+    "city": "Huy"
+   }
+  ],
+  "086": [
+   {
+    "city": "Durbuy"
+   }
+  ],
+  "087": [
+   {
+    "city": "Verviers"
+   }
+  ],
+  "089": [
+   {
+    "city": "Genk"
+   }
+  ],
+  "09": [
+   {
+    "city": "Ghent"
+   }
+  ]
+ }
+}

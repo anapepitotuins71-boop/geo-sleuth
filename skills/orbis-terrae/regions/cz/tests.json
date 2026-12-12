@@ -1,0 +1,39 @@
+[
+ {
+  "kind": "plate",
+  "value": "1A2 3456",
+  "expect": [
+   {
+    "admin1": "Hlavní město Praha"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "3B4 5678",
+  "expect": [
+   {
+    "admin1": "Jihomoravský kraj"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "2T 0001",
+  "expect": [
+   {
+    "admin1": "Moravskoslezský kraj"
+   }
+  ]
+ },
+ {
+  "kind": "plate",
+  "value": "1D2 3456",
+  "expect": []
+ },
+ {
+  "kind": "plate",
+  "value": "WA 12345",
+  "expect": []
+ }
+]

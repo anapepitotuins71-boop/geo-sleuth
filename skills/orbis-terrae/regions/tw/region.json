@@ -1,0 +1,25 @@
+{
+ "code": "TW",
+ "name": "Taiwan",
+ "names": [
+  "Taiwan",
+  "Republic of China",
+  "ROC",
+  "TW",
+  "Formosa",
+  "臺灣",
+  "台灣",
+  "台湾",
+  "中華民國"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ }
+}

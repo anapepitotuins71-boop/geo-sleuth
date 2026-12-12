@@ -1,0 +1,33 @@
+{
+ "code": "NG",
+ "name": "Nigeria",
+ "names": [
+  "Nigeria",
+  "Naijá",
+  "Federal Republic of Nigeria",
+  "NG"
+ ],
+ "status": "stub",
+ "maintainers": [],
+ "docs": [
+  "clues.md"
+ ],
+ "admin_levels": {
+  "4": "admin1"
+ },
+ "level_names": {
+  "admin1": "state"
+ },
+ "lookups": {
+  "area-code": {
+   "file": "data/area_codes.json"
+  }
+ },
+ "services": {
+  "poi": {
+   "sources": "osm",
+   "country": "ng"
+  },
+  "street_view": "gsv.py"
+ }
+}

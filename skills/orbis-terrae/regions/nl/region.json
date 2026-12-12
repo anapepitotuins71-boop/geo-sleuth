@@ -1,0 +1,9 @@
+{
+ "code": "NL",
+ "name": "Netherlands",
+ "names": ["Netherlands", "The Netherlands", "Nederland", "Holland", "NL"],
+ "status": "stub",
+ "maintainers": [],
+ "lookups": {"area-code": {"file": "data/area_codes.json"}},
+ "docs": ["clues.md"]
+}

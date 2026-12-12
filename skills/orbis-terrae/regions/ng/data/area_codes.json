@@ -1,0 +1,388 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+234",
+    "009234",
+    "00234"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^020(?:[129]|[3-8]\\d)(?=\\d{5,7}$)",
+  "usage": "full fixed-line number in national form with the 2023 '020' prefix: 0201 xxx xxxx (Lagos), 02064 xxxxxx; or +234 201 xxx xxxx. A bare code, a mobile number (07x/08x/09x) or an old-format number without 020 is not accepted",
+  "miss_note": "not a listed Nigerian geographic code: mobile (070/080/081/090/091), toll-free 0800, a code missing from the Wikipedia/NCC list, or a pre-2024 number written without the leading 20",
+  "note": "Nigerian fixed-line codes gained a leading 20 in 2023 (grace period for both formats ended 1 January 2024), so older signs show the code without 20 and will not match. Keys are towns the code is named after; the state is the town's state, a code's real service area is not given by the source. Wikipedia lists 02031 under both Ilorin and 'Kwara' (kept as Ilorin, Kwara), 02055 under Agbor and Ubiaja, 02057 under Auchi, Igarra and Uromi, 02053 under Warri and Ughelli: each is its own row. Mobile prefixes are deliberately not included: mobile number portability (2013) means prefixes do not identify network or place.",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_Nigeria (section Area codes; cites ITU communications of 1.XI.2023 and 6.XI.2023, https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200009C0002PDFE.pdf, and the NCC National Numbering Plan)",
+   "State of each town: the infobox of the town's English Wikipedia article (e.g. https://en.wikipedia.org/wiki/Ibadan, https://en.wikipedia.org/wiki/Sapele,_Nigeria)"
+  ],
+  "fetched": "2026-12-12",
+  "data_as_of": "2023-11 (ITU communications of 1.XI.2023 and 6.XI.2023 as cited by Wikipedia; NCC plan 2017 Q3)",
+  "license": "CC BY-SA 4.0 (derived from Wikipedia)",
+  "count": 57,
+  "prefix_keys": true,
+  "unverified_rows": {}
+ },
+ "entries": {
+  "0201": [
+   {
+    "admin1": "Lagos",
+    "note": "area code listed for Lagos"
+   }
+  ],
+  "0202": [
+   {
+    "admin1": "Oyo",
+    "note": "area code listed for Ibadan"
+   }
+  ],
+  "0209": [
+   {
+    "admin1": "Federal Capital Territory",
+    "note": "area code listed for Abuja"
+   }
+  ],
+  "02030": [
+   {
+    "admin1": "Ekiti",
+    "note": "area code listed for Ado-Ekiti"
+   }
+  ],
+  "02031": [
+   {
+    "admin1": "Kwara",
+    "note": "area code listed for Ilorin"
+   }
+  ],
+  "02033": [
+   {
+    "admin1": "Niger",
+    "note": "area code listed for New Bussa"
+   }
+  ],
+  "02034": [
+   {
+    "admin1": "Ondo",
+    "note": "area code listed for Akure"
+   }
+  ],
+  "02035": [
+   {
+    "admin1": "Osun",
+    "note": "area code listed for Oshogbo"
+   }
+  ],
+  "02036": [
+   {
+    "admin1": "Osun",
+    "note": "area code listed for Ile-Ife"
+   }
+  ],
+  "02037": [
+   {
+    "admin1": "Ogun",
+    "note": "area code listed for Ijebu-Ode"
+   }
+  ],
+  "02038": [
+   {
+    "admin1": "Oyo",
+    "note": "area code listed for Oyo"
+   }
+  ],
+  "02039": [
+   {
+    "admin1": "Ogun",
+    "note": "area code listed for Abeokuta"
+   }
+  ],
+  "02041": [
+   {
+    "admin1": "Taraba",
+    "note": "area code listed for Wukari"
+   }
+  ],
+  "02042": [
+   {
+    "admin1": "Enugu",
+    "note": "area code listed for Enugu"
+   }
+  ],
+  "02043": [
+   {
+    "admin1": "Ebonyi",
+    "note": "area code listed for Abakaliki"
+   }
+  ],
+  "02044": [
+   {
+    "admin1": "Benue",
+    "note": "area code listed for Makurdi"
+   }
+  ],
+  "02045": [
+   {
+    "admin1": "Cross River",
+    "note": "area code listed for Ogoja"
+   }
+  ],
+  "02046": [
+   {
+    "admin1": "Anambra",
+    "note": "area code listed for Onitsha"
+   }
+  ],
+  "02047": [
+   {
+    "admin1": "Nasarawa",
+    "note": "area code listed for Lafia"
+   }
+  ],
+  "02048": [
+   {
+    "admin1": "Anambra",
+    "note": "area code listed for Awka"
+   }
+  ],
+  "02050": [
+   {
+    "admin1": "Ondo",
+    "note": "area code listed for Ikare"
+   }
+  ],
+  "02051": [
+   {
+    "admin1": "Ondo",
+    "note": "area code listed for Owo"
+   }
+  ],
+  "02052": [
+   {
+    "admin1": "Edo",
+    "note": "area code listed for Benin City"
+   }
+  ],
+  "02053": [
+   {
+    "admin1": "Delta",
+    "note": "area code listed for Warri"
+   },
+   {
+    "admin1": "Delta",
+    "note": "area code listed for Ughelli"
+   }
+  ],
+  "02054": [
+   {
+    "admin1": "Delta",
+    "note": "area code listed for Sapele"
+   }
+  ],
+  "02055": [
+   {
+    "admin1": "Delta",
+    "note": "area code listed for Agbor"
+   },
+   {
+    "admin1": "Edo",
+    "note": "area code listed for Ubiaja"
+   }
+  ],
+  "02056": [
+   {
+    "admin1": "Delta",
+    "note": "area code listed for Asaba"
+   }
+  ],
+  "02057": [
+   {
+    "admin1": "Edo",
+    "note": "area code listed for Auchi"
+   },
+   {
+    "admin1": "Edo",
+    "note": "area code listed for Igarra"
+   },
+   {
+    "admin1": "Edo",
+    "note": "area code listed for Uromi"
+   }
+  ],
+  "02058": [
+   {
+    "admin1": "Kogi",
+    "note": "area code listed for Lokoja"
+   }
+  ],
+  "02059": [
+   {
+    "admin1": "Ondo",
+    "note": "area code listed for Okitipupa"
+   }
+  ],
+  "02060": [
+   {
+    "admin1": "Sokoto",
+    "note": "area code listed for Sokoto"
+   }
+  ],
+  "02061": [
+   {
+    "admin1": "Kaduna",
+    "note": "area code listed for Kafanchan"
+   }
+  ],
+  "02062": [
+   {
+    "admin1": "Kaduna",
+    "note": "area code listed for Kaduna"
+   }
+  ],
+  "02063": [
+   {
+    "admin1": "Zamfara",
+    "note": "area code listed for Gusau"
+   }
+  ],
+  "02064": [
+   {
+    "admin1": "Kano",
+    "note": "area code listed for Kano"
+   }
+  ],
+  "02065": [
+   {
+    "admin1": "Katsina",
+    "note": "area code listed for Katsina"
+   }
+  ],
+  "02066": [
+   {
+    "admin1": "Niger",
+    "note": "area code listed for Minna"
+   }
+  ],
+  "02067": [
+   {
+    "admin1": "Niger",
+    "note": "area code listed for Kontagora"
+   }
+  ],
+  "02068": [
+   {
+    "admin1": "Kebbi",
+    "note": "area code listed for Birnin Kebbi"
+   }
+  ],
+  "02069": [
+   {
+    "admin1": "Kaduna",
+    "note": "area code listed for Zaria"
+   }
+  ],
+  "02070": [
+   {
+    "admin1": "Plateau",
+    "note": "area code listed for Pankshin"
+   }
+  ],
+  "02071": [
+   {
+    "admin1": "Bauchi",
+    "note": "area code listed for Azare"
+   }
+  ],
+  "02072": [
+   {
+    "admin1": "Gombe",
+    "note": "area code listed for Gombe"
+   }
+  ],
+  "02073": [
+   {
+    "admin1": "Plateau",
+    "note": "area code listed for Jos"
+   }
+  ],
+  "02075": [
+   {
+    "admin1": "Adamawa",
+    "note": "area code listed for Yola"
+   }
+  ],
+  "02076": [
+   {
+    "admin1": "Borno",
+    "note": "area code listed for Maiduguri"
+   }
+  ],
+  "02077": [
+   {
+    "admin1": "Bauchi",
+    "note": "area code listed for Bauchi"
+   }
+  ],
+  "02078": [
+   {
+    "admin1": "Jigawa",
+    "note": "area code listed for Hadejia"
+   }
+  ],
+  "02079": [
+   {
+    "admin1": "Taraba",
+    "note": "area code listed for Jalingo"
+   }
+  ],
+  "02082": [
+   {
+    "admin1": "Abia",
+    "note": "area code listed for Aba"
+   }
+  ],
+  "02083": [
+   {
+    "admin1": "Imo",
+    "note": "area code listed for Owerri"
+   }
+  ],
+  "02084": [
+   {
+    "admin1": "Rivers",
+    "note": "area code listed for Port Harcourt"
+   }
+  ],
+  "02085": [
+   {
+    "admin1": "Akwa Ibom",
+    "note": "area code listed for Uyo"
+   }
+  ],
+  "02086": [
+   {
+    "admin1": "Rivers",
+    "note": "area code listed for Ahoada"
+   }
+  ],
+  "02087": [
+   {
+    "admin1": "Cross River",
+    "note": "area code listed for Calabar"
+   }
+  ],
+  "02088": [
+   {
+    "admin1": "Abia",
+    "note": "area code listed for Umuahia"
+   }
+  ],
+  "02089": [
+   {
+    "admin1": "Bayelsa",
+    "note": "area code listed for Yenagoa"
+   }
+  ]
+ }
+}

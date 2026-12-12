@@ -1,0 +1,888 @@
+{
+ "_meta": {
+  "kind": "area-code",
+  "normalize": {
+   "drop_prefix": [
+    "+31",
+    "0031"
+   ],
+   "digits_only": true,
+   "ensure_prefix": "0"
+  },
+  "key_pattern": "^0[1-57]\\d{1,2}(?=\\d{6,7}$)",
+  "prefix_keys": true,
+  "usage": "full landline number in national form (10 digits with the leading 0): 020 123 4567, 0118-123456; drop a leading +31. A bare code is not accepted",
+  "note": "The source lists ONE town per code (two or more where it shows 'A / B'); since the 1995 reorganisation a code may cover several towns, so each row's town is only an example and the code also covers surrounding places. The source says geographic numbers are allocated to providers in blocks and that subscribers who switch providers keep their number (number portability); it does not state that portability moves numbers between areas, so the code is treated as a coarse location hint, weaker than it looks for numbers on VoIP or business lines. Non-geographic numbers (06 mobile, 08x, 09x) are not in the table. Town names are as the source gives them; no province mapping is claimed because the source gives none.",
+  "miss_note": "06 mobile, 0800/084/085/087/088 non-geographic numbers, or a foreign number",
+  "source": [
+   "https://en.wikipedia.org/wiki/Telephone_numbers_in_the_Netherlands"
+  ],
+  "fetched": "2026-12-12",
+  "license": "Derived from Wikipedia, CC BY-SA 4.0",
+  "count": 141
+ },
+ "entries": {
+  "010": [
+   {
+    "city": "Rotterdam",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0111": [
+   {
+    "city": "Zierikzee",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0113": [
+   {
+    "city": "Goes",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0114": [
+   {
+    "city": "Hulst",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0115": [
+   {
+    "city": "Terneuzen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0117": [
+   {
+    "city": "Sluis",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0118": [
+   {
+    "city": "Middelburg",
+    "note": "the code also covers surrounding places, not only this town"
+   },
+   {
+    "city": "Vlissingen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "013": [
+   {
+    "city": "Tilburg",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "015": [
+   {
+    "city": "Delft",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0161": [
+   {
+    "city": "Gilze-Rijen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0162": [
+   {
+    "city": "Oosterhout",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0164": [
+   {
+    "city": "Bergen op Zoom",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0165": [
+   {
+    "city": "Roosendaal",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0166": [
+   {
+    "city": "Tholen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0167": [
+   {
+    "city": "Steenbergen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0168": [
+   {
+    "city": "Zevenbergen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0172": [
+   {
+    "city": "Alphen aan den Rijn",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0174": [
+   {
+    "city": "Naaldwijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0180": [
+   {
+    "city": "Ridderkerk",
+    "note": "the code also covers surrounding places, not only this town"
+   },
+   {
+    "city": "Zuidplas",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0181": [
+   {
+    "city": "Spijkenisse",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0182": [
+   {
+    "city": "Gouda",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0183": [
+   {
+    "city": "Gorinchem",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0184": [
+   {
+    "city": "Sliedrecht",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0186": [
+   {
+    "city": "Oud-Beijerland",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0187": [
+   {
+    "city": "Middelharnis",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "020": [
+   {
+    "city": "Amsterdam",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0222": [
+   {
+    "city": "Texel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0223": [
+   {
+    "city": "Den Helder",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0224": [
+   {
+    "city": "Schagen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0226": [
+   {
+    "city": "Harenkarspel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0227": [
+   {
+    "city": "Medemblik",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0228": [
+   {
+    "city": "Enkhuizen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0229": [
+   {
+    "city": "Hoorn",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "023": [
+   {
+    "city": "Haarlem",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "024": [
+   {
+    "city": "Nijmegen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0251": [
+   {
+    "city": "Beverwijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0252": [
+   {
+    "city": "Hillegom",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0255": [
+   {
+    "city": "IJmuiden",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "026": [
+   {
+    "city": "Arnhem",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0294": [
+   {
+    "city": "Weesp",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0297": [
+   {
+    "city": "Aalsmeer",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0299": [
+   {
+    "city": "Purmerend",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "030": [
+   {
+    "city": "Utrecht",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0313": [
+   {
+    "city": "Dieren",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0314": [
+   {
+    "city": "Doetinchem",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0315": [
+   {
+    "city": "Terborg",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0316": [
+   {
+    "city": "Zevenaar",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0317": [
+   {
+    "city": "Wageningen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0318": [
+   {
+    "city": "Ede",
+    "note": "the code also covers surrounding places, not only this town"
+   },
+   {
+    "city": "Veenendaal",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0320": [
+   {
+    "city": "Lelystad",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0321": [
+   {
+    "city": "Dronten",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "033": [
+   {
+    "city": "Amersfoort",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0341": [
+   {
+    "city": "Harderwijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0342": [
+   {
+    "city": "Barneveld",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0343": [
+   {
+    "city": "Doorn",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0344": [
+   {
+    "city": "Tiel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0345": [
+   {
+    "city": "Culemborg",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0346": [
+   {
+    "city": "Maarssen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0347": [
+   {
+    "city": "Vianen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0348": [
+   {
+    "city": "Woerden",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "035": [
+   {
+    "city": "Hilversum",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "036": [
+   {
+    "city": "Almere",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "038": [
+   {
+    "city": "Zwolle",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "040": [
+   {
+    "city": "Eindhoven",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0411": [
+   {
+    "city": "Boxtel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0412": [
+   {
+    "city": "Oss",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0413": [
+   {
+    "city": "Veghel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0416": [
+   {
+    "city": "Waalwijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0418": [
+   {
+    "city": "Zaltbommel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "043": [
+   {
+    "city": "Maastricht",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "045": [
+   {
+    "city": "Heerlen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "046": [
+   {
+    "city": "Sittard",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0475": [
+   {
+    "city": "Roermond",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0478": [
+   {
+    "city": "Venray",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0481": [
+   {
+    "city": "Bemmel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0485": [
+   {
+    "city": "Cuijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0486": [
+   {
+    "city": "Grave",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0487": [
+   {
+    "city": "Druten",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0488": [
+   {
+    "city": "Zetten",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0492": [
+   {
+    "city": "Helmond",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0493": [
+   {
+    "city": "Deurne",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0495": [
+   {
+    "city": "Weert",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0497": [
+   {
+    "city": "Eersel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0499": [
+   {
+    "city": "Best",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "050": [
+   {
+    "city": "Groningen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0511": [
+   {
+    "city": "Veenwouden",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0512": [
+   {
+    "city": "Drachten",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0513": [
+   {
+    "city": "Heerenveen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0514": [
+   {
+    "city": "Balk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0515": [
+   {
+    "city": "Sneek",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0516": [
+   {
+    "city": "Oosterwolde",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0517": [
+   {
+    "city": "Franeker",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0518": [
+   {
+    "city": "St. Annaparochie",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0519": [
+   {
+    "city": "Dokkum",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0521": [
+   {
+    "city": "Steenwijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0522": [
+   {
+    "city": "Meppel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0523": [
+   {
+    "city": "Hardenberg",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0524": [
+   {
+    "city": "Coevorden",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0525": [
+   {
+    "city": "Elburg",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0527": [
+   {
+    "city": "Emmeloord",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0528": [
+   {
+    "city": "Hoogeveen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0529": [
+   {
+    "city": "Ommen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "053": [
+   {
+    "city": "Enschede",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0541": [
+   {
+    "city": "Oldenzaal",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0543": [
+   {
+    "city": "Winterswijk",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0544": [
+   {
+    "city": "Groenlo",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0545": [
+   {
+    "city": "Neede",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0546": [
+   {
+    "city": "Almelo",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0547": [
+   {
+    "city": "Goor",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0548": [
+   {
+    "city": "Rijssen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "055": [
+   {
+    "city": "Apeldoorn",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0561": [
+   {
+    "city": "Wolvega",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0562": [
+   {
+    "city": "Terschelling",
+    "note": "the code also covers surrounding places, not only this town"
+   },
+   {
+    "city": "Vlieland",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0566": [
+   {
+    "city": "Irnsum",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0570": [
+   {
+    "city": "Deventer",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0571": [
+   {
+    "city": "Voorst",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0572": [
+   {
+    "city": "Raalte",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0573": [
+   {
+    "city": "Lochem",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0575": [
+   {
+    "city": "Zutphen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0577": [
+   {
+    "city": "Uddel",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0578": [
+   {
+    "city": "Epe",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "058": [
+   {
+    "city": "Leeuwarden",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0591": [
+   {
+    "city": "Emmen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0592": [
+   {
+    "city": "Assen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0593": [
+   {
+    "city": "Beilen",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0594": [
+   {
+    "city": "Zuidhorn",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0595": [
+   {
+    "city": "Warffum",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0596": [
+   {
+    "city": "Appingedam",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0597": [
+   {
+    "city": "Winschoten",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0598": [
+   {
+    "city": "Hoogezand-Sappemeer",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "0599": [
+   {
+    "city": "Stadskanaal",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "070": [
+   {
+    "city": "The Hague",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "071": [
+   {
+    "city": "Leiden",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "072": [
+   {
+    "city": "Alkmaar",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "073": [
+   {
+    "city": "'s-Hertogenbosch",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "074": [
+   {
+    "city": "Hengelo",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "075": [
+   {
+    "city": "Zaandam",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "076": [
+   {
+    "city": "Breda",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "077": [
+   {
+    "city": "Venlo",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "078": [
+   {
+    "city": "Dordrecht",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ],
+  "079": [
+   {
+    "city": "Zoetermeer",
+    "note": "the code also covers surrounding places, not only this town"
+   }
+  ]
+ }
+}
