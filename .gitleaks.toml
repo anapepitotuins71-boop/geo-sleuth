@@ -1,0 +1,8 @@
+title = "orbis-terrae gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "File checksum manifests are hashes, not secrets (false positives, e.g. square-access-token)"
+paths = ['''tools/region-build/inputs\.sha256\.json''']
