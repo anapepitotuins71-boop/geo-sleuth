@@ -66,7 +66,7 @@ class ScoringTests(unittest.TestCase):
         self.assertLess(pt["lr"], 1)   # Portuguese text but European signs and no Mercosur plate
 
     def test_closed_pattern_downweights_only_the_universe(self):
-        w = patterns.weights(patterns.get("script-georgian"), {"AM", "GE"})
+        w = patterns.weights(patterns.get("script-georgian"), {"AM", "GE"}, official=True)
         self.assertEqual(w["GE"], 5.0)
         self.assertAlmostEqual(w["AM"], 1 / 3)
         self.assertNotIn("FR", w)
@@ -108,6 +108,24 @@ class ScoringTests(unittest.TestCase):
         # "dt" only appears across a word boundary ("red top" -> "redtop") when spaces are stripped
         self.assertEqual(patterns.search("dt"), [])
 
+    def test_repeated_ids_count_once(self):
+        r = {x["code"]: x["lr"] for x in patterns.match(["script-kana", "script-kana"])["ranking"]}
+        self.assertEqual(r["JP"], 5.0)
+
+    def test_script_closed_only_when_official(self):
+        p = patterns.get("script-kana")
+        self.assertNotIn("FR", patterns.weights(p, {"FR", "JP"}))
+        self.assertAlmostEqual(patterns.weights(p, {"FR", "JP"}, official=True)["FR"], 1 / 3)
+        self.assertTrue(patterns.closed(patterns.get("plate-mercosur")))   # non-script closed lists need no context
+
+    def test_negative_only_match_shows_the_others(self):
+        r = subprocess.run([sys.executable, str(SCRIPTS / "patterns.py"), "match", "marking-white-center"],
+                           capture_output=True, text=True, encoding="utf-8")
+        lines = r.stdout.splitlines()
+        others = next(i for i, l in enumerate(lines) if "every country not listed here" in l)
+        first_penalized = next(i for i, l in enumerate(lines) if "×0.667" in l)
+        self.assertLess(others, first_penalized)
+
     def test_names_resolve(self):
         self.assertEqual(patterns.country_code("Spain"), "ES")
         self.assertEqual(patterns.country_code("es"), "ES")
@@ -143,7 +161,7 @@ class BoardTests(unittest.TestCase):
 
     def test_closed_pattern_downweights_existing_countries_without_excluding(self):
         self.board("add", "France", "--level", "country")
-        self.board("pattern", "script-georgian")
+        self.board("pattern", "script-georgian", "--official")
         b = self.read()
         ev = {e["candidate"]: e["lr"] for e in b["evidence"]}
         self.assertEqual(ev["Georgia"], 5.0)
@@ -209,9 +227,34 @@ class BoardTests(unittest.TestCase):
 
     def test_region_pack_name_is_in_the_closed_universe(self):
         self.board("add", "España", "--level", "country")
-        self.board("pattern", "script-georgian")
+        self.board("pattern", "script-georgian", "--official")
         ev = {e["candidate"]: e["lr"] for e in self.read()["evidence"]}
         self.assertLess(ev["España"], 1)
+
+    def test_also_candidates_are_created(self):
+        self.board("pattern", "script-hebrew")
+        b = self.read()
+        self.assertEqual({k for k, c in b["candidates"].items() if c["level"] == "country"}, {"Israel", "Palestine"})
+        ev = {e["candidate"]: e["lr"] for e in b["evidence"]}
+        self.assertEqual(ev["Israel"], 5.0)
+        self.assertAlmostEqual(ev["Palestine"], 5 ** 0.5, places=2)
+
+    def test_repeated_ids_and_reruns_count_once(self):
+        self.board("pattern", "script-hebrew", "script-hebrew")
+        self.board("pattern", "script-hebrew")
+        b = self.read()
+        self.assertEqual(len(b["clues"]), 1)
+        self.assertEqual(len([e for e in b["evidence"] if e["candidate"] == "Israel"]), 1)
+
+    def test_script_without_official_is_open(self):
+        self.board("add", "France", "--level", "country")
+        r = self.board("pattern", "script-kana")
+        self.assertIn("--official", r.stdout)
+        self.assertNotIn("France", {e["candidate"] for e in self.read()["evidence"]})
+        self.board("pattern", "script-kana", "--official")
+        ev = {e["candidate"]: e["lr"] for e in self.read()["evidence"]}
+        self.assertLess(ev["France"], 1)
+        self.assertEqual(len(self.read()["clues"]), 1)
 
     def test_unknown_id_suggests(self):
         r = self.board("pattern", "bollard-orange", ok=False)
