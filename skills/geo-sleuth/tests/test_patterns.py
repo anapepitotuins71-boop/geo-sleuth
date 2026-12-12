@@ -71,6 +71,43 @@ class ScoringTests(unittest.TestCase):
         self.assertAlmostEqual(w["AM"], 1 / 3)
         self.assertNotIn("FR", w)
 
+    def test_also_gets_square_root(self):
+        w = patterns.weights(patterns.get("plate-yellow-rear-white-front"))
+        self.assertEqual(w["GB"], 5.0)
+        self.assertAlmostEqual(w["HK"], 5 ** 0.5)
+
+    def test_against_only_pattern(self):
+        r = {x["code"]: x for x in patterns.match(["marking-white-center"])["ranking"]}
+        self.assertLess(r["US"]["lr"], 1)
+        self.assertNotIn("ES", r)   # unmentioned countries stay at x1
+
+    def test_nordic(self):
+        r = patterns.match(["lat-danish-norwegian", "marking-yellow-center"])["ranking"]
+        self.assertEqual(r[0]["code"], "NO")
+        lr = {x["code"]: x["lr"] for x in r}
+        self.assertGreater(lr["NO"], lr["DK"])
+
+    def test_ireland_over_britain(self):
+        lr = {x["code"]: x["lr"] for x in patterns.match(["marking-zigzag", "sign-warning-diamond"])["ranking"]}
+        self.assertGreater(lr["IE"], lr["GB"])
+
+    def test_germanic(self):
+        lr = {x["code"]: x["lr"] for x in patterns.match(["lat-german-eszett"])["ranking"]}
+        self.assertGreater(lr["DE"], 1)
+        self.assertLess(lr["CH"], 1)
+        lr = {x["code"]: x["lr"] for x in patterns.match(["marking-yellow-zebra", "lat-german-eszett"])["ranking"]}
+        self.assertGreater(lr["CH"], 1)   # the yellow zebra outweighs the eszett against Switzerland
+
+    def test_search_special_letters(self):
+        for q, pid in (("ł", "lat-polish"), ("ß", "lat-german-eszett"), ("止まれ", "sign-stop-japan"), ("ø", "lat-danish-norwegian"),
+                       ("ъ", "cyr-bulgarian"), ("þ", "lat-icelandic"), ("orange reflector", "bollard-orange-front")):
+            with self.subTest(q):
+                self.assertEqual(patterns.search(q)[0]["id"], pid)
+
+    def test_search_does_not_span_words(self):
+        # "dt" only appears across a word boundary ("red top" -> "redtop") when spaces are stripped
+        self.assertEqual(patterns.search("dt"), [])
+
     def test_names_resolve(self):
         self.assertEqual(patterns.country_code("Spain"), "ES")
         self.assertEqual(patterns.country_code("es"), "ES")
@@ -127,6 +164,54 @@ class BoardTests(unittest.TestCase):
         self.board("country", "ES")
         r = self.board("pattern", "script-kana")
         self.assertIn("Warning", r.stdout)
+
+    def test_against_only_pattern_on_board(self):
+        self.board("country", "ES")
+        r = self.board("pattern", "marking-white-center")
+        self.assertNotIn("Warning", r.stdout)
+        self.board("country", "US")
+        r = self.board("pattern", "marking-white-center")
+        self.assertIn("argues against", r.stdout)
+
+    def test_against_only_pattern_downweights_existing(self):
+        self.board("add", "United States", "--level", "country")
+        self.board("pattern", "marking-white-center")
+        ev = {e["candidate"]: e["lr"] for e in self.read()["evidence"]}
+        self.assertLess(ev["United States"], 1)
+
+    def test_rerun_updates_instead_of_duplicating(self):
+        r = self.board("pattern", "sign-warning-diamond")
+        self.assertIn("none added", r.stdout)
+        self.board("add", "Brazil", "--level", "country")
+        self.board("pattern", "sign-warning-diamond")
+        self.board("pattern", "sign-warning-diamond")
+        b = self.read()
+        self.assertEqual(len(b["clues"]), 1)
+        self.assertTrue(b["clues"]["K1"]["used"])
+        self.assertEqual(len([e for e in b["evidence"] if e["candidate"] == "Brazil"]), 1)
+
+    def test_broad_then_narrow_in_one_call(self):
+        self.board("pattern", "sign-warning-diamond", "plate-mercosur")
+        ev = [e for e in self.read()["evidence"] if e["candidate"] == "Brazil"]
+        self.assertEqual(len(ev), 2)
+
+    def test_category_cap(self):
+        # Azerbaijani letters (x5) and Turkish letters (also: x2.2) both score Azerbaijan: script patterns together stay at x5
+        self.board("pattern", "lat-azerbaijani", "lat-turkish")
+        ev = [e["lr"] for e in self.read()["evidence"] if e["candidate"] == "Azerbaijan"]
+        self.assertEqual(len(ev), 2)
+        self.assertAlmostEqual(ev[0] * ev[1], 5.0, places=2)
+
+    def test_category_cap_is_per_category(self):
+        self.board("pattern", "lat-portuguese", "plate-mercosur")
+        ev = [e["lr"] for e in self.read()["evidence"] if e["candidate"] == "Brazil"]
+        self.assertAlmostEqual(ev[0] * ev[1], 15.0, places=2)
+
+    def test_region_pack_name_is_in_the_closed_universe(self):
+        self.board("add", "España", "--level", "country")
+        self.board("pattern", "script-georgian")
+        ev = {e["candidate"]: e["lr"] for e in self.read()["evidence"]}
+        self.assertLess(ev["España"], 1)
 
     def test_unknown_id_suggests(self):
         r = self.board("pattern", "bollard-orange", ok=False)

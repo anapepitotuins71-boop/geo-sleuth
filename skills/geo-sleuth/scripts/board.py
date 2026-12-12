@@ -1095,56 +1095,75 @@ def cmd_apply(args, p: Path) -> None:
         print(f"  Note: {d['note'][:300]}")
 
 
-def _country_cand(b: dict, code: str) -> str | None:
-    """Existing country-level candidate for an ISO code (by stored code, English name or a region pack's names)."""
+def _cand_code(k: str, c: dict) -> str | None:
+    """ISO code of a country-level candidate: stored code, English name or alias, or a region pack's names."""
     import patterns
+    name = k.split(" (")[0]
+    return c.get("country") or patterns.country_code(name) or (regions.resolve(name) or {}).get("code")
+
+
+def _country_cand(b: dict, code: str) -> str | None:
+    """Existing country-level candidate for an ISO code."""
     for k, c in b["candidates"].items():
-        if c["level"] != "country":
-            continue
-        name = k.split(" (")[0]
-        if c.get("country") == code or patterns.country_code(name) == code or (regions.resolve(name) or {}).get("code") == code:
+        if c["level"] == "country" and _cand_code(k, c) == code:
             return k
     return None
 
 
 def cmd_pattern(args, p: Path) -> None:
     """Observed visual patterns (patterns.py) → one observed clue each + country-level evidence. Observed caps the ratio at 5:
-    patterns rank countries, they never exclude one."""
+    patterns rank countries, they never exclude one. Patterns of one category (bollards, scripts…) look at related things,
+    so their combined ratio per country is capped at 5 as well. Re-running a pattern updates its clue instead of adding one."""
     import patterns
     b = _load(p)
     ctx = ((regions.resolve(b["country"]) or {}).get("code") or patterns.country_code(b["country"])) if b.get("country") else None
     cap = LR_CAP["observed"]
-    for pid in args.ids:
-        pt = patterns.get(pid)
-        kid = f"K{len(b['clues']) + 1}"
-        b["clues"][kid] = {"text": f"pattern {pid}: {pt['name']}", "kind": "pattern", "status": "observed",
-                           "file": args.file or "", "source": args.source or "", "used": False}
-        listed = pt.get("countries", [])
-        create = len(listed) <= args.add_max
-        existing = {_country_cand(b, c) for c in pt.get("countries", []) + pt.get("also", [])} - {None}
-        others = [k for k, c in b["candidates"].items() if c["level"] == "country" and c.get("status") != "excluded" and k not in existing]
-        universe = {b["candidates"][k].get("country") or patterns.country_code(k.split(" (")[0]) for k in others} - {None}
+    pts = [patterns.get(pid) for pid in dict.fromkeys(args.ids)]
+    # Pass 1: narrow patterns create their country candidates, so broad patterns given in the same call score them too
+    for pt in pts:
+        if len(pt["countries"]) <= args.add_max:
+            for code in pt["countries"]:
+                if not _country_cand(b, code):
+                    _ensure(b, "country", patterns.country_name(code), None, code, None, f"from pattern {pt['id']}")
+    for pt in pts:
+        pid = pt["id"]
+        kid = next((k for k, c in b["clues"].items() if c.get("kind") == "pattern" and c["text"].startswith(f"pattern {pid}:")), None)
+        if kid:
+            if args.file:
+                b["clues"][kid]["file"] = args.file
+        else:
+            kid = f"K{len(b['clues']) + 1}"
+            b["clues"][kid] = {"text": f"pattern {pid}: {pt['name']}", "kind": "pattern", "status": "observed",
+                               "file": args.file or "", "source": args.source or "", "used": False}
+        listed, also = pt["countries"], pt["also"]
+        open_c = {k: _cand_code(k, c) for k, c in b["candidates"].items() if c["level"] == "country" and c.get("status") != "excluded"}
+        universe = {code for code in open_c.values() if code and code not in listed + also}
+        # Other patterns of this category already on the board, per candidate: their product counts against the category cap
+        same_cat = {k for k, c in b["clues"].items() if k != kid and c.get("kind") == "pattern"
+                    and (patterns.get_or_none(c["text"].split(":")[0][len("pattern "):]) or {}).get("category") == pt["category"]}
         touched = []
         for code, lr in patterns.weights(pt, universe).items():
             k = _country_cand(b, code)
-            if not k and lr > 1 and create and code in listed:
-                k = _ensure(b, "country", patterns.country_name(code), None, code, None, f"from pattern {pid}")
-            if not k:
+            if not k or b["candidates"][k].get("status") == "excluded":
                 continue
+            prior = math.prod(e["lr"] for e in b["evidence"] if e["candidate"] == k and e["clue"] in same_cat)
             lr = min(max(lr, 1 / cap), cap)
+            lr = min(max(lr * prior, 1 / cap), cap) / prior
             _put_evidence(b, {"clue": kid, "candidate": k, "lr": round(lr, 3), "why": f"pattern {pid} ({pt['strength']})",
-                              "file": args.file or "", "cmd": f"board.py pattern {pid}"})
+                              "file": args.file or b["clues"][kid]["file"], "cmd": f"board.py pattern {pid}"})
             touched.append(f"{k} ×{lr:.2g}")
         if touched:
             b["clues"][kid]["used"] = True
         _log(b, f"pattern {pid} → {touched}")
         print(f"{kid}: {pid} [{pt['strength']}] → {', '.join(touched) or 'no country candidates touched'}")
-        if not create and not touched:
+        if not touched and len(listed) > args.add_max:
             print(f"  {len(listed)} countries listed (more than --add-max {args.add_max}): none added. Put the country candidates on the board first "
-                  f"(`patterns.py match <ids>` ranks them), then re-run, or pass --add-max {len(listed)}.")
-        if ctx and ctx not in listed + pt.get("also", []):
-            print(f"  Warning: the board's country is {ctx}, which this pattern doesn't list"
-                  + (" (closed list)" if pt.get("closed") else "") + ". Recheck the pattern or the country.")
+                  f"(`patterns.py match <ids>` ranks them) and re-run: the clue {kid} is updated, not duplicated. Or pass --add-max {len(listed)}.")
+        conflict = ctx in pt["against"] if not (listed or also) else (ctx in pt["against"] or ctx not in listed + also)
+        if ctx and conflict:
+            print(f"  Warning: the board's country is {ctx}, which this pattern "
+                  + ("argues against" if ctx in pt["against"] else "doesn't list" + (" (closed list)" if pt.get("closed") else ""))
+                  + ". Recheck the pattern or the country.")
         if pt.get("within"):
             print(f"  Within the country: {pt['within']}")
         print(f"  Counterexamples: {pt['counterexamples']}")

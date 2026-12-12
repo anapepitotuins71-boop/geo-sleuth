@@ -1,7 +1,7 @@
 {
  "_meta": {
   "kind": "patterns",
-  "count": 102,
+  "count": 101,
   "fetched": "2026-12-12",
   "source": [
    "Wikipedia articles on scripts, plates and road signs (named per entry)",
@@ -455,13 +455,13 @@
    ],
    "also": [
     "PK",
-    "TJ"
+    "IQ"
    ],
    "against": [],
    "closed": false,
    "strength": "medium",
    "within": "",
-   "counterexamples": "Urdu also uses گ چ پ; Kurdish and Pashto use them too",
+   "counterexamples": "Urdu also uses گ چ پ; Kurdish (Iraqi Kurdistan) and Pashto use them too",
    "compare": "<scene> Iran",
    "sources": [
     "wikipedia:Persian alphabet"
@@ -576,12 +576,15 @@
    "countries": [
     "KG"
    ],
-   "also": [],
+   "also": [
+    "KZ",
+    "RU"
+   ],
    "against": [],
    "closed": true,
    "strength": "medium",
    "within": "",
-   "counterexamples": "Mongolian has ө, ү (but no ң); a short Kazakh sign may lack its special letters",
+   "counterexamples": "Mongolian has ө, ү (but no ң); a short Kazakh sign may lack its special letters; some languages of Russia (Bashkir, Tatar, Yakut, Altai) use ң, ө, ү too",
    "compare": "<scene> Kyrgyzstan",
    "sources": [
     "wikipedia:Kyrgyz alphabets"
@@ -985,10 +988,10 @@
    "name": "Albanian letters",
    "look_for": "ë and ç; digraphs xh, sh, dh, gj",
    "countries": [
-    "AL"
+    "AL",
+    "XK"
    ],
    "also": [
-    "XK",
     "MK",
     "ME"
    ],
@@ -1131,13 +1134,13 @@
     "IM",
     "JE",
     "GG",
-    "MT"
+    "HK"
    ],
    "against": [],
    "closed": false,
    "strength": "strong",
    "within": "",
-   "counterexamples": "Cyprus, Gibraltar, Isle of Man, Jersey, Guernsey use the same scheme; British cars in Spain and France",
+   "counterexamples": "Hong Kong, Gibraltar, Isle of Man, Jersey and Guernsey use the same scheme; Cyprus did until 2013 (older cars still carry it); British cars in Spain and France",
    "compare": "UK number plates",
    "sources": [
     "wikipedia:Vehicle registration plates of the United Kingdom"
@@ -1198,12 +1201,14 @@
     "IT",
     "FR"
    ],
-   "also": [],
+   "also": [
+    "AL"
+   ],
    "against": [],
    "closed": true,
    "strength": "medium",
    "within": "",
-   "counterexamples": "France: right band holds a regional logo and département number; Italy: year and province code. Older French plates lack the right band",
+   "counterexamples": "France: right band holds a regional logo and département number; Italy: year and province code. Older French plates lack the right band; Albania's standard plates (since 2011) also have blue bands at both ends",
    "compare": "targa auto / plaque d'immatriculation",
    "sources": [
     "wikipedia:Vehicle registration plates of Italy",
@@ -1294,7 +1299,7 @@
    "id": "bollard-red-front-white-back",
    "category": "bollards",
    "name": "Red rectangle on the front, white on the back",
-   "look_for": "White post with a vertical red reflector facing you and a white one on the reverse",
+   "look_for": "White post (often wedge-shaped) with a vertical red reflector facing you and a white one on the reverse",
    "countries": [
     "HR",
     "HU",
@@ -1309,13 +1314,15 @@
     "TR",
     "SI",
     "ME",
-    "BA"
+    "BA",
+    "GR",
+    "CY"
    ],
    "against": [],
    "closed": false,
    "strength": "weak",
    "within": "",
-   "counterexamples": "Shared by much of the Balkans and Eastern Europe; Australia (red front, grey back), Netherlands and Turkey look alike; Serbia's red rectangle sits off-center, Ukraine's is wider",
+   "counterexamples": "Shared by much of the Balkans and Eastern Europe; Australia (red front, grey back), Netherlands and Turkey look alike; Serbia's red rectangle sits off-center, Ukraine's is wider; Greece and Cyprus use a wedge with red front and white back too",
    "compare": "<country> road bollard",
    "sources": [
     "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
@@ -1422,7 +1429,7 @@
    "also": [],
    "against": [],
    "closed": false,
-   "strength": "medium",
+   "strength": "weak",
    "within": "",
    "counterexamples": "Single-source detail; verify with the compare search",
    "compare": "słupek prowadzący",
@@ -1499,30 +1506,6 @@
    ]
   },
   {
-   "id": "bollard-greece",
-   "category": "bollards",
-   "name": "Wedge with red front, white back",
-   "look_for": "Wedge-shaped post with a red rectangular reflector on the front and white on the back",
-   "countries": [
-    "GR",
-    "CY"
-   ],
-   "also": [
-    "BG",
-    "MK"
-   ],
-   "against": [],
-   "closed": false,
-   "strength": "weak",
-   "within": "",
-   "counterexamples": "Many Balkan posts also pair red front with white back",
-   "compare": "Greece road bollard",
-   "sources": [
-    "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
-    "geohints.com (community GeoGuessr reference)"
-   ]
-  },
-  {
    "id": "bollard-yellow-section",
    "category": "bollards",
    "name": "Yellow front section (Nordic)",
@@ -1534,9 +1517,9 @@
    "also": [],
    "against": [],
    "closed": false,
-   "strength": "medium",
+   "strength": "weak",
    "within": "",
-   "counterexamples": "Iceland's posts are mostly yellow with a distinct top edge; Denmark's yellow section is only on the front",
+   "counterexamples": "Generic description: many countries have some yellow on posts; Iceland's posts are mostly yellow with a distinct top edge, Denmark's yellow section is only on the front (single community source)",
    "compare": "<country> vejpæl / stika",
    "sources": [
     "geometas.com/metas/categories/bollards (community GeoGuessr reference, summarized)",
@@ -1554,7 +1537,7 @@
    "also": [],
    "against": [],
    "closed": false,
-   "strength": "medium",
+   "strength": "weak",
    "within": "",
    "counterexamples": "Single-source detail",
    "compare": "New Zealand edge marker post",
@@ -1669,13 +1652,23 @@
     "PR",
     "LR",
     "KH",
-    "LA"
+    "LA",
+    "CU",
+    "JM",
+    "BS",
+    "TT",
+    "BZ",
+    "GY",
+    "SR",
+    "BN",
+    "PG",
+    "FJ"
    ],
    "against": [],
    "closed": true,
-   "strength": "strong",
+   "strength": "medium",
    "within": "",
-   "counterexamples": "Several other Latin American and Southeast Asian countries use diamonds too (see 'also'); Europe and most of Africa use red-bordered triangles; Ireland is the European exception",
+   "counterexamples": "Splits large regional blocks only, so it is medium. The list aims to be complete (Americas, Caribbean, Australia/Oceania, parts of Southeast Asia, Ireland); a country missing from it is down-weighted, so report omissions. Europe and most of Africa use red-bordered triangles; Ireland is the European exception",
    "compare": "<country> warning sign",
    "sources": [
     "wikipedia:Comparison of traffic signs in the Americas",
@@ -1738,17 +1731,16 @@
     "GT",
     "SV",
     "HN",
-    "CR"
+    "CR",
+    "PA",
+    "NI"
    ],
-   "also": [
-    "NI",
-    "BO"
-   ],
+   "also": [],
    "against": [],
    "closed": false,
    "strength": "medium",
    "within": "",
-   "counterexamples": "Nicaragua and others mix ALTO and PARE; tourist props",
+   "counterexamples": "Signs mixing ALTO and STOP exist; tourist props",
    "compare": "señal ALTO",
    "sources": [
     "wikipedia:Stop sign"
@@ -1771,17 +1763,17 @@
     "PY",
     "PA",
     "DO",
-    "CU"
+    "CU",
+    "BO"
    ],
    "also": [
-    "PR",
-    "BO"
+    "PR"
    ],
    "against": [],
    "closed": false,
    "strength": "medium",
    "within": "",
-   "counterexamples": "Puerto Rico uses PARE; Spain and Portugal use STOP",
+   "counterexamples": "Puerto Rico uses PARE; Spain and Portugal use STOP; Panama and Nicaragua use ALTO",
    "compare": "señal PARE",
    "sources": [
     "wikipedia:Stop sign"
@@ -1836,13 +1828,17 @@
    ],
    "also": [
     "PR",
-    "LR"
+    "LR",
+    "GU",
+    "VI",
+    "AS",
+    "MP"
    ],
    "against": [],
    "closed": true,
    "strength": "strong",
    "within": "",
-   "counterexamples": "Liberia and US territories use the same; most of the world uses a red circle",
+   "counterexamples": "Liberia and US territories (Puerto Rico, Guam, US Virgin Islands, American Samoa, Northern Mariana Islands) use the same; most of the world uses a red circle",
    "compare": "speed limit sign",
    "sources": [
     "wikipedia:Speed limits in the United States",
@@ -1853,7 +1849,7 @@
    "id": "sign-motorway-green",
    "category": "signs",
    "name": "Green motorway direction signs",
-   "look_for": "Motorway signs with a green background, ordinary road signs blue",
+   "look_for": "Europe only: motorway direction signs with a green background, ordinary road signs blue (outside Europe green guide signs are common and mean nothing here)",
    "countries": [
     "IT",
     "CH",
@@ -1865,7 +1861,16 @@
     "BG",
     "RS",
     "BA",
-    "MK"
+    "MK",
+    "SE",
+    "DK",
+    "FI",
+    "CZ",
+    "SK",
+    "RO",
+    "TR",
+    "RU",
+    "UA"
    ],
    "against": [
     "DE",
@@ -1876,7 +1881,7 @@
    "closed": false,
    "strength": "weak",
    "within": "",
-   "counterexamples": "Germany, France, Spain and the Netherlands use blue for motorways; the UK and Ireland use green for primary (non-motorway) routes",
+   "counterexamples": "Several more European countries use green for motorways (see 'also', single-source); Germany, France, Spain and the Netherlands use blue; the UK and Ireland use green for primary (non-motorway) routes; green guide signs are normal in the Americas, Asia and Australia",
    "compare": "<country> motorway sign",
    "sources": [
     "wikipedia:Comparison of European road signs"
@@ -1916,13 +1921,17 @@
    "also": [
     "RO",
     "RS",
-    "SK"
+    "SK",
+    "FR",
+    "PL",
+    "ES",
+    "PT"
    ],
    "against": [],
    "closed": false,
-   "strength": "medium",
+   "strength": "weak",
    "within": "",
-   "counterexamples": "Romania and Serbia also have perforated poles",
+   "counterexamples": "Ladder-like perforated concrete poles are also common in Romania, Serbia, France, Poland, Spain and Portugal (single community source)",
    "compare": "Hungary concrete pole",
    "sources": [
     "geohints.com (community GeoGuessr reference)"
@@ -1987,7 +1996,6 @@
     "CO",
     "PE",
     "NO",
-    "FI",
     "KR"
    ],
    "also": [
@@ -2002,13 +2010,14 @@
     "JP",
     "TH",
     "PH",
-    "IS"
+    "IS",
+    "FI"
    ],
    "against": [],
    "closed": false,
    "strength": "medium",
    "within": "",
-   "counterexamples": "Europe uses yellow for temporary roadworks markings (Germany, Switzerland, Austria); Chile mostly uses white; Japan's yellow center means no overtaking",
+   "counterexamples": "Europe uses yellow for temporary roadworks markings (Germany, Switzerland, Austria); Chile mostly uses white; Japan's yellow center means no overtaking; Finland has been repainting center lines white since 2020 (yellow remains on older roads)",
    "compare": "<country> road center line",
    "sources": [
     "wikipedia:Road surface marking"
@@ -2027,7 +2036,6 @@
     "MX",
     "BR",
     "NO",
-    "FI",
     "KR"
    ],
    "closed": false,
@@ -2054,7 +2062,10 @@
    ],
    "also": [
     "ZM",
-    "ZW"
+    "ZW",
+    "IL",
+    "JO",
+    "AE"
    ],
    "against": [],
    "closed": false,
@@ -2146,7 +2157,6 @@
     "IN",
     "LK",
     "MY",
-    "CY",
     "GI"
    ],
    "against": [],
@@ -2197,14 +2207,13 @@
     "BR"
    ],
    "also": [
-    "BE",
     "CY"
    ],
    "against": [],
    "closed": false,
    "strength": "weak",
    "within": "",
-   "counterexamples": "Many national posts use yellow branding",
+   "counterexamples": "Many national posts use yellow branding; Cyprus kept British pillar boxes but painted them yellow; Belgian boxes are red",
    "compare": "<country> post box",
    "sources": [
     "wikipedia:Post box"
