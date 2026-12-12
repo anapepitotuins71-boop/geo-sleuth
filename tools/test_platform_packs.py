@@ -31,6 +31,8 @@ class PortablePackages(unittest.TestCase):
         self.assertIsInstance(json.loads(description.removeprefix("description: ")), str)
         for reference in (self.packs / "knowledge").glob("*.md"):
             self.assertIn(reference.read_text(), body, reference.name)
+        self.assertTrue((self.packs / "knowledge/05-brands.md").exists())
+        self.assertIn("Never identify people", body)
         self.assertIn("no archivos externos", body)
 
     def test_lightweight_mode_does_not_claim_to_include_the_tables(self):

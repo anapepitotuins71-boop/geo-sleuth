@@ -13,7 +13,7 @@
 1. Descarga los paquetes (ver "Cómo conseguir los paquetes" en `platforms/README.md`) y descomprímelos.
 2. En chatgpt.com, **Proyectos → Nuevo proyecto** → nombre "orbis-terrae".
 3. Abre la configuración del proyecto → **Instrucciones** → pega todo el texto de `chatgpt-project/instrucciones-del-proyecto.txt`.
-4. **Archivos del proyecto** → sube los `.md` de `chatgpt-project/` (son 9; hazlo en una tanda, el límite es 10 por subida).
+4. **Archivos del proyecto** → sube los `.md` de `chatgpt-project/` (son 10; hazlo en una tanda, el límite es 10 por subida).
 5. Memoria del proyecto: elige **solo del proyecto**, para que no mezcle otros chats.
 
 Si en tu cuenta aparece **Skills** (chatgpt.com/skills o en Personalizar), puedes subir además `orbis-terrae-chatgpt-skill.zip`; es lo mismo empaquetado como skill.

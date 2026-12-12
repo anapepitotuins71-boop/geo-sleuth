@@ -7,7 +7,7 @@
 **Orbis Terrae** is an open-source skill that helps an AI work out **where and when a photo was taken**. It does not guess: it lists the visible clues (text, signs, plates, vehicles, buildings, vegetation, terrain, shadows), proposes alternatives, looks for counter-examples and states what has and has not been verified.
 
 - **Method:** three passes (inventory, candidates, counter-examples), a candidate board with evidence caps per status, and answers from coarse to fine (country, region, city, street).
-- **Data:** 34 country packs (plates, phone prefixes, postal codes), a catalogue of 100+ visual patterns, global tables (driving side, dialling codes).
+- **Data:** 34 country packs (plates, phone prefixes, postal codes), a catalogue of 100+ visual patterns, a catalogue of 120 footwear/apparel/uniform brands (garments and logos only, never faces/people; capped weight, never excludes countries), and global tables (driving side, dialling codes).
 - **Tools (Python 3.10+):** EXIF/XMP and OCR intake, OpenStreetMap/Overpass/Nominatim, satellite and street-view comparison, sun/shadow and terrain geometry, image similarity (CLIP, DINOv2, OpenCV).
 - **Platforms:** Claude (plugin), Codex, Antigravity, ChatGPT, Gemini and DeepSeek. The [guided installer](https://anapepitotuins71-boop.github.io/orbis-terrae/) generates the instructions for each one.
 
@@ -72,6 +72,7 @@ El modelo de la IA interpreta la foto y propone hipótesis. El método organiza 
 | Visión del modelo y búsqueda de Google, cuando esté disponible | Observar la imagen, leer texto visible y contrastar nombres de lugares | Sí; el texto pequeño puede requerir un recorte |
 | Paquetes de 34 países y 17.910 claves de búsqueda | Consultar matrículas, prefijos telefónicos y códigos postales, con distinta cobertura por país | Sí, mediante archivos de conocimiento |
 | Catálogo de patrones visuales | Comparar señales, bolardos, marcas viales, postes, alfabetos y diseños de matrículas | Sí |
+| Catálogo de marcas, modelos y uniformes | Deducir países candidatos a partir de calzado, ropa y uniformes (solo prendas y logotipos, nunca personas ni caras; peso limitado y sin exclusión) y buscar tiendas/sedes en Overpass si hay coordenadas | Sí (catálogo integrado; Overpass requiere scripts y red) |
 | Tablas globales | Consultar prefijos internacionales, lado de conducción y territorios | Sí |
 | Tablero de candidatos (`board.py`) | Registrar evidencias, ordenar alternativas y comprobar la conclusión | Gemini lleva la tabla de candidatos en el chat; el entorno con código usa el script |
 | Metadatos EXIF y OCR con Apple Vision, RapidOCR o Tesseract | Extraer GPS, fecha y texto de la imagen | Requiere los scripts; en Gemini puedes aportar metadatos o recortes |

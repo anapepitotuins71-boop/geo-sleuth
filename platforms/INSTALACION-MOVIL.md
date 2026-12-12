@@ -20,7 +20,7 @@ La opción web/móvil funciona sin configurar claves de API: usa búsqueda web d
 ## Elige el archivo adecuado
 
 - **Modo rápido:** método breve para pegar, sin tablas completas. Basta para una primera prueba en chat.
-- **Archivo completo `SKILL.md`:** incluye el método y los nueve archivos de conocimiento integrados. En Gemini se importa como skill; en un Proyecto se puede adjuntar como referencia. No depende de ZIP ni de archivos al lado.
+- **Archivo completo `SKILL.md`:** incluye el método y los diez archivos de conocimiento integrados (incluidos los catálogos de patrones y de marcas, modelos y uniformes). En Gemini se importa como skill; en un Proyecto se puede adjuntar como referencia. No depende de ZIP ni de archivos al lado.
 - **Repositorio:** para Claude Code, Codex y Antigravity con ejecución de scripts. La skill vive en `skills/orbis-terrae/`; el alias para agentes está en `.agents/skills/orbis-terrae`.
 
 Pegar instrucciones en un chat no implica guardar una skill. La página indica dónde se conserva la configuración y ofrece un botón separado para copiar el texto que se guarda. Una copia anterior dentro de tu IA debe actualizarse allí.

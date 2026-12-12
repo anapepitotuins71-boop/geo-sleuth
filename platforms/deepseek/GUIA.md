@@ -9,12 +9,12 @@
 
 ## Preparación (una vez)
 
-Descarga los paquetes (ver `platforms/README.md`) y quédate con la carpeta `deepseek/`: `PROMPT.md`, los archivos `00` a `04` y `paises/region-<código>.md`.
+Descarga los paquetes (ver `platforms/README.md`) y quédate con la carpeta `deepseek/`: `PROMPT.md`, los archivos `00` a `05` y `paises/region-<código>.md`.
 
 ## Uso (cada foto)
 
 1. Abre chat.deepseek.com, chat nuevo. Activa **Búsqueda** (Search) y, si quieres más cuidado, **Pensamiento profundo** (DeepThink).
-2. Adjunta: la foto, `00-core.md`, `01-chat-mode.md`, `03-patterns.md` y `04-global-tables.md`. Añade `02-observe-and-global-clues.md` si el país está abierto, y `paises/region-<código>.md` de los países que sospeches (por ejemplo `region-es.md`).
+2. Adjunta: la foto, `00-core.md`, `01-chat-mode.md`, `03-patterns.md`, `04-global-tables.md` y `05-brands.md`. Añade `02-observe-and-global-clues.md` si el país está abierto, y `paises/region-<código>.md` de los países que sospeches (por ejemplo `region-es.md`).
 3. Pega todo el texto de `PROMPT.md` como mensaje y envíalo.
 4. Primera comprobación: la respuesta debe empezar por "Modo: chat (DeepSeek, sin scripts)" y describir la foto. Si dice que solo tiene el texto extraído, no tiene visión en tu cuenta.
 5. Sigue la conversación: mándale recortes ampliados cuando los pida, y los resultados de Google Lens o de los enlaces de Google Maps que te proponga comprobar.

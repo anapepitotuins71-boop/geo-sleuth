@@ -43,6 +43,12 @@ A lookup hit is **computed** evidence for the division it names (ratio up to 20)
 
 Instead of `patterns.py`: open `03-patterns.md`, go through the categories (script, plates, bollards, sign shapes, poles, road lines, post boxes, roofs). For each pattern you **clearly** see, write its id as an observed clue, give the listed countries a ratio of up to 5 and read the "counterexamples" line before you trust it. Only when the writing is on official signs or repeated across the scene may a script pattern also down-weight the other countries.
 
+## 3b. Brands, models and corporate uniforms by hand
+
+**Fixed privacy rule: garments, footwear, uniforms and visible logos only — never identify people or use faces.**
+
+Instead of `brands.py`: open `05-brands.md` (and limits in `02-observe-and-global-clues.md`). When a footwear/apparel logo, recognizable model, or supermarket/fast-food/delivery/postal uniform logo is clearly visible (not just jacket color), record it as an observed `brand` clue, apply at most ×2.5 (`strong` verified uniform), ×1.8 (`medium`), ×1.3 (`weak` or any `[unverified]` entry), or ×1.05 (`minimal`), and keep the combined product of all brand clues for any country at **≤×3**. Always treat brands as open lists: **never down-weight or exclude unmentioned countries**, and always read the counterexamples. Once you have candidate coordinates, you can search maps for nearby stores or offices of that brand to narrow the zone (missing results never exclude a zone).
+
 ## 4. Sun and shadows by hand
 
 Without `sun.py` you can still reason, but say it is approximate:

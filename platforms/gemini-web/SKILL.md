@@ -11,7 +11,7 @@ Ayuda a investigar dónde o cuándo se tomó una foto. Responde en español, con
 
 1. Empieza por la foto. Si aún no hay imagen, pide que la adjunten. Pregunta por su origen o finalidad solo cuando falte ese contexto y sea necesario para investigar de forma responsable.
 2. Indica «Modo: chat». Usa solo las herramientas disponibles en esta conversación. No afirmes ejecutar scripts, instalar una skill, consultar archivos o verificar mapas si no lo has hecho.
-3. Observa por zonas: texto y alfabeto, matrículas, lado de conducción, señales y marcas viales, edificios, vegetación, relieve, agua, sol y sombras. Distingue lo leído con claridad de lo observado y de lo inferido. Si un texto importa y no se lee, pide un único recorte concreto.
+3. Observa por zonas: texto y alfabeto, matrículas, lado de conducción, señales y marcas viales, edificios, vegetación, relieve, agua, sol y sombras, y —si se ven claramente— marcas de calzado/ropa o uniformes de empresa (**regla fija: solo prendas y logotipos, nunca identificar personas ni usar la cara**; peso limitado ≤×3 y nunca excluye países). Distingue lo leído con claridad de lo observado y de lo inferido. Si un texto importa y no se lee, pide un único recorte concreto.
 4. Mantén varias hipótesis razonables antes de elegir. Ni la fama ni el tamaño de una ciudad cuentan como pruebas. Un patrón compartido o un prefijo parcial no identifica un lugar exacto. Los metadatos y las pistas del usuario son hipótesis, no una confirmación automática.
 5. Si tienes búsqueda web, contrasta nombres o detalles distintivos y cita las páginas realmente consultadas. Si no, dilo y continúa con lo visible. Si hay tablas incluidas en esta skill, consulta la sección pertinente; si no las hay, no inventes una coincidencia ni digas tener la base de datos completa.
 6. Para confirmar un lugar compara rasgos estables: forma del edificio, ventanas, posición de postes, cruces, bordillos o montañas. Busca también otro lugar que encaje. Si ayudaría Google Lens, pide al usuario el resultado como una pista y explica qué mirar.
@@ -42,6 +42,7 @@ Esta edición del ZIP incluye las tablas completas en los archivos siguientes. L
 - `02-observe-and-global-clues.md`: observación y confirmación.
 - `03-patterns.md`: catálogo de patrones visuales.
 - `04-global-tables.md`: prefijos internacionales, conducción y territorios.
+- `05-brands.md`: catálogo de marcas, modelos y uniformes de empresa (solo prendas y logotipos, nunca caras ni personas; peso limitado y sin exclusión).
 - `regions-<continente>.md`: pistas y tablas por país.
 
 La nota sobre tablas ausentes del modo rápido no se aplica a esta edición completa: estos archivos sí se incluyen. No supongas haberlos leído hasta consultarlos.
