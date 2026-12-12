@@ -41,6 +41,10 @@ Accuracy has **not** been measured on real photos. Passing tests and table cover
 
 **Orbis Terrae** es una skill para investigar dónde y cuándo se tomó una foto, con pistas, alternativas y comprobaciones. Disponible como plugin de Claude y con adaptaciones para otras IAs.
 
+## Fotos sin texto
+
+Desde `skills/orbis-terrae`, ejecuta `python scripts/analyze.py --list` para consultar los rasgos. Guarda las observaciones en un JSON, por ejemplo `{"road":["w-beam"],"relief":["plateau"],"sun":["dusk"]}`, y ejecuta `python scripts/analyze.py observaciones.json --board board.json`. El comando crea o actualiza el tablero y devuelve países, confianza, empates y comprobaciones pendientes. Para comparar dos países concretos añade `--compare ES PT`. El fichero representa todas las observaciones actuales de la foto. En interiores privados usa `private-room` en la categoría `indoor`; el informe limita la precisión a ciudad o barrio. Los resultados y los módulos pendientes están en [la medición de integración](bench/INTEGRACION.md).
+
 ## Empezar desde el móvil
 
 Al adjuntar una foto, Orbis Terrae inspecciona la escena por su cuenta: textos, señales, vehículos, edificios, vegetación, relieve, sombras y detalles del fondo. **No necesitas decirle qué pistas buscar.** Analiza en tres pasadas —inventario, candidatos y búsqueda de contraejemplos— con o sin búsqueda web. Esto ayuda a ordenar las pistas, pero no garantiza triplicar la precisión; no está medido.
