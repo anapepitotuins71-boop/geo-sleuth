@@ -10,7 +10,7 @@
 | `revimg.py` | Baidu image search + Yandex reverse image search; `--query` keyword search (Bing China, Baidu/Sogou Images; `bingintl` = international Bing for places outside China) |
 | `geo.py` | Coordinate conversion, bearing and distance, camera geometry (`range --hfov a:b` distance range), `line` alignment line, `intersect` sight-line intersection, `frame` computes the frame and occlusion before excluding, `spacing` pixel columns of evenly spaced structures × known polyline → solve for camera position (optionally scored jointly with the skyline) |
 | `poi.py` | Place names, residential compound names, housing development names, shop names → candidate coordinates; `--region <cc>` picks the pack's sources (CN: 360 Maps + OSM Nominatim + Baidu suggestions), otherwise OSM; lists every same-name point |
-| `sun.py` | Sun position, shadow-length ratio, `locate` location band, `when` time, `street` street orientation, `facing` heading from lit faces, `dish` satellite dish |
+| `sun.py` | Equation of time and standard-atmosphere refraction; `estimate` multiple-shadow date/time/latitude envelopes (`references/sun-ground.md`); sun position, shadow-length ratio, `locate` location band, `when` time, `street` street orientation, `facing` heading from lit faces, `dish` satellite dish |
 | `osm.py` | Overpass: find / near (co-occurrence) / crossings (line-to-point) / route (route corridor) / intersect (crossings of two kinds of lines; bends are only labeled, `--rank-near` ranks) / street-scan (street-view geometry template) / geom (export geometry) |
 | `tiles.py` | Satellite tile mosaic, `mark` plots points + overlays GeoJSON lines + field-of-view wedge, `sheet` numbered thumbnails of candidate points |
 | `baidu_pano.py` | Baidu panoramas: near / info / scan / render / sheet (`--headings` to look around from one point, `--road` `--spread`) / sample (street view sampling of candidate cities) |
@@ -24,6 +24,7 @@
 | `patterns.py` | Visual pattern reading: `checklist` (what to look for, by category), `search`, `show`, `match` (several observed patterns → country ranking), `country` (what to expect in a country); catalog in `data/patterns.json` (scripts, plate designs, bollards, sign shapes, poles, road markings, post boxes, roofs). `board.py pattern` records them |
 | `regions.py` | Region packs: `list`, `show <cc>` (lookups, services, tips, clue index with line numbers), `lint` (pack contract) |
 | `refresh.py` | Maintainers: re-fetch the global tables and the China pack's tables from their sources |
+| `ground.py` | Ten soil/surface types in `data/ground.json`: `list`, `show`; typical regions and false positives. `board.py ground` records bounded, non-exclusive hints |
 | `board.py` | Candidate board: candidates, clues, evidence likelihood ratios, exclusions (require a computed file), ranking, scan cost, next step, pre-conclusion check, generates result.json fields |
 | `gazetteer.py` | Admin-division gazetteer: lists all subdivisions (with bbox), built-up area extents, scan pages |
 | `sat_scan.py` | CLIP zero-shot scoring and ranking of satellite grid cells/candidate points (sports fields, factory buildings, silos, dams…), top-N thumbnails + heatmap |
@@ -132,7 +133,7 @@ The endpoints are all at `https://mapsv0.bdimg.com/`, need no key, and must be a
 
 | Source | Use |
 |---|---|
-| `sun.py` (NOAA algorithm, within ≤0.02° of NREL SPA) | Sun position; replaces SunCalc |
+| `sun.py` (NOAA/Meeus approximation; atmospheric accuracy depends on conditions) | Sun position; replaces SunCalc |
 | Historical daily weather (temperature, sun/rain) | Check "frozen", "sunny"; with a date, exclude overcast or rainy areas |
 | Historical weather-satellite cloud imagery | Exclude large cloud areas on that day (clearly effective only with typhoons and fronts) |
 | Flightradar24, FlightAware | Flight history by registration; the paid tier can download KML/CSV tracks |

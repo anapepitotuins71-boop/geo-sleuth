@@ -129,3 +129,48 @@ Las respuestas para móvil muestran primero lugar probable, confianza, hasta tre
 La instalación guiada también ofrece ChatGPT, Claude, DeepSeek, Codex y Antigravity. Las opciones de chat no se presentan como instalaciones permanentes; las instrucciones distinguen Proyectos, Skills y repositorios. No se ha verificado la instalación dentro de las cuentas de esas plataformas.
 
 Comprobación de esta publicación: 409 tests del núcleo y cinco pruebas de integración de paquetes en verde. La página se ha comprobado con Chromium en anchos de 320, 390, 430 y 1280 píxeles: selección de las seis IAs, copia al portapapeles, alternativa manual cuando el navegador lo bloquea, acceso sin JavaScript y descarga íntegra del archivo completo. Esto es una prueba de navegador, no una instalación en la app real de cada proveedor.
+
+
+## 8. Sol, sombras y superficies: alcance y falsos positivos
+
+Estas ampliaciones se prueban con datos sintéticos, referencias numéricas y regresiones del board. No añaden una medición de precisión con fotos reales. Los pesos de suelo y sombras son límites heurísticos de influencia, no probabilidades calibradas.
+
+Validación de esta ampliación: 440 tests del núcleo (31 nuevos) y 5 pruebas de paquetes pasan; los 34 packs superan el lint. Se regeneran los paquetes y se comprueban los dos comandos nuevos desde el ZIP offline. También pasa la prueba móvil existente en Chromium para seis plataformas y cuatro anchos, portapapeles, alternativa manual, modo sin JavaScript y descarga íntegra.
+
+### 8.1 Ecuación del tiempo y refracción
+
+`sun.py` ya incorporaba ambos términos en la posición solar. Ahora expone `equation_of_time()` y `atmospheric_refraction()`, y `pos` informa sus valores junto a la elevación geométrica. Los tests comprueban valores de referencia, el signo de la ecuación del tiempo y la equivalencia entre instantes expresados con distintos desfases UTC. La aproximación y sus límites atmosféricos se describen en [NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html).
+
+- **Ecuación del tiempo:** confundir hora solar aparente, hora solar media, hora civil, longitud, huso y horario de verano produce horas falsas que pueden parecer compatibles. Este término no corrige un reloj de cámara mal ajustado. No se debe aplicar dos veces a `sun_position()`, que ya lo incluye.
+- **Refracción:** supone una atmósfera estándar. Presión, temperatura, altitud, inversiones térmicas y espejismos pueden desplazar el sol aparente; cerca del horizonte el error aumenta. Un horizonte elevado por montañas o edificios no es el horizonte astronómico. El cálculo usa el centro solar; el borde difuso de una sombra no es una medida exacta de ese centro.
+
+### 8.2 Estimación conjunta con dos o más sombras
+
+`sun.py estimate` y `board.py sun` usan altura y longitud de cada sombra en unidades comunes, absolutas o relativas. La proporción debe proceder de geometría rectificada: contar píxeles de una altura vertical y de una sombra en perspectiva no da automáticamente una razón válida. Conocer sólo las alturas relativas de varios objetos, sin una escala comparable para sus sombras, no basta.
+
+- **Falsos positivos físicos:** objetos inclinados, terreno en pendiente, escaleras, sombras proyectadas en paredes, penumbras, reflejos, iluminación artificial, sombras de otro objeto o montajes pueden imitar una posición solar. Una imagen invertida o un norte mal identificado altera los rumbos. Cerca del cénit, un rumbo de sombra muy corta es inestable.
+- **Ambigüedad inevitable:** varias sombras simultáneas miden esencialmente una misma posición del sol. Pueden compartir soluciones en latitudes, fechas y horas diferentes; sin rumbo suelen quedar alternativas de mañana y tarde, y distintas estaciones pueden tener declinaciones parecidas. Repetir la misma sombra no reduce la incertidumbre. Una serie temporal sólo añade información si sus intervalos transcurridos se conocen y corresponde al mismo lugar.
+- **Fecha y hora:** el año y los límites de búsqueda los aporta quien ejecuta el comando; no se infieren del sol. Con longitud conocida, fecha y hora se expresan en UTC. Sin longitud, se calcula hora solar media local con el meridiano de Greenwich como referencia astronómica: no se obtiene hora civil ni fecha UTC exacta, y la variación de declinación/ecuación del tiempo durante el desfase longitudinal queda aproximada. El rango de fechas cubre la primera observación; las siguientes pueden cruzar medianoche mediante `offset_minutes`.
+- **Incertidumbre:** `height_error` y `length_error` son límites absolutos; `--tol` añade tolerancia angular y `bearing_error` acota el rumbo verdadero. Los rangos devueltos son envolventes de muestras compatibles, ampliadas media celda y recortadas al dominio buscado: no son intervalos estadísticos del 95 % ni garantías de cobertura continua. Las proyecciones por fecha pierden correlaciones; no se pueden combinar extremos arbitrarios. Una malla gruesa puede saltarse soluciones estrechas; se debe reducir sus pasos antes de concluir. Un resultado sin muestras compatibles no descarta países.
+- **Board:** guarda el resultado completo como hipótesis `sun-estimate`. El peso conjunto queda entre 1/2 y 2 por candidato, también con varias pistas o apoyo heredado. No cuenta como verificación ni permite exclusión, aunque se intente registrar manualmente con estado `computed`. El comando no inventa límites geográficos de países a partir de sus capitales. La asignación de apoyo se hace después con `evidence`, conservando ese tope; recalcular el mismo archivo invalida su evidencia anterior.
+
+Ejemplos y formato JSON: `skills/orbis-terrae/references/sun-ground.md` dentro del repositorio.
+
+### 8.3 Catálogo de suelo y superficie
+
+`data/ground.json` contiene regiones ilustrativas y contraejemplos. No identifica automáticamente materiales en una foto ni constituye un mapa exhaustivo. Las asociaciones geológicas se apoyan, entre otras fuentes, en [FAO para suelos ferrálicos](https://www.fao.org/4/Y1899E/y1899e08a.htm), [la revisión de lateritas de AFCAP](https://assets.publishing.service.gov.uk/media/57a089e040f0b652dd000450/Laterite-Final-AFCAPgen124-v140525.pdf) y [USGS para loess](https://www.usgs.gov/publications/loess-records). Las fuentes describen materiales y distribución; no validan los pesos geolocalizadores elegidos.
+
+| Tipo | Fuerza / peso máximo individual | Falsos positivos y límites |
+|---|---|---|
+| Asfalto | Neutra / 1 | Uso mundial; árido, humedad, desgaste y reparaciones alteran su color. No identifica un país. |
+| Tierra roja | Débil / 1,3 | También aparece en climas mediterráneos y templados; rellenos transportados, polvo de ladrillo, humedad y balance de blancos pueden imitarla. Color rojo no equivale a laterita. |
+| Laterita | Débil / 1,5 | Arcilla roja, arenisca ferruginosa y relleno de carretera se parecen; existen depósitos antiguos bajo climas actuales distintos y material transportado. |
+| Arena | Neutra / 1 | Playas, ríos, desiertos, canteras y obras en todo el mundo; arena importada o grava fina clara. No identifica una costa. |
+| Nieve | Débil / 1,2 | Depende de mes y altitud; hay nieve en montañas tropicales. Nieve artificial, granizo, sal y sobreexposición pueden confundirse con ella. |
+| Adoquín | Neutra / 1 | Centros históricos, calles reconstruidas y réplicas mundiales; piezas de hormigón imitan piedra y la piedra puede importarse. |
+| Hormigón | Neutra / 1 | Material mundial; técnicas compartidas, asfalto claro, piedra caliza o polvo producen apariencias similares. |
+| Césped | Neutra / 1 | Riego y césped artificial permiten superficies verdes en climas secos. Estación, siega, lluvia y edición del color dominan su aspecto. |
+| Loess | Débil / 1,5 | Limo, arcilla clara, aluvión y polvo de obra se parecen. Se distribuye por varios continentes; la foto no demuestra granulometría ni origen eólico. |
+| Grava volcánica | Débil / 1,5 | Se transporta para jardines y carreteras, lejos de volcanes; escoria industrial, carbón, árido basáltico y grava pintada pueden parecerse. USGS documenta estos [usos comerciales de la escoria volcánica](https://pubs.usgs.gov/circ/1368/C1368.pdf). |
+
+`board.py ground` sólo añade apoyo a países ya presentes y citados en el catálogo; los demás mantienen peso 1, no se eliminan ni penalizan por ausencia. Los tipos ubicuos se registran sin alterar el ranking. Las pistas de suelo combinadas tienen un límite de 1,5 por candidato para evitar sumar tierra roja y laterita como pruebas independientes. `evidence --against` manual se limita a 1/1,5; `exclude` rechaza toda pista `ground`, incluso con estado `read` o `computed`. Repetir un tipo actualiza la pista, y repetir el comando tras añadir países permite puntuarlos sin duplicar evidencias.

@@ -95,6 +95,37 @@ class ExifTimeInput(unittest.TestCase):
         self.assertEqual(sun._to_utc("2024-06-06T15:39+08:00", None).hour, 7)
 
 
+class SolarCorrections(unittest.TestCase):
+    def test_equation_of_time_seasonal_extrema(self):
+        # Independent approximate almanac values, in minutes, apparent minus mean.
+        for day, expected in (("2024-02-11", -14.2), ("2024-11-03", 16.5)):
+            self.assertAlmostEqual(sun.equation_of_time(sun._to_utc(day + "T12:00", None)), expected, delta=0.3)
+
+    def test_noaa_refraction_reference_values(self):
+        for elevation, expected in ((0, 0.48194), (5, 0.15962), (45, 0.01612), (86, 0)):
+            self.assertAlmostEqual(sun.atmospheric_refraction(elevation), expected, delta=0.00002)
+        for bad in (float("nan"), float("inf"), -91, 91):
+            with self.assertRaises(ValueError):
+                sun.atmospheric_refraction(bad)
+
+    def test_offset_datetime_is_the_same_instant(self):
+        from datetime import datetime
+        a = datetime.fromisoformat("2024-06-21T12:00+02:00")
+        b = datetime.fromisoformat("2024-06-21T10:00+00:00")
+        self.assertEqual(sun.sun_position(40, -3, a), sun.sun_position(40, -3, b))
+        self.assertEqual(sun.subsolar_point(a), sun.subsolar_point(b))
+        self.assertEqual(sun.equation_of_time(a), sun.equation_of_time(b))
+        with self.assertRaises(ValueError):
+            sun.sun_position(40, -3, a.replace(tzinfo=None))
+
+    def test_refraction_changes_elevation_only(self):
+        t = sun._to_utc("2024-03-20T08:00", None)
+        az, h = sun.sun_position(40, 0, t, refraction=False)
+        apparent_az, apparent_h = sun.sun_position(40, 0, t)
+        self.assertEqual(az, apparent_az)
+        self.assertAlmostEqual(apparent_h - h, sun.atmospheric_refraction(h))
+
+
 class SolarGeometry(unittest.TestCase):
     def test_equinox_noon_elevation_is_90_minus_latitude(self):
         from datetime import datetime, timedelta, timezone

@@ -5,13 +5,14 @@
 # ///
 """Sky geometry: sun position, shadows, satellite TV dishes.
 
-Sun position uses the NOAA algorithm (Meeus), error about 0.01° for 1950–2050, with atmospheric refraction correction.
+Sun position uses the NOAA algorithm (Meeus), with approximate atmospheric refraction correction (weather and horizon dependent).
 Azimuths are always compass bearings: 0=north, clockwise. Times can carry a time zone (--tz Asia/Shanghai); the default is UTC.
 
   pos     sun azimuth, elevation angle, shadow length of a 1 m object, and shadow bearing at a given place and time
   ratio   shadow ratio ↔ sun elevation angle conversion (object height 1, shadow length r)
   locate  known capture time + measured elevation angle (or shadow ratio) / shadow bearing → find the matching band within an area
   when    known place + elevation angle / shadow bearing → work back to which times of day (or which days in a date range) match
+  estimate >=2 shadows → feasible date/time/latitude ranges (JSON; bounded grid search)
   dish    geostationary satellite dish pointing; given the dish azimuth it can also work back to longitude
   street  known place and date + angle between shadow and street → street orientation candidates (morning and afternoon listed separately)
   facing  which walls are lit and which are shaded → camera heading range (use when there is no measurable shadow)
@@ -50,6 +51,28 @@ _D = math.degrees
 _R = math.radians
 
 
+def _utc(dt: datetime) -> datetime:
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise ValueError("Solar calculations require a timezone-aware datetime")
+    return dt.astimezone(timezone.utc)
+
+
+def equation_of_time(dt: datetime) -> float:
+    """Apparent minus mean solar time, in minutes (NOAA/Meeus)."""
+    return _sun_core(_utc(dt))[1]
+
+
+def atmospheric_refraction(elevation: float) -> float:
+    """NOAA standard-atmosphere correction in degrees; not a weather model.
+
+    Source: https://gml.noaa.gov/grad/solcalc/calcdetails.html
+    Input is geometric solar elevation, not apparent elevation.
+    """
+    if not math.isfinite(elevation) or not -90 <= elevation <= 90:
+        raise ValueError("Geometric elevation must be finite and within -90..90 degrees")
+    return _refraction(elevation)
+
+
 def _sun_core(dt_utc: datetime) -> tuple[float, float]:
     """Returns (solar declination °, equation of time in minutes)."""
     jd = dt_utc.timestamp() / 86400 + 2440587.5
@@ -85,10 +108,14 @@ def _refraction(h: float) -> float:
 
 def sun_position(lat: float, lon: float, dt_utc: datetime, refraction: bool = True) -> tuple[float, float]:
     """(azimuth °, elevation angle °). dt_utc must carry the UTC time zone."""
+    dt_utc = _utc(dt_utc)
     decl, eqt = _sun_core(dt_utc)
     minutes = dt_utc.hour * 60 + dt_utc.minute + dt_utc.second / 60 + dt_utc.microsecond / 6e7
     tst = (minutes + eqt + 4 * lon) % 1440
-    ha = tst / 4 + 180 if tst / 4 < 0 else tst / 4 - 180
+    return _position_at_hour_angle(lat, decl, tst / 4 - 180, refraction)
+
+
+def _position_at_hour_angle(lat: float, decl: float, ha: float, refraction: bool = True) -> tuple[float, float]:
     cz = math.sin(_R(lat)) * math.sin(_R(decl)) + math.cos(_R(lat)) * math.cos(_R(decl)) * math.cos(_R(ha))
     zen = _D(math.acos(max(-1.0, min(1.0, cz))))
     elev = 90 - zen
@@ -99,12 +126,13 @@ def sun_position(lat: float, lon: float, dt_utc: datetime, refraction: bool = Tr
         ca = max(-1.0, min(1.0, (math.sin(_R(lat)) * math.cos(_R(zen)) - math.sin(_R(decl))) / denom))
         az = (_D(math.acos(ca)) + 180) % 360 if ha > 0 else (540 - _D(math.acos(ca))) % 360
     if refraction:
-        elev += _refraction(elev)
+        elev += atmospheric_refraction(elev)
     return az, elev
 
 
 def subsolar_point(dt_utc: datetime) -> tuple[float, float]:
     """Subsolar point (lat, lon). At a given moment, the points with the same sun elevation angle form a circle centered on it with radius 90°-elevation angle."""
+    dt_utc = _utc(dt_utc)
     decl, eqt = _sun_core(dt_utc)
     minutes = dt_utc.hour * 60 + dt_utc.minute + dt_utc.second / 60
     lon = -(minutes + eqt - 720) / 4
@@ -122,6 +150,202 @@ def elev_from_ratio(ratio: float) -> float:
 
 def _ang_diff(a: float, b: float) -> float:
     return abs((a - b + 180) % 360 - 180)
+
+
+# ---------------------------------------------------------------- Multiple shadows
+
+def _finite(value, name: str) -> float:
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{name} must be a finite number") from None
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be a finite number")
+    return value
+
+
+def _grid(low: float, high: float, step: float) -> list[float]:
+    values = [low + i * step for i in range(math.floor((high - low) / step) + 1)]
+    if values[-1] < high - 1e-9:
+        values.append(high)
+    return values
+
+
+def _intervals(values: list[float], step: float, low: float, high: float) -> list[list[float]]:
+    """Project all accepted samples, retaining separated modes and half-cell padding."""
+    runs = []
+    for value in sorted(set(values)):
+        if runs and value - runs[-1][1] <= step + 1e-9:
+            runs[-1][1] = value
+        else:
+            runs.append([value, value])
+    return [[max(low, a - step / 2), min(high, b + step / 2)] for a, b in runs]
+
+
+def estimate_shadows(observations: list[dict], *, dates: tuple[str, str],
+                     latitude_range=(-90.0, 90.0), time_range=(0.0, 1439.0),
+                     longitude: float | None = None, step_days: int = 1,
+                     step_minutes: float = 20, step_latitude: float = 2,
+                     tolerance: float = 2) -> dict:
+    """Grid-constrained date/time/latitude estimate from >=2 measured shadows.
+
+    Each observation has height and length in the SAME metric or relative units
+    (rectified geometry, not raw image pixels). Optional height_error/length_error
+    are absolute bounds in those units; offset_minutes is elapsed time from the
+    first observation (default 0, simultaneous). Optional bearing is the TRUE-NORTH
+    shadow bearing, with bearing_error in degrees (default 5).
+
+    dates bound the first observation, inclusively; time_range is minutes in its
+    day. With longitude, dates/times are UTC; otherwise they are approximate local
+    mean solar dates/times evaluated at the Greenwich reference meridian. Unknown
+    longitude prevents recovery of civil time or an exact UTC calendar date.
+    Returned intervals are feasible grid envelopes, NOT statistical confidence
+    intervals. A coarse grid may miss narrow solutions; all accepted modes count.
+    """
+    if not isinstance(observations, list) or len(observations) < 2:
+        raise ValueError("At least two shadow observations are required")
+    start, end = (date.fromisoformat(d) for d in dates)
+    if not 1950 <= start.year <= end.year <= 2050 or start > end:
+        raise ValueError("Dates must be ordered within 1950..2050")
+    if isinstance(step_days, bool) or not isinstance(step_days, int) or step_days < 1:
+        raise ValueError("step_days must be a positive integer")
+    step_minutes = _finite(step_minutes, "step_minutes")
+    step_latitude = _finite(step_latitude, "step_latitude")
+    tolerance = _finite(tolerance, "tolerance")
+    if step_minutes <= 0 or step_latitude <= 0 or tolerance <= 0:
+        raise ValueError("Grid steps and tolerance must be positive")
+    south, north = (_finite(x, "latitude") for x in latitude_range)
+    first, last = (_finite(x, "time") for x in time_range)
+    if not -90 <= south <= north <= 90 or not 0 <= first <= last < 1440:
+        raise ValueError("Latitude must be ordered within -90..90; time within 0..1439 minutes")
+    lon = 0 if longitude is None else _finite(longitude, "longitude")
+    if not -180 <= lon <= 180:
+        raise ValueError("Longitude must be within -180..180")
+    measured = []
+    for obs in observations:
+        if not isinstance(obs, dict):
+            raise ValueError("Each shadow must be an object with height and length")
+        h = _finite(obs.get("height"), "height")
+        length = _finite(obs.get("length"), "length")
+        dh = _finite(obs.get("height_error", 0), "height_error")
+        dl = _finite(obs.get("length_error", 0), "length_error")
+        offset = _finite(obs.get("offset_minutes", 0), "offset_minutes")
+        if h <= 0 or length < 0 or not 0 <= dh < h or dl < 0 or abs(offset) > 1440:
+            raise ValueError("Need height > 0, length >= 0, 0 <= height_error < height, length_error >= 0 and |offset_minutes| <= 1440")
+        bearing = obs.get("bearing")
+        if bearing is not None:
+            bearing = _finite(bearing, "bearing")
+            if not 0 <= bearing < 360:
+                raise ValueError("Shadow bearing must be within 0..<360 degrees")
+        az_error = _finite(obs.get("bearing_error", 5), "bearing_error")
+        if not 0 < az_error <= 180:
+            raise ValueError("bearing_error must be within 0..<180 degrees (180 allowed)")
+        low = max(0, _D(math.atan2(h - dh, length + dl)) - tolerance)
+        high = min(90, _D(math.atan2(h + dh, max(0, length - dl))) + tolerance)
+        measured.append((low, high, offset, bearing, az_error, _D(math.atan2(h, length))))
+    if measured[0][2] != 0:
+        raise ValueError("The first shadow must have offset_minutes = 0")
+    ndays = (end - start).days
+    # Bound work before constructing arrays, including tiny or non-finite steps.
+    work = (ndays // step_days + 2) * ((last - first) / step_minutes + 2) * ((north - south) / step_latitude + 2)
+    if work * len(measured) > 30_000_000:
+        raise ValueError("Search too large; narrow ranges or increase grid steps (30 million observation checks maximum)")
+    days = _grid(0, ndays, step_days)
+    minutes = _grid(first, last, step_minutes)
+    latitudes = _grid(south, north, step_latitude)
+    count, best, best_error = 0, None, math.inf
+    daily, all_latitudes, accepted_days = [], set(), []
+    for day_index in days:
+        day = start + timedelta(days=day_index)
+        midnight = datetime.combine(day, datetime.min.time(), timezone.utc)
+        accepted_times, day_latitudes = set(), set()
+        for minute in minutes:
+            dt = midnight + timedelta(minutes=minute)
+            # Astronomy is independent of candidate latitude; compute once per time.
+            states = []
+            for low, high, offset, bearing, az_error, center in measured:
+                t = dt + timedelta(minutes=offset)
+                decl, eqt = _sun_core(t)
+                clock_minutes = t.hour * 60 + t.minute + t.second / 60 + t.microsecond / 6e7
+                states.append((decl, ((clock_minutes + eqt + 4 * lon) % 1440) / 4 - 180))
+            for lat in latitudes:
+                error = 0.0
+                for obs, (decl, ha) in zip(measured, states):
+                    low, high, offset, bearing, az_error, center = obs
+                    az, elevation = _position_at_hour_angle(lat, decl, ha)
+                    if elevation <= 0 or not low <= elevation <= high:
+                        break
+                    residual = abs(elevation - center) / max(center - low, high - center)
+                    if bearing is not None:
+                        az_residual = _ang_diff((az + 180) % 360, bearing) / az_error
+                        if az_residual > 1:
+                            break
+                        residual = max(residual, az_residual)
+                    # Repeated simultaneous shadows cannot manufacture precision.
+                    error = max(error, residual)
+                else:
+                    count += 1
+                    accepted_times.add(minute)
+                    day_latitudes.add(lat)
+                    if error < best_error:
+                        best_error = error
+                        best = {"date": day.isoformat(), "time_hours": minute / 60, "latitude": lat,
+                                "max_normalized_residual": error}
+        if accepted_times:
+            accepted_days.append(day_index)
+            all_latitudes.update(day_latitudes)
+            daily.append({"date": day.isoformat(),
+                          "time_ranges_hours": [[a / 60, b / 60] for a, b in _intervals(accepted_times, step_minutes, first, last)],
+                          "latitude_ranges": _intervals(day_latitudes, step_latitude, south, north)})
+    warnings = ["Grid envelopes are not confidence intervals; refine the grid to check narrow or missed modes.",
+                "Marginal ranges lose date/time/latitude correlations; do not combine arbitrary endpoints.",
+                "The year and search bounds are assumptions, not inferred from shadows."]
+    if len({m[2] for m in measured}) == 1:
+        warnings.append("Simultaneous shadows measure one sun position; date, time and latitude are generally underdetermined.")
+    if longitude is None:
+        warnings.append("Unknown longitude: local mean solar time only; civil/UTC time and exact UTC date are undetermined.")
+    if not count:
+        warnings.append("No sampled match is not an exclusion: refine the grid and check measurements and assumptions.")
+    return {"schema": "shadow-estimate-v1", "status": "compatible" if count else "no_sampled_match",
+            "time_basis": "UTC" if longitude is not None else "local_mean_solar", "longitude": longitude,
+            "solution_count": count, "best_sample": best,
+            "uncertainty": {"method": "bounded-error grid envelopes", "by_date": daily,
+                            "date_ranges": [[(start + timedelta(days=math.floor(a))).isoformat(),
+                                             (start + timedelta(days=math.ceil(b))).isoformat()]
+                                            for a, b in _intervals(accepted_days, step_days, 0, ndays)],
+                            "latitude_ranges": _intervals(all_latitudes, step_latitude, south, north)},
+            "grid": {"days": step_days, "minutes": step_minutes, "latitude_degrees": step_latitude},
+            "search": {"dates": list(dates), "latitude_range": [south, north], "time_range_minutes": [first, last]},
+            "tolerance_degrees": tolerance, "observations": observations, "warnings": warnings}
+
+
+def add_shadow_arguments(parser) -> None:
+    parser.add_argument("--observations", type=Path, required=True, help="JSON list: height, length in common units; optional errors, offset_minutes, true-north bearing")
+    parser.add_argument("--dates", required=True, help="inclusive YYYY-MM-DD:YYYY-MM-DD search bounds (year is assumed)")
+    parser.add_argument("--latitude-range", type=_pair, default=(-90, 90), help="south,north degrees")
+    parser.add_argument("--time-range", type=_pair, default=(0, 1439), help="first,last minutes of day; UTC with longitude, otherwise local mean solar")
+    parser.add_argument("--longitude", type=float, help="known east-positive longitude; enables UTC output")
+    parser.add_argument("--step-days", type=int, default=1)
+    parser.add_argument("--step-minutes", type=float, default=20)
+    parser.add_argument("--step-latitude", type=float, default=2)
+    parser.add_argument("--tol", type=float, default=2, help="additional elevation error bound in degrees, default 2")
+
+
+def shadows_from_args(args) -> dict:
+    try:
+        return estimate_shadows(json.loads(args.observations.read_text(encoding="utf-8")),
+                                dates=tuple(args.dates.split(":")), latitude_range=args.latitude_range,
+                                time_range=args.time_range, longitude=args.longitude, step_days=args.step_days,
+                                step_minutes=args.step_minutes, step_latitude=args.step_latitude, tolerance=args.tol)
+    except (OSError, ValueError, TypeError) as exc:
+        raise SystemExit(f"Invalid shadow input: {exc}") from None
+
+
+def cmd_estimate(args) -> None:
+    output = json.dumps(shadows_from_args(args), ensure_ascii=False, indent=2, allow_nan=False)
+    if args.out:
+        args.out.write_text(output + "\n", encoding="utf-8")
+    print(output)
 
 
 # ---------------------------------------------------------------- Satellite dishes
@@ -194,8 +418,11 @@ def cmd_pos(args) -> None:
     t = _to_utc(args.time, args.tz)
     az, el = sun_position(lat, lon, t)
     ss = subsolar_point(t)
+    geometric = sun_position(lat, lon, t, refraction=False)[1]
     print(json.dumps({
         "utc": t.isoformat(timespec="minutes"), "sun_azimuth": round(az, 2), "sun_elevation": round(el, 2),
+        "equation_of_time_minutes": round(equation_of_time(t), 4),
+        "geometric_elevation": round(geometric, 4), "refraction_degrees": round(el - geometric, 4),
         "shadow_len_per_1m": None if el <= 0 else round(shadow_ratio(el), 3),
         "shadow_bearing": round((az + 180) % 360, 1), "subsolar_point": [round(ss[0], 3), round(ss[1], 3)],
     }, ensure_ascii=False))
@@ -530,6 +757,10 @@ def main() -> None:
     p.add_argument("--time", required=True, help="2024-06-06T15:39, may include +08:00")
     p.add_argument("--tz", help="IANA time zone, e.g. Asia/Shanghai, Europe/Berlin")
 
+    es = sub.add_parser("estimate", help="multiple shadows → date/time/latitude uncertainty envelopes")
+    add_shadow_arguments(es)
+    es.add_argument("--out", type=Path, help="save the full estimate as JSON")
+
     r = sub.add_parser("ratio", help="shadow ratio ↔ elevation angle")
     g = r.add_mutually_exclusive_group(required=True)
     g.add_argument("--shadow", type=float, help="shadow length for an object of height 1")
@@ -602,7 +833,7 @@ def main() -> None:
     cp.add_argument("--x", action="append", help="pixel columns of objects to compute bearings for, comma-separated or repeated")
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
-    {"pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
+    {"estimate": cmd_estimate, "pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
      "street": cmd_street, "facing": cmd_facing, "compass": cmd_compass}[args.cmd](args)
 
 

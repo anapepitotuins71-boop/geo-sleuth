@@ -104,6 +104,8 @@ Open `references/branches.md` and pick every row that matches the photo; each ro
 
 - unique anchor → sight-line geometry · distant mountains or skyline → `terrain.py view` · shadows or sun → `sun.py` · route numbers, rails, power lines, rivers → corridors · two or three infrastructure types → `osm.py near/intersect` · infrastructure + unnamed mountains → `terrain.py scan/ridge/fit` (ridge detector failing on cloud or snow → `references/skyline-fallback.md`) · street layout only → `osm.py street-scan` · scene elements only → `sat_scan.py grid --query` · ≥4 known points → `pose.py solve` · "X should be visible" → `geo.py frame` first · unnamed building of a known class → `osm.py find` + `gsv.py targets` + `match.py` · industrial facility type → `osm.py buildings` + `sat_scan.py points` · chain store → press releases + store locator · aerial or drone → `references/aerial.md` · **when was it taken** → chronolocation row · **several photos** → photo-series row
 
+For multiple measured shadows or ground-surface hints, read `references/sun-ground.md`. `board.py sun` stores date/time/latitude uncertainty with total family weight capped at 2; `board.py ground` records the ten surface types with total family weight capped at 1.5. Both are non-exclusive hints and never count as verified support.
+
 ### Step 4: finding the spot in satellite imagery — the machine ranks first
 
 ```bash
