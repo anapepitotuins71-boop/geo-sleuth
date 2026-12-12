@@ -29,6 +29,7 @@ Rules are written as code, not left to self-discipline:
   check      checklist before the conclusion
   report     generate the candidates/alternatives/excluded/unused-clues fields of result.json
   pattern    observed visual patterns (patterns.py) add a clue and country-level evidence (capped as observed)
+  indoor     indoor mode (indoor.py): set the mode (private/window/public/street) and record weak indoor clues; a private interior stops at neighbourhood level
   apply      lookup clues (calling code, driving side, territories; plates, area codes… from region packs) add candidates and evidence automatically (uses clues.py)
   move       put a candidate under another candidate (a point under its road) so its supporting evidence counts there
   country    set the country context: apply restricts region-pack lookups to it, next uses its pack's tips
@@ -50,6 +51,8 @@ Examples:
   board.py check
   board.py report --merge result.json
   board.py ingest intake/intake.json                     # after intake.py: its clues on the board, lookups applied
+  board.py indoor --mode window                          # photo from inside a home / looking out of a window: the result stops at the neighbourhood
+  board.py indoor socket-g bulb-b22 --file crop.png      # weak indoor clues → country evidence, capped, never excludes
 """
 from __future__ import annotations
 
@@ -415,10 +418,28 @@ def _read_from(path: Path, radius: float) -> list[tuple[str, dict]]:
     return out
 
 
+def _privacy_cap(b: dict) -> str | None:
+    """Finest level the board may reach: a private interior (or a window view out of one) stops at a neighbourhood. None = no limit."""
+    ind = b.get("indoor") or {}
+    if ind.get("private"):
+        import indoor
+        return indoor.PRIVATE_CAP_LEVEL
+    return None
+
+
+def _too_fine(b: dict, level: str) -> bool:
+    cap = _privacy_cap(b)
+    return bool(cap) and level in LEVELS and LEVELS.index(level) > LEVELS.index(cap)
+
+
 def cmd_add(args, p: Path) -> None:
     b = _load(p)
     if args.level not in LEVELS:
         sys.exit(f"--level must be one of {LEVELS}")
+    if _too_fine(b, args.level):
+        import indoor
+        sys.exit(f"Refused: the board is in indoor mode '{b['indoor']['mode']}' (private interior). Candidates stop at {indoor.PRIVATE_CAP_LEVEL} "
+                 f"(a neighbourhood): no {args.level}-level candidate (street, building, point) is added. {indoor.WARNING}")
     if not args.names and not args.from_:
         sys.exit("Give candidate names, or --from a file (poi.py --out, gazetteer.py --out, GeoJSON from osm.py geom)")
     # Store the parent's board key, not the spelling typed: support only flows up to a parent whose key matches
@@ -768,6 +789,14 @@ def cmd_next(args, p: Path) -> None:
               f"two or three kinds of infrastructure: `osm.py near`. Record a result that actually tests the clue with "
               f"`board.py clue '<result>' --kind corridor --status computed --file <output> --resolves <clue-id>` "
               f"(repeat --resolves for each clue tested).")
+    ind = b.get("indoor")
+    if ind:
+        import indoor
+        print(f"Indoor mode: {ind['mode']} ({indoor.MODES[ind['mode']]})." + (" Finest level: neighbourhood." if ind.get("private") else ""))
+        if not any(c.get("kind") == "indoor" for c in b["clues"].values()):
+            print("→ Indoor: go through `indoor.py checklist` and record what you clearly see with `board.py indoor <id> --file crop.png`.")
+        if ind["mode"] == "window":
+            print("→ Window view: `indoor.py window-plan` lists the steps (country → city → neighbourhood) and tools.")
     lv, rows, _ = _frontier_rows(b, args.prior_by)
     if not lv:
         print("No candidates. First do Step 1 (lookup clues) or Step 2 (coarse location from the environment) and list the candidates in full (board.py children)")
@@ -942,6 +971,14 @@ def cmd_check(args, p: Path) -> None:
     b = _load(p)
     ok = True
     print("Pre-conclusion check:")
+    cap = _privacy_cap(b)
+    if cap:
+        import indoor
+        fine = [n for n, c in b["candidates"].items() if _too_fine(b, c["level"])]
+        if fine:
+            ok = False
+            print(f"  FAIL private interior: candidates finer than {cap}: {', '.join(fine)}. Remove them from the answer; the result stops at the neighbourhood")
+        print(f"  NOTE {indoor.WARNING}")
     for name, c in b["candidates"].items():
         if c.get("status") == "excluded":
             ex = c.get("excluded_by", {})
@@ -1019,9 +1056,24 @@ def cmd_check(args, p: Path) -> None:
 def cmd_report(args, p: Path) -> None:
     b = _load(p)
     lv, rows, alive = _frontier_rows(b, args.prior_by)
+    cap = _privacy_cap(b)
+    if cap and lv and LEVELS.index(lv) > LEVELS.index(cap):
+        # Private interior: the answer is taken from the neighbourhood level or coarser, never from a finer one
+        for l2 in reversed(LEVELS[: LEVELS.index(cap) + 1]):
+            r2 = [r for r in _scores(b, l2, args.prior_by) if not r["excluded"]]
+            if r2:
+                lv, rows, alive = l2, r2, r2
+                break
+        else:
+            lv, rows, alive = None, [], []
     rep = {"candidate_levels": {}, "main": None, "alternatives": [], "excluded": [], "unused_clues": [],
            "downweighted_not_excluded": [], "falsify": b["falsify"]}
+    if cap:
+        import indoor
+        rep["privacy"] = {"mode": b["indoor"]["mode"], "finest_level": cap, "warning": indoor.WARNING}
     for l2 in LEVELS:
+        if cap and LEVELS.index(l2) > LEVELS.index(cap):
+            continue
         lrows = _scores(b, l2, args.prior_by)
         if lrows:
             rep["candidate_levels"][l2] = [{"name": r["name"], "share": round(r["share"], 3), "evidence": r["n_ev"],
@@ -1057,6 +1109,14 @@ def cmd_report(args, p: Path) -> None:
                 rep["main_mismatch"] = (f"result.json lat/lon is outside the board's main answer {rep['main']['name']} ({rep['main']['level']}): "
                                         f"the answer's candidate isn't on that level, or the board ranking disagrees with the conclusion")
         base["board"] = rep
+        if cap:
+            import indoor
+            base["privacy_warning"] = indoor.WARNING
+            if isinstance(base.get("lat"), (int, float)) and isinstance(base.get("lon"), (int, float)):
+                la, lo, ra = indoor.coarsen(base["lat"], base["lon"], base.get("radius_m"))
+                if (la, lo, ra) != (base["lat"], base["lon"], base.get("radius_m")):
+                    base["coarsened_for_privacy"] = {"was_decimals": "full", "decimals": indoor.PRIVATE_COORD_DECIMALS, "min_radius_m": indoor.PRIVATE_MIN_RADIUS_M}
+                base["lat"], base["lon"], base["radius_m"] = la, lo, ra
         if rep["alternatives"]:
             base.setdefault("alternatives", [])
             base["alternatives"] = [f"{a['name']} (share {a['share']:.0%}): {a['how_to_separate']}" for a in rep["alternatives"]] + \
@@ -1068,6 +1128,8 @@ def cmd_report(args, p: Path) -> None:
     print(json.dumps(rep, ensure_ascii=False, indent=1)[:4000])
     for w in rep["level_gaps"] + ([rep["main_mismatch"]] if rep.get("main_mismatch") else []):
         print(f"WARN {w}")
+    if cap:
+        print(f"WARN {rep['privacy']['warning']}")
     if rep["main"] and rep["alternatives"]:
         print("\nReminder: main answer = first place, alternatives listed separately; no midpoint, no big circle.")
 
@@ -1599,6 +1661,89 @@ def cmd_ingest(args, p: Path) -> None:
             print(f"  - {f}")
 
 
+def cmd_indoor(args, p: Path) -> None:
+    """Indoor mode. `--mode` sets the mode (private/window/public/street): private and window limit the result to a neighbourhood.
+    Ids record weak indoor clues (indoor.py): one observed-grade clue each, country-level evidence, never below ÷3 and never above ×4 per country.
+    Indoor clues rank countries; they cannot exclude. City and neighbourhood come from the window view and read text, not from the room."""
+    import indoor
+    import patterns
+    b = _load(p)
+    if args.mode:
+        old = (b.get("indoor") or {}).get("mode")
+        if old and old != args.mode and (b.get("indoor") or {}).get("private") and args.mode in ("public", "street") and not args.confirm_public:
+            sys.exit(f"The board is in private mode '{old}'. Switching to '{args.mode}' lifts the neighbourhood limit: pass --confirm-public only when the "
+                     f"photo really shows a public place (a shop, station, church) and not someone's home or room")
+        sp, out = {"private": ("home", "none"), "window": ("home", "window"), "public": ("public", "none"), "street": ("outdoor", "none")}[args.mode]
+        r = indoor.classify(sp, out)
+        b["indoor"] = {"mode": r["mode"], "private": r["private"]}
+        _log(b, f"indoor mode {r['mode']} (private={r['private']})")
+        print(f"Indoor mode: {r['mode']} ({r['meaning']})")
+        if r["private"]:
+            print(indoor.WARNING)
+            fine = [n for n, c in b["candidates"].items() if _too_fine(b, c["level"])]
+            if fine:
+                print(f"  Note: candidates finer than {indoor.PRIVATE_CAP_LEVEL} are already on the board ({', '.join(fine)}); report ignores them and check fails until they are gone.")
+    if not args.ids:
+        if not args.mode:
+            sys.exit("Give --mode and/or clue ids (`indoor.py checklist` lists them)")
+        _save(p, b)
+        return
+    if "indoor" not in b:
+        b["indoor"] = {"mode": "private", "private": True}
+        print("No mode set: treated as private (the safe side). Set it with `board.py indoor --mode private|window|public|street`.")
+    ctx = ((regions.resolve(b["country"]) or {}).get("code") or patterns.country_code(b["country"])) if b.get("country") else None
+    cs = [indoor.get(i) for i in dict.fromkeys(args.ids)]
+    if len(cs) < len(args.ids):
+        print("Repeated ids counted once: one observation is one piece of evidence.")
+    for c in cs:
+        if len(c["countries"]) + len(c["also"]) <= args.add_max:
+            for code in c["countries"] + c["also"]:
+                if not _country_cand(b, code):
+                    _ensure(b, "country", patterns.country_name(code), None, code, None, f"from indoor clue {c['id']}")
+    for c in cs:
+        cid = c["id"]
+        kid = next((k for k, x in b["clues"].items() if x.get("kind") == "indoor" and x["text"].startswith(f"indoor {cid}:")), None)
+        if kid:
+            if args.file:
+                b["clues"][kid]["file"] = args.file
+        else:
+            kid = f"K{len(b['clues']) + 1}"
+            b["clues"][kid] = {"text": f"indoor {cid}: {c['name']}", "kind": "indoor", "status": "observed",
+                               "file": args.file or "", "source": args.source or "", "used": False}
+        w = indoor.weights(c)
+        touched = []
+        for k, cand in b["candidates"].items():
+            if cand["level"] != "country" or cand.get("status") == "excluded":
+                continue
+            code = _cand_code(k, cand)
+            if not code or code not in w:
+                continue
+            # the other indoor clues of the same category, and all of them together, stay within the indoor caps
+            same_cat = {i for i, x in b["clues"].items() if i != kid and x.get("kind") == "indoor"
+                        and (indoor.get_or_none(x["text"].split(":")[0][len("indoor "):]) or {}).get("category") == c["category"]}
+            all_ind = {i for i, x in b["clues"].items() if i != kid and x.get("kind") == "indoor"}
+            lr = w[code]
+            for group, cap in ((same_cat, indoor.CATEGORY_CAP), (all_ind, indoor.TOTAL_CAP)):
+                prior = math.prod(e["lr"] for e in b["evidence"] if e["candidate"] == k and e["clue"] in group)
+                lr = min(max(lr * prior, indoor.FLOOR), cap) / prior if prior > 0 else lr
+            _put_evidence(b, {"clue": kid, "candidate": k, "lr": round(lr, 3), "why": f"indoor clue {cid} ({c['strength']})",
+                              "file": args.file or b["clues"][kid]["file"], "cmd": f"board.py indoor {cid}"})
+            touched.append(f"{k} ×{lr:.2g}")
+        if touched:
+            b["clues"][kid]["used"] = True
+        _log(b, f"indoor {cid} → {touched}")
+        print(f"{kid}: {cid} [{c['strength']}] → {', '.join(touched) or 'no country candidates touched'}")
+        if not touched and len(c["countries"]) + len(c["also"]) > args.add_max:
+            print(f"  {len(c['countries']) + len(c['also'])} countries listed (more than --add-max {args.add_max}): none added. Put the country candidates on the board "
+                  f"(`indoor.py match <ids>` ranks them) and re-run, or pass --add-max {len(c['countries']) + len(c['also'])}.")
+        if not (c["countries"] or c["also"] or c["against"]):
+            print(f"  This entry names no country by itself: read the value ({c['look_for'][:90]}…) and look it up with `board.py apply` / `clues.py`.")
+        if ctx and (ctx in c["against"] or (c["countries"] and ctx not in c["countries"] + c["also"] and c["strength"] == "strong")):
+            print(f"  Warning: the board's country is {ctx}, which this clue doesn't expect. Indoor clues are weak: recheck, don't exclude.")
+        print(f"  Counterexamples: {c['counterexamples']}")
+    _save(p, b)
+
+
 def cmd_log(args, p: Path) -> None:
     b = _load(p)
     print("\n".join(b.get("log", [])[-args.n:]))
@@ -1721,6 +1866,14 @@ def main() -> None:
     pt_.add_argument("--add-max", type=int, default=8, help="add missing country candidates (listed and 'also') only when the pattern names at most this many (default 8)")
     pt_.add_argument("--official", action="store_true", help="the writing is on official/public signage or repeated across the scene: script patterns' closed lists down-weight other countries")
 
+    ind_ = sub.add_parser("indoor", help="indoor mode (indoor.py): set the mode, record weak indoor clues; a private interior stops at neighbourhood level")
+    ind_.add_argument("ids", nargs="*", help="clue ids from `indoor.py checklist` / `search`")
+    ind_.add_argument("--mode", choices=["private", "window", "public", "street"], help="private: inside a home/room; window: view out of one; public: shop, station…; street: outdoors")
+    ind_.add_argument("--confirm-public", action="store_true", help="lift the neighbourhood limit after a private mode: the photo is really a public place")
+    ind_.add_argument("--file", help="zoomed crop showing the clue")
+    ind_.add_argument("--source", help="where in the image")
+    ind_.add_argument("--add-max", type=int, default=8, help="add missing country candidates only when the clue names at most this many (default 8)")
+
     ig = sub.add_parser("ingest", help="record the clues intake.py found (intake.json) and apply calling-code lookups and country hints")
     ig.add_argument("intake", help="intake.json, or the intake output folder")
     ig.add_argument("--clues-only", action="store_true", help="only record the clues, add no evidence")
@@ -1735,7 +1888,7 @@ def main() -> None:
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
-          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}
+          "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest, "indoor": cmd_indoor}
     fn[args.cmd](args, p)
 
 

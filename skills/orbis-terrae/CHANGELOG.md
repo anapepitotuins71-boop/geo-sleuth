@@ -2,6 +2,15 @@
 
 ## v2.2 (unreleased)
 
+### Indoor mode
+
+Photos taken inside homes, rooms and shops, and views out of a window.
+
+- `scripts/indoor.py` and `data/indoor.json`: about 90 indoor clues in 11 categories (sockets, switches, bulbs, certification marks, heating, windows and doors, floors, bathroom and kitchen, brands, view). Weak by design: ×1.3–2.5 per clue, ×3 per category, ×4 in all per country, never below ÷3.
+- `board.py indoor --mode private|window|public|street` and `board.py indoor <id>`; `next` and `check` know the mode.
+- Privacy limit in code: a private interior or window view stops at the neighbourhood. The board refuses finer candidates, `report` answers from the district level or coarser, rounds coordinates, widens the radius and writes the privacy line.
+- `references/indoor.md`, SKILL.md rule 11 and the indoor path in Step 0, `KNOWN_LIMITS.md` section 8, `tests/test_indoor.py`.
+
 ### Intake
 
 Step 1 is more accurate and its clues reach the board on their own.
