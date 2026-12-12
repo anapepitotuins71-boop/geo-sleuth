@@ -4,6 +4,8 @@ Use at Step 1 (reverse search right after `intake.py`) and again at Step 3 (sear
 
 ## 1. Reverse image search
 
+Before selecting a file in the user's browser, inspect the service account indicator. If signed in, ask once for this case and service, or use a fresh signed-out window. If the account state is unclear, use a verified signed-out session. Record each service that actually received the original or a crop (including Yandex, Baidu and Lens). Distinguish skipped searches and failures before upload. Omit account identifiers from the report.
+
 ```bash
 # Make variants first: tight crop of a distinctive object / horizontal flip / grayscale enhancement / color-cast removal; rectify rephotographed material first
 uv run scripts/imgprep.py variants photo.jpg --box 300,120,900,760 --out-dir v/

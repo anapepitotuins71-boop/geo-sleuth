@@ -2,6 +2,12 @@
 
 ## v2.2 (unreleased)
 
+### Skyline uncertainty and follow-up
+
+- Fit reports cluster separation, the accepted camera samples, R90 and wrapped heading range. View warns about foreground terrain and supports a measured camera lift.
+- Massif search generates fixed-focal observer hypotheses from elevation. Viewpoint search re-scores mapped landmarks inside the fit footprint.
+- The board imports fit areas, blocks unresolved infrastructure, uses regional admin tables first, and finalizes a report with uncertainty and upload history.
+
 ### Intake
 
 Step 1 is more accurate and its clues reach the board on their own.
