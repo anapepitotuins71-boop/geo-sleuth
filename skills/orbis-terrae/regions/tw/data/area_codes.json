@@ -9,7 +9,7 @@
    "digits_only": true,
    "ensure_prefix": "0"
   },
-  "key_pattern": "^(?:02(?=\\d{8}$)|03[2-9](?=\\d{6}$)|04[23](?=\\d{8}$)|04[78](?=\\d{6}$)|049(?=\\d{7}$)|05[23567](?=\\d{6}$)|06[235679](?=\\d{6}$)|07(?=\\d{7}$)|08[78](?=\\d{6}$)|0826(?=\\d{5}$)|082(?=\\d{6}$)|0836(?=\\d{5}$)|089(?=\\d{6}$))",
+  "key_pattern": "^(?:02(?=\\d{8}$)|03[2-9](?=\\d{6}$)|04[23](?=\\d{7}$)|04[78](?=\\d{6}$)|049(?=\\d{7}$)|05[23567](?=\\d{6}$)|06[235679](?=\\d{6}$)|07(?=\\d{7}$)|08[78](?=\\d{6}$)|0826(?=\\d{5}$)|082(?=\\d{6}$)|0836(?=\\d{5}$)|089(?=\\d{6}$))",
   "usage": "full landline number in national form: 02-xxxx-xxxx (10 digits) or 0x-xxx-xxxx (9 digits, e.g. 03-512 3456); drop a leading +886. Several cities share one code, so the key is the code plus the first digit of the subscriber number (03-5xxxxxx -> 035). A bare code is not accepted, so other countries' codes (and China's) don't match: use --country tw",
   "note": "Keys are the area code plus the first digit of the subscriber number where several areas share one code (03, 04, 05, 06), as the source describes the number ranges; codes with their own area (02, 037, 049, 07, 082, 0826, 0836, 089) stand alone. Hsinchu City and County, and Chiayi City and County, share ranges and are listed together. Rows marked disputed carry the source's remark that 07 also covers Pratas Island and the Spratly Islands; every claimant named in the fetched Wikipedia pages (Spratly Islands, Geography of Malaysia) is listed. Mobile (09x) numbers are omitted; 070 (VoIP, 8-digit subscriber numbers) and 0800/0809/020x are not geographic and do not match. The source lists operator-specific ranges (competitive operators); the table ignores operators. Some in-code ranges may be historical (source notes Chinese Wikipedia says prefixes may have been merged).",
   "miss_note": "not a Taiwanese geographic landline range: 09x mobile, 070 VoIP, 0800/0809 toll-free, or an unused range such as 031",
@@ -201,9 +201,11 @@
     "admin1": "Kaohsiung City"
    },
    {
-    "admin1": "Kaohsiung City",
-    "note": "Pratas Island (Dongsha): the source lists it under this code; administered by Taiwan, also claimed by the PRC; sovereignty contested",
-    "disputed": true
+    "admin1": "Pratas (Dongsha) Islands",
+    "note": "administered by Taiwan; sovereignty contested",
+    "disputed": true,
+    "country": "Taiwan",
+    "country_code": "TW"
    },
    {
     "admin1": "Pratas (Dongsha) Islands",

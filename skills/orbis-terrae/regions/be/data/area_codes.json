@@ -15,10 +15,10 @@
    "digits_only": true,
    "ensure_prefix": "0"
   },
-  "key_pattern": "^0\\d{8}$",
+  "key_pattern": "^0(?!800|90)\\d{8}$",
   "prefix_keys": true,
   "usage": "full 9-digit landline number in national form: 02 123 45 67, 056/12 34 56, 04 123 45 67; +32 or 0032 may lead. 10-digit 04xx numbers are mobile and not accepted. A bare code is not accepted, so other countries' 2-3 digit values don't match",
-  "note": "Geographic landline codes (1 digit for big cities, 2 for smaller) named after the main exchange town; the code covers the surrounding exchange area, so the match is a town, not an exact location. 04 is shared by Liège and Voeren. 056 reaches Kortrijk, Comines-Warneton and Mouscron. Wikipedia notes that number portability exists for landlines and mobiles, so a code may no longer match an operator or local switch; whether a ported landline keeps its area is not stated in the source, so a business with a head office elsewhere or a ported number can mislead. Mobile numbers (04 plus 6x-9x, 10 digits) are not geographic and are not in the table.",
+  "note": "Geographic landline codes (1 digit for big cities, 2 for smaller) named after the main exchange town; the code covers the surrounding exchange area, so the match is a town, not an exact location. 04 is shared by Liège and Voeren. 056 reaches Kortrijk, Comines-Warneton and Mouscron. Wikipedia notes that mobile number portability exists (the source does not discuss landlines), so a code may no longer match an operator or local switch; whether a ported landline keeps its area is not stated in the source, so a business with a head office elsewhere or a ported number can mislead. Mobile numbers (04 plus 6x-9x, 10 digits) are not geographic and are not in the table.",
   "miss_note": "not a Belgian geographic landline code in this table (mobile 04xx, 07x/0800/090x special numbers, or a code missing from the list)"
  },
  "entries": {

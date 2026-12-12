@@ -10,7 +10,7 @@
    "digits_only": true,
    "ensure_prefix": "0"
   },
-  "key_pattern": "^020(?:[129]|[3-8]\\d)(?=\\d{5,7}$)",
+  "key_pattern": "^020(?:[129](?=\\d{7}$)|[3-8]\\d(?=\\d{6}$))",
   "usage": "full fixed-line number in national form with the 2023 '020' prefix: 0201 xxx xxxx (Lagos), 02064 xxxxxx; or +234 201 xxx xxxx. A bare code, a mobile number (07x/08x/09x) or an old-format number without 020 is not accepted",
   "miss_note": "not a listed Nigerian geographic code: mobile (070/080/081/090/091), toll-free 0800, a code missing from the Wikipedia/NCC list, or a pre-2024 number written without the leading 20",
   "note": "Nigerian fixed-line codes gained a leading 20 in 2023 (grace period for both formats ended 1 January 2024), so older signs show the code without 20 and will not match. Keys are towns the code is named after; the state is the town's state, a code's real service area is not given by the source. Wikipedia lists 02031 under both Ilorin and 'Kwara' (kept as Ilorin, Kwara), 02055 under Agbor and Ubiaja, 02057 under Auchi, Igarra and Uromi, 02053 under Warri and Ughelli: each is its own row. Mobile prefixes are deliberately not included: mobile number portability (2013) means prefixes do not identify network or place.",

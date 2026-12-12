@@ -9,7 +9,7 @@
   "prefix_keys": true,
   "usage": "a whole car plate, three letters then 3-4 digits: PBA-1234, GXA-0100 (the first letter is the province of issue)",
   "note": "The first letter is the province where the plate was issued, not where the photo was taken. Motorcycle plates (letter + digits), diplomatic, military and temporary plates do not carry it and miss.",
-  "miss_note": "letter not used for a province (D, F), a plate type without a province letter, a misread letter, or a foreign plate",
+  "miss_note": "letter not used for a province (D, F), a plate type without a province letter, a misread letter, or a foreign plate EC, UY, CO, PY and BR plates share the 3-letter + digits shape: always pass --country.",
   "source": [
    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ecuador"
   ],

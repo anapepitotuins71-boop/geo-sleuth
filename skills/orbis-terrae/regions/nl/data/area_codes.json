@@ -9,7 +9,7 @@
    "digits_only": true,
    "ensure_prefix": "0"
   },
-  "key_pattern": "^0[1-57]\\d{1,2}(?=\\d{6,7}$)",
+  "key_pattern": "^0[1-57]\\d{8}$",
   "prefix_keys": true,
   "usage": "full landline number in national form (10 digits with the leading 0): 020 123 4567, 0118-123456; drop a leading +31. A bare code is not accepted",
   "note": "The source lists ONE town per code (two or more where it shows 'A / B'); since the 1995 reorganisation a code may cover several towns, so each row's town is only an example and the code also covers surrounding places. The source says geographic numbers are allocated to providers in blocks and that subscribers who switch providers keep their number (number portability); it does not state that portability moves numbers between areas, so the code is treated as a coarse location hint, weaker than it looks for numbers on VoIP or business lines. Non-geographic numbers (06 mobile, 08x, 09x) are not in the table. Town names are as the source gives them; no province mapping is claimed because the source gives none.",

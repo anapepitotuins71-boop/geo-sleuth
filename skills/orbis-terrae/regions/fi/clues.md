@@ -21,6 +21,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Fi
 - Sources: https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland
 
 ### Åland plates
+- Note: Wikipedia says Åland's vehicle code changed from FIN to AX on 13 Sep 2025, so newer EU-stripe plates may show AX.
 - Look for: plate beginning `ÅL` with five digits (since 2011; blue lettering); earlier with 3 letters and 1 to 3 digits
 - Points to: Åland
 - Strength: medium (single source); shows registration, not position

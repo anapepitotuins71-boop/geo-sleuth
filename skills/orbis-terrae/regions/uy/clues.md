@@ -9,7 +9,7 @@ Not included, on purpose: a phone area-code table (Uruguay abolished national lo
 ### Mercosur plate format
 - Look for: white plate, black characters in FE-Schrift, a blue band across the top with the country name, flag and Mercosur logo; serial `ABC 1234` (motorcycles `ABC` over `123`)
 - Points to: Uruguay (or another Mercosur member; the standard is shared)
-- Strength: weak for the country alone (shared design); strong in combination with the department letter and the Uruguayan name in the band (single source)
+- Strength: weak for the country alone (shared design); medium in combination with the department letter and the Uruguayan name in the band (single source)
 - Counterexamples: the same plate design is used across Mercosur countries; older pre-2016 plates and Salto's earlier 3-letter/3-digit format differ
 - Sources: https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uruguay
 

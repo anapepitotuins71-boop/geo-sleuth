@@ -16,7 +16,7 @@
    "digits_only": true,
    "ensure_prefix": "0"
   },
-  "key_pattern": "^0[1-689]\\d{6,8}$",
+  "key_pattern": "^0(?!900|939|944|99)[1-689]\\d{6,8}$",
   "prefix_keys": true,
   "usage": "full landline number in national form (8-10 digits): 08-123 456 78, 031 123 456, 0510-12345; +46 or 0046 may lead. 07x mobile numbers are not accepted. A bare code is not accepted, so other countries' 2-4 digit values don't match",
   "note": "Geographic landline codes (2-4 digits including the leading 0), named after the main exchange town or towns of the area; a key joined by hyphens in the source lists every town. Larger towns have shorter codes. The source page is a 2018 snapshot (PTS numbering plan dated 2018-07-04); codes can have been merged since. It does not discuss number portability, so a ported or company-held landline may not match its location. 010 (geographically independent), 020/077 (toll-free/special), 07x mobile and the few mobile blocks that sit in the table are excluded.",

@@ -63,5 +63,18 @@
   "kind": "area-code",
   "value": "031-234567",
   "expect": []
+ },
+ {
+  "kind": "area-code",
+  "value": "04-2345-6789",
+  "expect": [
+   {
+    "admin1": "Miaoli County",
+    "admin2": "Zhuolan"
+   },
+   {
+    "admin1": "Taichung City"
+   }
+  ]
  }
 ]

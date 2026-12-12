@@ -9,7 +9,7 @@
   "prefix_keys": true,
   "usage": "a whole current-format plate (ABC 1234, or ABC 123 for motorcycles): only the first letter is used, e.g. SBA 1234, A BC 4321",
   "note": "The first letter is the department where the vehicle was registered, not where the photo was taken. Older pre-2001 departmental plates and Salto's/Maldonado's own earlier formats differ and may miss. The Wikipedia page notes S is also used on government and other centrally issued plates. Uruguay has no area-code table: national long-distance dialling and area codes were abolished in 2010.",
-  "miss_note": "letter after S (not a Uruguayan departmental letter), a plate of another country, or an old-format plate",
+  "miss_note": "letter after S (not a Uruguayan departmental letter), a plate of another country, or an old-format plate EC, UY, CO, PY and BR plates share the 3-letter + digits shape: always pass --country.",
   "source": [
    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uruguay"
   ],
