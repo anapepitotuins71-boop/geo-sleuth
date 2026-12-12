@@ -149,6 +149,28 @@ def normalize(value: str, spec: dict) -> str:
     return v
 
 
+def _foreign_international(value: str, spec: dict) -> bool:
+    """A number table (digits_only) given a value that still starts with '+' after strip and drop_prefix: the '+' says the
+    digits begin with a country code, and drop_prefix didn't recognise it as this country's. digits_only used to drop the
+    '+' and read the country code as an area code (+90 212 … → CN 0902, +44 20 … → TR 0442). Tables whose ensure_prefix is
+    their own country code (KG 996, TJ 992, TM 993, UZ 998) still take their own +code."""
+    if not spec.get("digits_only"):
+        return False
+    v = unicodedata.normalize("NFKC", value or "") if spec.get("fullwidth", True) else (value or "")
+    for ch in spec.get("strip", " "):
+        v = v.replace(ch, "")
+    dp = spec.get("drop_prefix")
+    for pre in (dp if isinstance(dp, list) else []):
+        if isinstance(pre, str) and pre and v.startswith(pre):
+            v = v[len(pre):]
+            break
+    v = v.strip()
+    if not v.startswith("+"):
+        return False
+    own = str(spec.get("ensure_prefix") or "")
+    return not (own.strip("0") and re.sub(r"\D", "", v).startswith(own))
+
+
 def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
     """Look a value up in one pack's prefix table.
     Returns {"status": ok|no_match|not_applicable|unsupported, "matches": [...], "note", "source", "fetched"}.
@@ -163,6 +185,11 @@ def prefix_lookup(pack: dict, kind: str, value: str) -> dict:
     meta = t.get("_meta", {})
     src = ", ".join(meta.get("source") or []) if isinstance(meta.get("source"), list) else str(meta.get("source", ""))
     base = {"source": src, "fetched": meta.get("fetched", "")}
+    if _foreign_international(value, meta.get("normalize") or {}):
+        note = f"'{value}' is written with another country's international prefix, not in the {pack['code']} {kind} format"
+        if meta.get("usage"):
+            note += f"; this table takes: {meta['usage']}"
+        return {"status": "not_applicable", "matches": [], "note": note, **base}
     v = normalize(value, meta.get("normalize") or {})
     target = v
     if meta.get("key_pattern"):

@@ -101,9 +101,20 @@ def _load(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def _write_atomic(p: Path, text: str) -> None:
+    """Write a temp file next to p, then rename it over p: an interrupted write (Ctrl-C, full disk, a killed agent)
+    leaves the previous file whole instead of a truncated board.json that every later command fails to read."""
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, p)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def _save(p: Path, b: dict) -> None:
     b["updated"] = datetime.now().isoformat(timespec="seconds")
-    p.write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
+    _write_atomic(p, json.dumps(b, ensure_ascii=False, indent=1))
 
 
 def _find(b: dict, name: str) -> str:
@@ -142,13 +153,44 @@ def _pages(bb: list[float], zoom: int, cell: int, cols: int) -> int:
     return math.ceil(r * c / (cols * cols))
 
 
-def _inherited(b: dict, name: str, own_clues: set[str]) -> list[dict]:
+def _resolve_parent(b: dict, parent: str | None, level: str | None = None) -> str | None:
+    """The board key a typed parent name refers to: the exact key, else the one candidate whose name matches it ignoring
+    spaces, brackets and generic suffixes (深圳 → 深圳市), coarser than `level` when given. Unknown names are kept as typed
+    (the parent may not be on the board)."""
+    if not parent or parent in b["candidates"]:
+        return parent
+    li = LEVELS.index(level) if level in LEVELS else len(LEVELS)
+    hits = [k for k, c in b["candidates"].items() if _norm(k) == _norm(parent) and LEVELS.index(c["level"]) < li]
+    return hits[0] if len(hits) == 1 else parent
+
+
+def _parents(b: dict) -> dict[str, str]:
+    """Candidate → the candidate it sits under. The stored parent is resolved like `_resolve_parent` (boards from v2.1
+    stored it as typed, so 南山区 under "深圳" never reached 深圳市); a candidate without a parent that carries a country
+    code sits under that country's country-level candidate."""
+    out: dict[str, str] = {}
+    countries = {}
+    for k, c in b["candidates"].items():
+        if c["level"] == "country":
+            code = c.get("country") or (regions.resolve(k.split(" (")[0]) or {}).get("code")
+            if code:
+                countries.setdefault(code, []).append(k)
+    for k, c in b["candidates"].items():
+        par = _resolve_parent(b, c.get("parent"), c["level"])
+        if not par and c["level"] != "country" and len(countries.get(c.get("country"), [])) == 1:
+            par = countries[c["country"]][0]
+        if par in b["candidates"] and par != k:
+            out[k] = par
+    return out
+
+
+def _inherited(b: dict, name: str, own_clues: set[str], parents: dict[str, str] | None = None) -> list[dict]:
     """Support flows up, refutation doesn't: a point that matches supports its road, a point that doesn't match says nothing about the rest of the road.
     Per clue the strongest supporting evidence among descendants, for clues the candidate has no evidence of its own."""
     kids: dict[str, list[str]] = {}
-    for n, c in b["candidates"].items():
-        if c.get("parent") and c.get("status") != "excluded":
-            kids.setdefault(c["parent"], []).append(n)
+    for n, par in (_parents(b) if parents is None else parents).items():
+        if b["candidates"][n].get("status") != "excluded":
+            kids.setdefault(par, []).append(n)
     seen, todo, best = {name}, list(kids.get(name, [])), {}
     while todo:
         n = todo.pop()
@@ -164,6 +206,7 @@ def _inherited(b: dict, name: str, own_clues: set[str]) -> list[dict]:
 
 def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
     rows = []
+    parents = _parents(b)
     for name, c in b["candidates"].items():
         if c["level"] != level:
             continue
@@ -172,11 +215,13 @@ def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
             prior = max(_bbox_km2(c["bbox"]), 1.0)
         logit = math.log(prior) + math.log(max(c.get("prior", 1.0), 1e-9))
         ev = [e for e in b["evidence"] if e["candidate"] == name]
-        ev += _inherited(b, name, {e["clue"] for e in ev})
+        ev += _inherited(b, name, {e["clue"] for e in ev}, parents)
         for e in ev:
             logit += math.log(max(e["lr"], 1e-9))
         rows.append({"name": name, "logit": logit, "n_ev": len(ev),
                      "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")),
+                     # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support
+                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed")),
                      "excluded": c.get("status") == "excluded", "c": c, "ev": ev})
     open_rows = [r for r in rows if not r["excluded"]]
     if open_rows:
@@ -199,6 +244,43 @@ def _frontier(b: dict) -> str | None:
         if any(c["level"] == lv and c.get("status") != "excluded" for c in b["candidates"].values()):
             return lv
     return None
+
+
+def _frontier_rows(b: dict, prior_by: str) -> tuple[str | None, list[dict], list[dict]]:
+    """(level, rows the main answer is taken from, every open alternative at that level).
+    Levels are walked coarse to fine: a candidate is in the running only when each candidate above it on the board
+    (its parent chain) is open and tied for first place at its own level. Without this, a well-supported area inside
+    a district at 2%, or inside an excluded district, became the main answer just because it is the finest level.
+    When no candidate at the frontier level is in the running, the main answer comes from the nearest coarser level."""
+    lv = _frontier(b)
+    if not lv:
+        return None, [], []
+    parents = _parents(b)
+    cand = b["candidates"]
+
+    def ancestors(name: str) -> list[str]:
+        out, seen, cur = [], {name}, parents.get(name)
+        while cur and cur not in seen:
+            out.append(cur)
+            seen.add(cur)
+            cur = parents.get(cur)
+        return out
+
+    tops: dict[str, set[str]] = {}
+    running: dict[str, list[dict]] = {}
+    alive: dict[str, list[dict]] = {}
+    for l in LEVELS[: LEVELS.index(lv) + 1]:
+        rows = [r for r in _scores(b, l, prior_by) if not r["excluded"]]
+        alive[l] = [r for r in rows if not any(cand[a].get("status") == "excluded" for a in ancestors(r["name"]))]
+        running[l] = [r for r in alive[l] if all(cand[a]["level"] not in tops or a in tops[cand[a]["level"]]
+                                                 for a in ancestors(r["name"]))]
+        best = running[l][0]["share"] if running[l] else 0.0
+        tops[l] = {r["name"] for r in running[l] if r["share"] >= best * (1 - 1e-9)}
+    for l in reversed(LEVELS[: LEVELS.index(lv) + 1]):
+        if running[l]:
+            return l, running[l], alive[l]
+    rows = [r for r in _scores(b, lv, prior_by) if not r["excluded"]]
+    return lv, rows, rows
 
 
 def _cost_of(c: dict, args) -> tuple[int | None, str]:
@@ -279,6 +361,10 @@ def _read_from(path: Path, radius: float) -> list[tuple[str, dict]]:
                 rows.append((name, {"center": c or [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2], "bbox": bb}))
             elif c:
                 rows.append((name, {"center": c, "bbox": _bbox_around(float(c[0]), float(c[1]), radius)}))
+            else:
+                # gazetteer.py children lists areas found only in a pack's admin table with bbox null: still candidates
+                # (hard rule 5: the whole category), just without an extent yet
+                rows.append((name, {"center": None, "bbox": None}))
 
     if isinstance(d, dict) and d.get("type") == "FeatureCollection":
         for i, f in enumerate(d.get("features", []), 1):
@@ -316,6 +402,8 @@ def cmd_add(args, p: Path) -> None:
         sys.exit(f"--level must be one of {LEVELS}")
     if not args.names and not args.from_:
         sys.exit("Give candidate names, or --from a file (poi.py --out, gazetteer.py --out, GeoJSON from osm.py geom)")
+    # Store the parent's board key, not the spelling typed: support only flows up to a parent whose key matches
+    args.parent = _resolve_parent(b, args.parent, args.level)
     if args.from_:
         rows = _read_from(Path(args.from_), args.radius)
         if not rows:
@@ -335,6 +423,10 @@ def cmd_add(args, p: Path) -> None:
         hints = [h for k in added for h in [_skip_hint(b, k)] if h]
         if hints:
             print(f"NOTE {hints[0]}" + (f" (and {len(hints) - 1} more)" if len(hints) > 1 else ""))
+        no_ext = [k for k in added if not b["candidates"][k].get("bbox")]
+        if no_ext:
+            print(f"NOTE {len(no_ext)} without coordinates ({', '.join(no_ext[:5])}{' …' if len(no_ext) > 5 else ''}): "
+                  f"give them an extent with `board.py urban` or `scan-bbox`")
         print(f"Added {n} {LEVEL_LABEL[args.level]} candidates from {args.from_} ({len(rows)} read; duplicate names skipped). "
               f"Same names under another parent get the parent in the key. All on the board with a uniform prior: record evidence for every one you look at (record --against too when it doesn't match); check lists the ones not looked at.")
     for raw in args.names:
@@ -388,6 +480,7 @@ def cmd_children(args, p: Path) -> None:
         sys.exit("gazetteer failed; its messages are above")
     kids = json.loads((p.parent / ".gz_children.json").read_text(encoding="utf-8"))
     as_level, why = _child_level(b, args, out)
+    parent_key = _resolve_parent(b, args.parent, as_level)
     # Stable ids from a region pack's admin table, so lookups (plates, area codes) land on these same candidates
     pk, local = regions.admin_children(args.parent, b.get("country"))
     by_local = {}
@@ -398,10 +491,10 @@ def cmd_children(args, p: Path) -> None:
     n = 0
     for raw, k in kids.items():
         cid = by_local.get(_norm(raw))
-        name = _slot(b, raw, args.parent, cid, as_level)
+        name = _slot(b, raw, parent_key, cid, as_level)
         if not name:
             continue
-        b["candidates"][name] = {"level": as_level, "parent": args.parent, "bbox": k.get("bbox"), "scan_bbox": None,
+        b["candidates"][name] = {"level": as_level, "parent": parent_key, "bbox": k.get("bbox"), "scan_bbox": None,
                                  "prior": 1.0, "status": "open", "note": k.get("note", ""), "osm_id": k.get("osm_id"),
                                  "country": pk["code"] if pk else b.get("country"), "cid": cid}
         n += 1
@@ -468,7 +561,10 @@ def _parse_lr(items: list[str] | None, default: float | None) -> list[tuple[str,
     for it in items or []:
         if ":" in it:
             name, v = it.rsplit(":", 1)
-            out.append((name, float(v)))
+            try:
+                out.append((name, float(v)))
+            except ValueError:
+                sys.exit(f"'{it}': the part after the last ':' must be a likelihood ratio, e.g. {name}:5")
         elif default is not None:
             out.append((it, default))
         else:
@@ -496,7 +592,12 @@ def cmd_evidence(args, p: Path) -> None:
         sys.exit(f"No clue {args.clue}; run `board.py clue` first")
     cl = b["clues"][args.clue]
     cap = LR_CAP[cl["status"]]
-    pairs = _parse_lr(args.for_, 3.0) + [(n, v) for n, v in _parse_lr(args.against, 1 / 3)]
+    fors, againsts = _parse_lr(args.for_, 3.0), _parse_lr(args.against, 1 / 3)
+    # The direction is in the flag: --against X:4 used to be recorded as support ×4, --for X:0.3 as opposition
+    wrong = [f"--for {n}:{v:g}" for n, v in fors if v < 1] + [f"--against {n}:{v:g}" for n, v in againsts if v > 1]
+    if wrong:
+        sys.exit(f"{', '.join(wrong)}: --for takes a likelihood ratio ≥ 1 and --against one ≤ 1 (3× less likely is --against X:0.33). Nothing recorded.")
+    pairs = fors + againsts
     if not pairs:
         sys.exit("Give at least one --for name:likelihood_ratio or --against name:likelihood_ratio")
     clipped, replaced = [], []
@@ -550,9 +651,9 @@ def cmd_exclude(args, p: Path) -> None:
             sys.exit("--covers must parse to coordinates: 'lat,lon' (single point) or 'lat,lon:lat,lon' (span)")
         r = _covers_ratio(c, pts)
         if r is not None and r[0] < COVERS_MIN:
-            cov_m = _cov_span_m(pts[0], pts[-1]) if len(pts) >= 2 else 0.0
+            cov_m = r[0] * r[1]
             sys.exit(
-                f"--covers covers only about {r[0]:.0%} of {cname} (evidence {cov_m:.0f} m / candidate extent diagonal {r[1]:.0f} m): "
+                f"--covers covers only about {r[0]:.0%} of {cname} (evidence inside it {cov_m:.0f} m / candidate extent diagonal {r[1]:.0f} m): "
                 f"not enough to exclude the whole thing. Add comparison images for the remaining stretches before excluding, or down-weight first: "
                 f"board.py evidence --clue {args.clue} --against {cname}:0.34 --file {args.computed}")
     c["status"] = "excluded"
@@ -648,11 +749,10 @@ def cmd_next(args, p: Path) -> None:
               f"two or three kinds of infrastructure: `osm.py near`. Record a result that actually tests the clue with "
               f"`board.py clue '<result>' --kind corridor --status computed --file <output> --resolves <clue-id>` "
               f"(repeat --resolves for each clue tested).")
-    lv = _frontier(b)
+    lv, rows, _ = _frontier_rows(b, args.prior_by)
     if not lv:
         print("No candidates. First do Step 1 (lookup clues) or Step 2 (coarse location from the environment) and list the candidates in full (board.py children)")
         return
-    rows = [r for r in _scores(b, lv, args.prior_by) if not r["excluded"]]
     top = rows[0]
     second = rows[1] if len(rows) > 1 else None
     unused = [k for k, c in b["clues"].items() if not c["used"]]
@@ -662,7 +762,7 @@ def cmd_next(args, p: Path) -> None:
         pending = ", ".join(f"{k}({b['clues'][k]['kind']})" for k in unused)
         print(f"Clues not used yet: {pending} → evidence or apply first")
     separable = (not second) or (top["share"] >= 0.7 and top["share"] / max(second["share"], 1e-9) >= 3)
-    if separable and top["n_verified"] == 0 and second:
+    if separable and top["n_support"] == 0 and second:
         print(f"{top['name']} leads but has no verified evidence at all (read/computed); it's built from inferences only: do one cheap verification before scanning.")
     if separable:
         pages, src = _cost_of(top["c"], args)
@@ -731,8 +831,32 @@ def _covers_ratio(c: dict, pts: list[tuple[float, float]]) -> tuple[float, float
     diag = _cov_span_m((sw, ww), (nn, ee))
     if diag <= 1.0:
         return None
-    cov = _cov_span_m(pts[0], pts[-1]) if len(pts) >= 2 else 0.0
+    seg = _clip(pts[0], pts[-1], (sw, ww, nn, ee)) if len(pts) >= 2 else None
+    # Only the part of the span inside the candidate counts: a long span somewhere else (another road, a typo) used to
+    # "cover" a short road it never touched
+    cov = _cov_span_m(*seg) if seg else 0.0
     return cov / diag, diag
+
+
+def _clip(a: tuple[float, float], z: tuple[float, float], bb: tuple[float, float, float, float],
+          pad_m: float = 30) -> tuple[tuple[float, float], tuple[float, float]] | None:
+    """The part of segment a→z inside bbox (s, w, n, e) padded by pad_m (a road's bbox is thin across it), or None."""
+    s, w, n, e = bb
+    lat = (s + n) / 2
+    dy, dx = pad_m / 110574, pad_m / (111320 * max(math.cos(math.radians(lat)), 1e-6))
+    s, w, n, e = min(s, n) - dy, min(w, e) - dx, max(s, n) + dy, max(w, e) + dx
+    t0, t1 = 0.0, 1.0
+    for p0, d, lo, hi in ((a[0], z[0] - a[0], s, n), (a[1], z[1] - a[1], w, e)):
+        if abs(d) < 1e-15:
+            if not lo <= p0 <= hi:
+                return None
+            continue
+        u, v = (lo - p0) / d, (hi - p0) / d
+        t0, t1 = max(t0, min(u, v)), min(t1, max(u, v))
+        if t0 > t1:
+            return None
+    return ((a[0] + t0 * (z[0] - a[0]), a[1] + t0 * (z[1] - a[1])),
+            (a[0] + t1 * (z[0] - a[0]), a[1] + t1 * (z[1] - a[1])))
 
 
 def _unseen(rows: list[dict], lv: str) -> list[str]:
@@ -821,21 +945,20 @@ def cmd_check(args, p: Path) -> None:
             if hint:
                 ok = False
                 print(f"  FAIL {hint}")
-    lv = _frontier(b)
+    lv, rows, alive = _frontier_rows(b, args.prior_by)
     if lv:
-        rows = [r for r in _scores(b, lv, args.prior_by) if not r["excluded"]]
         top = rows[0]
-        if top["n_verified"] == 0:
+        if top["n_support"] == 0:
             ok = False
-            print(f"  FAIL main answer {top['name']} has no read/computed evidence, only observations and inferences: you can't claim this level or finer")
+            print(f"  FAIL main answer {top['name']} has no read/computed evidence supporting it, only observations, inferences or opposition: you can't claim this level or finer")
         else:
             print(f"  ok   main answer {top['name']}: {top['n_ev']} pieces of evidence, {top['n_verified']} verified")
-        weak = [r["name"] for r in rows[1:] if r["share"] >= 0.15]
+        weak = [r["name"] for r in alive if r["name"] != top["name"] and r["share"] >= 0.15]
         if weak:
             print(f"  WARN alternatives with share ≥15% remain: {', '.join(weak)} → write them into alternatives with a discriminating test; no midpoint")
-        unseen = _unseen(rows, lv)
+        unseen = _unseen(alive, lv)
         if unseen:
-            print(f"  WARN {len(unseen)}/{len(rows)} {LEVEL_LABEL[lv]} candidates have no evidence at all, i.e. were never looked at: "
+            print(f"  WARN {len(unseen)}/{len(alive)} {LEVEL_LABEL[lv]} candidates have no evidence at all, i.e. were never looked at: "
                   f"{', '.join(unseen[:10])}{' …' if len(unseen) > 10 else ''} → look at each; record evidence --against even when it doesn't match; "
                   f"unseen ones don't count as excluded; state this in the conclusion")
         down = [(e["candidate"], e["clue"]) for e in b["evidence"]
@@ -869,26 +992,25 @@ def cmd_check(args, p: Path) -> None:
 
 def cmd_report(args, p: Path) -> None:
     b = _load(p)
-    lv = _frontier(b)
+    lv, rows, alive = _frontier_rows(b, args.prior_by)
     rep = {"candidate_levels": {}, "main": None, "alternatives": [], "excluded": [], "unused_clues": [],
            "downweighted_not_excluded": [], "falsify": b["falsify"]}
     for l2 in LEVELS:
-        rows = _scores(b, l2, args.prior_by)
-        if rows:
+        lrows = _scores(b, l2, args.prior_by)
+        if lrows:
             rep["candidate_levels"][l2] = [{"name": r["name"], "share": round(r["share"], 3), "evidence": r["n_ev"],
-                                            "verified": r["n_verified"], "excluded": r["excluded"]} for r in rows]
+                                            "verified": r["n_verified"], "excluded": r["excluded"]} for r in lrows]
     if lv:
-        rows = [r for r in _scores(b, lv, args.prior_by) if not r["excluded"]]
         top = rows[0]
         rep["main"] = {"level": lv, "name": top["name"], "share": round(top["share"], 3),
                        "evidence": [{"clue": b["clues"][e["clue"]]["text"], "status": b["clues"][e["clue"]]["status"],
                                      "lr": e["lr"], "why": e["why"], "file": e["file"], **({"via": e["via"]} if e.get("via") else {})}
                                     for e in top["ev"]]}
-        for r in rows[1:]:
-            if r["share"] >= 0.05:
+        for r in alive:
+            if r["name"] != top["name"] and r["share"] >= 0.05:
                 rep["alternatives"].append({"name": r["name"], "share": round(r["share"], 3),
                                             "how_to_separate": "run one cheap test on both together (terrain/livery/municipal fixtures/water template), or scan the first 3 pages of each built-up area"})
-        rep["unexamined"] = _unseen(rows, lv)
+        rep["unexamined"] = _unseen(alive, lv)
     rep["level_gaps"] = [h for n, c in b["candidates"].items() if c.get("status") != "excluded"
                          and any(e["candidate"] == n and e["lr"] > 1 for e in b["evidence"]) for h in [_skip_hint(b, n)] if h]
     for name, c in b["candidates"].items():
@@ -915,7 +1037,7 @@ def cmd_report(args, p: Path) -> None:
                 [x for x in base.get("alternatives", []) if not isinstance(x, str) or "(share " not in x]
         base["excluded"] = [f"{x['name']}: {x['why']} ({x['computed']})" for x in rep["excluded"]] or base.get("excluded", [])
         base["unused_clues"] = rep["unused_clues"] or base.get("unused_clues", [])
-        mp.write_text(json.dumps(base, ensure_ascii=False, indent=1), encoding="utf-8")
+        _write_atomic(mp, json.dumps(base, ensure_ascii=False, indent=1))
         print(f"Merged into {mp} (board field + alternatives/excluded/unused_clues)")
     print(json.dumps(rep, ensure_ascii=False, indent=1)[:4000])
     for w in rep["level_gaps"] + ([rep["main_mismatch"]] if rep.get("main_mismatch") else []):
@@ -1003,6 +1125,10 @@ def _country_key(b: dict, m: dict) -> str | None:
 
 def cmd_apply(args, p: Path) -> None:
     b = _load(p)
+    if not args.lr > 1:
+        sys.exit(f"--lr {args.lr:g}: a lookup's likelihood ratio for the places it names must be > 1 (the others get 1/lr). Nothing recorded.")
+    if args.clue and args.clue not in b["clues"]:
+        sys.exit(f"No clue {args.clue}; run `board.py clue` first, or leave --clue out to record the lookup as a new read clue")
     cl = HERE / "clues.py"
     country = args.country or b.get("country")
     # The country context only narrows region-pack lookups. Global kinds read --country as an observation target
@@ -1018,9 +1144,18 @@ def cmd_apply(args, p: Path) -> None:
         sys.exit(f"clues.py output isn't JSON: {r.stdout[:300]}")
     matches = d.get("matches") or []
     kid = args.clue
+    text = f"{args.kind} {args.value}"
+    if not kid:
+        # Re-running the same lookup is the same clue: a second clue would multiply its likelihood ratio in again
+        kid = next((k for k, c in b["clues"].items() if c.get("text") == text and c.get("kind") == args.kind
+                    and c.get("status") == "read"), None)
+        if kid:
+            print(f"Reusing clue {kid} ({text}): the same lookup counts once. A second, independent sighting is a new clue: `board.py clue` first, then `apply --clue`.")
+            if args.file and not b["clues"][kid].get("file"):
+                b["clues"][kid]["file"] = args.file
     if not kid:
         kid = f"K{len(b['clues']) + 1}"
-        b["clues"][kid] = {"text": f"{args.kind} {args.value}", "kind": args.kind, "status": "read",
+        b["clues"][kid] = {"text": text, "kind": args.kind, "status": "read",
                            "file": args.file or "", "source": d.get("source", ""), "used": False}
     if not matches:
         what = {"unsupported": "Lookup not supported",
@@ -1029,7 +1164,11 @@ def cmd_apply(args, p: Path) -> None:
         print(f"{what}: {d.get('note', '')}. Clue {kid} recorded, no evidence added.")
         _save(p, b)
         return
-    lr = args.lr
+    # Hard rule 9: the clue's status caps the ratio, also when apply scores an observed or inferred clue given with --clue
+    cap = LR_CAP.get(b["clues"][kid]["status"], 50.0)
+    lr = min(args.lr, cap)
+    if lr < args.lr:
+        print(f"Clue {kid} is \"{b['clues'][kid]['status']}\": likelihood ratio clamped {args.lr:g}→{lr:g} (others 1/{lr:g}).")
     touched: dict[tuple[str, str], None] = {}
     why = f"lookup {args.kind}={args.value}"
 
@@ -1098,6 +1237,13 @@ def cmd_log(args, p: Path) -> None:
     b = _load(p)
     print("\n".join(b.get("log", [])[-args.n:]))
     print(f"\n{len(b['clues'])} clues, {len(b['evidence'])} pieces of evidence, {len(b['candidates'])} candidates")
+
+
+def _neg_coords(argv: list[str]) -> list[str]:
+    """argparse reads a value like -33.9,151.1,-33.8,151.3 as an option name and stops with "expected one argument", so
+    --bbox, --covers and scan-bbox failed for every place south of the equator (or a bbox written west-first).
+    A leading space makes it a plain value; float() and _parse_covers ignore it."""
+    return [" " + a if re.match(r"^-\d[\d.]*([,:]\s*-?[\d.]+)+$", a) else a for a in argv]
 
 
 def main() -> None:
@@ -1205,7 +1351,7 @@ def main() -> None:
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)
 
-    args = ap.parse_args()
+    args = ap.parse_args(_neg_coords(sys.argv[1:]))
     p = args.board
     fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,

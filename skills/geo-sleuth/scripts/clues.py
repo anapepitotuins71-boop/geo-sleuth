@@ -50,8 +50,19 @@ DATA = Path(__file__).parent.parent / "data"
 GLOBAL_TABLES = ("calling_codes", "driving_side", "territories", "country_names")
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")
 
-CONTINENT_ZH = {"亚洲": ["Asia"], "欧洲": ["Europe"], "非洲": ["Africa"], "大洋洲": ["Oceania"], "北美洲": ["Northern America", "North America"],
-                "南美洲": ["South America"], "美洲": ["Americas"], "加勒比": ["Caribbean"], "中美洲": ["Central America"], "南极洲": ["Antarctica"]}
+# Continent words → the UN region/subregion names the territories table uses. North America as a continent is the UN's
+# "Northern America" plus the Caribbean and Central America: "North America" alone matched none of them, so
+# `territories France --continent "North America"` came back empty. Keys are compared case- and accent-folded.
+_NORTH_AMERICA = ["Northern America", "Caribbean", "Central America"]
+CONTINENT_ZH = {"亚洲": ["Asia"], "欧洲": ["Europe"], "非洲": ["Africa"], "大洋洲": ["Oceania"], "北美洲": _NORTH_AMERICA,
+                "南美洲": ["South America"], "美洲": ["Americas"], "加勒比": ["Caribbean"], "中美洲": ["Central America"], "南极洲": ["Antarctica"],
+                "north america": _NORTH_AMERICA, "northern america": ["Northern America"], "america del norte": _NORTH_AMERICA,
+                "norteamerica": _NORTH_AMERICA, "norte america": _NORTH_AMERICA,
+                "america del sur": ["South America"], "sudamerica": ["South America"], "suramerica": ["South America"],
+                "sur america": ["South America"], "america": ["Americas"], "las americas": ["Americas"],
+                "centroamerica": ["Central America"], "america central": ["Central America"], "caribe": ["Caribbean"],
+                "europa": ["Europe"], "africa": ["Africa"], "oceania": ["Oceania"], "australia": ["Oceania"], "asia": ["Asia"],
+                "antartida": ["Antarctica"]}
 
 # ---------------------------------------------------------------- read/write
 
@@ -76,6 +87,9 @@ def lookup_calling_code(value: str) -> dict:
         code = digits[:L]
         # shared codes like 1 and 7: look at the area code that follows. Some codes (599, 672) exist only as "599-9" style keys
         subs = [k for k in d if k.startswith(code + "-") and digits[L:].startswith(k.split("-")[1])]
+        if not subs and code not in d and not digits[L:]:
+            # The code alone ("+599", "+672"), which the table only lists with what follows: every place that shares it
+            subs = [k for k in d if k.startswith(code + "-")]
         if code in d or subs:
             hits = [h for k in subs for h in d[k]] if subs else d[code]
             return _result("calling-code", value, [{"country": h["country"], "utc": h.get("utc", ""), "note": ""} for h in hits], src, fetched)
@@ -102,6 +116,16 @@ def _country_en(name: str) -> str:
     return n
 
 
+SIDE_WORDS = {"left": ("l", "left", "lht", "left-hand", "左", "靠左", "izquierda", "izq", "gauche", "esquerda", "links", "sinistra"),
+              "right": ("r", "right", "rht", "right-hand", "右", "靠右", "derecha", "der", "droite", "direita", "rechts", "destra")}
+
+
+def _side(value: str | None) -> str | None:
+    v = regions.fold_name((value or "").strip()).replace(" ", "-")
+    v = re.sub(r"-?(traffic|hand|side|drive|driving)$", "", v) if v not in SIDE_WORDS["left"] + SIDE_WORDS["right"] else v
+    return next((side for side, words in SIDE_WORDS.items() if v in words), None)
+
+
 def lookup_driving_side(value: str | None, country: str | None) -> dict:
     d = load("driving_side")
     src, fetched = d["_meta"]["source"][0], d["_meta"]["fetched"]
@@ -113,7 +137,13 @@ def lookup_driving_side(value: str | None, country: str | None) -> dict:
             return _result("driving-side", country, [], src, fetched, "country name not in the table; try the English name")
         k, v = hit
         return _result("driving-side", country, [{"country": k, "side": v["side"], "note": v.get("note", "")}], src, fetched)
-    side = "left" if (value or "").lower().startswith(("l", "左")) else "right"
+    side = _side(value)
+    if not side:
+        # Anything that wasn't "l…" used to mean right: "izquierda" or a country name ("driving-side Japan") returned the
+        # right-hand countries, and board.py apply put all of them on the board as supported candidates
+        return _result("driving-side", value or "", [], src, fetched,
+                       "the value must be the side seen in the photo: left or right (also izquierda/derecha, 左/右, gauche/droite…); "
+                       "for one country's side use --country <name>", status="not_applicable")
     ms = [{"country": k, "side": v["side"], "note": v.get("note", "")} for k, v in d.items() if k != "_meta" and v["side"] == side]
     return _result("driving-side", side, ms, src, fetched)
 
@@ -127,7 +157,8 @@ def lookup_territories(value: str, continent: str | None) -> dict:
         return _result("territories", value, [], src, fetched, "sovereign state not in the table (or it has no territories); former colonies are not in this table")
     items = [it for k in sovs for it in d["by_sovereign"][k]]
     if continent:
-        keys = [x.lower() for x in CONTINENT_ZH.get(continent, [continent])]
+        c = continent.strip()
+        keys = [x.lower() for x in CONTINENT_ZH.get(c) or CONTINENT_ZH.get(regions.fold_name(c)) or [c]]
         items = [it for it in items if any(k in (it["region"] + " " + it["subregion"]).lower() for k in keys)]
     return _result("territories", value, [{"country": it["name"], "continent": it["region"], "subregion": it["subregion"],
                                            "note": f"{it['status']}; sovereign state {it['sovereign']}"} for it in items], src, fetched)

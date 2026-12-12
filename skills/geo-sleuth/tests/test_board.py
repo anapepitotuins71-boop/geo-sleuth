@@ -287,5 +287,172 @@ class LevelGapTests(unittest.TestCase):
         self.run_board("move", "A ST 100", "--parent", "spot4", ok=False)
 
 
+class V22CriticalFixes(unittest.TestCase):
+    """v2.2 audit: wrong main answers, unclamped or inverted likelihood ratios, crashes on common inputs, torn writes."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.path = self.root / "board.json"
+        self.out = self.root / "calc.json"
+        self.out.write_text("{}", encoding="utf-8")
+        run = CorridorPendingTests.run_board
+        self.run_board = lambda *a, ok=True: run(self, *a, ok=ok)
+        self.run_board("init", "--photo", "photo.jpg")
+
+    def read_board(self):
+        return json.loads(self.path.read_text(encoding="utf-8"))
+
+    def lr(self, clue):
+        return {e["candidate"]: e["lr"] for e in self.read_board()["evidence"] if e["clue"] == clue}
+
+    def report_main(self):
+        out = self.root / "result.json"
+        self.run_board("report", "--merge", str(out))
+        return json.loads(out.read_text(encoding="utf-8"))["board"]["main"]
+
+    def computed(self, text="computed result"):
+        self.run_board("clue", text, "--kind", "terrain", "--status", "computed", "--file", str(self.out))
+        return f"K{len(self.read_board()['clues'])}"
+
+    def test_southern_hemisphere_coordinates_are_values_not_options(self):
+        self.run_board("add", "Sydney", "--level", "district", "--bbox", "-33.95,151.10,-33.80,151.30")
+        self.run_board("add", "Perth", "--level", "district", "--bbox", "-32.05,115.80,-31.90,115.95")
+        self.assertEqual(self.read_board()["candidates"]["Sydney"]["bbox"], [-33.95, 151.10, -33.80, 151.30])
+        self.run_board("scan-bbox", "Sydney", "--bbox", "-33.90,151.15,-33.85,151.25")
+        k = self.computed()
+        self.run_board("exclude", "Perth", "--clue", k, "--computed", str(self.out), "--covers", "-32.05,115.80:-31.90,115.95")
+        self.assertEqual(self.read_board()["candidates"]["Perth"]["status"], "excluded")
+
+    def test_main_answer_is_not_inside_a_lower_ranked_parent(self):
+        self.run_board("add", "A", "B", "--level", "district")
+        self.run_board("add", "b1", "b2", "--level", "area", "--parent", "B")
+        k1 = self.computed("road network matches A")
+        self.run_board("evidence", "--clue", k1, "--for", "A:40", "--file", str(self.out))
+        k2 = self.computed("street view resembles b1")
+        self.run_board("evidence", "--clue", k2, "--for", "b1:3", "--file", str(self.out))
+        main = self.report_main()
+        self.assertEqual((main["level"], main["name"]), ("district", "A"))
+        self.assertIn("main answer A", self.run_board("check").stdout)
+
+    def test_main_answer_is_not_inside_an_excluded_parent(self):
+        self.run_board("add", "A", "--level", "district", "--bbox", "10.00,20.00,10.10,20.10")
+        self.run_board("add", "B", "--level", "district", "--bbox", "10.20,20.00,10.30,20.10")
+        self.run_board("add", "a1", "--level", "area", "--parent", "A")
+        self.run_board("add", "b1", "--level", "area", "--parent", "B")
+        k1 = self.computed("sight lines rule out B")
+        self.run_board("exclude", "B", "--clue", k1, "--computed", str(self.out), "--covers", "10.20,20.00:10.30,20.10")
+        k2 = self.computed("partial match")
+        self.run_board("evidence", "--clue", k2, "--for", "b1:5", "--file", str(self.out))
+        main = self.report_main()
+        self.assertNotEqual(main["name"], "b1")
+        self.assertIn(main["name"], ("A", "a1"))
+        self.assertNotIn("b1", self.run_board("next").stdout.split("first", 1)[1].splitlines()[0])
+
+    def test_children_of_the_leading_parent_still_give_the_finest_answer(self):
+        self.run_board("add", "A", "B", "--level", "district")
+        self.run_board("add", "a1", "a2", "--level", "area", "--parent", "A")
+        self.run_board("add", "b1", "--level", "area", "--parent", "B")
+        k = self.computed("satellite match")
+        self.run_board("evidence", "--clue", k, "--for", "a2:20", "--file", str(self.out))
+        main = self.report_main()
+        self.assertEqual((main["level"], main["name"]), ("area", "a2"))
+
+    def test_against_with_a_supporting_ratio_is_rejected(self):
+        self.run_board("add", "A", "B", "--level", "district")
+        self.run_board("clue", "bus livery", "--kind", "livery", "--status", "observed")
+        before = self.path.read_bytes()
+        r = self.run_board("evidence", "--clue", "K1", "--against", "A:4", ok=False)
+        self.assertNotIn("Traceback", r.stderr)
+        self.run_board("evidence", "--clue", "K1", "--for", "A:0.25", ok=False)
+        self.assertEqual(self.path.read_bytes(), before)
+        self.run_board("evidence", "--clue", "K1", "--against", "A:0.25", "--for", "B:1")
+        self.assertEqual(self.lr("K1"), {"A": 0.25, "B": 1.0})
+
+    def test_apply_clamps_to_the_clue_status(self):
+        self.run_board("add", "France", "Japan", "--level", "country")
+        self.run_board("clue", "blurry phone prefix", "--kind", "calling-code", "--status", "inferred")
+        self.run_board("apply", "--kind", "calling-code", "--value", "+33", "--clue", "K1")
+        self.assertEqual(self.lr("K1"), {"France": 3.0, "Japan": 1 / 3})
+        self.run_board("apply", "--kind", "calling-code", "--value", "+33", "--lr", "500")
+        self.assertEqual(self.lr("K2"), {"France": 50.0, "Japan": 1 / 50})
+
+    def test_apply_rejects_a_ratio_that_is_not_support(self):
+        self.run_board("add", "France", "Japan", "--level", "country")
+        before = self.path.read_bytes()
+        for lr in ("0", "-2", "0.5", "1"):
+            with self.subTest(lr=lr):
+                r = self.run_board("apply", "--kind", "calling-code", "--value", "+81", "--lr", lr, ok=False)
+                self.assertNotIn("Traceback", r.stderr)
+                self.assertEqual(self.path.read_bytes(), before)
+
+    def test_applying_the_same_lookup_twice_counts_once(self):
+        self.run_board("add", "France", "Japan", "--level", "country")
+        self.run_board("apply", "--kind", "calling-code", "--value", "+33")
+        once = board._scores(self.read_board(), "country", "none")
+        self.run_board("apply", "--kind", "calling-code", "--value", "+33")
+        twice = board._scores(self.read_board(), "country", "none")
+        self.assertEqual([(r["name"], round(r["share"], 6)) for r in twice], [(r["name"], round(r["share"], 6)) for r in once])
+        self.assertEqual(len(self.read_board()["clues"]), 1)
+
+    def test_child_support_reaches_a_parent_written_without_its_suffix(self):
+        self.run_board("add", "广州市", "深圳市", "--level", "admin2")
+        self.run_board("add", "南山区", "--level", "district", "--parent", "深圳")
+        self.assertEqual(self.read_board()["candidates"]["南山区"]["parent"], "深圳市")
+        k = self.computed("street view match")
+        self.run_board("evidence", "--clue", k, "--for", "南山区:10", "--file", str(self.out))
+        self.assertEqual(board._scores(self.read_board(), "admin2", "none")[0]["name"], "深圳市")
+
+    def test_legacy_parent_spelling_still_passes_support_up(self):
+        self.run_board("add", "广州市", "深圳市", "--level", "admin2")
+        self.run_board("add", "南山区", "--level", "district")
+        b = self.read_board()
+        b["candidates"]["南山区"]["parent"] = "深圳"      # boards written by v2.1 kept the parent as typed
+        self.path.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+        k = self.computed("street view match")
+        self.run_board("evidence", "--clue", k, "--for", "南山区:10", "--file", str(self.out))
+        self.assertEqual(board._scores(self.read_board(), "admin2", "none")[0]["name"], "深圳市")
+
+    def test_covers_far_from_the_candidate_is_not_coverage(self):
+        self.run_board("add", "Short Rd", "--level", "road", "--bbox", "40.0000,-3.7000,40.0010,-3.6990")
+        k = self.computed()
+        before = self.path.read_bytes()
+        r = self.run_board("exclude", "Short Rd", "--clue", k, "--computed", str(self.out),
+                           "--covers", "41.0000,-3.7000:41.0100,-3.6900", ok=False)
+        self.assertIn("covers only", r.stderr)
+        self.assertEqual(self.path.read_bytes(), before)
+        self.run_board("exclude", "Short Rd", "--clue", k, "--computed", str(self.out), "--covers", "40.0000,-3.7000:40.0010,-3.6990")
+
+    def test_a_failed_write_leaves_the_previous_board(self):
+        from unittest.mock import patch
+        before = self.path.read_bytes()
+        real = Path.write_text
+
+        def torn(self_, data, *a, **k):
+            real(self_, data[: len(data) // 2], *a, **k)
+            raise OSError("disk full")
+        b = self.read_board()
+        b["candidates"]["X"] = {"level": "city", "parent": None, "status": "open"}
+        with patch.object(Path, "write_text", torn), self.assertRaises(OSError):
+            board._save(self.path, b)
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual([f.name for f in self.root.iterdir() if f.name.startswith(".board")], [])
+
+    def test_add_from_keeps_admin_areas_without_geometry(self):
+        src = self.root / "kids.json"
+        src.write_text(json.dumps({"Alpha": {"bbox": [1, 2, 3, 4], "center": [2, 3]},
+                                   "Beta": {"osm_id": None, "bbox": None, "center": None, "note": "only in the local admin table"}}),
+                       encoding="utf-8")
+        self.run_board("add", "--from", str(src), "--level", "district")
+        self.assertEqual(sorted(self.read_board()["candidates"]), ["Alpha", "Beta"])
+
+    def test_main_answer_needs_verified_support_not_just_verified_opposition(self):
+        self.run_board("add", "A", "B", "--level", "district")
+        k = self.computed("shadow azimuth")
+        self.run_board("evidence", "--clue", k, "--against", "A:0.5", "--against", "B:0.1", "--file", str(self.out))
+        self.assertIn("FAIL main answer A", self.run_board("check").stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
