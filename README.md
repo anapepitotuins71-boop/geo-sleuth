@@ -33,7 +33,7 @@ Accuracy has **not** been measured on real photos. Passing tests and table cover
 
 ### License
 
-[MIT](LICENSE). Region tables are built from public third-party sources (see [data-sources](skills/orbis-terrae/references/data-sources.md) and `tools/region-build/`); each source keeps its own license.
+[MIT](LICENSE). Orbis Terrae is based on [geo-sleuth](https://github.com/Oldcircle/geo-sleuth) by Oldcircle (MIT, Copyright (c) 2026 Oldcircle); that notice is kept in the license. Region tables are built from public third-party sources (see [data-sources](skills/orbis-terrae/references/data-sources.md) and `tools/region-build/`); each source keeps its own license.
 
 ---
 
@@ -95,4 +95,4 @@ Las instrucciones de cada plataforma están en [platforms/](platforms/README.md)
 
 ## Licencia
 
-[MIT](LICENSE). Las tablas por región se generan a partir de fuentes públicas de terceros (ver el [inventario](skills/orbis-terrae/references/data-sources.md) y `tools/region-build/`); cada fuente conserva su licencia.
+[MIT](LICENSE). Orbis Terrae está basado en [geo-sleuth](https://github.com/Oldcircle/geo-sleuth) de Oldcircle (MIT, Copyright (c) 2026 Oldcircle); ese aviso se conserva en la licencia. Las tablas por región se generan a partir de fuentes públicas de terceros (ver el [inventario](skills/orbis-terrae/references/data-sources.md) y `tools/region-build/`); cada fuente conserva su licencia.
