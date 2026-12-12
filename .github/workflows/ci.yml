@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Hygiene (no .pyc, no large files, secrets scan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No compiled or cache files committed
+        run: |
+          bad=$(git ls-files | grep -E '(\.pyc$|\.pyo$|(^|/)__pycache__/|(^|/)\.geo-cache/)' || true)
+          if [ -n "$bad" ]; then echo "::error::Tracked build/cache files:"; echo "$bad"; exit 1; fi
+      - name: No large files committed (limit 5 MB)
+        run: |
+          limit=$((5 * 1024 * 1024))
+          fail=0
+          while IFS= read -r -d '' f; do
+            [ -f "$f" ] || continue
+            size=$(stat -c %s "$f")
+            if [ "$size" -gt "$limit" ]; then echo "::error file=$f::$f is $size bytes (limit $limit)"; fail=1; fi
+          done < <(git ls-files -z)
+          exit $fail
+      - name: Secrets scan (gitleaks)
+        env:
+          GITLEAKS_VERSION: "8.18.4"
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks detect --source . --redact --verbose --exit-code 1
+
+  tests:
+    name: Tests and region pack lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Region pack lint (all packs)
+        working-directory: skills/orbis-terrae
+        run: python3 scripts/regions.py lint
+      - name: Skill tests
+        working-directory: skills/orbis-terrae
+        run: |
+          fail=0
+          for t in tests/test_*.py; do
+            echo "::group::$t"
+            uv run "$t" || { echo "::error::$t failed"; fail=1; }
+            echo "::endgroup::"
+          done
+          exit $fail
+      - name: Platform pack tests
+        run: |
+          python3 tools/build_platform_packs.py
+          python3 tools/test_platform_packs.py
