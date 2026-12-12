@@ -160,6 +160,97 @@ class RenderReasoningTests(unittest.TestCase):
         view2 = render_reasoning.extract_board_view(b, sun_override={"sun_azimuth": 120.0})
         self.assertAlmostEqual(view2["sun"]["sun_azimuth"], 120.0)
 
+    def test_sun_extraction_native_sun_py_pos_locate_and_spanish_text(self):
+        # Native sun.py pos output uses shadow_len_per_1m
+        pos_file = self.root / "sun_pos.json"
+        pos_file.write_text(json.dumps({
+            "utc": "2024-06-15T14:20+00:00",
+            "sun_azimuth": 242.4,
+            "sun_elevation": 51.2,
+            "shadow_len_per_1m": 0.804,
+            "shadow_bearing": 62.4,
+        }), encoding="utf-8")
+        b_pos = {
+            "case": "Sun pos", "photo": "p.jpg",
+            "candidates": {"S": {"level": "point", "status": "open", "center": [48.85, 2.33]}},
+            "clues": {"K1": {"kind": "sun", "status": "computed", "text": "solar check", "file": str(pos_file), "used": True}},
+            "evidence": [], "falsify": {},
+        }
+        v_pos = render_reasoning.extract_board_view(b_pos, board_dir=self.root)
+        self.assertAlmostEqual(v_pos["sun"]["shadow_ratio"], 0.804, places=3)
+
+        # Native sun.py locate output uses target_sun_azimuth & target_elev
+        loc_file = self.root / "sun_loc.json"
+        loc_file.write_text(json.dumps({"target_sun_azimuth": 150.0, "target_elev": 45.0}), encoding="utf-8")
+        b_loc = {
+            "case": "Sun loc", "photo": "p.jpg",
+            "candidates": {"S": {"level": "point", "status": "open", "center": [40.4, -3.7]}},
+            "clues": {"K1": {"kind": "sun", "status": "computed", "text": "locate", "file": str(loc_file), "used": True}},
+            "evidence": [], "falsify": {},
+        }
+        v_loc = render_reasoning.extract_board_view(b_loc, board_dir=self.root)
+        self.assertAlmostEqual(v_loc["sun"]["sun_azimuth"], 150.0)
+        self.assertAlmostEqual(v_loc["sun"]["shadow_bearing"], 330.0)
+        self.assertAlmostEqual(v_loc["sun"]["shadow_ratio"], 1.0, places=2)
+
+        # Spanish ratio 1:X text fallback
+        b_es = {
+            "case": "Sol ES", "photo": "p.jpg",
+            "candidates": {"S": {"level": "point", "status": "open", "center": [40.4, -3.7]}},
+            "clues": {"K1": {"kind": "sun", "status": "computed", "text": "azimut solar 210°, elevación 35°, sombra hacia 30°, relación 1:1.43", "used": True}},
+            "evidence": [], "falsify": {},
+        }
+        v_es = render_reasoning.extract_board_view(b_es)
+        self.assertAlmostEqual(v_es["sun"]["sun_azimuth"], 210.0)
+        self.assertAlmostEqual(v_es["sun"]["shadow_ratio"], 1.43, places=2)
+
+    def test_scale_bar_pixel_width_matches_labeled_distance_exactly(self):
+        for m_per_px in (0.4, 1.2, 4.5, 14.0, 48.0, 220.0):
+            dist_m, px = render_reasoning._choose_scale_bar(m_per_px)
+            self.assertAlmostEqual(px * m_per_px, dist_m, places=5)
+            self.assertGreaterEqual(px, 30.0)
+            self.assertLessEqual(px, 160.0)
+
+    def test_render_schematic_vector_basemap_elevation_profile_and_dark_theme(self):
+        # Enrich env.json with schematic vector layers and ambiguity
+        raw = json.loads(self.env_path.read_text(encoding="utf-8"))
+        raw["ambiguity"] = {"level": "low", "specificity": 0.92}
+        raw["schematic"] = {
+            "roads_major": [[[48.8535, 2.3310], [48.8545, 2.3340]]],
+            "water": [[[48.8560, 2.3300], [48.8565, 2.3360]]],
+            "top_feature_pins": [{"feature": "shop:Café de Flore", "kind": "shop", "label": "Café de Flore", "lat": 48.8541, "lon": 2.3327, "dist_m": 12.0}],
+        }
+        self.env_path.write_text(json.dumps(raw), encoding="utf-8")
+        self._populate_full_board()
+
+        svg_light = self.root / "vec_light.svg"
+        svg_dark = self.root / "vec_dark.svg"
+        png_dark = self.root / "vec_dark.png"
+        svg_nobase = self.root / "nobase.svg"
+        self.run_board("render", "--out", str(svg_light), "--theme", "light")
+        self.run_board("render", "--out", str(svg_dark), "--theme", "dark")
+        self.run_board("render", "--out", str(png_dark), "--theme", "dark")
+        self.run_board("render", "--out", str(svg_nobase), "--no-basemap")
+
+        txt_l = svg_light.read_text(encoding="utf-8")
+        ET.fromstring(txt_l)
+        self.assertIn("<polyline", txt_l)
+        self.assertIn("Vector OSM schematic (pure Python)", txt_l)
+        self.assertIn("ELEVATION PROFILE", txt_l)
+        self.assertIn("low ambiguity", txt_l)
+        self.assertIn("EXCLUDED (K4)", txt_l)
+
+        txt_nb = svg_nobase.read_text(encoding="utf-8")
+        self.assertNotIn("<polyline", txt_nb)
+
+        txt_d = svg_dark.read_text(encoding="utf-8")
+        self.assertIn("#0B1120", txt_d)
+        with Image.open(png_dark) as im:
+            self.assertEqual(im.format, "PNG")
+            # Dark theme background should have low corner luminance
+            r, g, b = im.getpixel((10, im.height - 10))[:3]
+            self.assertLess((r + g + b) / 3.0, 50.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,76 @@
+{
+  "description": "5 brand-new unseen real-world holdout locations (Europe, Eurasia, South America) written and locked BEFORE querying Overpass, exercising purely structural co-occurrence, bilingual/tram/bridge/coastline geometry, and road_bearing.",
+  "hit_threshold_m": 200.0,
+  "top_k": 5,
+  "cases": [
+    {
+      "id": "amsterdam_blauwbrug",
+      "name": "Amsterdam — Blauwbrug & Amstel / Stopera (NL)",
+      "truth": [52.36667, 4.90118],
+      "search": {"lat": 52.3702, "lon": 4.8975, "radius_m": 1000},
+      "photo_description": "Arterial bridge carrying tram tracks across the Amstel river right beside the civic town hall and opera house.",
+      "features": {
+        "road_type": "secondary",
+        "river": true,
+        "railway": "tram",
+        "building_type": ["bridge", "civic"]
+      }
+    },
+    {
+      "id": "istanbul_galata",
+      "name": "Istanbul — Galata Bridge / Eminönü (TR)",
+      "truth": [41.01995, 28.97325],
+      "search": {"lat": 41.0235, "lon": 28.9760, "radius_m": 1100},
+      "photo_description": "Wide multi-lane main road bridge with tram tracks crossing the waterfront near a monumental mosque.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "railway": "tram",
+        "coastline": true,
+        "building_type": ["bridge", "church"]
+      }
+    },
+    {
+      "id": "lisbon_comercio",
+      "name": "Lisbon — Praça do Comércio / Arco da Rua Augusta (PT)",
+      "truth": [38.70750, -9.13645],
+      "search": {"lat": 38.7110, "lon": -9.1388, "radius_m": 1000},
+      "photo_description": "Main avenue with surface tram tracks along the waterfront coastline facing a historic triumphal arch and government civic arcades.",
+      "features": {
+        "road_type": "primary",
+        "railway": "tram",
+        "coastline": true,
+        "building_type": ["historic", "civic"]
+      }
+    },
+    {
+      "id": "rome_venezia",
+      "name": "Rome — Piazza Venezia / Altare della Patria (IT)",
+      "truth": [41.89580, 12.48232],
+      "search": {"lat": 41.8992, "lon": 12.4852, "radius_m": 1000},
+      "photo_description": "Wide multi-lane main avenue meeting a T-junction beside a tram line, monumental historic palace, and civic museum.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "junction": "T",
+        "railway": "tram",
+        "building_type": ["historic", "civic"]
+      }
+    },
+    {
+      "id": "buenos_aires_obelisco",
+      "name": "Buenos Aires — Obelisco / Av. 9 de Julio (AR)",
+      "truth": [-34.60374, -58.38157],
+      "search": {"lat": -34.6002, "lon": -58.3842, "radius_m": 1100},
+      "photo_description": "Huge north-south multi-lane avenue wrapping a central traffic circle monument flanked by historic and theatre/civic buildings.",
+      "features": {
+        "road_type": "primary",
+        "lanes": ">=4",
+        "road_bearing": "N-S",
+        "roundabout": true,
+        "building_type": ["historic", "civic"]
+      }
+    }
+  ]
+}
+

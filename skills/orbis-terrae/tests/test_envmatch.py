@@ -133,6 +133,50 @@ class OverpassCacheAndBudgetTests(unittest.TestCase):
             self.assertFalse(hit)
             self.assertEqual(data["elements"][0]["id"], 2)
 
+    def test_lru_eviction_offline_mode_and_partial_timeout_not_cached(self):
+        calls = []
+
+        def fake_post(ep, ql, proxy, timeout):
+            calls.append(ql)
+            return {"elements": [{"type": "node", "id": len(calls)}]}, ""
+
+        client = envmatch.OverpassCache(self.cache_dir, max_requests=10, max_cache_entries=2, min_interval=0.0)
+        q1, q2, q3 = "[out:json];node(1);out;", "[out:json];node(2);out;", "[out:json];node(3);out;"
+        with patch.object(osm, "_post", side_effect=fake_post):
+            client.query(q1)
+            time.sleep(0.02)
+            client.query(q2)
+            time.sleep(0.02)
+            # Refresh q1 so q2 becomes least-recently-used
+            _, hit1 = client.query(q1)
+            self.assertTrue(hit1)
+            time.sleep(0.02)
+            client.query(q3)
+
+        self.assertTrue(client._key_path(q1).exists())
+        self.assertFalse(client._key_path(q2).exists())
+        self.assertTrue(client._key_path(q3).exists())
+        self.assertGreaterEqual(client.evicted_entries, 1)
+
+        # Offline mode serves cached q1 and blocks uncached q2 without touching network
+        offline = envmatch.OverpassCache(self.cache_dir, max_requests=10, offline=True, min_interval=0.0)
+        with patch.object(osm, "_post", side_effect=AssertionError("network must not be called in offline mode")):
+            d_off, h_off = offline.query(q1)
+            self.assertTrue(h_off)
+            self.assertEqual(d_off["elements"][0]["id"], 1)
+            with self.assertRaises(envmatch.RequestLimitError):
+                offline.query(q2)
+
+        # Truncated timeout partial response must NOT be persisted to disk cache
+        q_timeout = "[out:json];node(999);out;"
+        partial = {"remark": "runtime error: Query timed out in \"query\" at line 1.", "elements": [{"type": "node", "id": 999}]}
+        c_part = envmatch.OverpassCache(self.cache_dir, max_requests=10, rounds=1, min_interval=0.0)
+        with patch.object(osm, "_post", return_value=(partial, "")):
+            d_part, h_part = c_part.query(q_timeout)
+            self.assertFalse(h_part)
+            self.assertEqual(len(d_part["elements"]), 1)
+        self.assertFalse(c_part._key_path(q_timeout).exists())
+
 
 class FeatureMatchingTests(unittest.TestCase):
     def test_cooccurrence_ranking_t_junction_dual_carriageway_church_and_shop(self):
@@ -303,6 +347,122 @@ class FeatureMatchingTests(unittest.TestCase):
         self.assertEqual(seen_keys, expected)
         self.assertEqual(seen_junctions, {"T", "Y"})
 
+    def test_strict_shop_matching_rejects_prefix_collision_and_discounts_roads(self):
+        q_exact, _ = envmatch._score_shop_name("Café de Flore", {"amenity": "cafe", "name": "Café de Flore"})
+        q_false_prefix, _ = envmatch._score_shop_name("Café de Flore", {"office": "lawyer", "name": "Florence Lefebvre"})
+        q_road_only, _ = envmatch._score_shop_name("Café de Flore", {"highway": "residential", "name": "Café de Flore"})
+        self.assertEqual(q_exact, 1.0)
+        self.assertEqual(q_false_prefix, 0.0)
+        self.assertLess(q_road_only, 0.75)
+
+    def test_s_curve_switchbacks_and_directional_left_right_curves(self):
+        # Zig-zag S-curve where net heading change is ~0 deg (left then right then left)
+        scurve_pts = [
+            (0, 0), (15, 0), (28, 12), (28, 28), (15, 40), (15, 56), (28, 68), (45, 68),
+        ]
+        # Pure right turn (North -> East = +90 deg clockwise)
+        right_pts = [(220, 0), (220, 25), (224, 48), (236, 65), (256, 75), (280, 77)]
+        # Pure left turn (North -> West = -90 deg counter-clockwise)
+        left_pts = [(-220, 0), (-220, 25), (-224, 48), (-236, 65), (-256, 75), (-280, 77)]
+        elements = [
+            way(401, {"highway": "residential", "name": "Switchback Hill"}, scurve_pts),
+            way(402, {"highway": "secondary", "name": "Right Bend Rd"}, right_pts),
+            way(403, {"highway": "secondary", "name": "Left Bend Rd"}, left_pts),
+        ]
+        res_s = envmatch.match_environment(LAT0, LON0, 500.0, {"curve": "s_curve"}, {"elements": elements}, top=5)
+        self.assertTrue(res_s["candidates"])
+        self.assertLess(osm._dist(ll_offset(22, 34), (res_s["candidates"][0]["lat"], res_s["candidates"][0]["lon"])), 65.0)
+
+        res_r = envmatch.match_environment(LAT0, LON0, 500.0, {"curve": "right"}, {"elements": elements}, top=5)
+        self.assertTrue(res_r["candidates"])
+        self.assertLess(osm._dist(ll_offset(240, 62), (res_r["candidates"][0]["lat"], res_r["candidates"][0]["lon"])), 70.0)
+        self.assertTrue(all(osm._dist(ll_offset(-240, 62), (c["lat"], c["lon"])) > 120.0 for c in res_r["candidates"]))
+
+        res_l = envmatch.match_environment(LAT0, LON0, 500.0, {"curve": "left"}, {"elements": elements}, top=5)
+        self.assertTrue(res_l["candidates"])
+        self.assertLess(osm._dist(ll_offset(-240, 62), (res_l["candidates"][0]["lat"], res_l["candidates"][0]["lon"])), 70.0)
+        self.assertTrue(all(osm._dist(ll_offset(240, 62), (c["lat"], c["lon"])) > 120.0 for c in res_l["candidates"]))
+
+    def test_road_bearing_matching_and_spanish_aliases(self):
+        elements = [
+            # North-South avenue at (150, 0)
+            way(501, {"highway": "primary", "lanes": "4", "name": "Av Norte-Sur"}, [(150, -100), (150, 100)]),
+            node(502, {"building": "church", "name": "Iglesia NS"}, 170, 10),
+            # East-West avenue at (-150, 0)
+            way(503, {"highway": "primary", "lanes": "4", "name": "Av Este-Oeste"}, [(-250, 0), (-50, 0)]),
+            node(504, {"building": "church", "name": "Iglesia EO"}, -150, 20),
+        ]
+        f = envmatch.normalize_features({
+            "road_type": "avenida", "lanes": "4", "road_bearing": "norte-sur", "building_type": ["iglesia"],
+        })
+        self.assertEqual(f["road_bearing"], "0±22")
+        res = envmatch.match_environment(LAT0, LON0, 500.0, f, {"elements": elements}, top=5)
+        top1 = res["candidates"][0]
+        self.assertEqual(top1["matched_count"], 4)
+        self.assertLess(osm._dist(ll_offset(150, 0), (top1["lat"], top1["lon"])), 50.0)
+
+    def test_water_relation_inherits_river_name_and_excludes_swimming_pools(self):
+        elements = [
+            # Untagged outer bank way belonging to River Thames relation
+            way(601, {}, [(-120, 120), (120, 120)]),
+            {"type": "relation", "id": 602, "tags": {"natural": "water", "water": "river", "name": "River Thames"},
+             "members": [{"type": "way", "ref": 601, "role": "outer"}]},
+            # Swimming pool near (-200, -200) must NOT match river
+            way(603, {"natural": "water", "water": "swimming_pool", "name": "City Pool"}, [(-210, -210), (-190, -210), (-190, -190), (-210, -210)]),
+            # Unrelated untagged building outer way must NOT match river
+            way(604, {}, [(-250, 200), (-220, 200), (-220, 230), (-250, 200)]),
+        ]
+        res = envmatch.match_environment(LAT0, LON0, 500.0, {"river": "Thames"}, {"elements": elements}, top=5)
+        self.assertGreaterEqual(len(res["candidates"]), 1)
+        for cand in res["candidates"]:
+            self.assertIn("Thames", cand["matched_features"][0]["detail"])
+            # Neither the swimming pool (-200, -200) nor the unrelated untagged way (-235, 215) should match
+            self.assertGreater(osm._dist(ll_offset(-200, -200), (cand["lat"], cand["lon"])), 180.0)
+            self.assertGreater(osm._dist(ll_offset(-235, 215), (cand["lat"], cand["lon"])), 120.0)
+
+    def test_road_bridge_outranks_pure_railway_viaduct_and_exports_schematic(self):
+        elements = [
+            # Spot A at (180, 120): true primary road bridge + tram + church
+            way(701, {"highway": "primary", "bridge": "yes", "lanes": "4", "name": "Road Bridge"}, [(180, 60), (180, 180)]),
+            way(702, {"railway": "tram", "name": "T1"}, [(184, 60), (184, 180)]),
+            node(703, {"amenity": "place_of_worship", "name": "Mosque A"}, 185, 195),
+            # Spot B at (-180, -120): primary road near a pure subway viaduct bridge (no highway tag on bridge!)
+            way(711, {"highway": "primary", "lanes": "4", "name": "Shore Road"}, [(-250, -120), (-110, -120)]),
+            way(712, {"railway": "subway", "bridge": "yes", "name": "Metro Viaduct"}, [(-180, -180), (-180, -60)]),
+            way(713, {"railway": "tram", "name": "T5"}, [(-250, -115), (-110, -115)]),
+            node(714, {"amenity": "place_of_worship", "name": "Mosque B"}, -175, -105),
+        ]
+        res = envmatch.match_environment(
+            LAT0, LON0, 600.0,
+            {"road_type": "primary", "lanes": ">=4", "railway": "tram", "building_type": ["bridge", "church"]},
+            {"elements": elements},
+            top=5,
+            include_schematic=True,
+        )
+        top1 = res["candidates"][0]
+        self.assertIn("Road Bridge", top1["name"])
+        self.assertIn("ambiguity", res)
+        self.assertIn("schematic", res)
+        self.assertTrue(res["schematic"]["roads_major"])
+        self.assertTrue(res["schematic"]["top_feature_pins"])
+
+        res_no_schem = envmatch.match_environment(
+            LAT0, LON0, 600.0, {"road_type": "primary"}, {"elements": elements}, include_schematic=False
+        )
+        self.assertNotIn("schematic", res_no_schem)
+
+    def test_holdout_benchmark_cases_schema(self):
+        holdout = TESTS_DIR / "envmatch_holdout_cases.json"
+        self.assertTrue(holdout.is_file(), "envmatch_holdout_cases.json must exist")
+        suite = json.loads(holdout.read_text(encoding="utf-8"))
+        self.assertEqual(len(suite["cases"]), 5)
+        for c in suite["cases"]:
+            self.assertEqual(len(c["truth"]), 2)
+            self.assertGreater(c["search"]["radius_m"], 0)
+            f = envmatch.normalize_features(c["features"])
+            self.assertGreaterEqual(len(f), 4)
+            self.assertNotIn("shops", f)  # holdout suite is purely structural
+
 
 class BoardEnvmatchIntegrationTests(unittest.TestCase):
     def setUp(self):
@@ -385,6 +545,53 @@ class BoardEnvmatchIntegrationTests(unittest.TestCase):
         # Exclusion is STILL refused even though status is computed and file exists
         res = self.run_board("exclude", "Zone B", "--clue", "K1", "--computed", str(self.env_path), ok=False)
         self.assertIn("never exclude", (res.stdout + res.stderr).lower())
+        # Even when status is computed, envmatch never counts as verified evidence for conclusion checks
+        rows = {r["name"]: r for r in board._scores(b, "point", "none")}
+        self.assertEqual(rows["Zone A"]["n_verified"], 0)
+        self.assertEqual(rows["Zone A"]["n_support"], 0)
+
+    def test_multiple_envmatch_passes_respect_combined_category_cap_and_ambiguity_damping(self):
+        env_a = self.root / "env_a.json"
+        env_b = self.root / "env_b.json"
+        env_high_amb = self.root / "env_amb.json"
+        payload_low = {
+            "query": {"lat": LAT0, "lon": LON0, "radius_m": 800, "features": {"road_type": "primary"}},
+            "feature_count": 1,
+            "ambiguity": {"level": "low", "specificity": 1.0, "full_match_clusters": 1, "near_top_clusters": 1, "top1_margin": 0.2},
+            "candidates": [{"rank": 1, "name": "Spot Alpha", "lat": LAT0, "lon": LON0, "score": 0.95, "matched_count": 1, "total_features": 1, "matched_features": [], "unmatched_features": []}],
+        }
+        payload_high = {
+            **payload_low,
+            "ambiguity": {"level": "high", "specificity": 0.25, "full_match_clusters": 15, "near_top_clusters": 10, "top1_margin": 0.002},
+        }
+        env_a.write_text(json.dumps(payload_low), encoding="utf-8")
+        env_b.write_text(json.dumps(payload_low), encoding="utf-8")
+        env_high_amb.write_text(json.dumps(payload_high), encoding="utf-8")
+
+        # Two separate envmatch passes on the same spot must NOT multiply past ENVMATCH_LR_CAP (3.0)
+        self.run_board("envmatch", str(env_a))
+        self.run_board("envmatch", str(env_b))
+        b = self.read_board()
+        lrs = [e["lr"] for e in b["evidence"] if e["candidate"] == "Spot Alpha"]
+        self.assertEqual(len(lrs), 2)
+        self.assertLessEqual(math.prod(lrs), board.ENVMATCH_LR_CAP + 1e-4)
+
+        # High ambiguity dampens single-pass LR relative to low ambiguity
+        b_high_path = self.root / "board_amb.json"
+        subprocess.run([sys.executable, str(SCRIPTS / "board.py"), "--board", str(b_high_path), "init", "--photo", "p.jpg"], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(SCRIPTS / "board.py"), "--board", str(b_high_path), "envmatch", str(env_high_amb)], check=True, capture_output=True)
+        b_high = json.loads(b_high_path.read_text(encoding="utf-8"))
+        lr_low = [e["lr"] for e in b["evidence"] if e["clue"] == "K1"][0]
+        lr_high = b_high["evidence"][0]["lr"]
+        self.assertLess(lr_high, lr_low)
+
+        # board.py check must catch any hand-corrupted envmatch exclusion
+        b["candidates"]["Spot Alpha"]["status"] = "excluded"
+        b["candidates"]["Spot Alpha"]["excluded_by"] = {"clue": "K1", "computed": str(env_a), "why": "tampered", "covers": ""}
+        self.board_path.write_text(json.dumps(b), encoding="utf-8")
+        chk = self.run_board("check").stdout
+        self.assertIn("FAIL", chk)
+        self.assertIn("envmatch clue K1", chk)
 
 
 if __name__ == "__main__":

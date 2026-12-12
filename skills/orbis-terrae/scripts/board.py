@@ -111,12 +111,25 @@ def _clue_kind(kind: str) -> str:
     return kind
 
 
+def _is_envmatch_clue(cl: dict | None) -> bool:
+    return bool(cl) and _clue_kind(cl.get("kind", "")) == "envmatch"
+
+
 def _clue_cap(cl: dict) -> float:
     """Maximum likelihood ratio allowed for a clue; envmatch is always bounded to ENVMATCH_LR_CAP."""
     cap = LR_CAP[cl["status"]]
-    if _clue_kind(cl.get("kind", "")) == "envmatch":
+    if _is_envmatch_clue(cl):
         return min(cap, ENVMATCH_LR_CAP)
     return cap
+
+
+def _envmatch_category_clamp(b: dict, kid: str, cname: str, lr: float, cap: float = ENVMATCH_LR_CAP) -> float:
+    """Cap combined product of ALL envmatch clues per candidate to [1/cap, cap] so multiple runs never stack."""
+    other_env = {k for k, cl in b["clues"].items() if k != kid and _is_envmatch_clue(cl)}
+    if not other_env:
+        return min(max(lr, 1.0 / cap), cap)
+    prior = math.prod(e["lr"] for e in b["evidence"] if e["candidate"] == cname and e["clue"] in other_env)
+    return min(max(lr * prior, 1.0 / cap), cap) / prior
 
 
 def _load(p: Path) -> dict:
@@ -246,9 +259,9 @@ def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
         for e in ev:
             logit += math.log(max(e["lr"], 1e-9))
         rows.append({"name": name, "logit": logit, "n_ev": len(ev),
-                     "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")),
-                     # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support
-                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed")),
+                     "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed") and not _is_envmatch_clue(b["clues"][e["clue"]])),
+                     # verified evidence *for* it: verified opposition or bounded envmatch hints aren't verified confirmation
+                     "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed") and not _is_envmatch_clue(b["clues"][e["clue"]])),
                      "excluded": c.get("status") == "excluded", "c": c, "ev": ev})
     open_rows = [r for r in rows if not r["excluded"]]
     if open_rows:
@@ -643,6 +656,8 @@ def cmd_evidence(args, p: Path) -> None:
         if lr <= 0:
             sys.exit("A likelihood ratio of 0 means exclusion; use `board.py exclude` (needs a computed file)")
         lr2 = min(max(lr, 1 / cap), cap)
+        if _is_envmatch_clue(cl):
+            lr2 = _envmatch_category_clamp(b, args.clue, cname, lr2, cap)
         if abs(lr2 - lr) > 1e-9:
             clipped.append(f"{cname}:{lr:g}→{lr2:g}")
         rec = {"clue": args.clue, "candidate": cname, "lr": lr2, "why": args.why or "", "file": args.file or "", "cmd": args.command_ or ""}
@@ -966,6 +981,9 @@ def cmd_check(args, p: Path) -> None:
     for name, c in b["candidates"].items():
         if c.get("status") == "excluded":
             ex = c.get("excluded_by", {})
+            if _is_envmatch_clue(b["clues"].get(ex.get("clue"))):
+                ok = False
+                print(f"  FAIL {name} was excluded by envmatch clue {ex.get('clue')}: visual map matches can never exclude zones")
             if not ex.get("computed") or not Path(ex["computed"]).exists():
                 ok = False
                 print(f"  FAIL file for excluding {name} doesn't exist: {ex.get('computed')}")
@@ -1053,6 +1071,13 @@ def cmd_report(args, p: Path) -> None:
                        "evidence": [{"clue": b["clues"][e["clue"]]["text"], "status": b["clues"][e["clue"]]["status"],
                                      "lr": e["lr"], "why": e["why"], "file": e["file"], **({"via": e["via"]} if e.get("via") else {})}
                                     for e in top["ev"]]}
+        if isinstance(top["c"].get("envmatch"), dict):
+            em = top["c"]["envmatch"]
+            rep["main"]["envmatch"] = {
+                "score": em.get("score"),
+                "matched_count": em.get("matched_count"),
+                "total_features": em.get("total_features"),
+            }
         for r in alive:
             if r["name"] != top["name"] and r["share"] >= 0.05:
                 rep["alternatives"].append({"name": r["name"], "share": round(r["share"], 3),
@@ -1669,9 +1694,13 @@ def cmd_envmatch(args, p: Path) -> None:
                            "source": "envmatch.py", "used": False}
 
     # Keep structured search + feature match metadata on the clue so render_reasoning.py can display it directly
+    ambiguity = data.get("ambiguity") if isinstance(data.get("ambiguity"), dict) else {}
+    schematic = data.get("schematic") if isinstance(data.get("schematic"), dict) else {}
     b["clues"][kid]["envmatch"] = {
         "query": query,
         "feature_count": data.get("feature_count", len(feat_names)),
+        "ambiguity": ambiguity,
+        "top_feature_pins": (schematic.get("top_feature_pins") or [])[:12],
         "top_candidates": [
             {
                 "rank": h.get("rank"),
@@ -1692,16 +1721,23 @@ def cmd_envmatch(args, p: Path) -> None:
     if args.max_lr > ENVMATCH_LR_CAP:
         print(f"Note: envmatch weight is capped at {ENVMATCH_LR_CAP:g} (requested {args.max_lr:g}); OSM matches never exclude zones.")
 
-    hits = cands[: max(0, int(args.top))]
-    if not hits:
+    if not cands:
+        b["evidence"] = [e for e in b["evidence"] if e["clue"] != kid]
         _log(b, f"envmatch {kid} ({src.name}): 0 matching spots; no candidates excluded")
         _save(p, b)
         print(f"{kid} recorded (0 matching positions in {src}; no candidates added or excluded).")
         return
 
+    # Ambiguity damping: when many clusters tie at the top, keep the bounded hint conservative
+    spec_val = float(ambiguity.get("specificity", 1.0)) if isinstance(ambiguity.get("specificity"), (int, float)) else 1.0
+    spec_val = max(0.25, min(1.0, spec_val))
+    amb_mult = 0.55 + 0.45 * spec_val
+
     match_dist_m = max(float(args.radius), 80.0)
     scored_names: list[str] = []
     added_names: list[str] = []
+    touched_cands: set[str] = set()
+    top_n = max(0, int(args.top))
 
     def _find_existing_near(lat: float, lon: float) -> str | None:
         best_name, best_d = None, match_dist_m + 1.0
@@ -1719,15 +1755,16 @@ def cmd_envmatch(args, p: Path) -> None:
                 return cname
         return best_name
 
-    for h in hits:
+    # Import up to top_n new candidates, while also scoring any existing board candidate matched by later clusters
+    for idx, h in enumerate(cands):
         hlat, hlon = float(h["lat"]), float(h["lon"])
         score = max(0.0, min(1.0, float(h.get("score", 0.0))))
-        lr = round(min(lr_cap, max(1.0, 1.0 + (lr_cap - 1.0) * score)), 3)
+        raw_lr = min(lr_cap, max(1.0, 1.0 + (lr_cap - 1.0) * score * amb_mult))
         cname = _find_existing_near(hlat, hlon)
         if not cname:
-            if args.no_add:
+            if args.no_add or idx >= top_n:
                 continue
-            raw_name = str(h.get("name") or f"envmatch #{h.get('rank', 1)}")
+            raw_name = str(h.get("name") or f"envmatch #{h.get('rank', idx + 1)}")
             cname = _slot(b, raw_name, parent, None, args.level) or raw_name
             if cname not in b["candidates"]:
                 b["candidates"][cname] = {
@@ -1742,6 +1779,11 @@ def cmd_envmatch(args, p: Path) -> None:
                     "from": str(src),
                 }
                 added_names.append(cname)
+        if cname in touched_cands:
+            continue
+        touched_cands.add(cname)
+        # Enforce combined cross-clue envmatch category cap (<= ENVMATCH_LR_CAP) and never < 1.0 for matched spots
+        lr = round(max(1.0, _envmatch_category_clamp(b, kid, cname, raw_lr, lr_cap)), 3)
         # Attach matched features on the candidate so render_reasoning.py and inspection show why it matched
         b["candidates"][cname]["envmatch"] = {
             "score": score,
@@ -1751,7 +1793,8 @@ def cmd_envmatch(args, p: Path) -> None:
             "unmatched_features": h.get("unmatched_features") or [],
         }
         mf_lbls = [m.get("feature", "") for m in (h.get("matched_features") or []) if m.get("feature")]
-        why = f"envmatch {h.get('matched_count', 0)}/{h.get('total_features', 0)} features (score {score:.2f}): {', '.join(mf_lbls[:5])}"
+        amb_note = f", ambiguity={ambiguity['level']}" if ambiguity.get("level") else ""
+        why = f"envmatch {h.get('matched_count', 0)}/{h.get('total_features', 0)} features (score {score:.2f}{amb_note}): {', '.join(mf_lbls[:5])}"
         _put_evidence(b, {
             "clue": kid,
             "candidate": cname,
@@ -1761,6 +1804,9 @@ def cmd_envmatch(args, p: Path) -> None:
             "cmd": f"board.py envmatch {src.name}",
         })
         scored_names.append(f"{cname} ×{lr:.2g}")
+
+    # Drop stale evidence from earlier runs of this exact clue if candidates changed
+    b["evidence"] = [e for e in b["evidence"] if e["clue"] != kid or e["candidate"] in touched_cands]
 
     if scored_names:
         b["clues"][kid]["used"] = True
@@ -1800,6 +1846,8 @@ def cmd_render(args, p: Path) -> None:
         width=args.width,
         fmt=args.format,
         sun_override=sun_override,
+        theme=args.theme,
+        show_basemap=not args.no_basemap,
     )
     print(f"Rendered reasoning diagram -> {result_path}")
 
@@ -1952,6 +2000,8 @@ def main() -> None:
     rd.add_argument("--sun-elev", type=float, help="optional sun elevation in degrees")
     rd.add_argument("--shadow-bearing", type=float, help="optional shadow direction in degrees")
     rd.add_argument("--shadow-ratio", type=float, help="optional shadow-to-height length ratio")
+    rd.add_argument("--theme", choices=["light", "dark"], default="light", help="diagram color theme (default light)")
+    rd.add_argument("--no-basemap", action="store_true", help="hide OSM schematic vector basemap overlay even when available")
 
     lg = sub.add_parser("log")
     lg.add_argument("-n", type=int, default=40)
