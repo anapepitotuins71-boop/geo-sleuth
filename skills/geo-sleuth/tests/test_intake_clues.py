@@ -189,7 +189,7 @@ class OcrMergeTests(unittest.TestCase):
         primary = self.Fake("rapidocr", [line, {"text": "----", "conf": 0.9, "box": [0, 80, 50, 90]}], [up],
                             tile=[{"text": "LA ESP", "conf": 0.99, "box": [40, 30, 200, 60]}])
         second = self.Fake("tesseract", [{**line, "text": "PANADERÍA LA ESPAÑOLA", "conf": 0.8}], [{**up, "text": "PANADERÍA LA ESPAÑOLA", "conf": 0.8}])
-        found = ocr.recognize(im, [primary, second], 2, (2, 2), 0.3)
+        found = ocr.recognize(im, [primary, second], 2, (2, 2), 0.3, enhance_pass=True)
         self.assertEqual(len(found), 1, found)                           # the tile fragment and the dash run are gone
         f = found[0]
         self.assertEqual(f["text"], "PANADERÍA LA ESPAÑOLA")             # the accents one backend kept
@@ -214,9 +214,10 @@ class OcrMergeTests(unittest.TestCase):
         rows = ocr.parse_tsv(tsv)
         self.assertEqual(rows, [{"text": "улица Ленина", "conf": 0.85, "box": [10, 10, 110, 30]}])
 
-    def test_key_folds_case_accents_and_lookalikes(self):
+    def test_key_folds_case_accents_and_spacing_not_lookalikes(self):
         import ocr
-        self.assertEqual(ocr._key("Café 10"), ocr._key("CAFE IO"))
+        self.assertEqual(ocr._key("Café 10"), ocr._key("CAFE  10."))
+        self.assertNotEqual(ocr._key("ST0P"), ocr._key("STOP"))
         self.assertTrue(ocr._junk("|||", 0.9))
         self.assertTrue(ocr._junk("x", 0.5))
         self.assertFalse(ocr._junk("A1", 0.5))

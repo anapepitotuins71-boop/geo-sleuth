@@ -244,11 +244,11 @@ def backend(langs: list[str], which: str = "auto") -> list:
 
 
 def _key(text: str) -> str:
-    """Comparison form of a reading: NFKC, case, accents and spacing ignored, look-alike O/0 I/l/1 folded."""
+    """Comparison form of a reading: NFKC, case, accents and spacing ignored. Look-alikes (O/0, I/l/1) are NOT folded:
+    "ST0P" and "STOP" are two different readings, and the better one wins on confidence."""
     t = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
     t = "".join(ch for ch in t if not unicodedata.combining(ch))
-    t = re.sub(r"[\s\W_]+", "", t)
-    return t.translate(str.maketrans("o0il1", "00111"))
+    return re.sub(r"[\s\W_]+", "", t)
 
 
 def _overlap(a, b) -> float:
@@ -283,7 +283,7 @@ def enhance(im: Image.Image) -> Image.Image:
 PASS_RANK = {"full": 0, "enh": 1, "up": 2, "tile": 3}
 
 
-def recognize(im: Image.Image, be, upscale: float, tiles: tuple[int, int], min_conf: float, enhance_pass: bool = True) -> list[dict]:
+def recognize(im: Image.Image, be, upscale: float, tiles: tuple[int, int], min_conf: float, enhance_pass: bool = False) -> list[dict]:
     """Run every pass with every backend (be: one backend or a list) and merge overlapping readings into one item each."""
     bes = be if isinstance(be, list) else [be]
     W, H = im.size
