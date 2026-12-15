@@ -10,7 +10,8 @@
 | `revimg.py` | Baidu image search + Yandex reverse image search; `--query` keyword search (Bing China, Baidu/Sogou Images; `bingintl` = international Bing for places outside China) |
 | `geo.py` | Coordinate conversion, bearing and distance, camera geometry (`range --hfov a:b` distance range), `line` alignment line, `intersect` sight-line intersection, `frame` computes the frame and occlusion before excluding, `spacing` pixel columns of evenly spaced structures × known polyline → solve for camera position (optionally scored jointly with the skyline) |
 | `poi.py` | Place names, residential compound names, housing development names, shop names → candidate coordinates; `--region <cc>` picks the pack's sources (CN: 360 Maps + OSM Nominatim + Baidu suggestions), otherwise OSM; lists every same-name point |
-| `sun.py` | Sun position, shadow-length ratio, `locate` location band, `when` time, `street` street orientation, `facing` heading from lit faces, `dish` satellite dish |
+| `sun.py` | Sun position, shadow-length ratio, `locate` location band, `when` time, `street` street orientation, `facing` heading from lit faces, `dish` satellite dish, `overlay` sun + day path + shadow direction drawn on the photo, `reflect` glare in glass / glitter path on water, `panel` panel tilt → hemisphere and latitude band |
+| `measure.py` | Distances, heights and depth in a photo (m, km, ft, mi). **`survey` is the first command on every photo** (horizon, camera height, focal range, ground-distance table with its assumptions; `intake.py` runs it first). Also `camheight` camera height from the photographer's stature or an object in frame; `ground` distance to ground points ± error; `rings` and `depth` distance rings and a ground depth map with scale bar; `scale`, `range`, `height` (also by shadow), `horizon`. Offline, pinhole camera over a flat plane with Earth curvature and refraction; writes an annotated PNG + JSON |
 | `osm.py` | Overpass: find / near (co-occurrence) / crossings (line-to-point) / route (route corridor) / intersect (crossings of two kinds of lines; bends are only labeled, `--rank-near` ranks) / street-scan (street-view geometry template) / geom (export geometry) |
 | `tiles.py` | Satellite tile mosaic, `mark` plots points + overlays GeoJSON lines + field-of-view wedge, `sheet` numbered thumbnails of candidate points |
 | `baidu_pano.py` | Baidu panoramas: near / info / scan / render / sheet (`--headings` to look around from one point, `--road` `--spread`) / sample (street view sampling of candidate cities) |
@@ -50,7 +51,7 @@ In China the same point differs by several hundred meters between WGS84 and GCJ-
 |---|---|
 | Google satellite tiles | `mt1.google.com/vt/lyrs=s`, WGS84, sharp in China. `tiles.py` default |
 | Esri World Imagery | Backup; older in some parts of China; has the Wayback historical archive |
-| IGN PNOA (Spain only) | Official orthophoto of Spain, updated several times a year, often sharper and newer than Google outside cities; `tiles.py --source pnoa`, also `sat_scan.py --source pnoa`. Historical flights and flight dates: `regions/es/search.md`. Credit "PNOA © IGN" (CC BY 4.0) |
+| IGN PNOA (Spain only) | Official orthophoto of Spain, updated several times a year, often sharper and newer than Google outside cities; `tiles.py fetch --source pnoa`, also `sat_scan.py grid --source pnoa`. Historical flights and flight dates: `regions/es/search.md`. Credit "PNOA © IGN" (CC BY 4.0) |
 | Google Earth desktop | Historical imagery timeline, tilted 3D (manual use); 3D models in China are old, newly built supertall buildings are often missing |
 
 - The same place at different zoom levels may be imagery from different years and different tilt angles.

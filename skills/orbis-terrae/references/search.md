@@ -4,6 +4,14 @@ Use at Step 1 (reverse search right after `intake.py`) and again at Step 3 (sear
 
 ## 1. Reverse image search
 
+Keep the original for context and record each crop box in the upright image frame. Make separate queries so that a generic feature cannot overwhelm the distinctive one.
+
+- **Sign**. Keep the entire lettering, emblem and a small border. Rectify perspective if needed. Compare the literal reading with a flipped crop only if orientation is uncertain.
+- **Facade**. Preserve windows, roofline and the junction with the pavement. Remove sky, cars and interface overlays. Compare historic photos and check for other branches.
+- **Horizon**. Keep the full sequence of peaks, saddles and the foreground occlusion. Remove sky margins without stretching the image. Compare the order and angular spacing of features from a plausible viewpoint.
+
+Variants and reposts of one image share an origin. Attach files to clues, reuse `--origin sign-west` for readings of the same sign and inspect `board.py provenance` before ranking.
+
 ```bash
 # Make variants first: tight crop of a distinctive object / horizontal flip / grayscale enhancement / color-cast removal; rectify rephotographed material first
 uv run scripts/imgprep.py variants photo.jpg --box 300,120,900,760 --out-dir v/
@@ -39,13 +47,34 @@ uv run scripts/tiles.py sheet --points pois.json --zoom 18 --out pois_sheet.jpg
 
 **Google Lens**: from the server's egress it demands a CAPTCHA, so the script doesn't do it. If you have a browser tool (such as Claude in Chrome, which uses the user's own browser), use it directly: Google Images home → search by image → upload. In tests it is often stronger than Baidu and Yandex, but keep its two result blocks apart:
 - "Exact matches / pages that include this image": provenance evidence; usable.
-- "AI Overview": forces a place name out of similar-looking photos; a different crop of the same image can yield two places a dozen or so km apart. Treat it only as a candidate; it must be verified back at steps 6 and 7.
+- "AI Overview": forces a place name out of similar-looking photos; a different crop of the same image can yield two places a dozen or so km apart. Treat it only as a candidate; it must be verified back at Steps 5 and 6.
 
 Without a browser tool, when Baidu and Yandex both have no results and the frame shows a foreign landmark or object, ask the user to try Lens once in their own browser.
 
 ### Keyword search in the local language
 
-Write queries in the local language as well as English. `revimg.py --query "<words>"` runs keyword search on Chinese engines only (Bing China, Baidu Images, Sogou Images); elsewhere use your general web and image search tools. Region packs describe which local engines and platforms work and how to phrase queries (`regions.py show <cc>`).
+Keep the literal reading and one corrected spelling. Try the local street term before or after the proper name. For example, try `"Praza Maior" "farmacia"`, `"Plaça Major" façana`, `"Kale Nagusia" geltokia` or `"Praça Maior" fachada`. Compare accented and plain spellings, historical names and local abbreviations. Change one variable per query. Check the region card with `regions.py show <cc>`.
+
+Use quotes around distinctive fragments, `site:` for a municipality or transport authority, `filetype:pdf` for plans and timetables, and a minus sign to drop a dominant unrelated brand. For example, `"Praza Maior" site:lugo.gal filetype:pdf -hotel`. Repeat without operators if the engine ignores them.
+
+```bash
+uv run scripts/revimg.py --query "Praça Maior fachada" --text-engines bingintl --out-dir q/
+uv run scripts/osm.py ocr intake/intake.json --candidate "Sol" --dry-run --out plan.json
+uv run scripts/osm.py ocr intake/intake.json --candidate "Sol" --out hits.json
+```
+
+Check the proposed terms and bounding box before sending them. The OSM query searches name, local names, brand, operator and street address. It expands common street-type terms in Spanish, Catalan, Galician, Basque and Portuguese. Verify each OCR reading by eye. A business chain may have other branches. A way or relation centre can lie outside the box even when part of it intersects the box.
+
+### Coverage log
+
+Save the service, UTC date, exact query, crop, area, filters, response status, number of pages inspected and gaps in a file. Distinguish a completed search with no useful match from blocked access, timeouts and skipped searches. Keep the candidate open. Log the outcome without assigning a likelihood ratio.
+
+```bash
+uv run scripts/board.py clue "Sol, no relevant branch in the inspected results" --kind search-miss --status inferred --file search-log.json
+uv run scripts/board.py clue "Reverse search blocked by verification" --kind search-failed --status inferred --file failed-log.json
+```
+
+Use a separate clue for a positive contradiction, such as a fixed bridge that should have been visible at the measured bearing. For a negative image ranking, check recall on that same pool and the extent actually covered. A recall test cannot establish that the right building is in the index.
 
 ### After a hit
 
@@ -87,6 +116,14 @@ Suits objects that "you can't name, but have a rare shape" (the v004 fountain).
 
 ## 5. Open data (use when clearly effective)
 
+| Clue | Where to check | What to compare |
+|---|---|---|
+| Building or parcel | Public cadastre, municipal GIS, orthophoto archive | Footprint, entrances, setbacks and survey date |
+| Trading name | Public company register, official branch directory, local licences | Trading address versus registered office and dates of operation |
+| Line, stop or platform | Transit agency maps, archived timetables, GTFS feeds | Direction, stop order, service calendar and diversions |
+| Skyline or weather | Public webcams with archives | Fixed viewpoint, camera clock, local time zone and image date |
+| Monument or streetscape | Wikimedia Commons geotagged photos, Mapillary and KartaView | Camera location versus subject, direction, upload versus capture date and continuity along the street |
+
 - **City street-tree data** (species, trunk diameter, height class, address number, coordinates): many cities abroad have open datasets (e.g., Vancouver's `public-trees` on `opendata.vancouver.ca`, about 180,000 trees citywide, `exports/csv` takes about 20 s in one request). Suited to puzzles with "a row of some kind of tree + residential street, no text": it narrows the whole city to a few dozen street segments, with the ground truth among them (proposed in the v009 breakdown, used in one real case). Method:
   1. **Pull all species**, not just the target species: later you need to judge "are there trees across the street", and pulling only Prunus would make an opposite side planted with other trees look empty.
   2. **Use cultivar and trunk diameter only to sort, never to filter**: the cultivar in the municipal inventory may not match the actual tree (pale pink Somei-Yoshino-type blossoms in the photo; the inventory lists a white-flowered cultivar), and the trunk diameter may have been measured years ago. Cultivars of the same genus with similar flower color all go in as candidates; exclusion can only rely on invariant features in street view.
@@ -107,7 +144,7 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/match.py rank --query photo.jpg --query-box <
 ```
 
 - `targets` keeps up to `--per` official panoramas per target, 12–70 m away and ≥15 m apart by default, each facing the building. Coverage tiles are cached and shared by workers.
-- Keep each index within `match.py`'s default 400-view limit (at most 200 targets with `--per 2`). It loads all candidate images into memory; raising `--max-candidates` to a country-wide view count can exhaust memory. Narrow the bbox or split the point list before scanning, and save each batch's results separately; SIFT refinement within separate batches is not a global ranking.
+- Keep each index within `match.py`'s default 400-view limit (at most 200 targets with `--per 2`). For larger indexes, `match.py rank --all` processes batches. Use `--max-candidates` for batch size and `--keep` for the shortlist. Narrow the bbox or split the point list before scanning, and save each batch's results separately; SIFT refinement within separate batches is not a global ranking.
 - Compare multiple views of shortlisted targets. Repetitive brickwork can produce false SIFT matches; confirm ≥3 invariant features as in SKILL step 5.
 - Empty coverage does not exclude a target: the layer can omit panoramas that `gsv.py near <lat,lon> --radius 130` finds. Check shortlisted targets with `near`, including historical captures when appropriate.
 
