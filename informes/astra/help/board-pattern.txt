@@ -1,0 +1,16 @@
+usage: board.py pattern [-h] [--file FILE] [--source SOURCE]
+                        [--add-max ADD_MAX] [--official]
+                        ids [ids ...]
+
+positional arguments:
+  ids                pattern ids from `patterns.py checklist` / `search`
+
+options:
+  -h, --help         show this help message and exit
+  --file FILE        zoomed crop showing the pattern
+  --source SOURCE    where in the image
+  --add-max ADD_MAX  add missing country candidates (listed and 'also') only
+                     when the pattern names at most this many (default 8)
+  --official         the writing is on official/public signage or repeated
+                     across the scene: script patterns' closed lists down-
+                     weight other countries

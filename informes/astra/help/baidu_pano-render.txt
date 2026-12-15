@@ -1,0 +1,14 @@
+usage: baidu_pano.py render [-h] --heading HEADING [--pitch PITCH] [--fov FOV]
+                            --out OUT [--proxy PROXY]
+                            id
+
+positional arguments:
+  id
+
+options:
+  -h, --help         show this help message and exit
+  --heading HEADING
+  --pitch PITCH
+  --fov FOV
+  --out OUT
+  --proxy PROXY      proxy URL or 'direct'

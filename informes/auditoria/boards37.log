@@ -1,0 +1,661 @@
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Garage with red pillars"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Fenced playground"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Dirt track"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Overhanging rock and parking"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Pine trees"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+1 candidates
+Falsification condition recorded. If it shows up, give up; don't look for reasons to explain it away.
+K3 recorded. Status read: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K4 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+Recorded.
+Recorded.
+Pre-conclusion check:
+  ok   main answer Pitigliano: 2 pieces of evidence, 2 verified
+  ok   evidence image evidence.jpg
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  ok   Pitigliano falsification condition: Reject if street layout or facade order differs
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [],
+ "candidate_levels": {
+  "point": [
+   {
+    "name": "Pitigliano",
+    "share": 1.0,
+    "evidence": 2,
+    "verified": 2,
+    "excluded": false
+   }
+  ]
+ },
+ "main": {
+  "level": "point",
+  "name": "Pitigliano",
+  "share": 1.0,
+  "evidence": [
+   {
+    "clue": "La Rocca, piatti tipici, pizzeria",
+    "status": "read",
+    "lr": 3.0,
+    "why": "La Rocca, piatti tipici, pizzeria",
+    "file": ""
+   },
+   {
+    "clue": "Street View returned a georeferenced panorama at the candidate",
+    "status": "computed",
+    "lr": 3.0,
+    "why": "Sculpture by parapet, planter pair, terrace on right",
+    "file": ""
+   }
+  ]
+ },
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Terrace"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {
+  "Pitigliano": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "unexamined": [],
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Scrub"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Stone wall"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Guardrail"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Meadow"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Grass slope"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Road shoulder"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+1 candidates
+Falsification condition recorded. If it shows up, give up; don't look for reasons to explain it away.
+K3 recorded. Status read: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K4 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+Recorded.
+Recorded.
+Pre-conclusion check:
+  ok   main answer Logrono: 2 pieces of evidence, 2 verified
+  ok   evidence image evidence.jpg
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  ok   Logrono falsification condition: Reject if street layout or facade order differs
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [],
+ "candidate_levels": {
+  "point": [
+   {
+    "name": "Logrono",
+    "share": 1.0,
+    "evidence": 2,
+    "verified": 2,
+    "excluded": false
+   }
+  ]
+ },
+ "main": {
+  "level": "point",
+  "name": "Logrono",
+  "share": 1.0,
+  "evidence": [
+   {
+    "clue": "Frutas Pedro",
+    "status": "read",
+    "lr": 3.0,
+    "why": "Frutas Pedro",
+    "file": ""
+   },
+   {
+    "clue": "Street View returned a georeferenced panorama at the candidate",
+    "status": "computed",
+    "lr": 3.0,
+    "why": "Market entrance, stone openings and stall across the alley",
+    "file": ""
+   }
+  ]
+ },
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Fruit market"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {
+  "Logrono": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "unexamined": [],
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+1 candidates
+Falsification condition recorded. If it shows up, give up; don't look for reasons to explain it away.
+K3 recorded. Status read: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K4 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+Recorded.
+Recorded.
+Pre-conclusion check:
+  ok   main answer Zamora: 2 pieces of evidence, 2 verified
+  ok   evidence image evidence.jpg
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  ok   Zamora falsification condition: Reject if street layout or facade order differs
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [],
+ "candidate_levels": {
+  "point": [
+   {
+    "name": "Zamora",
+    "share": 1.0,
+    "evidence": 2,
+    "verified": 2,
+    "excluded": false
+   }
+  ]
+ },
+ "main": {
+  "level": "point",
+  "name": "Zamora",
+  "share": 1.0,
+  "evidence": [
+   {
+    "clue": "Cafe Viriato",
+    "status": "read",
+    "lr": 3.0,
+    "why": "Cafe Viriato",
+    "file": ""
+   },
+   {
+    "clue": "Street View returned a georeferenced panorama at the candidate",
+    "status": "computed",
+    "lr": 3.0,
+    "why": "Line of tree guards, shutters and corner balconies",
+    "file": ""
+   }
+  ]
+ },
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Cafe"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {
+  "Zamora": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "unexamined": [],
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Park fountain"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+Pre-conclusion check:
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  COORDINATES BLOCKED: no candidate
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [
+  "no candidate"
+ ],
+ "candidate_levels": {},
+ "main": null,
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Stone buttress"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {},
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+1 candidates
+Falsification condition recorded. If it shows up, give up; don't look for reasons to explain it away.
+K3 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+K4 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+Recorded.
+Recorded.
+K5 recorded. Status read: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+Recorded.
+Pre-conclusion check:
+  ok   main answer Perugia: 3 pieces of evidence, 2 verified
+  ok   evidence image evidence.jpg
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  ok   Perugia falsification condition: Reject if street layout or facade order differs
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [],
+ "candidate_levels": {
+  "point": [
+   {
+    "name": "Perugia",
+    "share": 1.0,
+    "evidence": 3,
+    "verified": 2,
+    "excluded": false
+   }
+  ]
+ },
+ "main": {
+  "level": "point",
+  "name": "Perugia",
+  "share": 1.0,
+  "evidence": [
+   {
+    "clue": "San Lorenzo and Fontana Maggiore",
+    "status": "observed",
+    "lr": 3.0,
+    "why": "San Lorenzo and Fontana Maggiore",
+    "file": ""
+   },
+   {
+    "clue": "Street View returned a georeferenced panorama at the candidate",
+    "status": "computed",
+    "lr": 3.0,
+    "why": "Diamond stonework, stair corner, fountain fence and arcades",
+    "file": ""
+   },
+   {
+    "clue": "Piazza IV Novembre, Perugia, published coordinates 43°6′43.88 N 12°23′20.17 E",
+    "status": "read",
+    "lr": 2.0,
+    "why": "Published square position agrees with panorama",
+    "file": ""
+   }
+  ]
+ },
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 366.5, 'roll_deg': 0.95, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 42%, 24%)\", 'reliable': True, 'support_fraction': 0.237, 'assumed_sigma_px': 15.36}",
+  "Cathedral"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {
+  "Perugia": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "unexamined": [],
+ "level_gaps": []
+}
+Created board.json
+K1 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K2 recorded. Status observed: likelihood ratio cap 5, can only rank, can't exclude
+1 candidates
+Falsification condition recorded. If it shows up, give up; don't look for reasons to explain it away.
+K3 recorded. Status read: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+K4 recorded. Status computed: likelihood ratio cap 50, usable for exclude (still needs a computed file)
+Recorded.
+Recorded.
+Pre-conclusion check:
+  ok   main answer Coimbra: 2 pieces of evidence, 2 verified
+  ok   evidence image evidence.jpg
+  NOTE unused clues: K1, K2 → write them into unused_clues
+  ok   Coimbra falsification condition: Reject if street layout or facade order differs
+Result: pass
+Merged into result.json (board field + alternatives/excluded/unused_clues)
+{
+ "blockers": [],
+ "candidate_levels": {
+  "point": [
+   {
+    "name": "Coimbra",
+    "share": 1.0,
+    "evidence": 2,
+    "verified": 2,
+    "excluded": false
+   }
+  ]
+ },
+ "main": {
+  "level": "point",
+  "name": "Coimbra",
+  "share": 1.0,
+  "evidence": [
+   {
+    "clue": "Optica 2004 and Coisas e Sabores",
+    "status": "read",
+    "lr": 3.0,
+    "why": "Optica 2004 and Coisas e Sabores",
+    "file": ""
+   },
+   {
+    "clue": "Street View returned a georeferenced panorama at the candidate",
+    "status": "computed",
+    "lr": 3.0,
+    "why": "Fanlight, one-way sign, tiled corner and adjacent fountain square",
+    "file": ""
+   }
+  ]
+ },
+ "alternatives": [],
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 348.7, 'roll_deg': 0.39, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 54%, 45%)\", 'reliable': True, 'support_fraction': 0.45, 'assumed_sigma_px': 15.36}",
+  "Optician"
+ ],
+ "downweighted_not_excluded": [],
+ "falsify": {
+  "Coimbra": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "unexamined": [],
+ "level_gaps": []
+}

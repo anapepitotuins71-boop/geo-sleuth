@@ -1,0 +1,11 @@
+usage: osm.py coverage [-h] --areas AREAS --filter FILTER [--proxy PROXY]
+                       [--cache CACHE]
+
+options:
+  -h, --help       show this help message and exit
+  --areas AREAS    comma-separated OSM admin area names, e.g.
+                   "<name>区,<name>县"
+  --filter FILTER  feature filter, e.g. '["leisure"~"^(pitch|track)$"]',
+                   '["building"]'
+  --proxy PROXY
+  --cache CACHE

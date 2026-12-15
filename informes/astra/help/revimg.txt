@@ -1,0 +1,58 @@
+usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]
+                 [--text-engines TEXT_ENGINES] [--proxy PROXY]
+                 [--exclude EXCLUDE] [--similar-pages SIMILAR_PAGES]
+                 [--similar-sheet SIMILAR_SHEET]
+                 [images ...]
+
+Reverse image search + Chinese keyword search: headless Chrome or Chromium opens the search engines, saves result screenshots, extracts guess text and links.
+
+  revimg.py <image> [<image> ...] --out-dir rev/ [--engines baidu,yandex]      reverse image search
+  revimg.py --query "<keywords>" [--query ...] --out-dir q/ [--text-engines bing,baiduimg,sogouimg,bingintl]   keyword search
+
+Reverse image search:
+- baidu: the main engine for China. Best coverage of Chinese web pages, Weibo, Baijiahao, e-commerce and scenic-area content; gives a one-line "图中可能是…" ("the image may show…").
+  The "相似图片" (similar images) cards are not links; they are captured from the pcsimi requests the page sends (it scrolls a few times to get more pages), deduplicated by contsign and written to `similar` in the JSON;
+  the first --similar-sheet of them are downloaded into a numbered contact sheet `<name>_baidu_similar.jpg` (first cell is the query image): near-duplicate photos of the same object/scene are the fastest path to a location, always open it.
+- yandex: supplement for buildings, street scenes and foreign content; gives "Image appears to contain" tags and source sites.
+- Google Lens asks for human verification from a server egress, so the script doesn't do it; when you have a browser-control tool (e.g. Claude in Chrome), search in the user's own browser, see references/search.md.
+
+Keyword search (use when general web search tools often fail on Chinese domestic content):
+- bing: Bing China web results (title + link).
+- bingintl: international Bing (www.bing.com) web results, for places outside China: Western sites, local news, listings. Use it with
+  queries in the local language (Spanish, French, ...); cn.bing.com favours Chinese pages.
+- baiduimg / sogouimg: result-page screenshots from Baidu Images and Sogou Images, for photos of similar scenes.
+- Baidu web search pops up a security check, not done.
+
+Each item outputs `<name>_<engine>.png` (result-page screenshot, always open it) and `.json` (guess text + links; Baidu also has `similar` and the similar-images contact sheet).
+<name> is the file stem; inputs that share a stem (from different folders, or differing only in case) get their number in front: 02_photo.
+An input that can't be read as a photo (camera RAW, a saved error page, a damaged file) is not uploaded: its `.json` records the reason, and revimg exits 2 after the other searches.
+Before reverse image search, use `imgprep.py variants` to make tight-crop / flipped / color-cast-removed versions and search each one — no hit on the full image is normal.
+Requires Google Chrome or Playwright Chromium. Chrome is tried first, then Chromium.
+Run `uvx playwright install chromium` if neither is installed; `doctor.py` checks that the browser can start.
+
+Examples:
+  revimg.py photo.jpg --out-dir rev/
+  revimg.py v/left_crop.jpg v/left_flip.jpg --out-dir rev/ --engines baidu
+  revimg.py photo.jpg --out-dir rev/ --engines yandex
+  revimg.py --query "蓝色拱形顶棚 人行天桥" --query "<city> 出租车 颜色" --out-dir q/   (queries in Chinese: blue arched canopy footbridge; <city> taxi color)
+
+positional arguments:
+  images
+
+options:
+  -h, --help            show this help message and exit
+  --out-dir OUT_DIR
+  --engines ENGINES     reverse image search engines
+  --query QUERY         keyword search, repeatable
+  --text-engines TEXT_ENGINES
+                        keyword search engines
+  --proxy PROXY         proxy URL or 'direct'
+  --exclude EXCLUDE     comma-separated exclude words: results whose title
+                        contains them are not listed (e.g. to hide the
+                        puzzle's source in blind tests)
+  --similar-pages SIMILAR_PAGES
+                        how many more pages of Baidu similar images to load by
+                        scrolling past the first (about 30 per page)
+  --similar-sheet SIMILAR_SHEET
+                        how many of the top similar images to download into a
+                        contact sheet; 0 = no sheet

@@ -1,0 +1,17 @@
+usage: tiles.py fetch [-h] [--zoom ZOOM] [--radius RADIUS] --out OUT
+                      [--source {google,esri,pnoa}] [--proxy PROXY]
+                      [--cache CACHE]
+                      center
+
+positional arguments:
+  center                lat,lon (wgs)
+
+options:
+  -h, --help            show this help message and exit
+  --zoom ZOOM           17≈1.1m/px for an area, 19≈0.28m/px for a single
+                        building
+  --radius RADIUS       rings of tiles around the center tile, 4 → 9x9 tiles
+  --out OUT
+  --source {google,esri,pnoa}
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

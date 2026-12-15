@@ -1,0 +1,118 @@
+{
+ "command": "survey",
+ "image_size": [
+  1024,
+  768
+ ],
+ "focal": {
+  "hfov_deg": [
+   60.0,
+   70.0,
+   80.0
+  ],
+  "source": "estimated from two perpendicular vanishing points"
+ },
+ "camera_height": {
+  "m": 2.5,
+  "sigma_m": 0.3,
+  "source": "assumed for --source streetview: street-view car camera (roof mast)"
+ },
+ "horizon": {
+  "row": 366.5,
+  "roll_deg": 0.95,
+  "source": "from 2 vanishing point(s) of the photo's straight lines (agreement 42%, 24%)",
+  "reliable": true,
+  "support_fraction": 0.237,
+  "assumed_sigma_px": 15.36
+ },
+ "ground_distances": [
+  {
+   "row": 426.8,
+   "low": {
+    "m": 10.34,
+    "km": 0.0103,
+    "ft": 33.9,
+    "mi": 0.0064,
+    "text": "10 m (34 ft, 0.01 mi)"
+   },
+   "high": {
+    "m": 58.47,
+    "km": 0.0585,
+    "ft": 191.8,
+    "mi": 0.0363,
+    "text": "58 m (192 ft, 0.04 mi)"
+   },
+   "text": "10 m to 58 m"
+  },
+  {
+   "row": 527.1,
+   "low": {
+    "m": 6.51,
+    "km": 0.0065,
+    "ft": 21.4,
+    "mi": 0.004,
+    "text": "6.51 m (21.4 ft)"
+   },
+   "high": {
+    "m": 17.98,
+    "km": 0.018,
+    "ft": 59.0,
+    "mi": 0.0112,
+    "text": "18 m (59 ft, 0.01 mi)"
+   },
+   "text": "6.51 m to 18 m"
+  },
+  {
+   "row": 647.6,
+   "low": {
+    "m": 3.92,
+    "km": 0.0039,
+    "ft": 12.9,
+    "mi": 0.0024,
+    "text": "3.92 m (12.9 ft)"
+   },
+   "high": {
+    "m": 9.91,
+    "km": 0.0099,
+    "ft": 32.5,
+    "mi": 0.0062,
+    "text": "9.91 m (32.5 ft)"
+   },
+   "text": "3.92 m to 9.91 m"
+  },
+  {
+   "row": 747.9,
+   "low": {
+    "m": 2.91,
+    "km": 0.0029,
+    "ft": 9.6,
+    "mi": 0.0018,
+    "text": "2.91 m (9.6 ft)"
+   },
+   "high": {
+    "m": 7.23,
+    "km": 0.0072,
+    "ft": 23.7,
+    "mi": 0.0045,
+    "text": "7.23 m (23.7 ft)"
+   },
+   "text": "2.91 m to 7.23 m"
+  }
+ ],
+ "horizon_distance": {
+  "m": 6051.03,
+  "km": 6.051,
+  "ft": 19852.5,
+  "mi": 3.7599,
+  "text": "6.05 km (19,852 ft, 3.76 mi)"
+ },
+ "assumptions": [
+  "camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame",
+  "field of view 70° was ESTIMATED from the two vanishing points (needs perpendicular directions, ~±10°); give --hfov if you know it",
+  "Horizon uncertainty 15.36 px (assumed sigma). Support is line agreement, not a probability. Verify level ground."
+ ],
+ "notes": [
+  "a flat ground plane is assumed; distances to anything above the ground (a roof, a mast) are not measured here"
+ ],
+ "image": "/tmp/orbis-37/t17/survey.png"
+}

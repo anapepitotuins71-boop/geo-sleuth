@@ -1,0 +1,14 @@
+..F..
+======================================================================
+FAIL: test_lightweight_mode_does_not_claim_to_include_the_tables (__main__.PortablePackages.test_lightweight_mode_does_not_claim_to_include_the_tables)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/tools/test_platform_packs.py", line 38, in test_lightweight_mode_does_not_claim_to_include_the_tables
+    self.assertLess(len(light.encode()), 8000)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 8043 not less than 8000
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.898s
+
+FAILED (failures=1)

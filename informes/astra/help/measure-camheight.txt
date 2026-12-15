@@ -1,0 +1,25 @@
+usage: measure.py camheight [-h] [--person-height PERSON_HEIGHT]
+                            [--posture {eye,phone,chest,waist,kneeling,crouching}]
+                            [--object-height OBJECT_HEIGHT] [--top TOP]
+                            [--bottom BOTTOM] [--horizon-row HORIZON_ROW]
+                            [--row-sigma ROW_SIGMA]
+                            [--horizon-sigma HORIZON_SIGMA]
+                            [--height-sigma-obj HEIGHT_SIGMA_OBJ] [--out OUT]
+                            [--json JSON]
+
+options:
+  -h, --help            show this help message and exit
+  --person-height PERSON_HEIGHT
+  --posture {eye,phone,chest,waist,kneeling,crouching}
+  --object-height OBJECT_HEIGHT
+                        a known vertical object in the frame (a person, a
+                        door, a car ...)
+  --top TOP
+  --bottom BOTTOM
+  --horizon-row HORIZON_ROW
+  --row-sigma ROW_SIGMA
+  --horizon-sigma HORIZON_SIGMA
+  --height-sigma-obj HEIGHT_SIGMA_OBJ
+                        ± the known object's height (default 5 cm)
+  --out OUT
+  --json JSON

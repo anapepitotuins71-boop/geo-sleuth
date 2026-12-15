@@ -1,0 +1,87 @@
+test_board_crossing_extent (__main__.BoardAndPose.test_board_crossing_extent) ... FAIL
+test_coverage_cannot_exclude_other_hemisphere (__main__.BoardAndPose.test_coverage_cannot_exclude_other_hemisphere) ... FAIL
+test_duplicate_names_do_not_overwrite_diagnostics (__main__.BoardAndPose.test_duplicate_names_do_not_overwrite_diagnostics) ... 
+  test_duplicate_names_do_not_overwrite_diagnostics (__main__.BoardAndPose.test_duplicate_names_do_not_overwrite_diagnostics) (fn='solve') ... FAIL
+  test_duplicate_names_do_not_overwrite_diagnostics (__main__.BoardAndPose.test_duplicate_names_do_not_overwrite_diagnostics) (fn='check') ... FAIL
+test_import_date_line (__main__.BoardAndPose.test_import_date_line) ... FAIL
+test_nonzero_fixed_roll (__main__.BoardAndPose.test_nonzero_fixed_roll) ... 
+  test_nonzero_fixed_roll (__main__.BoardAndPose.test_nonzero_fixed_roll) (result=np.float64(0.0)) ... FAIL
+  test_nonzero_fixed_roll (__main__.BoardAndPose.test_nonzero_fixed_roll) (result=np.float64(0.0)) ... FAIL
+test_swapped_controls_warning_in_saved_solution (__main__.BoardAndPose.test_swapped_controls_warning_in_saved_solution) ... FAIL
+
+======================================================================
+FAIL: test_board_crossing_extent (__main__.BoardAndPose.test_board_crossing_extent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 151, in test_board_crossing_extent
+    self.assertAlmostEqual(abs(board._center_of(c)[1]), 180)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 180 within 7 places (180.0 difference)
+
+======================================================================
+FAIL: test_coverage_cannot_exclude_other_hemisphere (__main__.BoardAndPose.test_coverage_cannot_exclude_other_hemisphere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 159, in test_coverage_cannot_exclude_other_hemisphere
+    self.assertEqual(board._covers_ratio(c, [(0, -.01), (0, .01)])[0], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.9987697298148935 != 0
+
+======================================================================
+FAIL: test_duplicate_names_do_not_overwrite_diagnostics (__main__.BoardAndPose.test_duplicate_names_do_not_overwrite_diagnostics) (fn='solve')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 195, in test_duplicate_names_do_not_overwrite_diagnostics
+    with self.subTest(fn=fn.__name__), self.assertRaisesRegex(SystemExit, "unique"):
+                                       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_duplicate_names_do_not_overwrite_diagnostics (__main__.BoardAndPose.test_duplicate_names_do_not_overwrite_diagnostics) (fn='check')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 195, in test_duplicate_names_do_not_overwrite_diagnostics
+    with self.subTest(fn=fn.__name__), self.assertRaisesRegex(SystemExit, "unique"):
+                                       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_import_date_line (__main__.BoardAndPose.test_import_date_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 170, in test_import_date_line
+    self.assertAlmostEqual(abs(v["center"][1]), 180)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 180 within 7 places (180.0 difference)
+
+======================================================================
+FAIL: test_nonzero_fixed_roll (__main__.BoardAndPose.test_nonzero_fixed_roll) (result=np.float64(0.0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 188, in test_nonzero_fixed_roll
+    self.assertEqual(result["roll"], 8)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.0) != 8
+
+======================================================================
+FAIL: test_nonzero_fixed_roll (__main__.BoardAndPose.test_nonzero_fixed_roll) (result=np.float64(0.0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 188, in test_nonzero_fixed_roll
+    self.assertEqual(result["roll"], 8)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.0) != 8
+
+======================================================================
+FAIL: test_swapped_controls_warning_in_saved_solution (__main__.BoardAndPose.test_swapped_controls_warning_in_saved_solution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 204, in test_swapped_controls_warning_in_saved_solution
+    self.assertIn("radius", result.get("warning", ""))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'radius' not found in ''
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.935s
+
+FAILED (failures=8)

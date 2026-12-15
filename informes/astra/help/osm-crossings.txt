@@ -1,0 +1,19 @@
+usage: osm.py crossings [-h] --line LINE [--kind KIND] [--buffer BUFFER]
+                        [--proxy PROXY] [--cache CACHE] [--bbox BBOX]
+                        [--area AREA] [--out OUT] [--limit LIMIT]
+
+options:
+  -h, --help       show this help message and exit
+  --line LINE      linear feature tags, e.g.
+                   '["waterway"="river"]["name"="长江"]' (Yangtze),
+                   '["railway"="rail"]'
+  --kind KIND      bridge,dam,ferry,level_crossing, comma-separated
+  --buffer BUFFER  how many meters from the linear feature still counts as on
+                   the line
+  --proxy PROXY    can also go after the subcommand
+  --cache CACHE
+  --bbox BBOX      south,west,north,east
+  --area AREA      OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu
+                   Province), "深圳市" (Shenzhen)
+  --out OUT        write {name:[lat,lon]}
+  --limit LIMIT    max rows printed to the terminal

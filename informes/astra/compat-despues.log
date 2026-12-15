@@ -1,0 +1,267 @@
+3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]
+57 0 errors
+tests/test_audit.py
+Installed 4 packages in 54ms
+................Nominatim did not return JSON (check service availability with doctor.py --network): {}
+...........
+----------------------------------------------------------------------
+Ran 27 tests in 0.371s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]
+tests/test_board.py
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 17.202s
+
+OK
+tests/test_clues.py
+test_a_code_listed_only_with_sub_prefixes_alone_names_all_of_them (__main__.CallingCodes) ... ok
+test_written_forms_of_an_international_number (__main__.CallingCodes) ... ok
+test_json_contract_for_a_bad_driving_side_value (__main__.Cli) ... ok
+test_a_value_that_is_not_a_side_is_not_read_as_right (__main__.DrivingSide) ... ok
+test_country_form_is_unchanged (__main__.DrivingSide) ... ok
+test_side_words_in_other_languages (__main__.DrivingSide) ... ok
+test_continent_names_in_spanish_and_chinese (__main__.Territories) ... ok
+test_north_america_includes_the_caribbean_and_northern_america (__main__.Territories) ... ok
+test_subregion_still_filters (__main__.Territories) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.040s
+
+OK
+tests/test_extremes.py
+Installed 3 packages in 23ms
+.........E.......1 lines (0 skipped by --skip-tag), 4 sample points
+..........
+======================================================================
+ERROR: test_pos_timestamp_not_truncated (__main__.Clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 294, in test_pos_timestamp_not_truncated
+    data = json.loads(solar("pos", "--at", "40,-3", "--time", "2026-03-20T12:00:51.5+00:00"))
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 231, in solar
+    sun.main()
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 878, in main
+    {"pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 212, in cmd_pos
+    t = _to_utc(args.time, args.tz)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 186, in _to_utc
+    return _local_time(s, tz).astimezone(timezone.utc)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 179, in _local_time
+    dt = datetime.fromisoformat(_EXIF_DATE.sub(r"\1-\2-\3", s.replace("Z", "+00:00")))
+ValueError: Invalid isoformat string: '2026-03-20T12:00:51.5+00:00'
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.496s
+
+FAILED (errors=1)
+FAILED tests/test_extremes.py
+tests/test_gazetteer.py
+........Skipping Beni: its ISO 3166-2 code BO-B is not in QQ
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping Outside: QQ admin table places it outside North
+..Skipping Outside: QQ admin table places it outside North
+.Skipping Across: its ISO 3166-2 code ZZ-1 is not in QQ
+.Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in GP
+Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in AX
+..............
+----------------------------------------------------------------------
+Ran 29 tests in 0.103s
+
+OK
+tests/test_geo.py
+Installed 2 packages in 22ms
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.016s
+
+OK
+tests/test_gsv_sheet.py
+Installed 1 package in 9ms
+....note: --limit 5000 is more than one contact sheet can hold (a JPEG is at most 65500 px tall); using pages of 450
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.048s
+
+OK
+1 panoramas (one per 25 m) -> 2 views -> /tmp/tmp7raogcfn/town.index.json
+2 panoramas (one per 25 m) -> 4 views -> /tmp/tmpk4kdbjrr/town.index.json
+4 panoramas (one per 0 m) -> 8 views -> /tmp/tmpj7xmm6wa/town.index.json
+/tmp/tmpgup6ug17/town.jpg
+tests/test_image.py
+Installed 2 packages in 23ms
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.676s
+
+OK
+tests/test_intake_clues.py
+Installed 4 packages in 20ms
+..................................................
+----------------------------------------------------------------------
+Ran 50 tests in 4.417s
+
+OK
+Skipping extra torch install
+tests/test_measure.py
+....................................
+----------------------------------------------------------------------
+Ran 36 tests in 8.922s
+
+OK
+tests/test_net.py
+Installed 1 package in 13ms
+.....Nominatim did not return JSON (check service availability with doctor.py --network): {"error": "rate limited"}
+360 Maps did not return JSON: [1, 2]
+....
+----------------------------------------------------------------------
+Ran 9 tests in 0.458s
+
+OK
+tests/test_osm.py
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.005s
+
+OK
+tests/test_pack_overlaps.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.200s
+
+OK
+tests/test_patterns.py
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 3.853s
+
+OK
+tests/test_pose.py
+Installed 3 packages in 43ms
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.170s
+
+OK
+tests/test_regions.py
+test_a_hand_added_spelling_without_accents_receives_the_lookup (__main__.AdminNamesAndFormats) ... ok
+test_a_value_in_another_format_says_what_the_table_takes (__main__.AdminNamesAndFormats) ... ok
+test_an_alias_is_found_next_to_an_item_with_that_exact_name (__main__.AdminNamesAndFormats) ... ok
+test_case_and_accents_are_ignored_only_when_nothing_matches_exactly (__main__.AdminNamesAndFormats) ... ok
+test_chain_ends_whatever_the_item_order_and_on_bad_data (__main__.AdminNamesAndFormats) ... ok
+test_chain_follows_each_items_own_parent (__main__.AdminNamesAndFormats) ... ok
+test_cli_and_board_name_a_value_in_another_format (__main__.AdminNamesAndFormats) ... ok
+test_drop_prefix_only_drops_a_written_international_prefix (__main__.AdminNamesAndFormats) ... ok
+test_exact_switch_gives_the_admin_lookup_as_it_was (__main__.AdminNamesAndFormats) ... ok
+test_folding_covers_dotless_i_and_suffixes_written_with_a_space (__main__.AdminNamesAndFormats) ... ok
+test_lint_rejects_a_malformed_drop_prefix (__main__.AdminNamesAndFormats) ... ok
+test_bundled_packs_pass_lint (__main__.BundledPacks) ... ok
+test_cn_lookups_keep_their_answers (__main__.BundledPacks) ... ok
+test_country_without_that_table_is_unsupported (__main__.BundledPacks) ... ok
+test_descriptions_are_not_places (__main__.BundledPacks) ... ok
+test_foreign_plate_format_is_not_matched_against_cn (__main__.BundledPacks) ... ok
+test_foreign_plate_format_reaches_the_agent_with_each_table_usage (__main__.BundledPacks) ... ok
+test_malformed_optional_settings_do_not_break_other_packs (__main__.BundledPacks) ... ok
+test_poi_default_sources_come_from_the_pack_that_claims_the_script (__main__.BundledPacks) ... ok
+test_same_name_districts_stay_apart (__main__.BundledPacks) ... ok
+test_script_names_must_be_a_list_not_an_accidental_character_prefix_set (__main__.BundledPacks) ... ok
+test_unknown_country_is_unsupported_not_china (__main__.BundledPacks) ... ok
+test_codes_listed_only_with_a_sub_prefix_are_found (__main__.CallingCodeSubOnlyKeys) ... ok
+test_shared_codes_still_pick_the_area_code (__main__.CallingCodeSubOnlyKeys) ... ok
+test_admin_alias_finds_the_table_name (__main__.FixturePack) ... ok
+test_board_country_drives_apply_and_next (__main__.FixturePack) ... ok
+test_broken_pack_doesnt_break_other_countries (__main__.FixturePack) ... ok
+test_country_context_doesnt_overwrite_global_observations (__main__.FixturePack) ... ok
+test_country_context_doesnt_stand_in_for_unknown_countries (__main__.FixturePack) ... ok
+test_country_restricts (__main__.FixturePack) ... ok
+test_country_without_the_table_is_not_down_weighted (__main__.FixturePack) ... ok
+test_lint_rejects_code_merged_names_and_missing_sources (__main__.FixturePack) ... ok
+test_lint_reports_malformed_optional_manifest_settings (__main__.FixturePack) ... ok
+test_malformed_aliases_fail_lint_and_leave_lookups_working (__main__.FixturePack) ... ok
+test_multi_place_key_gives_one_candidate_each (__main__.FixturePack) ... ok
+test_no_country_returns_every_country (__main__.FixturePack) ... ok
+test_province_and_same_stem_city_are_two_places (__main__.FixturePack) ... ok
+test_removing_the_pack_leaves_cn_unchanged (__main__.FixturePack) ... ok
+test_same_name_elsewhere_gets_its_own_candidate (__main__.FixturePack) ... ok
+test_siblings_listed_by_children_are_down_weighted (__main__.FixturePack) ... ok
+test_driving_side_of_split_countries (__main__.GlobalTables) ... ok
+test_foreign_tables_do_not_read_an_international_number (__main__.InternationalNumbers) ... ok
+test_kazakh_number_written_with_plus_seven (__main__.InternationalNumbers) ... ok
+test_own_international_forms_still_work (__main__.InternationalNumbers) ... ok
+test_with_country_the_table_says_what_it_takes (__main__.InternationalNumbers) ... ok
+test_a_kind_no_pack_declares_is_unsupported (__main__.MixedFormatPacks) ... ok
+test_matches_from_healthy_tables_survive_a_broken_one (__main__.MixedFormatPacks) ... ok
+test_no_table_could_search_the_value_is_an_error_not_a_format_verdict (__main__.MixedFormatPacks) ... ok
+test_poi_region_without_pack_keeps_the_country_filter (__main__.SameNamesAndPoi) ... ok
+test_same_name_under_another_parent_is_kept (__main__.SameNamesAndPoi) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 6.072s
+
+OK
+
+0 candidates with coordinates (WGS84):
+  None. Try another spelling (drop the "小区/花园" (compound/garden) suffix, add the district name), or use revimg.py --query to search the web for an address
+tests/test_runtime.py
+Installed 4 packages in 23ms
+..................................................360 Maps did not return JSON: {}
+..............................No Overpass mirror returned a result, retrying in 15 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+No Overpass mirror returned a result, retrying in 30 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+.Rechecking an old empty area cache against the mirrors
+..Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+.Rechecking an old empty area cache against the mirrors
+Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+Rechecking an old empty area cache against the mirrors
+..............
+----------------------------------------------------------------------
+Ran 98 tests in 16.299s
+
+OK
+# Step 1 report: photo.jpg
+
+Total time 1s; per step: measure 0.2s, exif 0.1s, variants 0.1s, edges 0.7s, rev-baidu 0.0s, rev-yandex 0.0s
+
+Next: `board.py ingest /tmp/tmpoi7vy4bm/out/intake.json` records the 0 clues below on the board (and applies the lookups); then record what you see (`clue`), list the candidates in full first (`children`), then rank.
+
+-> /tmp/tmpoi7vy4bm/out/intake.md (read this)
+tests/test_season.py
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.327s
+
+OK
+tests/test_service_integrity.py
+Installed 3 packages in 22ms
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.191s
+
+OK
+tests/test_sun.py
+Installed 1 package in 202ms
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.138s
+
+OK
+tests/test_terrain.py
+Installed 2 packages in 31ms
+..................../home/pepito/geo-sleuth/skills/orbis-terrae/scripts/terrain.py:517: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp4wt3vec_/p.jpg'>
+  ifd = open_image(photo, load=False).getexif().get_ifd(0x8769)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 21 tests in 1.994s
+
+OK
+tests/test_tiles.py
+Installed 1 package in 9ms
+.Warning: 10 tile(s) outside Web Mercator. Black padding is not imagery.
+.........
+----------------------------------------------------------------------
+Ran 10 tests in 0.111s
+
+OK

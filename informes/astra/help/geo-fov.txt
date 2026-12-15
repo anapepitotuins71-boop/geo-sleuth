@@ -1,0 +1,7 @@
+usage: geo.py fov [-h] focal
+
+positional arguments:
+  focal
+
+options:
+  -h, --help  show this help message and exit

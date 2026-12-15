@@ -1,0 +1,7 @@
+usage: regions.py lint [-h] [codes ...]
+
+positional arguments:
+  codes
+
+options:
+  -h, --help  show this help message and exit

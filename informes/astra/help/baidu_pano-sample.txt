@@ -1,0 +1,22 @@
+usage: baidu_pano.py sample [-h] --bbox BBOX [--n N] [--spread SPREAD]
+                            [--seed SEED] [--skip SKIP]
+                            [--heading-offset HEADING_OFFSET]
+                            [--include-unnamed] --out OUT [--proxy PROXY]
+
+options:
+  -h, --help            show this help message and exit
+  --bbox BBOX           south,west,north,east (urban area)
+  --n N                 how many points to sample
+  --spread SPREAD       minimum spacing between two points, m
+  --seed SEED
+  --skip SKIP           skip points whose road name contains these characters,
+                        comma-separated (default: tunnel, expressway, elevated
+                        road, ramp, interchange)
+  --heading-offset HEADING_OFFSET
+                        extra degrees to turn from the along-road direction
+                        (90 = look at the roadside)
+  --include-unnamed     also take points without a road name (internal roads
+                        of residential compounds, campuses); skipped by
+                        default
+  --out OUT
+  --proxy PROXY         proxy URL or 'direct'

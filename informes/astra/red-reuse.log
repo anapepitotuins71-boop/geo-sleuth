@@ -1,0 +1,68 @@
+..F..F....FFFFF...............
+======================================================================
+FAIL: test_board_ingest_failure_is_reported (__main__.Integrity.test_board_ingest_failure_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 306, in test_board_ingest_failure_is_reported
+    self.assertNotIn("were recorded", md)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'were recorded' unexpectedly found in '# Step 1 report: photo.jpg\n\nTotal time 0s; per step: measure 0.0s, exif 0.0s, edges 0.0s, variants 0.0s\n\nNext: the 0 clues below were recorded on `/tmp/tmpnmvm8vo_/board.json` (`board.py ingest`); then record what you see (`clue`), list the candidates in full first (`children`), then rank.\n\n## First measurements (measure.py survey: do these before anything else)\n\nNot available (see Status). Run `measure.py survey --image <photo>` by hand before going on.\n\n## Metadata\n\nNo metadata (common for forwarded images, screenshots, rephotographed images).\n\n## Time and sun\n\nNo capture time in the metadata or the file name. Chronolocation has to come from the image (shadows: `sun.py when`; seasons, events).\n\n## OCR text (second reader; pass=up/tile with agree 1 was only read after zooming, treat it as an assumption)\n\nNot done (--no-ocr).\n\n## Reverse image search\n\nNot done (--no-rev). This is not "searched, nothing found".\n\n## Clues for the board\n\nNone found by the scripts: every clue has to come from looking at the image.\n\n## Output files\n\n- Edge crops: `edges/` (0 images; look at the four edges and four corners one by one)\n- Variants: `variants/` (0 images)\n\n## Status\n\n- measure: ok\n- exif: ok\n- edges: ok\n- variants: ok'
+
+======================================================================
+FAIL: test_error_page_cannot_supply_keyword_links (__main__.Integrity.test_error_page_cannot_supply_keyword_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 291, in test_error_page_cannot_supply_keyword_links
+    self.assertFalse(row["links"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: [{'url': 'x'}] is not false
+
+======================================================================
+FAIL: test_intake_reused_output_isolated (__main__.Integrity.test_intake_reused_output_isolated) (key='ocr')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 281, in test_intake_reused_output_isolated
+    self.assertFalse(record[key], record[key])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'text': 'Barcelona', 'pass': 'tile', 'box': [0, 0, 50, 20], 'conf': 0.9}] is not false : [{'text': 'Barcelona', 'pass': 'tile', 'box': [0, 0, 50, 20], 'conf': 0.9}]
+
+======================================================================
+FAIL: test_intake_reused_output_isolated (__main__.Integrity.test_intake_reused_output_isolated) (key='measure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 281, in test_intake_reused_output_isolated
+    self.assertFalse(record[key], record[key])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'horizon': {'reliable': False}, 'camera_height': {'m': 9, 'sigma_m': 1, 'source': 'old camera'}, 'focal': {'hfov_deg': [45], 'source': 'guess'}} is not false : {'horizon': {'reliable': False}, 'camera_height': {'m': 9, 'sigma_m': 1, 'source': 'old camera'}, 'focal': {'hfov_deg': [45], 'source': 'guess'}}
+
+======================================================================
+FAIL: test_intake_reused_output_isolated (__main__.Integrity.test_intake_reused_output_isolated) (key='rev')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 281, in test_intake_reused_output_isolated
+    self.assertFalse(record[key], record[key])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'variant': 'sample', 'engine': 'yandex', 'guess': ['Spain'], 'links': [], 'error': None, 'refused': False, 'shot': 'sample_yandex.png', 'json': 'sample_yandex.json', 'similar_n': 0, 'similar_sites': [], 'similar_sheet': None, 'similar_note': None}] is not false : [{'variant': 'sample', 'engine': 'yandex', 'guess': ['Spain'], 'links': [], 'error': None, 'refused': False, 'shot': 'sample_yandex.png', 'json': 'sample_yandex.json', 'similar_n': 0, 'similar_sites': [], 'similar_sheet': None, 'similar_note': None}]
+
+======================================================================
+FAIL: test_intake_reused_output_isolated (__main__.Integrity.test_intake_reused_output_isolated) (key='clues')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 281, in test_intake_reused_output_isolated
+    self.assertFalse(record[key], record[key])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'kind': 'revimg-country', 'status': 'inferred', 'value': 'Spain', 'text': 'image search tags country Spain (yandex)', 'file': '/tmp/tmpxwdcjdu4/out/rev', 'countries': ['ES'], 'lr': 2, 'source': 'intake', 'id': 'C1'}] is not false : [{'kind': 'revimg-country', 'status': 'inferred', 'value': 'Spain', 'text': 'image search tags country Spain (yandex)', 'file': '/tmp/tmpxwdcjdu4/out/rev', 'countries': ['ES'], 'lr': 2, 'source': 'intake', 'id': 'C1'}]
+
+======================================================================
+FAIL: test_intake_reused_output_isolated (__main__.Integrity.test_intake_reused_output_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 282, in test_intake_reused_output_isolated
+    self.assertNotIn(str(other), sent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/tmpxwdcjdu4/out/variants/box1_old.jpg' unexpectedly found in ['/usr/bin/uv', 'run', '/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/revimg.py', '/tmp/tmpxwdcjdu4/sample.jpg', '/tmp/tmpxwdcjdu4/out/variants/box1_old.jpg', '--out-dir', '/tmp/tmpxwdcjdu4/out/rev', '--engines', 'yandex']
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.387s
+
+FAILED (failures=7)

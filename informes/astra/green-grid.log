@@ -1,0 +1,10 @@
+test_grid_and_cost (__main__.Wrap.test_grid_and_cost) ... ok
+test_long_sight_lines (__main__.Wrap.test_long_sight_lines) ... ok
+test_mosaic_crosses_both_ways (__main__.Wrap.test_mosaic_crosses_both_ways) ... ok
+test_reversed_local_box (__main__.Wrap.test_reversed_local_box) ... ok
+test_sheet_wrap (__main__.Wrap.test_sheet_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.025s
+
+OK

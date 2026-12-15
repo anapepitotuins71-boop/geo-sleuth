@@ -1,0 +1,6 @@
+ground bias px 0 hits 475 / 500
+ground bias px 15 hits 175 / 500
+ground bias px 40 hits 82 / 500
+intersect sigma deg 1 hits 474 / 500
+intersect sigma deg 0.1 hits 381 / 500
+intersect sigma deg 0.01 hits 29 / 500

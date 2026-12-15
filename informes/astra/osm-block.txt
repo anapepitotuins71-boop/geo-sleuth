@@ -1,0 +1,94 @@
+# Street words can precede the name or follow it (e.g. Basque). Expand only
+# readings that actually contain a type, keeping the proper name literal.
+_TYPES = (("calle", "carrer", "rua", "kalea"), ("plaza", "placa", "praza", "praca", "plaza"),
+          ("avenida", "avinguda", "etorbidea"), ("puente", "pont", "ponte", "zubia"),
+          ("estacion", "estacio", "estacao", "geltokia"))
+_ACCENTS = dict(a="[aáàâãä]", e="[eéèêë]", i="[iíìîï]", o="[oóòôõö]", u="[uúùûü]", n="[nñ]", c="[cç]")
+
+
+def _ocr_pattern(text):
+    import unicodedata
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.casefold()) if not unicodedata.combining(c))
+    words = re.findall(r"[^\W_]+", plain)
+    aliases = ()
+    for group in _TYPES:
+        if words and (words[0] in group or words[-1] in group):
+            aliases = tuple(dict.fromkeys(group))
+            words.pop(0 if words[0] in group else -1)
+            break
+    if sum(c.isalpha() for w in words for c in w) < 3 or len(plain) > 80:
+        return None
+
+    def literal(w):
+        return "".join(_ACCENTS.get(c, c) for c in w)
+
+    sep = "[[:space:][:punct:]]+"
+    core = sep.join(map(literal, words))
+    if not aliases:
+        return core
+    kind = "(" + "|".join(map(literal, aliases)) + ")"
+    return f"({kind}{sep}{core}|{core}{sep}{kind})"
+
+
+def cmd_ocr(args):
+    board = json.loads(args.board.read_text(encoding="utf-8"))
+    candidate = board.get("candidates", {}).get(args.candidate)
+    if not candidate or candidate.get("status") == "excluded":
+        sys.exit("Choose an existing, open --candidate from the board.")
+    box = candidate.get("scan_bbox") or candidate.get("bbox")
+    if not isinstance(box, list) or len(box) != 4:
+        sys.exit("Candidate needs a bbox or scan_bbox. Set board.py scan-bbox first.")
+    s, w, n, e = map(float, box)
+    span = e - w if e >= w else e + 360 - w
+    if not (-90 <= s < n <= 90 and -180 <= w <= 180 and -180 <= e <= 180 and 0 < span <= 2 and n - s <= 2):
+        sys.exit("Use a smaller scan_bbox (at most 2 degrees per side). Check coordinate order.")
+    data = json.loads(args.intake.read_text(encoding="utf-8"))
+    if data.get("status", {}).get("ocr", "ok") != "ok":
+        sys.exit("OCR failed. Rerun intake before searching.")
+    terms = {}
+    for item in data.get("ocr") or []:
+        text = item.get("text")
+        if isinstance(text, str) and (pattern := _ocr_pattern(text)):
+            terms.setdefault(pattern, text)
+        if len(terms) >= args.max_terms:
+            break
+    if not terms:
+        sys.exit("No usable OCR text in intake.json. Read a tighter crop first.")
+    regex = "(" + "|".join(terms) + ")"
+    keys = "^(name(:[a-z-]+)?|brand|operator|addr:street)$"
+    boxes = [(s, w, n, e)] if e > w else [(s, w, n, 180), (s, -180, n, e)]
+    clauses = "".join(f'nwr[~"{keys}"~"{regex}",i]({a},{b},{c},{d});' for a,b,c,d in boxes if b < d)
+    ql = f"[out:json][timeout:60];({clauses});out center 101;"
+    report = dict(candidate=args.candidate, bbox=box, terms=list(terms.values()), query=ql, status="planned")
+    if not args.dry_run:
+        reply = run(ql, args.proxy, args.cache, timeout=60)
+        if reply.get("remark"):
+            sys.exit("Incomplete Overpass response. Narrow the board box and retry.")
+        hits = []
+        for element in reply["elements"][:100]:
+            ll = _center(element)
+            if not ll or not (-90 <= ll[0] <= 90 and -180 <= ll[1] <= 180):
+                sys.exit("Malformed Overpass location. Check the response before using it.")
+            tags = {k: v for k, v in element.get("tags", {}).items() if re.fullmatch(keys, k)}
+            if not tags:
+                sys.exit("Missing matching tags in Overpass response.")
+            hits.append(dict(osm=f"{element['type']}/{element['id']}", center=ll, tags=tags))
+        report.update(status="partial" if len(reply["elements"]) > 100 else "searched", hits=hits)
+        if report["status"] == "partial":
+            print("Warning: only the first 100 matches are shown. Narrow the search.", file=sys.stderr)
+        if not hits:
+            report["note"] = "No matches for these readings. This cannot exclude the candidate."
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.out:
+        args.out.write_text(rendered, encoding="utf-8")
+    if args.json:
+        print(rendered)
+    else:
+        print(f"{report['status']} {args.candidate}: {', '.join(terms.values())}")
+        print(ql)
+        for hit in report.get("hits", []):
+            print(hit["osm"], hit["center"], hit["tags"])
+        if report.get("note"):
+            print(report["note"])
+
+

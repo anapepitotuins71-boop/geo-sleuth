@@ -1,0 +1,103 @@
+antes direct 21 508 OK 21
+harness suite 21 508 same as direct True
+failed tests []
+tools {'OK': 40, 'START': 4}
+  doctor OK passed on the 2nd try (1st: exit 1 in `uv run doctor.py --network`: [PASS] Google Street View: Panorama lookup returne)
+  revimg-query OK passed on the 2nd try (1st: exit 1 in `uv run revimg.py --query "plaza mayor madrid" --text-engines bingintl --out-dir)
+  start-revimg START usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]
+  start-sat_scan START usage: sat_scan.py [-h] {grid,points,presets} ...
+  start-match START usage: match.py [-h] [--proxy PROXY] [--cache CACHE] {rank,recall,index} ...
+  start-refresh START usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]
+lint CN: ok
+DE: ok
+ES: ok
+FR: ok
+GB: ok
+ID: ok
+IL: ok
+IN: ok
+IT: ok
+JP: ok
+KG: ok
+KR: ok
+KZ: ok
+LK: ok
+MM: ok
+MX: ok
+NZ: ok
+PH: ok
+PL: ok
+PT: ok
+RU: ok
+TH: ok
+TJ: ok
+TM: ok
+TR: ok
+UA: ok
+US: ok
+UZ: ok
+VN: ok
+ZA: ok
+
+packs .....
+----------------------------------------------------------------------
+Ran 5 tests in 0.833s
+
+OK
+
+despues direct 26 604 OK 26
+harness suite 26 605 same as direct False
+failed tests []
+tools {'OK': 42, 'FAIL': 1, 'START': 4}
+  osm OK passed on the 2nd try (1st: exit 1 in `uv run osm.py find --bbox 40.4150,-3.7060,40.4185,-3.7020 "["amenity"]"`: No Ov)
+  doctor FAIL exit 1 in `uv run doctor.py --network`: [PASS] Google Street View: Panorama lookup returned a panorama at a covered test point. |  | Some ch
+  start-revimg START usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]
+  start-sat_scan START usage: sat_scan.py [-h] {grid,points,presets} ...
+  start-match START usage: match.py [-h] [--proxy PROXY] [--cache CACHE]
+  start-refresh START usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]
+lint CN: ok
+DE: ok
+ES: ok
+FR: ok
+GB: ok
+ID: ok
+IL: ok
+IN: ok
+IT: ok
+JP: ok
+KG: ok
+KR: ok
+KZ: ok
+LK: ok
+MM: ok
+MX: ok
+NZ: ok
+PH: ok
+PL: ok
+PT: ok
+RU: ok
+TH: ok
+TJ: ok
+TM: ok
+TR: ok
+UA: ok
+US: ok
+UZ: ok
+VN: ok
+ZA: ok
+
+packs .....
+----------------------------------------------------------------------
+Ran 5 tests in 0.823s
+
+OK
+
+test deltas [('test_board.py', 9), ('test_extremes.py', 31), ('test_gsv_sheet.py', 4), ('test_match.py', 4), ('test_measure.py', 1), ('test_osint.py', 14), ('test_poi.py', 3), ('test_service_integrity.py', 28), ('test_signpost.py', 2)]
+lost set()
+paired injections Counter({('EXIT', 'EXIT'): 276, ('SILENT', 'EXIT'): 59, ('SILENT', 'WARN'): 16, ('REVIEW', 'WARN'): 10, ('WARN', 'WARN'): 5})
+transport-red 64 55
+transport-final 64 64
+browser-antes 42 14
+browser-final 42 42
+repro cases 60
+help 154 154

@@ -1,0 +1,47 @@
+usage: plan_search.py [-h] {plan,execute,evaluate} ...
+
+Coarse-to-fine geographic search planner and executor over a `prior.py` probability distribution.
+
+Given a geographic prior (`prior.json` + `prior.cells.npz`, or `--board board.json` to compute one first) and a resource
+budget (`--max-tiles`, `--max-minutes`, `--max-gb`), schedules cells by optimal Koopman marginal efficiency:
+
+    efficiency(i) = P(target in cell i) / expected_cost(cell i)
+
+Hierarchical coarse-to-fine scaling (`--stages auto|2|3`, default `auto`):
+  - Wide priors (`80% HPD > 40,000 km^2` -> 3-stage pyramid):
+      Stage 0 (Macro z11, ~76 m/px): cheap landscape/biome CLIP check (~4-6 tiles per 0.25-deg cell), keeping top
+        `--stage0-keep` (default 20%) cells.
+      Stage 1 (Meso z14, ~9.5 m/px): road/corridor CLIP screening on Stage-0 survivors, keeping top `--keep-frac` (15%).
+      Stage 2 (Fine z17, ~1.1 m/px): `sat_scan.py grid` (optional `--multi-scale`) only on surviving sub-windows.
+  - Localized priors (`80% HPD <= 40,000 km^2` -> 2-stage pyramid):
+      Stage 1 (Coarse z13, ~19 m/px) -> Stage 2 (Fine z17, ~1.1 m/px) on top `--keep-frac` (15%) sub-cells.
+  - Optional Ground Stage (`--photo` + `--confirm-sv`): checks `gsv.py near` / `baidu_pano.py near` around top fine hits
+      and ranks street-level views with `match.py rank`.
+
+Stopping rule ("stops when the next step no longer pays off"):
+  Halts as soon as ANY of these triggers:
+  - Marginal lift drops below `--min-lift` times the uniform baseline rate (default 1.5x),
+  - Marginal probability gain per 1,000 expected tiles drops below `--min-prob-per-1k-tiles` (default 0.0005 = 0.05%),
+  - Cumulative probability reaches `--target-prob` (default 0.85), or
+  - Any hard resource cap (`--max-tiles`, `--max-minutes`, `--max-gb`) would be exceeded.
+
+Subcommands (default when omitted is `plan`):
+  plan      compute optimal coarse-to-fine schedule, stopping step, cost curve and ready-to-run commands
+  execute   run Stage 1 -> Stage 2 (`sat_scan.py`) [-> Stage 3 (`gsv.py`/`match.py`)] on the top planned cells
+  evaluate  given `--truth lat,lon`, compute exact tiles-to-truth vs fine-only, country/continent and world baselines
+
+Examples:
+  plan_search.py plan --prior prior.json --max-tiles 12000 --max-minutes 10 --out plan.json
+  plan_search.py execute --prior prior.json --max-cells 3 --query "aerial view of a rural road between olive groves and pines" --out-dir scan_run/
+  plan_search.py evaluate --prior prior.json --truth 41.52,-0.65
+
+positional arguments:
+  {plan,execute,evaluate}
+    plan                compute optimal coarse-to-fine scan order and stopping
+                        point
+    execute             execute Stage 1 -> Stage 2 (sat_scan.py) [-> Stage 3
+                        (match.py)]
+    evaluate            evaluate exact tiles-to-truth against baselines
+
+options:
+  -h, --help            show this help message and exit

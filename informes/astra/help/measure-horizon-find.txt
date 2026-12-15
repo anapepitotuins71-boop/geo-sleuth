@@ -1,0 +1,12 @@
+usage: measure.py horizon-find [-h] --image IMAGE [--band-top BAND_TOP]
+                               [--band-bottom BAND_BOTTOM] [--out OUT]
+                               [--json JSON]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE
+  --band-top BAND_TOP   search from this fraction of the height (default 0.05)
+  --band-bottom BAND_BOTTOM
+                        down to this fraction (default 0.92)
+  --out OUT
+  --json JSON

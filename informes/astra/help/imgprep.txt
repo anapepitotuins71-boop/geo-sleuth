@@ -1,0 +1,37 @@
+usage: imgprep.py [-h] {zoom,edges,variants,grid,piers} ...
+
+Image processing before looking at and searching with a photo.
+
+  zoom      crop a region, upscale and sharpen: read small text, count tracks, check plate background color
+  edges     one upscaled image for each of the four edges and four corners — ropes in corners, a boat bow at the bottom, small road signs are the easiest to miss
+  variants  variants for reverse image search: tight crop / horizontal flip / enhanced grayscale / color-cast removal / upscale; optional perspective rectification
+  grid      cut into N×M tiles, for "search only a part" in reverse image search
+  piers     take a brightness profile along a few rows below the bridge deck and find the pixel columns of the bridge piers (for back-solving the camera position)
+
+Coordinates are always pixels of the whole photo as a viewer shows it (EXIF orientation applied), x0,y0,x1,y1 (top-left, bottom-right);
+the same frame as ocr.py boxes, terrain.py ridge points and pose.py points. Check the photo size first: `exif.py` size, or its upright_size when it reports an EXIF orientation.
+
+Examples:
+  imgprep.py zoom photo.jpg --box 820,40,1080,300 --scale 4 --out sign.png
+  imgprep.py edges photo.jpg --out-dir edges/
+  imgprep.py variants photo.jpg --box 300,120,900,760 --prefix left --out-dir v/     # → v/left_crop.jpg left_flip.jpg …
+  imgprep.py variants photo.jpg --persp 312,140,880,95,905,770,290,720 --out-dir v/   # rectify four corners (top-left top-right bottom-right bottom-left)
+  imgprep.py grid photo.jpg --rows 2 --cols 3 --out-dir tiles/
+  imgprep.py piers photo.jpg --rows 926:940 --out cols.json --sheet piers.jpg
+
+piers output JSON:
+  {"image": path, "size": [W, H], "rows": [r0, r1], "cols": [x0, x1],
+   "polarity": "bright" | "dark",            # whether piers are brighter or darker than their surroundings
+   "params": {"min_gap": 20, "min_prominence": 12, "baseline": 61},
+   "count": number of peaks,
+   "piers": [{"col": 38, "prominence": 100.5, "dev": 92.4, "level": 183.2}, ...]}
+  col is the pixel column (integer, original-image coordinates), prominence is the peak's topographic prominence (the main basis for judging real vs. false),
+  dev is the height after baseline removal, level is the column's raw mean brightness over the rows range. piers are sorted by col ascending.
+
+positional arguments:
+  {zoom,edges,variants,grid,piers}
+    piers               find bridge pier pixel columns from the brightness
+                        profile of a few rows below the bridge deck
+
+options:
+  -h, --help            show this help message and exit

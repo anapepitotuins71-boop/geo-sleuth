@@ -1,0 +1,19 @@
+usage: board.py add [-h] [--from FROM_] [--radius RADIUS] --level LEVEL
+                    [--parent PARENT] [--bbox BBOX] [--prior PRIOR]
+                    [--note NOTE]
+                    [names ...]
+
+positional arguments:
+  names
+
+options:
+  -h, --help       show this help message and exit
+  --from FROM_     bulk import: JSON from poi.py --out / gazetteer.py --out,
+                   or GeoJSON from osm.py geom
+  --radius RADIUS  when --from has only point coordinates, the candidate
+                   extent is this many meters around the point (default 500)
+  --level LEVEL    country/admin1/admin2/city/district/area/road/point
+  --parent PARENT
+  --bbox BBOX      s,w,n,e
+  --prior PRIOR
+  --note NOTE

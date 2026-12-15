@@ -1,0 +1,318 @@
+{
+  "ok": false,
+  "connection": "direct",
+  "checks": [
+    {
+      "name": "Python",
+      "status": "PASS",
+      "detail": "3.13.16",
+      "fix": ""
+    },
+    {
+      "name": "uv",
+      "status": "PASS",
+      "detail": "Available.",
+      "fix": ""
+    },
+    {
+      "name": "curl",
+      "status": "PASS",
+      "detail": "Available.",
+      "fix": ""
+    },
+    {
+      "name": "Working directory",
+      "status": "PASS",
+      "detail": "Writable; reports and .geo-cache can be created here.",
+      "fix": ""
+    },
+    {
+      "name": "Global lookup tables",
+      "status": "PASS",
+      "detail": "All 4 tables are readable.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack ar",
+      "status": "PASS",
+      "detail": "Argentina: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack au",
+      "status": "PASS",
+      "detail": "Australia: lookups area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack br",
+      "status": "PASS",
+      "detail": "Brazil: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack ca",
+      "status": "PASS",
+      "detail": "Canada: lookups area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack cn",
+      "status": "PASS",
+      "detail": "China (mainland): lookups plate, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack de",
+      "status": "PASS",
+      "detail": "Germany: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack es",
+      "status": "PASS",
+      "detail": "Spain: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack fr",
+      "status": "PASS",
+      "detail": "France: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack gb",
+      "status": "PASS",
+      "detail": "United Kingdom: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack id",
+      "status": "PASS",
+      "detail": "Indonesia: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack il",
+      "status": "PASS",
+      "detail": "Israel: lookups area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack in",
+      "status": "PASS",
+      "detail": "India: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack it",
+      "status": "PASS",
+      "detail": "Italy: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack jp",
+      "status": "PASS",
+      "detail": "Japan: lookups none.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack kg",
+      "status": "PASS",
+      "detail": "Kyrgyzstan: lookups plate, plate-1994, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack kr",
+      "status": "PASS",
+      "detail": "South Korea: lookups area-code, plate.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack kz",
+      "status": "PASS",
+      "detail": "Kazakhstan: lookups plate, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack lk",
+      "status": "PASS",
+      "detail": "Sri Lanka: lookups area-code, plate.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack mm",
+      "status": "PASS",
+      "detail": "Myanmar: lookups none.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack mx",
+      "status": "PASS",
+      "detail": "Mexico: lookups area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack nz",
+      "status": "PASS",
+      "detail": "New Zealand: lookups none.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack ph",
+      "status": "PASS",
+      "detail": "Philippines: lookups plate, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack pl",
+      "status": "PASS",
+      "detail": "Poland: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack pt",
+      "status": "PASS",
+      "detail": "Portugal: lookups none.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack ru",
+      "status": "PASS",
+      "detail": "Russia: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack th",
+      "status": "PASS",
+      "detail": "Thailand: lookups area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack tj",
+      "status": "PASS",
+      "detail": "Tajikistan: lookups plate, plate-1996, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack tm",
+      "status": "PASS",
+      "detail": "Turkmenistan: lookups plate, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack tr",
+      "status": "PASS",
+      "detail": "Turkey: lookups plate, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack ua",
+      "status": "PASS",
+      "detail": "Ukraine: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack us",
+      "status": "PASS",
+      "detail": "United States: lookups area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack uz",
+      "status": "PASS",
+      "detail": "Uzbekistan: lookups plate, plate-1998, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack vn",
+      "status": "PASS",
+      "detail": "Vietnam: lookups plate, area-code.",
+      "fix": ""
+    },
+    {
+      "name": "Region pack za",
+      "status": "PASS",
+      "detail": "South Africa: lookups plate, area-code, postal-code.",
+      "fix": ""
+    },
+    {
+      "name": "Service connection",
+      "status": "PASS",
+      "detail": "Using direct.",
+      "fix": ""
+    },
+    {
+      "name": "Reverse-search browser",
+      "status": "PASS",
+      "detail": "Playwright Chromium launched successfully.",
+      "fix": ""
+    },
+    {
+      "name": "OCR",
+      "status": "INFO",
+      "detail": "RapidOCR backend (Chinese and English).",
+      "fix": "uv run ocr.py <photo> tests recognition; this check does not install or run OCR."
+    },
+    {
+      "name": "Tesseract OCR",
+      "status": "PASS",
+      "detail": "Second OCR reader, languages: eng.",
+      "fix": ""
+    },
+    {
+      "name": "ML models",
+      "status": "INFO",
+      "detail": "Not loaded. match.py and sat_scan.py download model weights on first use; allow time and disk space.",
+      "fix": ""
+    },
+    {
+      "name": "Baidu image search",
+      "status": "PASS",
+      "detail": "HTTP 200; reachable (a live operation can still be blocked or rate-limited).",
+      "fix": ""
+    },
+    {
+      "name": "Baidu panoramas",
+      "status": "PASS",
+      "detail": "HTTP 200; reachable (a live operation can still be blocked or rate-limited).",
+      "fix": ""
+    },
+    {
+      "name": "Yandex Images",
+      "status": "PASS",
+      "detail": "HTTP 200; reachable (a live operation can still be blocked or rate-limited).",
+      "fix": ""
+    },
+    {
+      "name": "Google satellite tiles",
+      "status": "PASS",
+      "detail": "HTTP 200; reachable (a live operation can still be blocked or rate-limited).",
+      "fix": ""
+    },
+    {
+      "name": "Overpass",
+      "status": "FAIL",
+      "detail": "Connection failed (curl exit 7). No mirror confirmed the test query.",
+      "fix": "Check connectivity and Overpass availability before relying on OSM searches."
+    },
+    {
+      "name": "Elevation tiles",
+      "status": "PASS",
+      "detail": "HTTP 200; reachable (a live operation can still be blocked or rate-limited).",
+      "fix": ""
+    },
+    {
+      "name": "Hugging Face",
+      "status": "PASS",
+      "detail": "HTTP 200; reachable (a live operation can still be blocked or rate-limited).",
+      "fix": ""
+    },
+    {
+      "name": "Google Street View",
+      "status": "PASS",
+      "detail": "Panorama lookup returned a panorama at a covered test point.",
+      "fix": ""
+    }
+  ]
+}

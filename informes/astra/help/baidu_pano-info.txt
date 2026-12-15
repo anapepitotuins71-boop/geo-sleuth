@@ -1,0 +1,8 @@
+usage: baidu_pano.py info [-h] [--proxy PROXY] id
+
+positional arguments:
+  id
+
+options:
+  -h, --help     show this help message and exit
+  --proxy PROXY  proxy URL or 'direct'

@@ -1,0 +1,32 @@
+usage: measure.py [-h]
+                  {survey,vanishing,bearing,horizon-find,camheight,ground,scale,range,height,horizon,rings,depth} ...
+
+Measure distances, heights and depth in a photo, in m, km, ft and miles. Offline; every command writes an annotated PNG and a JSON.
+
+positional arguments:
+  {survey,vanishing,bearing,horizon-find,camheight,ground,scale,range,height,horizon,rings,depth}
+    survey              the first step of every photo: horizon, camera height,
+                        focal range and ground distances with their
+                        assumptions
+    vanishing           horizon row, roll and focal length from lines parallel
+                        in the world
+    bearing             bearing and elevation of pixels, angle between
+                        objects, distance from a known width
+    horizon-find        find the horizon row and the roll from the photo
+                        itself
+    camheight           camera height from the photographer's stature +
+                        posture, or from an object in the frame
+    ground              distance to ground points picked on the photo
+    scale               metres per pixel from a reference length, then measure
+                        other segments in that plane
+    range               distance to an object of known height from its pixel
+                        height
+    height              height of an object (distance + pixels, ground plane,
+                        or shadow)
+    horizon             distance to the horizon from an eye height; farthest
+                        visible target; hidden part
+    rings               distance rings on the ground plane over the photo
+    depth               approximate ground depth map with scale bar
+
+options:
+  -h, --help            show this help message and exit

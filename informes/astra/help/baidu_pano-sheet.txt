@@ -1,0 +1,30 @@
+usage: baidu_pano.py sheet [-h] (--ids IDS | --panos PANOS | --spec SPEC)
+                           [--heading HEADING] [--headings HEADINGS]
+                           [--toward TOWARD] [--offset OFFSET] [--pitch PITCH]
+                           [--fov FOV] [--within WITHIN] [--road ROAD]
+                           [--spread SPREAD] [--limit LIMIT] --out OUT
+                           [--proxy PROXY]
+
+options:
+  -h, --help           show this help message and exit
+  --ids IDS            comma-separated panoids
+  --panos PANOS        JSON output of scan
+  --spec SPEC          JSON list [{id, heading, pitch, fov, label}]
+  --heading HEADING    one heading for all
+  --headings HEADINGS  render these headings at every point, comma-separated,
+                       e.g. 0,60,120,180,240,300 (look around from a single
+                       point)
+  --toward TOWARD      lat,lon: each point faces this target
+  --offset OFFSET      angle added on top of the toward bearing
+  --pitch PITCH
+  --fov FOV
+  --within WITHIN      lat,lon,radius in meters: only points inside this
+                       circle
+  --road ROAD          only points whose road name contains these characters
+                       (the road field in scan output); comma-separated for
+                       several
+  --spread SPREAD      thinning: minimum meters between neighboring points
+  --limit LIMIT        max cells per contact sheet; extra cells go to more
+                       pages automatically
+  --out OUT
+  --proxy PROXY        proxy URL or 'direct'

@@ -1,0 +1,12 @@
+usage: board.py ingest [-h] [--clues-only] [--lr LR] [--max-text MAX_TEXT]
+                       intake
+
+positional arguments:
+  intake               intake.json, or the intake output folder
+
+options:
+  -h, --help           show this help message and exit
+  --clues-only         only record the clues, add no evidence
+  --lr LR              likelihood ratio for calling-code lookups from text
+                       read (default 10)
+  --max-text MAX_TEXT  at most this many place-name clues from OCR

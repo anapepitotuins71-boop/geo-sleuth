@@ -1,0 +1,21 @@
+usage: clues.py lookup [-h] [--country COUNTRY] [--continent CONTINENT]
+                       [--children CHILDREN] [--level LEVEL] [--exact]
+                       [--json] [--limit LIMIT]
+                       kind [value]
+
+positional arguments:
+  kind
+  value
+
+options:
+  -h, --help            show this help message and exit
+  --country COUNTRY     region-pack kinds: restrict to this country's pack
+                        (code or name); driving-side: the country to look up
+  --continent CONTINENT
+  --children CHILDREN
+  --level LEVEL         with --children: keep one level (admin2/district;
+                        city/county also accepted)
+  --exact               admin: exact names only, without case/accent folding
+                        or alias joins (the lookup as it was before them)
+  --json
+  --limit LIMIT

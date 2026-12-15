@@ -1,0 +1,48 @@
+usage: imgprep.py piers [-h] --rows ROWS [--cols COLS] [--min-gap MIN_GAP]
+                        [--min-prominence MIN_PROMINENCE]
+                        [--baseline BASELINE] [--polarity {auto,bright,dark}]
+                        --out OUT [--sheet SHEET]
+                        image
+
+Take the brightness profile along the --rows rows, subtract the sliding median baseline, and find peaks with prominence ≥ --min-prominence; the pixel columns of the peaks are the pier columns.
+For sample rows, pick the rows below the bridge deck where the piers are exposed and the background (sky, distant view, water) is continuous; when the deck is tilted in the frame, widen the row band to cover both ends.
+
+Output JSON (--out):
+  {"image": path, "size": [W, H], "rows": [r0, r1], "cols": [x0, x1],   # cols is the column search range, not the structure columns
+   "polarity": "bright" | "dark",            # whether piers are brighter or darker than their surroundings
+   "params": {"min_gap": 20, "min_prominence": 12, "baseline": 61},
+   "count": number of peaks,
+   "piers": [{"col": 38, "prominence": 100.5, "dev": 92.4, "level": 183.2}, ...]}
+  col is the pixel column (integer, original-image coordinates), prominence is the peak's prominence (the main basis for judging real vs. false),
+  dev is the height after baseline removal, level is the column's raw mean brightness over the rows range. piers are sorted by col ascending.
+
+This JSON can go straight to geo.py spacing --cols @cols.json, but **check --sheet first**:
+drop non-pier peaks (bright foreground spots, railings, trees); structure segments broken by foreground occlusion must be separated with ';' when you hand-write the --cols string.
+
+positional arguments:
+  image
+
+options:
+  -h, --help            show this help message and exit
+  --rows ROWS           sample rows, "r0:r1" (r0 inclusive, r1 exclusive).
+                        Take the rows below the bridge deck where the piers
+                        are exposed; look with zoom first; when the deck is
+                        tilted, widen the row band to cover both ends
+  --cols COLS           search only within this column range, "x0:x1"; default
+                        full width
+  --min-gap MIN_GAP     minimum spacing in pixels between two pier columns,
+                        default 20
+  --min-prominence MIN_PROMINENCE
+                        peak prominence threshold (0-255 gray level), default
+                        12; lower gives extra false peaks, higher misses dense
+                        piers at the far end
+  --baseline BASELINE   window width of the sliding median baseline, default
+                        61 px; larger than the pier spacing, smaller than the
+                        scale of brightness changes along the bridge body
+  --polarity {auto,bright,dark}
+                        whether piers are brighter or darker than their
+                        surroundings, default auto (tries both, takes the one
+                        with the larger total prominence)
+  --out OUT             output JSON, structure at the top of --help
+  --sheet SHEET         draw the row band and each column (numbered) on the
+                        original image, for a person to check

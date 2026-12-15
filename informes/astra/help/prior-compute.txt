@@ -1,0 +1,102 @@
+usage: prior.py compute [-h] [--board BOARD] [--survey SURVEY]
+                        [--country COUNTRY]
+                        [--country-status {inferred,observed,read,computed}]
+                        [--restrict-country] [--admin1 ADMIN1]
+                        [--continent CONTINENT]
+                        [--hemisphere {north,south,n,s}] [--bbox BBOX]
+                        [--driving-side DRIVING_SIDE] [--pattern PATTERN]
+                        [--official] [--flora FLORA] [--climate CLIMATE]
+                        [--month {1,2,3,4,5,6,7,8,9,10,11,12}] [--date DATE]
+                        [--season {winter,spring,summer,autumn,fall}]
+                        [--phenology PHENOLOGY] [--sun-elev SUN_ELEV]
+                        [--sun-elev-sigma SUN_ELEV_SIGMA] [--sun-az SUN_AZ]
+                        [--sun-az-sigma SUN_AZ_SIGMA] [--utc UTC]
+                        [--local-time LOCAL_TIME] [--utc-offset UTC_OFFSET]
+                        [--panel-facing PANEL_FACING]
+                        [--panel-tilt PANEL_TILT]
+                        [--relief {flat,rolling,hilly,mountain,gorge,plateau}]
+                        [--elev-range ELEV_RANGE] [--coastal]
+                        [--coast-max-km COAST_MAX_KM]
+                        [--inland-min-km INLAND_MIN_KM]
+                        [--lithology LITHOLOGY] [--soil-color SOIL_COLOR]
+                        [--road-type ROAD_TYPE] [--guardrail GUARDRAIL]
+                        [--pylon PYLON] [--setting SETTING]
+                        [--source {streetview,phone,eye,aerial,unknown}]
+                        [--within-group-corr WITHIN_GROUP_CORR]
+                        [--ablate ABLATE]
+                        [--group-by {auto,admin1,country,macro1deg}]
+                        [--top TOP] [--out OUT] [--heatmap HEATMAP] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --board BOARD         ingest clues and country context from board.json
+  --survey SURVEY       ingest horizon diagnostics from `measure.py survey`
+                        JSON
+  --country COUNTRY     ISO code or name (comma-separated or repeatable)
+  --country-status {inferred,observed,read,computed}
+  --restrict-country    restrict the search space strictly to --country
+  --admin1 ADMIN1       state/province/region name or ISO 3166-2 code
+  --continent CONTINENT
+                        europe|asia|americas|north-america|south-
+                        america|africa|oceania
+  --hemisphere {north,south,n,s}
+  --bbox BBOX           restrict scope to s,w,n,e
+  --driving-side DRIVING_SIDE
+                        left or right
+  --pattern PATTERN     pattern id from patterns.py (repeatable or comma-
+                        separated)
+  --official            official/public signage for script patterns
+  --flora FLORA         vegetation/crop form (see `prior.py catalog`)
+  --climate CLIMATE     Koppen-Geiger class or prefix (e.g. Csa,Csb or Cs)
+  --month {1,2,3,4,5,6,7,8,9,10,11,12}
+                        capture month 1..12
+  --date DATE           capture date YYYY-MM-DD
+  --season {winter,spring,summer,autumn,fall}
+  --phenology PHENOLOGY
+                        seasonal cue (bare-trees, full-leaf, blossom, green-
+                        crops, dry-grass, snow…)
+  --sun-elev SUN_ELEV   measured sun elevation angle in degrees
+  --sun-elev-sigma SUN_ELEV_SIGMA
+  --sun-az SUN_AZ       measured sun compass azimuth in degrees (0=N, 90=E,
+                        180=S, 270=W)
+  --sun-az-sigma SUN_AZ_SIGMA
+  --utc UTC             capture UTC timestamp (ISO 8601)
+  --local-time LOCAL_TIME
+                        local capture clock HH:MM
+  --utc-offset UTC_OFFSET
+                        camera UTC offset (+02:00, -05:00)
+  --panel-facing PANEL_FACING
+                        compass bearing fixed solar panels face (0..360)
+  --panel-tilt PANEL_TILT
+                        tilt angle of fixed solar panels in degrees
+  --relief {flat,rolling,hilly,mountain,gorge,plateau}
+  --elev-range ELEV_RANGE
+                        min_m:max_m elevation band
+  --coastal             near marine coast (default <=35 km)
+  --coast-max-km COAST_MAX_KM
+  --inland-min-km INLAND_MIN_KM
+  --lithology LITHOLOGY
+                        rock substrate (limestone, slate, granite, volcanic,
+                        sandstone, evaporite)
+  --soil-color SOIL_COLOR
+                        soil cue (terra-rossa, red-soil, laterite, chernozem,
+                        white-chalk, sandy, stony)
+  --road-type ROAD_TYPE
+                        highway|primary|secondary|rural|paved|mountain-
+                        road|urban-street|unpaved-track
+  --guardrail GUARDRAIL
+                        metal-w-beam|wood|stone-parapet|cable
+  --pylon PYLON         lattice|tubular|wood-pole|concrete-holes|concrete-a-
+                        frame
+  --setting SETTING     urban|town|old-town|village|rural|wilderness
+  --source {streetview,phone,eye,aerial,unknown}
+  --within-group-corr WITHIN_GROUP_CORR
+                        within-group correlation rho in [0,1] (default 0.65)
+  --ablate ABLATE       disable layer(s) for ablation study: climate,landcover
+                        ,biome,relief,lithology,soil,roads,patterns,admin,sola
+                        r
+  --group-by {auto,admin1,country,macro1deg}
+  --top TOP
+  --out OUT             write full JSON posterior report
+  --heatmap HEATMAP     write posterior heatmap PNG/JPG
+  --json                print JSON to stdout

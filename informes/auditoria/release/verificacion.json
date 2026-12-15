@@ -1,0 +1,875 @@
+{
+ "results": [
+  {
+   "id": "board",
+   "tool": "board.py",
+   "what": "candidate board: init, clue, rank, next, check, report",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Created board.json",
+   "seconds": 0.9,
+   "commands": [
+    "uv run board.py init --photo photo.jpg",
+    "uv run board.py clue \"yellow centre line seen\" --kind markings --status observed",
+    "uv run board.py country es",
+    "uv run board.py rank",
+    "uv run board.py next",
+    "uv run board.py check",
+    "uv run board.py log"
+   ],
+   "files": [
+    "board.json"
+   ]
+  },
+  {
+   "id": "board-apply",
+   "tool": "board.py apply / pattern",
+   "what": "lookup tables and visual patterns become candidates and capped evidence",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Created board.json",
+   "seconds": 0.6,
+   "commands": [
+    "uv run board.py init --photo photo.jpg",
+    "uv run board.py apply --kind calling-code --value +34",
+    "uv run board.py pattern plate-mercosur --file photo.jpg",
+    "uv run board.py rank"
+   ],
+   "files": [
+    "board.json"
+   ]
+  },
+  {
+   "id": "clues",
+   "tool": "clues.py",
+   "what": "calling codes, driving side, overseas territories, plates and area codes",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "[calling-code] +594 → 1 matches",
+   "seconds": 0.2,
+   "commands": [
+    "uv run clues.py lookup calling-code +594",
+    "uv run clues.py lookup territories France --continent \"South America\""
+   ],
+   "files": []
+  },
+  {
+   "id": "regions",
+   "tool": "regions.py",
+   "what": "country packs: list, show, lint",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "ar  Argentina [community]  lookups: plate, area-code, postal-code  clue entries: 15",
+   "seconds": 0.5,
+   "commands": [
+    "uv run regions.py list",
+    "uv run regions.py show es",
+    "uv run regions.py lint"
+   ],
+   "files": []
+  },
+  {
+   "id": "patterns",
+   "tool": "patterns.py",
+   "what": "visual pattern catalogue: checklist, search, show, match, country (now with walls, floors, ground and light)",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wall-whitewashed-trim                weak   ES, GR, PT + also CY, MA, TN, IT",
+   "seconds": 0.4,
+   "commands": [
+    "uv run patterns.py list --category walls",
+    "uv run patterns.py checklist --category light",
+    "uv run patterns.py search whitewashed",
+    "uv run patterns.py show floor-calcada-portuguesa",
+    "uv run patterns.py match plate-mercosur wall-azulejo-facade",
+    "uv run patterns.py country pt"
+   ],
+   "files": []
+  },
+  {
+   "id": "exif",
+   "tool": "exif.py",
+   "what": "metadata, capture time, focal length",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"file\": \"photo.jpg\", \"size\": [1600, 1200]}",
+   "seconds": 0.1,
+   "commands": [
+    "uv run exif.py photo.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "imgprep",
+   "tool": "imgprep.py",
+   "what": "zoom, edges, variants, grid, piers",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "z.png",
+   "seconds": 1.5,
+   "commands": [
+    "uv run imgprep.py zoom photo.jpg --box 400,300,900,600 --scale 2 --out z.png",
+    "uv run imgprep.py edges photo.jpg --out-dir edges",
+    "uv run imgprep.py variants photo.jpg --box 300,100,1200,900 --out-dir v",
+    "uv run imgprep.py grid photo.jpg --rows 2 --cols 2 --out-dir tiles"
+   ],
+   "files": [
+    "z.png",
+    "edges",
+    "v",
+    "tiles"
+   ]
+  },
+  {
+   "id": "geo",
+   "tool": "geo.py",
+   "what": "coordinates, bearing, destination point, distance from pixels, intersection",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "bearing=71.8deg distance=71.3m",
+   "seconds": 0.3,
+   "commands": [
+    "uv run geo.py bearing 40.4168,-3.7038 40.4170,-3.7030",
+    "uv run geo.py dest 40.4168,-3.7038 --bearing 47 --dist 120",
+    "uv run geo.py range --real 55 --pixels 195 --image-width 1279 --hfov 53",
+    "uv run geo.py convert --from wgs --to gcj 39.9042 116.4074"
+   ],
+   "files": []
+  },
+  {
+   "id": "pose",
+   "tool": "pose.py",
+   "what": "camera position from points of known location: solve",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "{",
+   "seconds": 0.6,
+   "commands": [
+    "uv run pose.py solve pose_spec.json --search-radius 200"
+   ],
+   "files": []
+  },
+  {
+   "id": "pose-check",
+   "tool": "pose.py check",
+   "what": "score candidate camera positions",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "here                     rms    0.0 px  Δchi2      0.0  robust Δchi2      0.0 (all_points)  heading   20.0  pitch  -5.0",
+   "seconds": 0.3,
+   "commands": [
+    "uv run pose.py check pose_spec.json --cands pose_cands.json"
+   ],
+   "files": []
+  },
+  {
+   "id": "sun-pos",
+   "tool": "sun.py pos / ratio / compass",
+   "what": "sun position, shadow ratio, heading from the sun in the frame",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"utc\": \"2025-06-21T10:00+00:00\", \"sun_azimuth\": 110.16, \"sun_elevation\": 56.72, \"shadow_len_per_1m\": 0.656, \"shadow_bearing\": 290.2, \"subsolar_point\": [23.438, 30.464]}",
+   "seconds": 0.5,
+   "commands": [
+    "uv run sun.py pos --at 40.4,-3.7 --time 2025-06-21T12:00 --tz Europe/Madrid",
+    "uv run sun.py ratio --shadow 1.2",
+    "uv run sun.py compass --at 40.4,-3.7 --tz Europe/Madrid --sun-x 2600 --width 4032 --x 1500"
+   ],
+   "files": []
+  },
+  {
+   "id": "sun-locate",
+   "tool": "sun.py when / facing / dish",
+   "what": "the sun conditions back to a time of day, a heading, a satellite longitude",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "2025-06-21 17:54–18:12  sun azimuth 268.3°  elevation 39.8°  shadow bearing  88.3°  shadow ratio 1:1.20  elevation angle changes 0.19° per minute, 1° off ≈ 5 minutes",
+   "seconds": 0.2,
+   "commands": [
+    "uv run sun.py when --at 40.4,-3.7 --date 2025-06-21 --tz Europe/Madrid --elev 40 --shadow-bearing 90 --az-tol 15",
+    "uv run sun.py facing --at 40.4,-3.7 --time 2025-06-21T17:00 --tz Europe/Madrid --lit left --shaded right",
+    "uv run sun.py dish --at 31.23,121.47 --sat 92.2"
+   ],
+   "files": []
+  },
+  {
+   "id": "sun-overlay",
+   "tool": "sun.py overlay",
+   "what": "sun, its path (and the solstices) drawn over the photo",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "sun at pixel (883, 52): inside the frame, +4° from the heading, elevation 20.2°",
+   "seconds": 0.7,
+   "commands": [
+    "uv run sun.py overlay --image photo.jpg --at 41.65,-1.85 --time 2024-10-12T17:30 --tz Europe/Madrid --heading 235 --hfov 66 --horizon-row 520 --seasons --out overlay.png"
+   ],
+   "files": [
+    "overlay.png"
+   ]
+  },
+  {
+   "id": "sun-reflect",
+   "tool": "sun.py reflect / panel",
+   "what": "glare in glass, glitter path on water, solar-panel tilt",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Sun azimuth 262.4°, elevation 46.2° (shadow bearing 82.4°)",
+   "seconds": 0.2,
+   "commands": [
+    "uv run sun.py reflect --at 40.4,-3.7 --time 2025-06-20T17:30 --tz Europe/Madrid --wall-normal 250",
+    "uv run sun.py reflect --at 36.7,-4.4 --time 2025-08-01T19:40 --tz Europe/Madrid --water",
+    "uv run sun.py panel --tilt 35 --facing 180"
+   ],
+   "files": []
+  },
+  {
+   "id": "season-table",
+   "tool": "season.py table",
+   "what": "month by month: noon elevation, day length, cues",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Latitude 41.6°: temperate band. Day 15 of each month, year 2025.",
+   "seconds": 0.1,
+   "commands": [
+    "uv run season.py table --at 41.6,-1.9"
+   ],
+   "files": []
+  },
+  {
+   "id": "season-date",
+   "tool": "season.py date / check",
+   "what": "season from the sun and the vegetation",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Declination -12.9° (noon elevation 35.5° at latitude 41.6°), ±1°:",
+   "seconds": 0.2,
+   "commands": [
+    "uv run season.py date --at 41.6,-1.9 --noon-shadow 1.4 --cue bare-trees",
+    "uv run season.py date --at 40,0 --day-length 14",
+    "uv run season.py check --at -34.6,-58.4 --cue snow --cue bare-trees"
+   ],
+   "files": []
+  },
+  {
+   "id": "measure-survey",
+   "tool": "measure.py survey",
+   "what": "THE FIRST STEP of every photo: horizon, camera height, focal range, ground distances with assumptions",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "FIRST MEASUREMENTS",
+   "seconds": 0.8,
+   "commands": [
+    "uv run measure.py survey --image street.jpg --source streetview --horizon-row 760 --out-dir svy"
+   ],
+   "files": [
+    "svy/survey.json",
+    "svy/survey.png"
+   ]
+  },
+  {
+   "id": "measure-camheight",
+   "tool": "measure.py camheight",
+   "what": "camera height from the photographer's stature (1.60 m → ~1.4 m with a phone)",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote ch.png",
+   "seconds": 0.3,
+   "commands": [
+    "uv run measure.py camheight --person-height 1.60 --posture phone --out ch.png"
+   ],
+   "files": [
+    "ch.png"
+   ]
+  },
+  {
+   "id": "measure-ground",
+   "tool": "measure.py ground",
+   "what": "distance to ground points in m / km / ft / mi with an error",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote ground.png and ground.json",
+   "seconds": 0.8,
+   "commands": [
+    "uv run measure.py ground --image photo.jpg --hfov 66 --person-height 1.6 --horizon-row 430 --point 800,900 --point 800,650 --out ground.png --json ground.json"
+   ],
+   "files": [
+    "ground.png",
+    "ground.json"
+   ]
+  },
+  {
+   "id": "measure-rings",
+   "tool": "measure.py rings",
+   "what": "distance rings over the photo",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote rings.png",
+   "seconds": 1.9,
+   "commands": [
+    "uv run measure.py rings --image photo.jpg --hfov 66 --person-height 1.6 --horizon-row 430 --out rings.png"
+   ],
+   "files": [
+    "rings.png"
+   ]
+  },
+  {
+   "id": "measure-depth",
+   "tool": "measure.py depth",
+   "what": "ground depth map with scale bar",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote depth.png",
+   "seconds": 1.9,
+   "commands": [
+    "uv run measure.py depth --image photo.jpg --hfov 66 --person-height 1.6 --horizon-row 430 --out depth.png"
+   ],
+   "files": [
+    "depth.png"
+   ]
+  },
+  {
+   "id": "measure-scale",
+   "tool": "measure.py scale",
+   "what": "metres per pixel from a reference, then other lengths",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote scale.png",
+   "seconds": 0.8,
+   "commands": [
+    "uv run measure.py scale --image photo.jpg --ref 780,990,1040,990 --ref-m 1.0 --measure 300,820,1300,820 --out scale.png"
+   ],
+   "files": [
+    "scale.png"
+   ]
+  },
+  {
+   "id": "measure-range",
+   "tool": "measure.py range / height",
+   "what": "distance from a known height, height from distance, from the ground plane, from a shadow",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote range.png",
+   "seconds": 1.9,
+   "commands": [
+    "uv run measure.py range --image photo.jpg --object-height 1.75 --top 1020,1000 --bottom 1020,1190 --hfov 66 --out range.png",
+    "uv run measure.py height --image photo.jpg --ground-plane --person-height 1.6 --horizon-row 430 --top 520,505 --bottom 520,540 --out height.png",
+    "uv run measure.py height --shadow-m 10 --sun-elev 45 --out shadow.png"
+   ],
+   "files": [
+    "range.png",
+    "height.png",
+    "shadow.png"
+   ]
+  },
+  {
+   "id": "measure-horizon",
+   "tool": "measure.py horizon",
+   "what": "distance to the horizon and the hidden part of a far target",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote horizon.png",
+   "seconds": 0.3,
+   "commands": [
+    "uv run measure.py horizon --height 1.7 --target-height 100 --distance 20km --out horizon.png"
+   ],
+   "files": [
+    "horizon.png"
+   ]
+  },
+  {
+   "id": "measure-horizon-find",
+   "tool": "measure.py horizon-find",
+   "what": "horizon row and roll found in the photo (and an honest refusal when it is only a skyline)",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote hf.png",
+   "seconds": 0.6,
+   "commands": [
+    "uv run measure.py horizon-find --image street.jpg --out hf.png"
+   ],
+   "files": [
+    "hf.png"
+   ]
+  },
+  {
+   "id": "measure-vanishing",
+   "tool": "measure.py vanishing",
+   "what": "horizon, roll and focal length from lines parallel in the world",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote vp.png",
+   "seconds": 0.6,
+   "commands": [
+    "uv run measure.py vanishing --image street.jpg --line 340,885,650,797 --line 0,1030,600,830 --out vp.png"
+   ],
+   "files": [
+    "vp.png"
+   ]
+  },
+  {
+   "id": "measure-bearing",
+   "tool": "measure.py bearing",
+   "what": "bearing, elevation, angle between objects and distance from a known width",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "wrote bearing.png",
+   "seconds": 0.8,
+   "commands": [
+    "uv run measure.py bearing --image photo.jpg --hfov 66 --heading 245 --horizon-row 430 --point 300,400 --point 1300,420 --known-width 50 --out bearing.png"
+   ],
+   "files": [
+    "bearing.png"
+   ]
+  },
+  {
+   "id": "tiles",
+   "tool": "tiles.py fetch / px2ll",
+   "what": "satellite mosaic of a place, pixel → lat/lon",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"zoom\": 17, \"origin_tile\": [64186, 49421], \"center\": [40.4168, -3.7038], \"source\": \"google\", \"size\": [768, 768], \"m_per_px\": 0.9092999477555432, \"failed_tiles\": 0}",
+   "seconds": 0.9,
+   "commands": [
+    "uv run tiles.py fetch 40.4168,-3.7038 --zoom 17 --radius 1 --out area.jpg",
+    "uv run tiles.py px2ll area.jpg --px 100,100"
+   ],
+   "files": [
+    "area.jpg"
+   ]
+  },
+  {
+   "id": "evidence",
+   "tool": "evidence.py",
+   "what": "evidence image: camera, heading wedge and labels on satellite imagery",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"zoom\": 17, \"origin_tile\": [64186, 49421], \"center\": [40.4168, -3.7038], \"source\": \"google\", \"size\": [768, 768], \"m_per_px\": 0.9092999477555432, \"failed_tiles\": 0}",
+   "seconds": 0.9,
+   "commands": [
+    "uv run tiles.py fetch 40.4168,-3.7038 --zoom 17 --radius 1 --out area.jpg",
+    "uv run evidence.py ev_spec.json --out evidence.jpg"
+   ],
+   "files": [
+    "evidence.jpg"
+   ]
+  },
+  {
+   "id": "terrain",
+   "tool": "terrain.py elev / view",
+   "what": "elevation and a rendered skyline from a camera position",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "664 m",
+   "seconds": 8.5,
+   "commands": [
+    "uv run terrain.py elev --at 40.4168,-3.7038",
+    "uv run terrain.py view --at 40.9,-4.0 --heading 180 --hfov 60 --range 20000 --out view.png"
+   ],
+   "files": [
+    "view.png"
+   ]
+  },
+  {
+   "id": "osm",
+   "tool": "osm.py find",
+   "what": "OpenStreetMap features in a bounding box (Overpass)",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "177 results",
+   "seconds": 37.8,
+   "commands": [
+    "uv run osm.py find --bbox 40.4150,-3.7060,40.4185,-3.7020 \"[\"amenity\"]\""
+   ],
+   "files": []
+  },
+  {
+   "id": "gazetteer",
+   "tool": "gazetteer.py info",
+   "what": "administrative areas from OpenStreetMap",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"name\": \"Madrid\", \"name_en\": \"\", \"osm_id\": 1413026, \"names\": [\"Madrid\"], \"admin_level\": 6, \"bbox\": [4.68014, -74.32871, 4.85961, -74.17276], \"bbox_km2\": 343.3, \"center\": [4.76987, -74.25073], \"popula",
+   "seconds": 44.3,
+   "commands": [
+    "uv run gazetteer.py info Madrid"
+   ],
+   "files": []
+  },
+  {
+   "id": "poi",
+   "tool": "poi.py",
+   "what": "place names to coordinates",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "1 candidates with coordinates (WGS84):",
+   "seconds": 0.2,
+   "commands": [
+    "uv run poi.py \"Plaza Mayor\" --city Madrid --region es --out pois.json"
+   ],
+   "files": []
+  },
+  {
+   "id": "gsv",
+   "tool": "gsv.py near",
+   "what": "nearest street-view panorama",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{",
+   "seconds": 0.3,
+   "commands": [
+    "uv run gsv.py near 40.4155,-3.7074 --radius 60"
+   ],
+   "files": []
+  },
+  {
+   "id": "doctor",
+   "tool": "doctor.py",
+   "what": "environment self-check",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "[PASS] Python: 3.13.16",
+   "seconds": 4.1,
+   "commands": [
+    "uv run doctor.py --network"
+   ],
+   "files": []
+  },
+  {
+   "id": "ocr",
+   "tool": "ocr.py",
+   "what": "text in the photo (RapidOCR / Tesseract)",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "rapidocr+tesseract: 23 items, 23.1s (image 1200×1600)",
+   "seconds": 23.5,
+   "commands": [
+    "uv run ocr.py street.jpg --out ocr.json"
+   ],
+   "files": [
+    "ocr.json"
+   ]
+  },
+  {
+   "id": "intake",
+   "tool": "intake.py",
+   "what": "metadata + OCR + reverse search in one command (reverse search off here)",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "No clues in intake/intake.json: every clue has to come from looking at the image",
+   "seconds": 32.6,
+   "commands": [
+    "uv run intake.py photo.jpg --out-dir intake --no-rev --board board.json"
+   ],
+   "files": [
+    "intake/intake.json"
+   ]
+  },
+  {
+   "id": "sat-presets",
+   "tool": "sat_scan.py presets",
+   "what": "list the satellite-scan presets (no model download)",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "track:",
+   "seconds": 0.6,
+   "commands": [
+    "uv run sat_scan.py presets"
+   ],
+   "files": []
+  },
+  {
+   "id": "revimg-query",
+   "tool": "revimg.py --query",
+   "what": "keyword web search through a real headless browser (text only, no photo is sent)",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "[bingintl] plaza mayor madrid  screenshot q/q01_bingintl.png",
+   "seconds": 5.2,
+   "commands": [
+    "uv run revimg.py --query \"plaza mayor madrid\" --text-engines bingintl --out-dir q"
+   ],
+   "files": [
+    "q"
+   ]
+  },
+  {
+   "id": "baidu-near",
+   "tool": "baidu_pano.py near",
+   "what": "nearest Baidu panorama (Beijing)",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"id\": \"09002200122301041601221301C\", \"bdmc\": [12959957.0, 4825499.0], \"wgs\": [39.90439484413449, 116.40736241697034], \"road\": \"台基厂头条\"}",
+   "seconds": 2.5,
+   "commands": [
+    "uv run baidu_pano.py near 39.9042,116.4074"
+   ],
+   "files": []
+  },
+  {
+   "id": "start-revimg",
+   "tool": "revimg.py",
+   "what": "reverse image search (Baidu, Yandex): the photo-upload mode",
+   "net": false,
+   "level": "START",
+   "status": "START",
+   "note": "usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]",
+   "seconds": 0.2,
+   "commands": [
+    "uv run revimg.py --help"
+   ],
+   "files": []
+  },
+  {
+   "id": "start-sat_scan",
+   "tool": "sat_scan.py",
+   "what": "rank satellite cells with CLIP",
+   "net": false,
+   "level": "START",
+   "status": "START",
+   "note": "usage: sat_scan.py [-h] {grid,points,presets} ...",
+   "seconds": 0.3,
+   "commands": [
+    "uv run sat_scan.py --help"
+   ],
+   "files": []
+  },
+  {
+   "id": "start-match",
+   "tool": "match.py",
+   "what": "rank street-view images against the photo (DINOv2 + SIFT)",
+   "net": false,
+   "level": "START",
+   "status": "START",
+   "note": "usage: match.py [-h] [--proxy PROXY] [--cache CACHE] {rank,recall,index} ...",
+   "seconds": 0.3,
+   "commands": [
+    "uv run match.py --help"
+   ],
+   "files": []
+  },
+  {
+   "id": "start-refresh",
+   "tool": "refresh.py",
+   "what": "rebuild the data tables from their sources",
+   "net": false,
+   "level": "START",
+   "status": "START",
+   "note": "usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]",
+   "seconds": 0.1,
+   "commands": [
+    "uv run refresh.py --help"
+   ],
+   "files": []
+  }
+ ],
+ "unit_tests": [
+  {
+   "file": "test_audit.py",
+   "tests": 26,
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "file": "test_board.py",
+   "tests": 45,
+   "ok": true,
+   "seconds": 34.6
+  },
+  {
+   "file": "test_clues.py",
+   "tests": 9,
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "file": "test_gazetteer.py",
+   "tests": 29,
+   "ok": true,
+   "seconds": 0.5
+  },
+  {
+   "file": "test_geo.py",
+   "tests": 12,
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "file": "test_gsv_sheet.py",
+   "tests": 2,
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "file": "test_image.py",
+   "tests": 7,
+   "ok": true,
+   "seconds": 0.5
+  },
+  {
+   "file": "test_intake_clues.py",
+   "tests": 50,
+   "ok": true,
+   "seconds": 7.7
+  },
+  {
+   "file": "test_match.py",
+   "tests": 13,
+   "ok": true,
+   "seconds": 4.0
+  },
+  {
+   "file": "test_measure.py",
+   "tests": 35,
+   "ok": true,
+   "seconds": 23.4
+  },
+  {
+   "file": "test_net.py",
+   "tests": 9,
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "file": "test_osm.py",
+   "tests": 11,
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "file": "test_pack_overlaps.py",
+   "tests": 1,
+   "ok": true,
+   "seconds": 0.4
+  },
+  {
+   "file": "test_patterns.py",
+   "tests": 37,
+   "ok": true,
+   "seconds": 11.7
+  },
+  {
+   "file": "test_pose.py",
+   "tests": 4,
+   "ok": true,
+   "seconds": 1.6
+  },
+  {
+   "file": "test_regions.py",
+   "tests": 50,
+   "ok": true,
+   "seconds": 15.7
+  },
+  {
+   "file": "test_runtime.py",
+   "tests": 98,
+   "ok": true,
+   "seconds": 314.7
+  },
+  {
+   "file": "test_season.py",
+   "tests": 18,
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "file": "test_sun.py",
+   "tests": 20,
+   "ok": true,
+   "seconds": 2.7
+  },
+  {
+   "file": "test_terrain.py",
+   "tests": 21,
+   "ok": true,
+   "seconds": 12.6
+  },
+  {
+   "file": "test_tiles.py",
+   "tests": 10,
+   "ok": true,
+   "seconds": 3.3
+  }
+ ],
+ "tools_ok": [
+  "baidu_pano.py near",
+  "board.py",
+  "board.py apply / pattern",
+  "clues.py",
+  "doctor.py",
+  "evidence.py",
+  "exif.py",
+  "gazetteer.py info",
+  "geo.py",
+  "gsv.py near",
+  "imgprep.py",
+  "intake.py",
+  "measure.py bearing",
+  "measure.py camheight",
+  "measure.py depth",
+  "measure.py ground",
+  "measure.py horizon",
+  "measure.py horizon-find",
+  "measure.py range / height",
+  "measure.py rings",
+  "measure.py scale",
+  "measure.py survey",
+  "measure.py vanishing",
+  "ocr.py",
+  "osm.py find",
+  "patterns.py",
+  "poi.py",
+  "pose.py",
+  "pose.py check",
+  "regions.py",
+  "revimg.py --query",
+  "sat_scan.py presets",
+  "season.py date / check",
+  "season.py table",
+  "sun.py overlay",
+  "sun.py pos / ratio / compass",
+  "sun.py reflect / panel",
+  "sun.py when / facing / dish",
+  "terrain.py elev / view",
+  "tiles.py fetch / px2ll"
+ ]
+}

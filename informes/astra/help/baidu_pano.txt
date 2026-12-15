@@ -1,0 +1,30 @@
+usage: baidu_pano.py [-h] [--proxy PROXY] [--cache CACHE]
+                     {near,info,scan,render,sheet,sample} ...
+
+Baidu panoramas (street view in China): find points, scan an area, render by heading, build comparison sheets.
+
+Uses the public endpoints the Baidu Maps web page itself calls; no key needed.
+The endpoints are rate-limited: when scanning an area, keep the step at 15 m or more and concurrency at 32 or less.
+Baidu street view in China was mostly captured in 2017–2019; when comparing, look at old buildings, new ones may not be there yet.
+
+Examples:
+  baidu_pano.py near 22.6047,114.0523                       # nearest panorama point
+  baidu_pano.py info 09005700121709201230455178V            # date, position, all points on this road
+  baidu_pano.py scan 22.6050,114.0535 --radius 300 --out panos.json
+  baidu_pano.py render 09005700121709201230455178V --heading 47 --out v.jpg
+  baidu_pano.py sheet --panos panos.json --toward 22.6072,114.0564 --offset -12 --out s.jpg
+  baidu_pano.py sheet --ids ID1,ID2 --heading 45 --out s.jpg
+  baidu_pano.py sheet --ids ID1 --headings 0,60,120,180,240,300 --out around.jpg   # look around from a single point
+  baidu_pano.py sheet --panos panos.json --road <name>路 --spread 60 --toward 22.6072,114.0564 --out s.jpg  # one road only (路 = road), thinned
+  baidu_pano.py sample --bbox 22.52,113.90,22.60,114.10 --n 24 --out cityA.jpg     # street-view sample of a candidate city: compare guardrails, streetlights, bus stops
+
+positional arguments:
+  {near,info,scan,render,sheet,sample}
+    sample              random street-view sample contact sheet of a candidate
+                        city/area: compare the styles of municipal fixtures
+                        such as guardrails, streetlights, bus stops, curbs
+
+options:
+  -h, --help            show this help message and exit
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

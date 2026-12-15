@@ -1,0 +1,14 @@
+Downloading pillow-heif (5.4MiB)
+Downloading numpy (16.0MiB)
+Downloading pillow (6.6MiB)
+ Downloaded pillow
+ Downloaded pillow-heif
+ Downloaded numpy
+Installed 4 packages in 20ms
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_measure.py", line 21, in <module>
+    import measure
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/measure.py", line 1309
+    (', '.join(f'{v['agreement']:.0%}' for v in vp['vps']))
+                     ^^^^^^^^^
+SyntaxError: f-string: f-string: unmatched '['

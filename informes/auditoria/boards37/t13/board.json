@@ -1,0 +1,95 @@
+{
+ "case": "t13",
+ "photo": "/tmp/orbis-extra37/t13.jpg",
+ "created": "2026-12-13T17:15:11",
+ "country": null,
+ "candidates": {
+  "Logrono": {
+   "level": "point",
+   "parent": null,
+   "bbox": [
+    42.46496753442637,
+    -2.447976352746284,
+    42.46616753442637,
+    -2.446376352746284
+   ],
+   "scan_bbox": null,
+   "prior": 1.0,
+   "status": "open",
+   "note": ""
+  }
+ },
+ "clues": {
+  "K1": {
+   "text": "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+   "kind": "measure",
+   "status": "computed",
+   "file": "survey.json",
+   "source": "",
+   "used": false
+  },
+  "K2": {
+   "text": "Fruit market",
+   "kind": "infra",
+   "status": "observed",
+   "file": "",
+   "source": "",
+   "used": false
+  },
+  "K3": {
+   "text": "Frutas Pedro",
+   "kind": "text",
+   "status": "read",
+   "file": "/tmp/orbis-extra37/t13.jpg",
+   "source": "",
+   "used": true
+  },
+  "K4": {
+   "text": "Street View returned a georeferenced panorama at the candidate",
+   "kind": "network",
+   "status": "computed",
+   "file": "views.json",
+   "source": "",
+   "used": true
+  }
+ },
+ "evidence": [
+  {
+   "id": "E1",
+   "clue": "K3",
+   "candidate": "Logrono",
+   "lr": 3.0,
+   "why": "Frutas Pedro",
+   "file": "",
+   "cmd": ""
+  },
+  {
+   "id": "E2",
+   "clue": "K4",
+   "candidate": "Logrono",
+   "lr": 3.0,
+   "why": "Market entrance, stone openings and stall across the alley",
+   "file": "",
+   "cmd": ""
+  }
+ ],
+ "falsify": {
+  "Logrono": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "log": [
+  "17:15 clue K1 [measure/computed] {'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "17:15 clue K2 [infra/observed] Fruit market",
+  "17:15 add Logrono (point)",
+  "17:15 falsify Logrono: Reject if street layout or facade order differs",
+  "17:15 clue K3 [text/read] Frutas Pedro",
+  "17:15 clue K4 [network/computed] Street View returned a georeferenced panorama at the candidate",
+  "17:15 evidence K3 → Logrono:3",
+  "17:15 evidence K4 → Logrono:3"
+ ],
+ "updated": "2026-12-13T17:15:11"
+}

@@ -1,0 +1,16 @@
+usage: imgprep.py variants [-h] [--box BOX] [--persp PERSP] [--prefix PREFIX]
+                           --out-dir OUT_DIR
+                           image
+
+positional arguments:
+  image
+
+options:
+  -h, --help         show this help message and exit
+  --box BOX          search only this region (removes sky and background)
+  --persp PERSP      8 numbers: the four corners top-left top-right bottom-
+                     right bottom-left, rectified to a front view
+  --prefix PREFIX    output file name prefix; default is original name + crop
+                     box, so variants of different boxes don't overwrite each
+                     other
+  --out-dir OUT_DIR

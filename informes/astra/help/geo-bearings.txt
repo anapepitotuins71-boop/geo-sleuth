@@ -1,0 +1,15 @@
+usage: geo.py bearings [-h] --at AT --geojson GEOJSON [--target TARGET]
+                       [--tol TOL] [--max-dist MAX_DIST] [--out OUT]
+
+options:
+  -h, --help           show this help message and exit
+  --at AT              camera position lat,lon
+  --geojson GEOJSON    output of osm.py geom (building footprints, lines,
+                       points)
+  --target TARGET      true bearing of the target (the bearing of that tower
+                       in the photo, computed by sun.py compass)
+  --tol TOL            mark as candidates those within this many degrees of
+                       bearing difference
+  --max-dist MAX_DIST  only consider features within this distance (meters)
+  --out OUT            write {name: [lat, lon]}, can be passed to tiles.py
+                       mark

@@ -1,0 +1,15 @@
+Installed 3 packages in 38ms
+F...
+======================================================================
+FAIL: test_bad_offset_minutes (__main__.Consistency.test_bad_offset_minutes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_osint.py", line 89, in test_bad_offset_minutes
+    self.assertIsNone(tc.parse_offset("+01:99"))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 159 is not None
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.072s
+
+FAILED (failures=1)

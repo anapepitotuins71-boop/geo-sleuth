@@ -1,0 +1,29 @@
+....FFF..
+======================================================================
+FAIL: test_invalid_candidate_does_not_get_a_robust_score (__main__.BoardAndPose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 235, in test_invalid_candidate_does_not_get_a_robust_score
+    self.assertIsNone(result["at_control"]["robust_delta_chi2"], result["at_control"])
+AssertionError: 13267155.0 is not None : {'rms_px': 4144.6, 'heading': np.float64(42.0), 'pitch': np.float64(9.2), 'roll': np.float64(8.0), 'hfov': 64.0, 'residuals_px': {'0': [nan, nan], '1': [261.3, 2.1], '2': [1148.5, 202.8], '3': [nan, nan], '4': [-110.8, -73.9], '5': [-1254.6, -219.6]}, 'delta_chi2': 25767155.0, 'robust_delta_chi2': 13267155.0, 'robust_by': 'drop 3'}
+
+======================================================================
+FAIL: test_no_robust_exclusion_without_redundancy (__main__.BoardAndPose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 226, in test_no_robust_exclusion_without_redundancy
+    self.assertIsNone(row["robust_delta_chi2"], row)
+AssertionError: 2672.3 is not None : {'rms_px': 73.1, 'heading': np.float64(12.1), 'pitch': np.float64(-0.6), 'roll': np.float64(8.0), 'hfov': 64.0, 'residuals_px': {'0': [-69.3, 14.9], '1': [73.8, -14.8]}, 'delta_chi2': 2672.3, 'robust_delta_chi2': 2672.3, 'robust_by': 'all_points'}
+
+======================================================================
+FAIL: test_noise_requires_physical_units (__main__.BoardAndPose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 241, in test_noise_requires_physical_units
+    with self.assertRaises((ValueError, SystemExit)):
+AssertionError: (<class 'ValueError'>, <class 'SystemExit'>) not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.734s
+
+FAILED (failures=3)

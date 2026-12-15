@@ -1,0 +1,35 @@
+test_board (__main__.Geometry.test_board) ... ok
+test_curvature (__main__.Geometry.test_curvature) ... ok
+test_exact (__main__.Geometry.test_exact) ... ok
+test_map (__main__.Geometry.test_map) ... ok
+test_projection (__main__.Geometry.test_projection) ... ok
+test_solar (__main__.Geometry.test_solar) ... ok
+test_bad_radius (__main__.Regression.test_bad_radius) ... ok
+test_baidu_image (__main__.Regression.test_baidu_image) ... ok
+test_baidu_lookup (__main__.Regression.test_baidu_lookup) ... ok
+test_date_line (__main__.Regression.test_date_line) ... ok
+test_empty_tiles (__main__.Regression.test_empty_tiles) ... ok
+test_failed_render (__main__.Regression.test_failed_render) ... ok
+test_intervals (__main__.Regression.test_intervals) ... ok
+test_no_pass_without_candidates (__main__.Regression.test_no_pass_without_candidates) ... ok
+test_numeric_boundaries (__main__.Regression.test_numeric_boundaries) ... ok
+test_plane_interval (__main__.Regression.test_plane_interval) ... ok
+test_poi_service (__main__.Regression.test_poi_service) ... Nominatim did not return JSON (check service availability with doctor.py --network): {}
+ok
+test_pose_dateline (__main__.Regression.test_pose_dateline) ... ok
+test_precise_intersection (__main__.Regression.test_precise_intersection) ... ok
+test_reverse_services (__main__.Regression.test_reverse_services) ... ok
+test_risks (__main__.Regression.test_risks) ... ok
+test_roll (__main__.Regression.test_roll) ... ok
+test_sanity_off_axis (__main__.Regression.test_sanity_off_axis) ... ok
+test_single_direction (__main__.Regression.test_single_direction) ... ok
+test_supported_risk (__main__.Regression.test_supported_risk) ... ok
+test_ui_strip (__main__.Regression.test_ui_strip) ... ok
+test_unobservable_pose (__main__.Regression.test_unobservable_pose) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.558s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]

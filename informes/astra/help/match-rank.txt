@@ -1,0 +1,47 @@
+usage: match.py rank [-h] --query QUERY [--query-box QUERY_BOX]
+                     [--images IMAGES] [--items ITEMS] [--render {baidu,gsv}]
+                     [--spread-headings SPREAD_HEADINGS] [--panos PANOS]
+                     [--toward TOWARD] [--headings HEADINGS] [--offset OFFSET]
+                     [--within WITHIN] [--spread SPREAD] [--pitch PITCH]
+                     [--fov FOV] [--max-candidates MAX_CANDIDATES] [--all]
+                     [--keep KEEP] [--method {dino,clip,both}]
+                     [--refine {none,sift}] [--refine-top REFINE_TOP]
+                     [--min-inliers MIN_INLIERS] [--top TOP] [--out OUT]
+                     [--sheet SHEET] [--proxy PROXY] [--cache CACHE]
+
+options:
+  -h, --help            show this help message and exit
+  --query QUERY
+  --query-box QUERY_BOX
+                        x0,y0,x1,y1: compare only this region
+  --images IMAGES
+  --items ITEMS         .index.json from baidu_pano.py / gsv.py
+  --render {baidu,gsv}  which engine renders --items; if omitted, guessed from
+                        the id format
+  --spread-headings SPREAD_HEADINGS
+                        extra heading offsets for each --items entry, e.g.
+                        -30,0,30
+  --panos PANOS         output of baidu_pano.py scan
+  --toward TOWARD       lat,lon
+  --headings HEADINGS
+  --offset OFFSET
+  --within WITHIN       lat,lon,radius in meters
+  --spread SPREAD       thinning spacing in meters
+  --pitch PITCH
+  --fov FOV
+  --max-candidates MAX_CANDIDATES
+                        candidates rendered at once (and the cap when --all is
+                        not given)
+  --all                 rank EVERY candidate in batches of --max-candidates
+                        instead of dropping those past the cap
+  --keep KEEP           with --all: how many of the best candidates to carry
+                        between batches (default 80)
+  --method {dino,clip,both}
+  --refine {none,sift}
+  --refine-top REFINE_TOP
+  --min-inliers MIN_INLIERS
+  --top TOP
+  --out OUT
+  --sheet SHEET
+  --proxy PROXY
+  --cache CACHE

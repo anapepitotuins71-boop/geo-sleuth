@@ -1,0 +1,21 @@
+usage: tiles.py sheet [-h] (--points POINTS | --grid GRID) [--step STEP]
+                      [--zoom ZOOM] [--size SIZE] [--cols COLS] --out OUT
+                      [--source {google,esri,pnoa}] [--proxy PROXY]
+                      [--cache CACHE]
+
+options:
+  -h, --help            show this help message and exit
+  --points POINTS       JSON {name: [lat, lon]}
+  --grid GRID           s,w,n,e: cover an area with a grid and render cell by
+                        cell (cell name r<row>c<col>: r00 northernmost, c00
+                        westernmost; center coordinates written to
+                        <out>.cells.json)
+  --step STEP           --grid cell spacing (meters); default leaves 10%
+                        overlap of the area each cell covers
+  --zoom ZOOM
+  --size SIZE           pixels per cell
+  --cols COLS           cols×cols cells per page
+  --out OUT
+  --source {google,esri,pnoa}
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

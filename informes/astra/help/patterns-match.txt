@@ -1,0 +1,12 @@
+usage: patterns.py match [-h] [--json] [--limit LIMIT] [--official]
+                         ids [ids ...]
+
+positional arguments:
+  ids
+
+options:
+  -h, --help     show this help message and exit
+  --json
+  --limit LIMIT
+  --official     the writing is on official/public signage or repeated: script
+                 patterns' closed lists apply

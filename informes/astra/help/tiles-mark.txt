@@ -1,0 +1,16 @@
+usage: tiles.py mark [-h] [--points POINTS] --out OUT [--label]
+                     [--geojson GEOJSON] [--sector SECTOR]
+                     image
+
+positional arguments:
+  image
+
+options:
+  -h, --help         show this help message and exit
+  --points POINTS    JSON: {name: [lat, lon]}
+  --out OUT
+  --label
+  --geojson GEOJSON  overlay GeoJSON (output of osm.py geom), repeatable, one
+                     color per file
+  --sector SECTOR    camera-position view sector lat,lon,heading,horizontal
+                     FOV,radius m, repeatable

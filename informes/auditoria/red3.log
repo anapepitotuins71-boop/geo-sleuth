@@ -1,0 +1,48 @@
+......FFF......Nominatim did not return JSON (check service availability with doctor.py --network): {}
+F....
+======================================================================
+FAIL: test_bad_radius (__main__.Regression.test_bad_radius)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 168, in test_bad_radius
+    self.assertIn("invalid coordinates or radius",json.loads(out.read_text())["board"]["blockers"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid coordinates or radius' not found in ['no candidate']
+
+======================================================================
+FAIL: test_baidu_image (__main__.Regression.test_baidu_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 150, in test_baidu_image
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_baidu_lookup (__main__.Regression.test_baidu_lookup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 143, in test_baidu_lookup
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_poi_service (__main__.Regression.test_poi_service)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 158, in test_poi_service
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.197s
+
+FAILED (failures=4)
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]
+/tmp/tmp8bfkhlbf/bad.jpg
+
+0 candidates with coordinates (WGS84):
+  None. Try another spelling (drop the "小区/花园" (compound/garden) suffix, add the district name), or use revimg.py --query to search the web for an address

@@ -1,0 +1,12 @@
+{
+ "utc": "2023-08-15T08:20+00:00",
+ "target_elev": 39.81,
+ "target_sun_azimuth": 240.0,
+ "subsolar_point": [
+  14.087,
+  56.145
+ ],
+ "equal_elev_circle_radius_km": 5581.0,
+ "grid_step_deg": 0.05,
+ "matched_points": 0
+}

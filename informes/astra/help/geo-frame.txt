@@ -1,0 +1,32 @@
+usage: geo.py frame [-h] (--at AT | --points POINTS | --ring RING)
+                    [--heading HEADING] [--anchor ANCHOR] --width WIDTH
+                    [--hfov HFOV] [--pt PT] [--cam-h CAM_H] [--min-px MIN_PX]
+                    [--out OUT]
+
+Purpose: before you use "X is not in the frame" to exclude a candidate camera position or a whole direction, first compute whether X falls in the frame at all.
+Heading can be given two ways: --heading directly; or --anchor with an identified landmark and its pixel x in the frame,
+and the script back-computes the heading for each field of view (the smaller the field of view, the narrower the frame, the easier nearby landmarks fall out of it).
+If the field of view is unknown (video screenshot, crop, zoom), give a range; the script sweeps it and reports over which field-of-view range each landmark enters the frame.
+Only a landmark that is "fully in the frame over the whole field-of-view range and not blocked" can have its absence used to exclude.
+
+options:
+  -h, --help         show this help message and exit
+  --at AT            candidate camera position lat,lon, repeatable
+  --points POINTS    candidate camera positions JSON {name:[lat,lon]}
+  --ring RING        lat,lon:min_radius:max_radius:radius_step:bearing_step —
+                     place candidate camera positions in rings around a
+                     landmark
+  --heading HEADING  camera heading (compass angle)
+  --anchor ANCHOR    name:lat,lon:px=pixel_x — an identified landmark and its
+                     horizontal pixel position in the frame
+  --width WIDTH      frame width in pixels (same side as hfov)
+  --hfov HFOV        horizontal field of view, single value or range 12:70
+                     (default 65)
+  --pt PT            landmark to check name:lat,lon[:h=height_m][:w=width_m],
+                     repeatable; h, w are used for angular height and
+                     occlusion
+  --cam-h CAM_H      camera height, same datum as landmark h (both height
+                     above ground or both elevation above sea level)
+  --min-px MIN_PX    minimum pixel height of a landmark in the frame to count
+                     as "should be visible"
+  --out OUT          write the full result as JSON

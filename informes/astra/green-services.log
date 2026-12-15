@@ -1,0 +1,19 @@
+test_failed_search_never_votes (__main__.Integrity.test_failed_search_never_votes) ... ok
+test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) ... ok
+test_incomplete_sheet (__main__.Integrity.test_incomplete_sheet) ... ok
+test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) ... ok
+test_overpass_bad_cache (__main__.Integrity.test_overpass_bad_cache) ... ok
+test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) ... ok
+test_overpass_partial_not_reused_silently (__main__.Integrity.test_overpass_partial_not_reused_silently) ... ok
+test_refresh_failed_replace (__main__.Integrity.test_refresh_failed_replace) ... ok
+test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) ... ok
+test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) ... ok
+test_stale_cache_warns (__main__.Integrity.test_stale_cache_warns) ... ok
+test_unknown_poi_source (__main__.Integrity.test_unknown_poi_source) ... ok
+test_wrong_size_render (__main__.Integrity.test_wrong_size_render) ... ok
+test_wrong_size_tile (__main__.Integrity.test_wrong_size_tile) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.248s
+
+OK

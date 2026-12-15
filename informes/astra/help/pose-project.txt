@@ -1,0 +1,12 @@
+usage: pose.py project [-h] --pose POSE --points POINTS --photo PHOTO
+                       --out OUT [--horizon HORIZON]
+
+options:
+  -h, --help         show this help message and exit
+  --pose POSE
+  --points POINTS    [{"name":…,"ll":[lat,lon],"h":…}] or {name:[lat,lon,h]}
+  --photo PHOTO
+  --out OUT
+  --horizon HORIZON  row of the sea horizon / distant flat horizon in the
+                     photo, in the frame of the pose's points: used to
+                     calibrate and validate pitch

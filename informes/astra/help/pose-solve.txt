@@ -1,0 +1,21 @@
+usage: pose.py solve [-h] [--search-radius SEARCH_RADIUS]
+                     [--restarts RESTARTS] [--photo PHOTO] [--out OUT]
+                     [--save SAVE] [--pt-sigma PT_SIGMA]
+                     spec
+
+positional arguments:
+  spec
+
+options:
+  -h, --help            show this help message and exit
+  --search-radius SEARCH_RADIUS
+                        radius of uncertainty of the initial position m
+  --restarts RESTARTS
+  --photo PHOTO         draw observed points (green crosses) and reprojected
+                        points (red circles)
+  --out OUT             overlay output
+  --save SAVE
+  --pt-sigma PT_SIGMA   coordinate error of the control points themselves m
+                        (clicking a building corner on satellite imagery:
+                        typically 5–15 m). The error radius uses it for Monte
+                        Carlo; set 0 to fall back to pixel noise only

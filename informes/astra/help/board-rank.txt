@@ -1,0 +1,13 @@
+usage: board.py rank [-h] [--prior-by {none,area}] [--zoom ZOOM] [--cell CELL]
+                     [--cols COLS] [--limit LIMIT]
+
+options:
+  -h, --help            show this help message and exit
+  --prior-by {none,area}
+                        prior: uniform (default) or by bbox area. There is no
+                        by-population option
+  --zoom ZOOM           scan pages are computed at this zoom (sports field
+                        overview z16, factories z16, buildings z17)
+  --cell CELL
+  --cols COLS
+  --limit LIMIT

@@ -1,0 +1,43 @@
+usage: match.py [-h] [--proxy PROXY] [--cache CACHE]
+                {rank,recall,rings,index} ...
+
+Similarity ranking of a photo against a batch of candidate real-scene images (street-view renders, satellite thumbnails, reference images): the machine ranks first, you look only at the top few.
+
+Uses:
+- Street-view confirmation: with dozens to hundreds of candidate panorama points, sort by similarity first and open only the top 10 to compare invariant features.
+- Satellite thumbnails: compare the top-down views of candidate points with the top-down features visible in the photo (weaker than street view; coarse ranking only).
+- Reference library: compare reference images of bus liveries, streetlight styles, etc. with crops of the photo.
+
+  rank    score and rank the candidates, output ranked.json + contact sheet of the top N
+  index   save embeddings of a batch of images to disk (reused repeatedly within the same city)
+
+Candidate source, pick one of three:
+  --images <dir or glob>                          existing images, file name is the id
+  --items <.index.json> --render baidu|gsv      index written by baidu_pano.py sheet/sample or gsv.py sheet, rendered item by item
+  --panos panos.json --toward lat,lon | --headings 0,60,…   output of baidu_pano.py scan, rendered by heading (can add --within, --spread)
+
+Scoring:
+  global descriptor DINOv2 (facebook/dinov2-small, CLS + patch mean) or CLIP (openai/clip-vit-base-patch32) cosine similarity;
+  --refine sift re-ranks the top --refine-top by SIFT + RANSAC inlier count (only inliers ≥ 15 count as geometric consistency).
+  Rows below --refine-top keep inliers null and refined false: never refined, which is not the same as 0 matches.
+  Final order: those with inliers by inlier count, the rest by global score. Scores are only for ordering; whether it is the same place still requires you to compare ≥3 invariant features.
+
+On first use the model downloads from HuggingFace and is cached in ~/.cache/huggingface.
+
+Examples:
+  match.py rank --query photo.jpg --panos panos.json --toward <lat,lon> --spread 15 --refine sift --top 10 --out ranked.json --sheet ranked.jpg
+  match.py rank --query photo.jpg --query-box 200,100,900,700 --items around.index.json --render baidu --spread-headings -30,0,30 --out r.json --sheet r.jpg
+  match.py rank --query photo.jpg --images cands/ --method clip --out r.json
+  match.py index --images city_panos/ --out city.npz
+
+positional arguments:
+  {rank,recall,rings,index}
+    recall              probe: render known items as wide queries and check
+                        the ranking finds them
+    rings               rank the panoramas around a point ring by ring and
+                        stop at the first ring with a match
+
+options:
+  -h, --help            show this help message and exit
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

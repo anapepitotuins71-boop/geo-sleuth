@@ -1,0 +1,11 @@
+usage: geo.py line [-h] --near NEAR --far FAR [--range RANGE] [--step STEP]
+                   [--out OUT]
+
+options:
+  -h, --help     show this help message and exit
+  --near NEAR    lat,lon of the nearer object in the frame
+  --far FAR      lat,lon of the farther object in the frame, aligned with near
+  --range RANGE  distance range extending outward from near (meters), e.g.
+                 50:1500
+  --step STEP
+  --out OUT      write {name:[lat,lon]}, can be passed to tiles.py mark

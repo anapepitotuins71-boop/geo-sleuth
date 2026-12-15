@@ -1,0 +1,35 @@
+usage: gazetteer.py [-h] [--proxy PROXY] [--cache CACHE]
+                    {children,info,urban,cost} ...
+
+Admin gazetteer: list candidate areas "in full" with extent, area and scan cost. Used by board.py; can also be queried on its own.
+
+  children  list every next-level (or specified-level) admin area of an admin area, with bbox, bbox area, center
+  info      an admin area's OSM relation, admin_level, bbox, center
+  urban     an admin area's built-up extent (largest contiguous block of OSM residential/commercial/industrial land use), for scan cost and scan_bbox
+  cost      how many cells and pages a bbox takes at tiles.py sheet --grid settings
+
+Data comes from OSM Overpass (results cached per query in .geo-cache/osm/). OSM admin lists can have gaps:
+children merges them with a region pack's admin table when one knows the parent (regions/<cc>/, e.g. China's three levels) and flags entries missing a bbox.
+admin_level differs by country: China province 4 / prefecture 5 / county 6, France region 4 / department 6, US state 4 / county 6. If unsure, omit --level;
+the script tries downward from the parent's admin_level and skips levels whose combined extent is under 30% of the parent (China's level 3 is only Hong Kong and Macau).
+
+Examples:
+  gazetteer.py children <full province-level name> --out districts.json   # municipality → all districts
+  gazetteer.py children <country name> --level 4                          # country → first-level admin divisions
+  gazetteer.py info <admin area name>
+  gazetteer.py urban <district name> --within <full province-level name>  # built-up bbox + area
+  gazetteer.py cost --bbox <s,w,n,e> --zoom 16 --cell 320 --cols 5
+
+positional arguments:
+  {children,info,urban,cost}
+    children            every subordinate admin area of an admin area (with
+                        bbox); use when candidates must be listed "in full"
+    urban               built-up extent: scan cost is computed from this, not
+                        from the whole admin area
+    cost                how many pages a bbox takes at tiles.py sheet --grid
+                        settings
+
+options:
+  -h, --help            show this help message and exit
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

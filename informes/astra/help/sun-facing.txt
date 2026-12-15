@@ -1,0 +1,11 @@
+usage: sun.py facing [-h] --at AT --time TIME [--tz TZ] [--lit LIT]
+                     [--shaded SHADED] [--margin MARGIN]
+
+options:
+  -h, --help       show this help message and exit
+  --at AT
+  --time TIME
+  --tz TZ
+  --lit LIT        lit walls, comma-separated: camera,left,right,away
+  --shaded SHADED  shaded walls, same format
+  --margin MARGIN  edge margin °, default 5

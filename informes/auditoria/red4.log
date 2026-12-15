@@ -1,0 +1,53 @@
+.............F..Nominatim did not return JSON (check service availability with doctor.py --network): {}
+.F..F..FF
+======================================================================
+FAIL: test_no_pass_without_candidates (__main__.Regression.test_no_pass_without_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 167, in test_no_pass_without_candidates
+    self.assertNotIn("Result: pass",output.getvalue())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Result: pass' unexpectedly found in 'Pre-conclusion check:\n  WARN no measurement recorded: the first thing to do with a photo is `measure.py survey` (intake.py runs it); then `board.py clue "<camera height, horizon, distances>" --kind measure --status computed --file <survey.json>` so the report can quote it\n  COORDINATES BLOCKED: no candidate\nResult: pass\n'
+
+======================================================================
+FAIL: test_pose_dateline (__main__.Regression.test_pose_dateline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 148, in test_pose_dateline
+    self.assertIn("223 m",lines[-1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: '223 m' not found in '  ?              horizontal 40074977 m  height diff    0.0 m  geometric depression   0.0°  expected row    400'
+
+======================================================================
+FAIL: test_sanity_off_axis (__main__.Regression.test_sanity_off_axis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 143, in test_sanity_off_axis
+    self.assertIn("off by 0 px", lines[-1])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'off by 0 px' not found in '  ?              horizontal    112 m  height diff   10.0 m  geometric depression   5.1°  expected row    489  actual row 500, off by 11 px'
+
+======================================================================
+FAIL: test_ui_strip (__main__.Regression.test_ui_strip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 160, in test_ui_strip
+    self.assertFalse(candidate.get("found"),candidate)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : {'found': True, 'row': 53.33333333333335, 'roll_deg': -1.9788174113264398e-15, 'agreement': 1.0}
+
+======================================================================
+FAIL: test_unobservable_pose (__main__.Regression.test_unobservable_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 152, in test_unobservable_pose
+    with self.assertRaisesRegex(SystemExit,"[Dd]egenerate"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.088s
+
+FAILED (failures=5)
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]

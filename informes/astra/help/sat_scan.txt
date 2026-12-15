@@ -1,0 +1,24 @@
+usage: sat_scan.py [-h] {grid,points,presets} ...
+
+Find a class of target on satellite imagery (running tracks, stadiums, factory buildings, silos, dams, bridges, open-pit mines, solar farms, greenhouses, ports):
+split an area into a grid, score each cell with CLIP zero-shot and sort; you look only at the top 20–30 instead of paging through dozens of contact-sheet pages.
+
+  grid     tile a bbox with a grid and score cell by cell → ranked.json + contact sheet of top-N thumbnails + score heatmap
+  points   score and rank a given list of candidate points ({name: [lat, lon]} from osm.py buildings / poi.py) point by point
+  presets  list the presets and their prompts
+
+The score is an ordering by "how alike", not a verdict: you still have to look at the thumbnails of the top few, then check them against the bearing and shape in the photo.
+Cells that are almost a single color (Google placeholder, no imagery) are marked blank and scored 0.
+--seeds pois.json: cells near seed points (school, factory POIs) get a bonus; OSM in China maps few running tracks, but 360/Baidu POIs list schools very completely (poi.py).
+
+Examples:
+  sat_scan.py grid --bbox <s,w,n,e> --zoom 17 --cell 320 --preset track --top 30 --out ranked.json --sheet top.jpg --heat heat.jpg
+  sat_scan.py grid --bbox <s,w,n,e> --preset factory --seeds factories.json --seed-radius 500 --out r.json --sheet r.jpg
+  sat_scan.py points --points big_buildings.json --zoom 17 --preset silo --out r.json --sheet r.jpg
+  sat_scan.py grid --bbox <s,w,n,e> --query "aerial view of a red running track" --neg "aerial view of houses" --out r.json
+
+positional arguments:
+  {grid,points,presets}
+
+options:
+  -h, --help            show this help message and exit

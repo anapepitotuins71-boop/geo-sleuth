@@ -1,0 +1,52 @@
+usage: poi.py [-h] [--city CITY] [--region REGION] [--sources SOURCES]
+              [--limit LIMIT] [--country COUNTRY] [--proxy PROXY] [--out OUT]
+              [--any-name] [--with WITH_] [--with-m WITH_M]
+              keyword
+
+Place name, residential compound name, housing development name, shop name → coordinate candidates (no API key).
+
+Reverse image search often returns "the photo may be XX花园 (XX Garden)" or "XX大厦 (XX Tower)"; a compound name or hotel name read on a web page must be placed at coordinates before it can be checked.
+The same name often exists dozens of times across China; the script lists the same-name points in every region, and other clues in the photo pick among them.
+
+Sources:
+  so    360 Maps search: good coverage of residential compounds, housing developments, shops and organizations, with address; raw coordinates are GCJ-02, converted to WGS84
+  osm   OpenStreetMap Nominatim: named compounds, parks, roads; coordinates WGS84
+  sug   Baidu Maps search suggestions: only "city + district + name", no coordinates; use it to see which districts in China have this name
+
+Examples:
+  poi.py "<compound name>" --city <city>                 # all same-name points in the city, outputs {name: [lat, lon]}
+  poi.py "<district> <road name> 学校" --city <municipality or prefecture-level city>   # --city only accepts prefecture-level cities; put the district in the keyword (学校 = school)
+  poi.py "<compound name>" --city <city> --region cn       # sources from the region pack (CN: 360 Maps + OSM + Baidu suggestions)
+  poi.py "<street address or place name>" --region mx     # packs without a poi service: OSM restricted to that country
+  poi.py "<compound name>"                                # no --region: sources of the pack whose keyword script matches (CN: Han characters)
+  poi.py "<hotel name>" --city <city> --out pois.json && tiles.py sheet --points pois.json --zoom 18 --out pois_sheet.jpg
+  poi.py "Luxx" --region gb --with "Sibella"             # two names read in one photo: only places where both are within 300 m
+OSM results whose name doesn't carry the keyword are listed apart and not written (--any-name keeps them).
+
+Baidu Maps web place search requires a CAPTCHA, so the script doesn't use it; the Tencent and Amap APIs require a key, so it doesn't use them either.
+
+positional arguments:
+  keyword            place name, residential compound name, housing
+                     development name, or shop name
+
+options:
+  -h, --help         show this help message and exit
+  --city CITY        city name, e.g. <name>市 or <name> (omit to search the
+                     whole country)
+  --region REGION    region pack (code or name): sources and Nominatim country
+                     come from its services.poi
+  --sources SOURCES  any of so,osm,sug, comma-separated (default: the region
+                     pack's; without --region, the sources of a pack whose
+                     services.poi.keyword_scripts match the keyword, else osm)
+  --limit LIMIT      max results per source
+  --country COUNTRY  Nominatim country code (default: the region pack's;
+                     without one, no restriction)
+  --proxy PROXY      proxy URL or 'direct'
+  --out OUT          write {name: [lat, lon]} (WGS84) for tiles.py mark /
+                     sheet
+  --any-name         keep OSM results whose name doesn't carry the keyword
+                     (default: listed apart, not written)
+  --with WITH_       another name read in the same photo: keep only results
+                     with a match of it within --with-m (repeatable)
+  --with-m WITH_M    max metres between the keyword's result and the --with
+                     name's

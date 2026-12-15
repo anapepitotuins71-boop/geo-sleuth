@@ -1,0 +1,574 @@
+{
+  "candidate": "Sol",
+  "bbox": [
+    40.4159,
+    -3.7055,
+    40.4178,
+    -3.7023
+  ],
+  "terms": [
+    "Puerta del Sol"
+  ],
+  "query": "[out:json][timeout:60];(nwr[~\"^(name(:[a-z-]+)?|brand|operator|addr:street)$\"~\"(p[uúùûü][eéèêë]rt[aáàâãä][[:space:][:punct:]]+d[eéèêë]l[[:space:][:punct:]]+s[oóòôõö]l)\",i](40.4159,-3.7055,40.4178,-3.7023););out center 101;",
+  "status": "searched",
+  "hits": [
+    {
+      "osm": "node/510141904",
+      "center": [
+        40.4166278,
+        -3.7047732
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "La Mallorquina"
+      }
+    },
+    {
+      "osm": "node/1782593812",
+      "center": [
+        40.4172011,
+        -3.7038162
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/1782593815",
+      "center": [
+        40.4172414,
+        -3.7032947
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3194185602",
+      "center": [
+        40.4171489,
+        -3.7025303
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Farmacia Company"
+      }
+    },
+    {
+      "osm": "node/3247667987",
+      "center": [
+        40.4172536,
+        -3.7024749
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Hostal Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921641",
+      "center": [
+        40.4170233,
+        -3.7042768
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921642",
+      "center": [
+        40.4171485,
+        -3.7028239
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921643",
+      "center": [
+        40.4171165,
+        -3.7026333
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921646",
+      "center": [
+        40.4166232,
+        -3.7025309
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Apartamentos en Sol"
+      }
+    },
+    {
+      "osm": "node/3512921647",
+      "center": [
+        40.4166393,
+        -3.7026671
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921648",
+      "center": [
+        40.4166302,
+        -3.7028517
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921650",
+      "center": [
+        40.4166195,
+        -3.7030726
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/3512921653",
+      "center": [
+        40.4169322,
+        -3.7045394
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/4358898496",
+      "center": [
+        40.4166065,
+        -3.7025024
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "brand": "Vips",
+        "name": "Vips"
+      }
+    },
+    {
+      "osm": "node/5209961483",
+      "center": [
+        40.4172168,
+        -3.7038042
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/5363453870",
+      "center": [
+        40.4176957,
+        -3.7027019
+      ],
+      "tags": {
+        "addr:street": "Calle de la Montera",
+        "name": "B&B Puerta del Sol",
+        "operator": "B&B"
+      }
+    },
+    {
+      "osm": "node/5363453873",
+      "center": [
+        40.4172316,
+        -3.7031514
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Casa de Diego"
+      }
+    },
+    {
+      "osm": "node/5431727969",
+      "center": [
+        40.4172321,
+        -3.703712
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "brand": "Sephora",
+        "name": "Sephora"
+      }
+    },
+    {
+      "osm": "node/6553906792",
+      "center": [
+        40.4166447,
+        -3.7025345
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/8445763518",
+      "center": [
+        40.4165735,
+        -3.7026913
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Fisioterapia y osteopatía Fuencarral",
+        "name:en": "Physiotherapy and Osteopathy Fuencarral"
+      }
+    },
+    {
+      "osm": "node/9104637017",
+      "center": [
+        40.4165611,
+        -3.7037977
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Reloj de la Puerta del Sol",
+        "name:en": "Puerta del Sol Clock",
+        "name:es": "Reloj de la Puerta del Sol",
+        "name:fr": "L'horloge de la Puerta del Sol",
+        "name:it": "Orologio della Puerta del Sol",
+        "name:pt": "Relógio da Porta do Sol"
+      }
+    },
+    {
+      "osm": "node/9369769171",
+      "center": [
+        40.4172241,
+        -3.7038471
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Hostal Americano"
+      }
+    },
+    {
+      "osm": "node/11234280738",
+      "center": [
+        40.4166096,
+        -3.7029067
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Centro de Turismo de Sol",
+        "name:de": "Touristeninformation Sol",
+        "name:en": "Sol Tourist Centre",
+        "name:es": "Centro de Turismo de Sol"
+      }
+    },
+    {
+      "osm": "node/13064242054",
+      "center": [
+        40.4172458,
+        -3.7032546
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Gelato Fiorenza",
+        "operator": "Helados Italianos Florencia"
+      }
+    },
+    {
+      "osm": "node/14290879859",
+      "center": [
+        40.4165164,
+        -3.7027063
+      ],
+      "tags": {
+        "name": "Fotocopias Puerta del Sol"
+      }
+    },
+    {
+      "osm": "node/14316300744",
+      "center": [
+        40.4172522,
+        -3.7033728
+      ],
+      "tags": {
+        "addr:street": "Puerta del Sol",
+        "name": "Exact Change"
+      }
+    },
+    {
+      "osm": "way/5930472",
+      "center": [
+        40.4169142,
+        -3.7023807
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/43410308",
+      "center": [
+        40.4166518,
+        -3.7040043
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/66835169",
+      "center": [
+        40.4167419,
+        -3.7028308
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/549535250",
+      "center": [
+        40.4170497,
+        -3.7035418
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/685983424",
+      "center": [
+        40.4166135,
+        -3.7044282
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/687458372",
+      "center": [
+        40.4169972,
+        -3.7024888
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/984794658",
+      "center": [
+        40.4165424,
+        -3.7037943
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Reloj de la Puerta del Sol",
+        "name:en": "Puerta del Sol Clock",
+        "name:es": "Reloj de la Puerta del Sol",
+        "name:fr": "L'horloge de la Puerta del Sol",
+        "name:it": "Orologio della Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1226955267",
+      "center": [
+        40.4172402,
+        -3.7038428
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "Tio Pepe"
+      }
+    },
+    {
+      "osm": "way/1273098722",
+      "center": [
+        40.4170334,
+        -3.7029859
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1285653608",
+      "center": [
+        40.4167942,
+        -3.7032622
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336073",
+      "center": [
+        40.4167667,
+        -3.7045386
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336084",
+      "center": [
+        40.4168535,
+        -3.702774
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336087",
+      "center": [
+        40.4167695,
+        -3.7036237
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336088",
+      "center": [
+        40.4168532,
+        -3.7024684
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336089",
+      "center": [
+        40.416711,
+        -3.7042924
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336090",
+      "center": [
+        40.4168345,
+        -3.702719
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336091",
+      "center": [
+        40.4166958,
+        -3.7035167
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1328336092",
+      "center": [
+        40.4167873,
+        -3.7034084
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1468992962",
+      "center": [
+        40.4167473,
+        -3.7023244
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1468992963",
+      "center": [
+        40.4170628,
+        -3.7023838
+      ],
+      "tags": {
+        "name": "Plaza de la Puerta del Sol"
+      }
+    },
+    {
+      "osm": "way/1482183504",
+      "center": [
+        40.4171152,
+        -3.7050588
+      ],
+      "tags": {
+        "addr:street": "Calle del Arenal",
+        "brand": "Petit Palace Hotelity",
+        "name": "Petit Palace Puerta del Sol",
+        "operator": "Hotelatelier"
+      }
+    },
+    {
+      "osm": "relation/4098953",
+      "center": [
+        40.4163404,
+        -3.7037649
+      ],
+      "tags": {
+        "addr:street": "Plaza Puerta del Sol",
+        "name": "Presidencia de la Comunidad de Madrid"
+      }
+    },
+    {
+      "osm": "relation/7424032",
+      "center": [
+        40.4168622,
+        -3.7034948
+      ],
+      "tags": {
+        "name": "Puerta del Sol",
+        "name:ar": "باب الشمس",
+        "name:es": "Puerta del Sol",
+        "name:ja": "プエルタ・デル・ソル",
+        "name:ko": "푸에르타 델 솔",
+        "name:ru": "Пуэрта-дель-Соль",
+        "name:uk": "Пуерта-дель-Соль",
+        "name:zh": "太阳门"
+      }
+    },
+    {
+      "osm": "relation/9520706",
+      "center": [
+        40.4152561,
+        -3.698526
+      ],
+      "tags": {
+        "name": "Ruta ciclista 04. Puerta del Sol"
+      }
+    },
+    {
+      "osm": "relation/18282021",
+      "center": [
+        40.4171187,
+        -3.7043471
+      ],
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "brand": "El Corte Inglés",
+        "name": "El Corte Inglés",
+        "name:es": "El Corte Inglés",
+        "name:ru": "ТЦ Эль Корте Инглес"
+      }
+    }
+  ]
+}

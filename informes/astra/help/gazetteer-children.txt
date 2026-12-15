@@ -1,0 +1,14 @@
+usage: gazetteer.py children [-h] [--proxy PROXY] [--cache CACHE]
+                             [--level LEVEL] [--within WITHIN] [--out OUT]
+                             name
+
+positional arguments:
+  name
+
+options:
+  -h, --help       show this help message and exit
+  --proxy PROXY
+  --cache CACHE
+  --level LEVEL    OSM admin_level; if omitted, try downward from the parent
+  --within WITHIN  parent admin area name, to disambiguate same names
+  --out OUT        write {name: {bbox, bbox_km2, center, ...}}

@@ -1,0 +1,37 @@
+............E.......1 lines (0 skipped by --skip-tag), 4 sample points
+..........
+======================================================================
+ERROR: test_pos_timestamp_not_truncated (__main__.Clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 320, in test_pos_timestamp_not_truncated
+    data = json.loads(solar("pos", "--at", "40,-3", "--time", "2026-03-20T12:00:51.5+00:00"))
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 257, in solar
+    sun.main()
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 878, in main
+    {"pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 212, in cmd_pos
+    t = _to_utc(args.time, args.tz)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 186, in _to_utc
+    return _local_time(s, tz).astimezone(timezone.utc)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 179, in _local_time
+    dt = datetime.fromisoformat(_EXIF_DATE.sub(r"\1-\2-\3", s.replace("Z", "+00:00")))
+ValueError: Invalid isoformat string: '2026-03-20T12:00:51.5+00:00'
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.762s
+
+FAILED (errors=1)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.169s
+
+OK
+................Nominatim did not return JSON (check service availability with doctor.py --network): {}
+...........
+----------------------------------------------------------------------
+Ran 27 tests in 0.301s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]

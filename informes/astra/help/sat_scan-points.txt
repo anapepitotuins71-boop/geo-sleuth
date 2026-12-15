@@ -1,0 +1,30 @@
+usage: sat_scan.py points [-h] --points POINTS
+                          [--preset {track,stadium,factory,silo,dam,bridge,quarry,solar,greenhouse,port,school}]
+                          [--query QUERY] [--neg NEG] [--zoom ZOOM]
+                          [--size SIZE] [--multi-scale] [--seeds SEEDS]
+                          [--seed-radius SEED_RADIUS]
+                          [--seed-bonus SEED_BONUS] [--top TOP] [--cols COLS]
+                          [--out OUT] [--sheet SHEET]
+                          [--source {google,esri,pnoa}] [--proxy PROXY]
+                          [--cache CACHE]
+
+options:
+  -h, --help            show this help message and exit
+  --points POINTS       {name: [lat, lon]}
+  --preset {track,stadium,factory,silo,dam,bridge,quarry,solar,greenhouse,port,school}
+  --query QUERY         custom positive prompt (English), repeatable
+  --neg NEG             custom negative prompt, repeatable
+  --zoom ZOOM
+  --size, --cell SIZE   pixels per cell
+  --multi-scale         also look at 2×2 sub-blocks of each cell and take the
+                        max (for small targets)
+  --seeds SEEDS         {name:[lat,lon]} seed points; nearby cells get a bonus
+  --seed-radius SEED_RADIUS
+  --seed-bonus SEED_BONUS
+  --top TOP
+  --cols COLS
+  --out OUT
+  --sheet SHEET
+  --source {google,esri,pnoa}
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

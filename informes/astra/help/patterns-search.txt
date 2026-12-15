@@ -1,0 +1,8 @@
+usage: patterns.py search [-h] [--limit LIMIT] words [words ...]
+
+positional arguments:
+  words
+
+options:
+  -h, --help     show this help message and exit
+  --limit LIMIT

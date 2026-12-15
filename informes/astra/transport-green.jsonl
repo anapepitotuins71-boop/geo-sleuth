@@ -1,0 +1,64 @@
+{"service": "osm", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "osm", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "osm", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "osm", "case": "empty", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "osm", "case": "schema", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "gsv", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "gsv", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "ServiceError Street View request failed (curl exit 22). Check connectivity and quota.\n"}
+{"service": "gsv", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "ServiceError Street View request failed (curl exit 18). Check connectivity and quota.\n"}
+{"service": "gsv", "case": "empty", "accepted": false, "expected": false, "diagnostic": "ServiceError unreadable reply: empty (network?)\n"}
+{"service": "gsv", "case": "schema", "accepted": false, "expected": false, "diagnostic": "ServiceError Incomplete panorama metadata. Check the service response.\n"}
+{"service": "coverage", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "coverage", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "ServiceError Street View request failed (curl exit 22). Check connectivity and quota.\n"}
+{"service": "coverage", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "ServiceError Street View request failed (curl exit 18). Check connectivity and quota.\n"}
+{"service": "coverage", "case": "empty", "accepted": false, "expected": false, "diagnostic": "ServiceError unreadable coverage reply: empty (network?)\n"}
+{"service": "coverage", "case": "schema", "accepted": false, "expected": false, "diagnostic": "ServiceError Malformed Street View coverage row. Check the service response.\n"}
+{"service": "poi", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "poi", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "Request failed (curl exit code 22): curl: (22) The requested URL returned error: 429\nNominatim did not return JSON (check service availability with do"}
+{"service": "poi", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "Request failed (curl exit code 18): curl: (18) end of response with 25 bytes missing\nNominatim did not return JSON (check service availability with do"}
+{"service": "poi", "case": "empty", "accepted": false, "expected": false, "diagnostic": "Nominatim did not return JSON (check service availability with doctor.py --network): \n"}
+{"service": "poi", "case": "schema", "accepted": false, "expected": false, "diagnostic": "RuntimeError Invalid POI coordinates. Check the source and coordinate order.\n"}
+{"service": "so", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "so", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "Request failed (curl exit code 22): curl: (22) The requested URL returned error: 429\n360 Maps did not return JSON: \n"}
+{"service": "so", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "Request failed (curl exit code 18): curl: (18) end of response with 25 bytes missing\n360 Maps did not return JSON: \n"}
+{"service": "so", "case": "empty", "accepted": false, "expected": false, "diagnostic": "360 Maps did not return JSON: \n"}
+{"service": "so", "case": "schema", "accepted": false, "expected": false, "diagnostic": "RuntimeError Missing or unreadable POI coordinates\n"}
+{"service": "sug", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "sug", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "Request failed (curl exit code 22): curl: (22) The requested URL returned error: 429\n"}
+{"service": "sug", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "Request failed (curl exit code 18): curl: (18) end of response with 25 bytes missing\n"}
+{"service": "sug", "case": "empty", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "sug", "case": "schema", "accepted": false, "expected": false, "diagnostic": "RuntimeError Malformed Baidu suggestion. Check the service response.\n"}
+{"service": "baidu", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "baidu", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "RuntimeError Request failed (curl exit 22); run doctor.py --network to check connectivity.\n"}
+{"service": "baidu", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "RuntimeError Request failed (curl exit 18); run doctor.py --network to check connectivity.\n"}
+{"service": "baidu", "case": "empty", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama lookup failed\n"}
+{"service": "baidu", "case": "schema", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama lookup failed\n"}
+{"service": "refresh", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "refresh", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "SystemExit fetch failed: http://127.0.0.1:43551/fixture (check service availability with doctor.py --network)\n"}
+{"service": "refresh", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "SystemExit fetch failed: http://127.0.0.1:43551/fixture (check service availability with doctor.py --network)\n"}
+{"service": "refresh", "case": "empty", "accepted": false, "expected": false, "diagnostic": "SystemExit fetch failed: http://127.0.0.1:43551/fixture (check service availability with doctor.py --network)\n"}
+{"service": "refresh", "case": "schema", "accepted": false, "expected": false, "diagnostic": "SystemExit fetch failed: http://127.0.0.1:43551/fixture (check service availability with doctor.py --network)\n"}
+{"service": "tiles", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "tiles", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "tiles", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "tiles", "case": "empty", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "tiles", "case": "half", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "tiles", "case": "transparent", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "terrain", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "terrain", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "terrain", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "terrain", "case": "empty", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "terrain", "case": "half", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "terrain", "case": "transparent", "accepted": false, "expected": false, "diagnostic": ""}
+{"service": "street", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "street", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "RuntimeError Street View render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "street", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "RuntimeError Street View render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "street", "case": "empty", "accepted": false, "expected": false, "diagnostic": "RuntimeError Street View render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "street", "case": "half", "accepted": false, "expected": false, "diagnostic": "RuntimeError Street View render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "street", "case": "transparent", "accepted": false, "expected": false, "diagnostic": "RuntimeError Street View render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "pano", "case": "good", "accepted": true, "expected": true, "diagnostic": ""}
+{"service": "pano", "case": "429-good-body", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "pano", "case": "truncated-good-body", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "pano", "case": "empty", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "pano", "case": "half", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}
+{"service": "pano", "case": "transparent", "accepted": false, "expected": false, "diagnostic": "RuntimeError Baidu panorama render failed for aaaaaaaaaaaaaaaaaaaaaa\n"}

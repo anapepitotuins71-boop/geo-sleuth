@@ -1,0 +1,5 @@
+usage: board.py provenance [-h] [--json]
+
+options:
+  -h, --help  show this help message and exit
+  --json      print the audit as JSON

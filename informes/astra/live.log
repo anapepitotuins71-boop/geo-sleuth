@@ -1,0 +1,10 @@
+Installed 2 packages in 278ms
+gsv.near {'id': 'glLH5u7vqa2PWbmU7HKcPA', 'date': '2025-05', 'wgs': [40.41554425975549, -3.707399915214605]}
+gsv.render (640, 480)
+gsv.coverage 239
+baidu.near 09002200122301041601221301C
+baidu.render (1024, 768)
+terrain._fetch 664.07421875
+tiles.fetch [256, 256]
+poi.osm [40.419455, -3.704468]
+{"gsv.near": true, "gsv.render": true, "gsv.coverage": true, "baidu.near": true, "baidu.render": true, "terrain._fetch": true, "tiles.fetch": true, "poi.osm": true}

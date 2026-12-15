@@ -1,0 +1,16 @@
++ s=skills/orbis-terrae/scripts
++ for stamp in 2026-03-20T14:00:00+02:00 2026-03-20T12:00:00+00:00
++ uv run skills/orbis-terrae/scripts/sun.py compass --time 2026-03-20T14:00:00+02:00 --at 40,-3 --sun-x 500 --width 1000
+14:00: sun azimuth 172.5°–172.5°; sun at frame x=500 (offset from center +0.0° to +0.0°) → camera heading about 172°–172°
+When a range crosses north (e.g. 350°–10°), read it clockwise. If the field of view is uncertain, widen --hfov; when the sunrise and sunset groups can't be told apart, you must build top-down templates for both headings.
++ for stamp in 2026-03-20T14:00:00+02:00 2026-03-20T12:00:00+00:00
++ uv run skills/orbis-terrae/scripts/sun.py compass --time 2026-03-20T12:00:00+00:00 --at 40,-3 --sun-x 500 --width 1000
+12:00: sun azimuth 172.5°–172.5°; sun at frame x=500 (offset from center +0.0° to +0.0°) → camera heading about 172°–172°
+When a range crosses north (e.g. 350°–10°), read it clockwise. If the field of view is uncertain, widen --hfov; when the sunrise and sunset groups can't be told apart, you must build top-down templates for both headings.
++ uv run skills/orbis-terrae/scripts/poi.py Road --sources osmm
+usage: poi.py [-h] [--city CITY] [--region REGION] [--sources SOURCES]
+              [--limit LIMIT] [--country COUNTRY] [--proxy PROXY] [--out OUT]
+              keyword
+poi.py: error: Unknown POI source. Use --sources so,osm,sug or a subset.
++ uv run skills/orbis-terrae/scripts/gazetteer.py cost --bbox 0,179.99,0.01,-179.99 --zoom 17
+{"bbox": [0.0, 179.99, 0.01, -179.99], "km2": 2.5, "zoom": 17, "cell_px": 320, "cell_m": 382, "cells": 28, "pages": 2, "per_page": 25}

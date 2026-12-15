@@ -1,0 +1,10 @@
+✅ tiles                  OK       1.0  {"zoom": 17, "origin_tile": [64186, 49421], "center": [40.4168, -3.7038], "source": "google", "size": [768, 76
+✅ terrain                OK      12.2  664 m
+✅ osm                    OK      42.7  177 results
+✅ gazetteer              OK      33.8  {"name": "Madrid", "name_en": "", "osm_id": 1413026, "names": ["Madrid"], "admin_level": 6, "bbox": [4.68014, 
+✅ poi                    OK       6.7  1 candidates with coordinates (WGS84):
+✅ gsv                    OK       0.5  {
+✅ revimg-query           OK       6.8  [bingintl] plaza mayor madrid  screenshot q/q01_bingintl.png
+✅ baidu-near             OK       2.6  {"id": "09002200122301041601221301C", "bdmc": [12959957.0, 4825499.0], "wgs": [39.90439484413449, 116.40736241
+
+wrote informes/astra/services/INFORME-HERRAMIENTAS.md

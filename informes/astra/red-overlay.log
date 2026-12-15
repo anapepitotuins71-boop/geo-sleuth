@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_overlay_tracks_a_local_day (__main__.Clock.test_overlay_tracks_a_local_day) (stamp='2026-03-29T12:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 136, in test_overlay_tracks_a_local_day
+    self.assertEqual(len(calls[:-1]), count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 144 != 138
+
+======================================================================
+FAIL: test_overlay_tracks_a_local_day (__main__.Clock.test_overlay_tracks_a_local_day) (stamp='2026-10-25T12:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 136, in test_overlay_tracks_a_local_day
+    self.assertEqual(len(calls[:-1]), count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 144 != 150
+
+======================================================================
+FAIL: test_overlay_tracks_a_local_day (__main__.Clock.test_overlay_tracks_a_local_day) (stamp='2026-01-01T04:30:00+09:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 135, in test_overlay_tracks_a_local_day
+    self.assertEqual(calls[0], datetime.fromisoformat(start).replace(tzinfo=timezone.utc))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: datetime.datetime(2025, 12, 31, 0, 0, tzinfo=datetime.timezone.utc) != datetime.datetime(2025, 12, 31, 15, 0, tzinfo=datetime.timezone.utc)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.175s
+
+FAILED (failures=3)

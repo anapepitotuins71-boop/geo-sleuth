@@ -1,0 +1,63 @@
+{
+ "lat": 42.46556753442637,
+ "lon": -2.447176352746284,
+ "radius_m": 50,
+ "confidence": "media",
+ "board": {
+  "blockers": [],
+  "candidate_levels": {
+   "point": [
+    {
+     "name": "Logrono",
+     "share": 1.0,
+     "evidence": 2,
+     "verified": 2,
+     "excluded": false
+    }
+   ]
+  },
+  "main": {
+   "level": "point",
+   "name": "Logrono",
+   "share": 1.0,
+   "evidence": [
+    {
+     "clue": "Frutas Pedro",
+     "status": "read",
+     "lr": 3.0,
+     "why": "Frutas Pedro",
+     "file": ""
+    },
+    {
+     "clue": "Street View returned a georeferenced panorama at the candidate",
+     "status": "computed",
+     "lr": 3.0,
+     "why": "Market entrance, stone openings and stall across the alley",
+     "file": ""
+    }
+   ]
+  },
+  "alternatives": [],
+  "excluded": [],
+  "unused_clues": [
+   "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+   "Fruit market"
+  ],
+  "downweighted_not_excluded": [],
+  "falsify": {
+   "Logrono": [
+    {
+     "text": "Reject if street layout or facade order differs",
+     "after_evidence": 0
+    }
+   ]
+  },
+  "unexamined": [],
+  "level_gaps": []
+ },
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Fruit market"
+ ]
+}

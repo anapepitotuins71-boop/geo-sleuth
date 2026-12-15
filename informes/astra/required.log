@@ -1,0 +1,2 @@
+skills/orbis-terrae/references/sky.md 64 ['--time', '--bbox'] uv run scripts/sun.py locate ... --shadow-bearing 60 --az-tol 10
+Checked 84 command examples

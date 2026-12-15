@@ -1,0 +1,9 @@
+usage: geo.py dest [-h] --bearing BEARING --dist DIST p
+
+positional arguments:
+  p
+
+options:
+  -h, --help         show this help message and exit
+  --bearing BEARING
+  --dist DIST

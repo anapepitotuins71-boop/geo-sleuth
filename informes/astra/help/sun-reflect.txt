@@ -1,0 +1,15 @@
+usage: sun.py reflect [-h] --at AT --time TIME [--tz TZ] [--water]
+                      [--wall-normal WALL_NORMAL] [--glare-seen GLARE_SEEN]
+
+options:
+  -h, --help            show this help message and exit
+  --at AT
+  --time TIME
+  --tz TZ
+  --water               a glitter path on water
+  --wall-normal WALL_NORMAL
+                        bearing ° a vertical glass face points to (its outward
+                        normal)
+  --glare-seen GLARE_SEEN
+                        bearing ° you look along when you see the glare in the
+                        window

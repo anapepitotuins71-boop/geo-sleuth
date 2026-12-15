@@ -1,0 +1,159 @@
+test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) ... 
+  test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='osm', body='[{"lat":"110","lon":"10"}]') ... FAIL
+  test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='osm', body='[{"lat":"NaN","lon":"5"}]') ... FAIL
+  test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='so', body='{"poi":[{}]}') ... FAIL
+  test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='sug', body='{"s":["??"]}') ... FAIL
+test_baidu_error_despite_null_payload (__main__.Integrity.test_baidu_error_despite_null_payload) ... FAIL
+test_coverage_corrupt_row_not_cached (__main__.Integrity.test_coverage_corrupt_row_not_cached) ... FAIL
+test_failed_search_never_votes (__main__.Integrity.test_failed_search_never_votes) ... ok
+test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) ... 
+  test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) (body=b'[[0],[]]') ... FAIL
+  test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) (body=b'[[5],[]]') ... FAIL
+  test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) (body=b'[[0],[null,[0,1]]]') ... FAIL
+test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) ... ok
+test_incomplete_sheet (__main__.Integrity.test_incomplete_sheet) ... ok
+test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) ... ok
+test_overpass_bad_cache (__main__.Integrity.test_overpass_bad_cache) ... ok
+test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) ... ok
+test_overpass_partial_not_reused_silently (__main__.Integrity.test_overpass_partial_not_reused_silently) ... ok
+test_refresh_failed_replace (__main__.Integrity.test_refresh_failed_replace) ... ok
+test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) ... ok
+test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) ... ok
+test_stale_cache_warns (__main__.Integrity.test_stale_cache_warns) ... ok
+test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) ... 
+  test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='terrain') ... FAIL
+  test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='tiles') ... FAIL
+  test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='gsv') ... FAIL
+  test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='baidu_pano') ... FAIL
+test_unknown_poi_source (__main__.Integrity.test_unknown_poi_source) ... ok
+test_wrong_size_render (__main__.Integrity.test_wrong_size_render) ... ok
+test_wrong_size_tile (__main__.Integrity.test_wrong_size_tile) ... ok
+
+======================================================================
+FAIL: test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='osm', body='[{"lat":"110","lon":"10"}]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 145, in test_bad_coordinates_or_malformed_list
+    self.assertRaises(RuntimeError):
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='osm', body='[{"lat":"NaN","lon":"5"}]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 145, in test_bad_coordinates_or_malformed_list
+    self.assertRaises(RuntimeError):
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='so', body='{"poi":[{}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 145, in test_bad_coordinates_or_malformed_list
+    self.assertRaises(RuntimeError):
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) (src='sug', body='{"s":["??"]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 145, in test_bad_coordinates_or_malformed_list
+    self.assertRaises(RuntimeError):
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_baidu_error_despite_null_payload (__main__.Integrity.test_baidu_error_despite_null_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 149, in test_baidu_error_despite_null_payload
+    with patch.object(baidu_pano, "_get", return_value=b'{"error":"quota","content":null}'), self.assertRaises(RuntimeError):
+                                                                                             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_coverage_corrupt_row_not_cached (__main__.Integrity.test_coverage_corrupt_row_not_cached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 136, in test_coverage_corrupt_row_not_cached
+    with patch.object(gsv, "_curl", return_value=body), self.assertRaises(gsv.ServiceError):
+                                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ServiceError not raised
+
+======================================================================
+FAIL: test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) (body=b'[[0],[]]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 131, in test_gsv_corrupt_success_body
+    with self.subTest(body=body), patch.object(gsv, "_curl", return_value=body), self.assertRaises(gsv.ServiceError):
+                                                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ServiceError not raised
+
+======================================================================
+FAIL: test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) (body=b'[[5],[]]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 131, in test_gsv_corrupt_success_body
+    with self.subTest(body=body), patch.object(gsv, "_curl", return_value=body), self.assertRaises(gsv.ServiceError):
+                                                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ServiceError not raised
+
+======================================================================
+FAIL: test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) (body=b'[[0],[null,[0,1]]]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 131, in test_gsv_corrupt_success_body
+    with self.subTest(body=body), patch.object(gsv, "_curl", return_value=body), self.assertRaises(gsv.ServiceError):
+                                                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ServiceError not raised
+
+======================================================================
+FAIL: test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='terrain')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 161, in test_transparent_tile_and_panorama
+    self.assertIsNone(terrain._decode(p))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: array([[3.78125, 3.78125, 3.78125, ..., 3.78125, 3.78125, 3.78125],
+       [3.78125, 3.78125, 3.78125, ..., 3.78125, 3.78125, 3.78125],
+       [3.78125, 3.78125, 3.78125, ..., 3.78125, 3.78125, 3.78125],
+       ...,
+       [3.78125, 3.78125, 3.78125, ..., 3.78125, 3.78125, 3.78125],
+       [3.78125, 3.78125, 3.78125, ..., 3.78125, 3.78125, 3.78125],
+       [3.78125, 3.78125, 3.78125, ..., 3.78125, 3.78125, 3.78125]],
+      shape=(256, 256), dtype=float32) is not None
+
+======================================================================
+FAIL: test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='tiles')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 166, in test_transparent_tile_and_panorama
+    self.assertEqual(tiles.fetch((40,-3), 10, 0, self.root/"a.jpg","google",None,self.root)["failed_tiles"],1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='gsv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 171, in test_transparent_tile_and_panorama
+    with self.subTest(service=service.__name__), self.assertRaises(RuntimeError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) (service='baidu_pano')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 171, in test_transparent_tile_and_panorama
+    with self.subTest(service=service.__name__), self.assertRaises(RuntimeError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.155s
+
+FAILED (failures=13)

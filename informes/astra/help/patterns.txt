@@ -1,0 +1,29 @@
+usage: patterns.py [-h] {checklist,list,search,show,match,country} ...
+
+Visual pattern reading: designs you can recognize in a photo without reading a word, and the countries they point to.
+
+The catalog (data/patterns.json) covers writing systems and diacritics, plate designs, roadside bollards, road-sign shapes
+and colors, utility poles, road markings, post boxes and roof habits. Each entry says what to look for, which countries it
+points to, how strong it is, when it misleads, and an image search to compare against. Nothing goes online.
+
+  checklist [--category c]      what to look for in the photo, grouped by category (go through it with the edge crops)
+  list [--category c]           one line per pattern: id, strength, countries
+  search <words>                find pattern ids from a description ("yellow center line", "orange reflector")
+  show <id>                     full entry
+  match <id> [<id> ...]         combine several observed patterns into a country ranking (likelihood ratios multiply)
+  country <cc|name>             what the catalog expects to see in a country: use it to write falsification conditions
+
+Recording on the board: `board.py pattern <id> [<id> ...] --file crop.png` adds one observed clue per pattern and
+country-level evidence (observed: likelihood ratio capped at 5, can rank but never exclude). Patterns of one category
+(two bollard designs, two script hints) are related, so together they are capped at 5 per country too. Re-running a pattern
+updates its clue; patterns that list few countries create those candidates first, so the order of ids doesn't matter.
+
+Scoring (shared with board.py): listed countries strong 5 / medium 3 / weak 1.5; 'also' countries the square root of that;
+'against' countries, and for a 'closed' pattern every other country, 1/3 (strong), 1/2 (medium), 1/1.5 (weak). Script patterns
+are closed only with --official (seen on official/public signage or repeated): writing travels with restaurants and diaspora shops.
+
+positional arguments:
+  {checklist,list,search,show,match,country}
+
+options:
+  -h, --help            show this help message and exit

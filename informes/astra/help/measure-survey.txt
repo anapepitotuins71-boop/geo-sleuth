@@ -1,0 +1,30 @@
+usage: measure.py survey [-h] --image IMAGE
+                         [--source {phone,eye,streetview,unknown}]
+                         [--height HEIGHT] [--height-sigma HEIGHT_SIGMA]
+                         [--person-height PERSON_HEIGHT]
+                         [--posture {eye,phone,chest,waist,kneeling,crouching}]
+                         [--hfov HFOV] [--focal-px FOCAL_PX]
+                         [--focal-35mm FOCAL_35MM] [--horizon-row HORIZON_ROW]
+                         [--roll ROLL] [--flat] [--size SIZE]
+                         [--out-dir OUT_DIR] [--out OUT] [--json JSON]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE
+  --source {phone,eye,streetview,unknown}
+                        how the photo was taken (sets the camera height when
+                        none is given)
+  --height HEIGHT
+  --height-sigma HEIGHT_SIGMA
+  --person-height PERSON_HEIGHT
+  --posture {eye,phone,chest,waist,kneeling,crouching}
+  --hfov HFOV
+  --focal-px FOCAL_PX
+  --focal-35mm FOCAL_35MM
+  --horizon-row HORIZON_ROW
+  --roll ROLL
+  --flat
+  --size SIZE
+  --out-dir OUT_DIR     where survey.json and survey.png go (default: here)
+  --out OUT
+  --json JSON

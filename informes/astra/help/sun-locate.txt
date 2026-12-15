@@ -1,0 +1,28 @@
+usage: sun.py locate [-h] --time TIME [--elev ELEV] [--ratio RATIO]
+                     [--tol TOL] [--shadow-bearing SHADOW_BEARING]
+                     [--sun-azimuth SUN_AZIMUTH] [--az-tol AZ_TOL] [--tz TZ]
+                     [--time-tol TIME_TOL] --bbox BBOX [--step STEP]
+                     [--points POINTS] [--mosaic MOSAIC] [--out OUT]
+
+options:
+  -h, --help            show this help message and exit
+  --time TIME
+  --elev ELEV           sun elevation angle °
+  --ratio RATIO         shadow ratio (shadow length for an object of height
+                        1); either this or --elev
+  --tol TOL             elevation angle tolerance °, default 2
+  --shadow-bearing SHADOW_BEARING
+                        compass bearing ° the shadow points to (from the
+                        object to the shadow tip)
+  --sun-azimuth SUN_AZIMUTH
+                        sun azimuth °; either this or --shadow-bearing
+  --az-tol AZ_TOL       azimuth tolerance °, default 10
+  --tz TZ
+  --time-tol TIME_TOL   uncertainty of the capture time in minutes (±)
+  --bbox BBOX           south,west,north,east
+  --step STEP           grid step °, default 0.1 (about 11 km)
+  --points POINTS       write matching points as {name:[lat,lon]}, for
+                        tiles.py mark
+  --mosaic MOSAIC       base map from tiles.py fetch; the matching band is
+                        drawn on it
+  --out OUT

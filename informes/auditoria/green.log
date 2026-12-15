@@ -1,0 +1,20 @@
+test_board (__main__.Geometry.test_board) ... ok
+test_curvature (__main__.Geometry.test_curvature) ... ok
+test_exact (__main__.Geometry.test_exact) ... ok
+test_map (__main__.Geometry.test_map) ... ok
+test_projection (__main__.Geometry.test_projection) ... ok
+test_solar (__main__.Geometry.test_solar) ... ok
+test_date_line (__main__.Regression.test_date_line) ... ok
+test_empty_tiles (__main__.Regression.test_empty_tiles) ... ok
+test_failed_render (__main__.Regression.test_failed_render) ... ok
+test_intervals (__main__.Regression.test_intervals) ... ok
+test_risks (__main__.Regression.test_risks) ... ok
+test_roll (__main__.Regression.test_roll) ... ok
+test_single_direction (__main__.Regression.test_single_direction) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.088s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]

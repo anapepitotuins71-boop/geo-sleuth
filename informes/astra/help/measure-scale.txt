@@ -1,0 +1,15 @@
+usage: measure.py scale [-h] [--image IMAGE] [--size SIZE] --ref REF
+                        --ref-m REF_M [--measure MEASURE]
+                        [--row-sigma ROW_SIGMA] [--out OUT] [--json JSON]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE
+  --size SIZE
+  --ref REF             x1,y1,x2,y2 of the reference
+  --ref-m REF_M         its real length (5.5, 5.5m, 18ft)
+  --measure MEASURE     x1,y1,x2,y2 to measure (repeatable)
+  --row-sigma ROW_SIGMA
+                        ± px of each picked point
+  --out OUT
+  --json JSON

@@ -1,0 +1,25 @@
+usage: measure.py bearing [-h] [--image IMAGE] [--size SIZE] [--hfov HFOV]
+                          [--focal-px FOCAL_PX] [--focal-35mm FOCAL_35MM]
+                          --heading HEADING --point POINT
+                          [--horizon-row HORIZON_ROW] [--pitch PITCH]
+                          [--roll ROLL] [--known-width KNOWN_WIDTH]
+                          [--out OUT] [--json JSON]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE
+  --size SIZE
+  --hfov HFOV
+  --focal-px FOCAL_PX
+  --focal-35mm FOCAL_35MM
+  --heading HEADING     compass bearing ° the camera points to (the frame
+                        centre)
+  --point POINT         x,y pixel (repeat)
+  --horizon-row HORIZON_ROW
+  --pitch PITCH
+  --roll ROLL
+  --known-width KNOWN_WIDTH
+                        real width of the object spanning points 1 and 2 (e.g.
+                        a 12 m facade)
+  --out OUT
+  --json JSON

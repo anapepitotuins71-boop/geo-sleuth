@@ -1,0 +1,23 @@
+usage: sun.py when [-h] --at AT (--date DATE | --dates DATES) [--elev ELEV]
+                   [--ratio RATIO] [--tol TOL]
+                   [--shadow-bearing SHADOW_BEARING]
+                   [--sun-azimuth SUN_AZIMUTH] [--az-tol AZ_TOL] [--tz TZ]
+                   [--step-min STEP_MIN]
+
+options:
+  -h, --help            show this help message and exit
+  --at AT
+  --date DATE           single day 2024-10-01
+  --dates DATES         date range 2024-01-01:2024-12-31
+  --elev ELEV           sun elevation angle °
+  --ratio RATIO         shadow ratio (shadow length for an object of height
+                        1); either this or --elev
+  --tol TOL             elevation angle tolerance °, default 2
+  --shadow-bearing SHADOW_BEARING
+                        compass bearing ° the shadow points to (from the
+                        object to the shadow tip)
+  --sun-azimuth SUN_AZIMUTH
+                        sun azimuth °; either this or --shadow-bearing
+  --az-tol AZ_TOL       azimuth tolerance °, default 10
+  --tz TZ
+  --step-min STEP_MIN

@@ -1,0 +1,13 @@
+usage: gazetteer.py urban [-h] [--proxy PROXY] [--cache CACHE]
+                          [--within WITHIN] [--out OUT]
+                          name
+
+positional arguments:
+  name
+
+options:
+  -h, --help       show this help message and exit
+  --proxy PROXY
+  --cache CACHE
+  --within WITHIN
+  --out OUT

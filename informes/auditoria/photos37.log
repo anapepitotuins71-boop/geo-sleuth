@@ -1,0 +1,170 @@
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t01/survey.json and /tmp/orbis-37/t01/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t02/survey.json and /tmp/orbis-37/t02/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t03/survey.json and /tmp/orbis-37/t03/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t04/survey.json and /tmp/orbis-37/t04/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t05/survey.json and /tmp/orbis-37/t05/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t06/survey.json and /tmp/orbis-37/t06/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t07/survey.json and /tmp/orbis-37/t07/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t08/survey.json and /tmp/orbis-37/t08/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t09/survey.json and /tmp/orbis-37/t09/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t10/survey.json and /tmp/orbis-37/t10/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t11/survey.json and /tmp/orbis-37/t11/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t12/survey.json and /tmp/orbis-37/t12/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t13/survey.json and /tmp/orbis-37/t13/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t14/survey.json and /tmp/orbis-37/t14/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t15/survey.json and /tmp/orbis-37/t15/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 384 of 768 (not found: the centre row is a placeholder); roll +0.0°
+  field of view 65° to 110° (assumed)
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (a skyline of buildings or hills, not an open horizon): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote /tmp/orbis-37/t16/survey.json and /tmp/orbis-37/t16/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 367 of 768 (from 2 vanishing point(s) of the photo's straight lines (agreement 42%, 24%)); roll +1.0°
+  field of view 60° to 80° (assumed)
+  ground at row 427: 10 m to 58 m
+  ground at row 527: 6.51 m to 18 m
+  ground at row 648: 3.92 m to 9.91 m
+  ground at row 748: 2.91 m to 7.23 m
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: field of view 70° was ESTIMATED from the two vanishing points (needs perpendicular directions, ~±10°); give --hfov if you know it
+  ASSUMPTION: Horizon uncertainty 15.36 px (assumed sigma). Support is line agreement, not a probability. Verify level ground.
+wrote /tmp/orbis-37/t17/survey.json and /tmp/orbis-37/t17/survey.png
+FIRST MEASUREMENTS
+  camera height 2.5 ± 0.3 m (assumed for --source streetview: street-view car camera (roof mast))
+  horizon row 349 of 768 (from 2 vanishing point(s) of the photo's straight lines (agreement 54%, 45%)); roll +0.4°
+  field of view 54° to 74° (assumed)
+  ground at row 412: 12 m to 63 m
+  ground at row 516: 7.00 m to 19 m
+  ground at row 642: 4.18 m to 11 m
+  ground at row 747: 3.09 m to 7.81 m
+  the visible horizon from this height is 6.05 km (19,852 ft, 3.76 mi) away
+  ASSUMPTION: camera height 2.5 ± 0.3 m is an assumption (streetview); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: field of view 64° was ESTIMATED from the two vanishing points (needs perpendicular directions, ~±10°); give --hfov if you know it
+  ASSUMPTION: Horizon uncertainty 15.36 px (assumed sigma). Support is line agreement, not a probability. Verify level ground.
+wrote /tmp/orbis-37/t18/survey.json and /tmp/orbis-37/t18/survey.png

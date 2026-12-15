@@ -1,0 +1,56 @@
+usage: measure.py rings [-h] [--image IMAGE] [--size SIZE] [--hfov HFOV]
+                        [--focal-px FOCAL_PX] [--focal-35mm FOCAL_35MM]
+                        [--height HEIGHT] [--person-height PERSON_HEIGHT]
+                        [--posture {eye,phone,chest,waist,kneeling,crouching}]
+                        [--horizon-row HORIZON_ROW] [--visible-horizon]
+                        [--pitch PITCH] [--roll ROLL] [--flat]
+                        [--row-sigma ROW_SIGMA]
+                        [--horizon-sigma HORIZON_SIGMA]
+                        [--height-sigma HEIGHT_SIGMA] [--out OUT]
+                        [--json JSON] [--distances DISTANCES]
+                        [--max-rings MAX_RINGS]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE         photo (upright frame: EXIF orientation applied); not
+                        needed with --size
+  --size SIZE           WxH pixels when there is no photo, e.g. 4000x3000
+  --distances DISTANCES
+                        e.g. 50,200,1km,3mi (default: picked from the visible
+                        range)
+  --max-rings MAX_RINGS
+
+focal length (one of):
+  --hfov HFOV           horizontal field of view in degrees
+  --focal-px FOCAL_PX   focal length in pixels of this image
+  --focal-35mm FOCAL_35MM
+                        35mm-equivalent focal length (the photo's EXIF is read
+                        when none is given)
+
+ground plane:
+  --height HEIGHT       camera height above the ground (1.4, 5ft, 12m)
+  --person-height PERSON_HEIGHT
+                        photographer's stature; with --posture it gives the
+                        camera height
+  --posture {eye,phone,chest,waist,kneeling,crouching}
+                        how the camera was held (default phone)
+  --horizon-row HORIZON_ROW
+                        image row of the horizon
+  --visible-horizon     the row is the visible SEA horizon (corrects for the
+                        dip)
+  --pitch PITCH         camera pitch in degrees, + looking up (when no
+                        --horizon-row)
+  --roll ROLL           horizon tilt in degrees, + when its right end is lower
+                        (horizon-find measures it)
+  --flat                ignore Earth curvature and refraction
+  --row-sigma ROW_SIGMA
+                        ± px of a picked point (default 2)
+  --horizon-sigma HORIZON_SIGMA
+                        ± px of the horizon row (default 3)
+  --height-sigma HEIGHT_SIGMA
+                        ± camera height (default: 0.1 m, or the posture's
+                        range)
+
+output:
+  --out OUT             annotated PNG (default measure_<command>.png)
+  --json JSON           also write the result to this JSON file

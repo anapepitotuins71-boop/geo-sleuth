@@ -1,0 +1,13 @@
+usage: baidu_pano.py scan [-h] [--radius RADIUS] [--step STEP] --out OUT
+                          [--proxy PROXY]
+                          center
+
+positional arguments:
+  center
+
+options:
+  -h, --help       show this help message and exit
+  --radius RADIUS
+  --step STEP
+  --out OUT
+  --proxy PROXY    proxy URL or 'direct'

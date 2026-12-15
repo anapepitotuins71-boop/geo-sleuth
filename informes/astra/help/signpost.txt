@@ -1,0 +1,43 @@
+usage: signpost.py [-h] --to TO --km KM [--country COUNTRY] [--query QUERY]
+                   [--road ROAD] [--road-m ROAD_M] [--min-ratio MIN_RATIO]
+                   [--max-ratio MAX_RATIO] [--levels LEVELS]
+                   [--max-dest MAX_DEST] [--out OUT] [--proxy PROXY]
+                   [--cache CACHE]
+
+Direction sign "<destination> <km>" (and the road number on it) -> the settlements the photo can be in.
+
+A sign that reads "15 POUILLY-S-L" says the camera is about 15 km by road from a place named Pouilly-…, not where it is.
+This lists every place matching the destination name, then every settlement at a straight-line distance that fits that road
+distance (default 0.5–1.05 × km: roads wind, signs round), optionally only those within --road-m of a road whose ref matches
+--road (the yellow "D 2x" cartouche). The output feeds board.py add --from, gsv.py targets --points or match.py rings.
+
+  signpost.py --to "^Pouilly-" --km 15 --country FR --out cands.json
+  signpost.py --to "^Pouilly-" --km 15 --country FR --road "^D 2[0-9]$" --out cands.json
+  signpost.py --to "^Zaragoza$" --km 42 --country ES --levels town,village
+
+Needs Nominatim (destinations) and Overpass (osm.py's servers and cache, small 'around' queries). Names are regular
+expressions, matched case-insensitively.
+
+options:
+  -h, --help            show this help message and exit
+  --to TO               destination name on the sign, as a regex (e.g.
+                        '^Pouilly-')
+  --km KM               distance on the sign, km
+  --country COUNTRY     ISO 3166-1 alpha-2: look for the destination only in
+                        this country
+  --query QUERY         plain text for the name search (default: --to without
+                        regex characters)
+  --road ROAD           regex of the road ref on the sign, e.g. '^D 2[0-9]$':
+                        keep origins near such a road
+  --road-m ROAD_M       max metres from an origin's node to that road
+  --min-ratio MIN_RATIO
+                        straight-line / road distance, lower bound
+  --max-ratio MAX_RATIO
+                        upper bound (signs round down and up)
+  --levels LEVELS       OSM place values an origin can have
+  --max-dest MAX_DEST   ignore the name if it matches more places than this
+                        (be more specific)
+  --out OUT             write {label: [lat, lon]} for board.py add --from /
+                        gsv.py targets --points
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

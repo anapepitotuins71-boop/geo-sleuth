@@ -1,0 +1,33 @@
+{
+ "lat": null,
+ "lon": null,
+ "radius_m": null,
+ "confidence": "unlocated",
+ "search_bbox": [
+  -90,
+  -180,
+  90,
+  180
+ ],
+ "board": {
+  "blockers": [
+   "no candidate"
+  ],
+  "candidate_levels": {},
+  "main": null,
+  "alternatives": [],
+  "excluded": [],
+  "unused_clues": [
+   "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+   "Guardrail"
+  ],
+  "downweighted_not_excluded": [],
+  "falsify": {},
+  "level_gaps": []
+ },
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Guardrail"
+ ]
+}

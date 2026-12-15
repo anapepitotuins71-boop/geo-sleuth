@@ -1,0 +1,5 @@
+✅ osm-ocr                OK       0.3  Created board.json
+✅ exif-check             OK       0.1  {"file": "photo.jpg", "checked": {}, "issues": [], "skipped": {"clocks": "No EXIF dates or offsets", "gps_offs
+✅ provenance             OK       0.4  Created board.json
+
+wrote informes/astra/b/INFORME-HERRAMIENTAS.md

@@ -1,0 +1,17 @@
+usage: board.py children [-h] [--level LEVEL] [--within WITHIN]
+                         [--as-level AS_LEVEL] [--proxy PROXY]
+                         parent
+
+positional arguments:
+  parent
+
+options:
+  -h, --help           show this help message and exit
+  --level LEVEL        OSM admin_level (automatic if omitted)
+  --within WITHIN
+  --as-level AS_LEVEL  level to record the candidates as:
+                       country/admin1/admin2/city/district/area/road/point.
+                       Automatic if omitted: parent is a country → admin1,
+                       parent already on the candidate board → its next level,
+                       otherwise district
+  --proxy PROXY        proxy URL or 'direct'

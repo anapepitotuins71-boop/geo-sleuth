@@ -1,0 +1,12 @@
+usage: pose.py check [-h] --cands CANDS [--px-sigma PX_SIGMA] [--save SAVE]
+                     spec
+
+positional arguments:
+  spec
+
+options:
+  -h, --help           show this help message and exit
+  --cands CANDS        {"cand_name": [lat, lon] or [lat, lon, height]};
+                       without height, init.height is used
+  --px-sigma PX_SIGMA  pixel measurement error, used to convert to chi2
+  --save SAVE

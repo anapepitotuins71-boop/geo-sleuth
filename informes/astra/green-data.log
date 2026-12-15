@@ -1,0 +1,13 @@
+test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) ... ok
+test_overpass_bad_cache (__main__.Integrity.test_overpass_bad_cache) ... ok
+test_overpass_partial_not_reused_silently (__main__.Integrity.test_overpass_partial_not_reused_silently) ... ok
+test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) ... ok
+test_unknown_poi_source (__main__.Integrity.test_unknown_poi_source) ... ok
+test_refresh_failed_replace (__main__.Integrity.test_refresh_failed_replace) ... ok
+test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) ... ok
+test_stale_cache_warns (__main__.Integrity.test_stale_cache_warns) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.041s
+
+OK

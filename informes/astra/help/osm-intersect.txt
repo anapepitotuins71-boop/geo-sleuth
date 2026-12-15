@@ -1,0 +1,38 @@
+usage: osm.py intersect [-h] --a A --b B [--bend-min BEND_MIN]
+                        [--bend-within BEND_WITHIN] [--bend-filter]
+                        [--rank-near RANK_NEAR] [--ring RING]
+                        [--cluster CLUSTER] [--proxy PROXY] [--cache CACHE]
+                        [--bbox BBOX] [--area AREA] [--out OUT]
+                        [--limit LIMIT]
+
+options:
+  -h, --help            show this help message and exit
+  --a A                 first kind of line, e.g.
+                        '["railway"="rail"]["electrified"="contact_line"]'
+  --b B                 second kind of line, e.g. '["power"="line"]'
+  --bend-min BEND_MIN   mark crossing points where B bends ≥ this many degrees
+                        beyond the crossing (angle tower / river bend) and
+                        rank them first; 0 = ignore bends. By default only
+                        marks, never deletes
+  --bend-within BEND_WITHIN
+                        distance range of the bend from the crossing, m
+  --bend-filter         actually delete crossing points without a bend
+                        (deleted ones go to <out>_dropped.json). Use only when
+                        the bend is a fact you confirmed with your own eyes in
+                        the photo
+  --rank-near RANK_NEAR
+                        rank by distance to the nearest feature of a kind,
+                        e.g. '["place"~"^(city|town)$"]',
+                        '["highway"="services"]'
+  --ring RING           lat,lon:min_m:max_m — keep only crossing points in
+                        this distance ring around a point (e.g. a distance
+                        range computed from a landmark's pixel size)
+  --cluster CLUSTER     crossing points within this many meters merge into one
+                        place
+  --proxy PROXY         can also go after the subcommand
+  --cache CACHE
+  --bbox BBOX           south,west,north,east
+  --area AREA           OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu
+                        Province), "深圳市" (Shenzhen)
+  --out OUT             write {name:[lat,lon]}
+  --limit LIMIT         max rows printed to the terminal

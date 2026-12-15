@@ -1,0 +1,29 @@
+..............................F.......................
+======================================================================
+FAIL: test_moving_under_its_road_carries_support_up (__main__.LevelGapTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_board.py", line 218, in test_moving_under_its_road_carries_support_up
+    self.assertEqual(self.ranking()[0], "W 60 AVE 100")
+AssertionError: 'A ST 100' != 'W 60 AVE 100'
+- A ST 100
++ W 60 AVE 100
+
+
+----------------------------------------------------------------------
+Ran 54 tests in 23.396s
+
+FAILED (failures=1)
+................Nominatim did not return JSON (check service availability with doctor.py --network): {}
+...........
+----------------------------------------------------------------------
+Ran 27 tests in 0.367s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]
+..................................................
+----------------------------------------------------------------------
+Ran 50 tests in 4.222s
+
+OK

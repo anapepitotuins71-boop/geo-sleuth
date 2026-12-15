@@ -1,0 +1,197 @@
+usage: terrain.py fit [-h] (--hits HITS | --at AT) [--select SELECT]
+                      --ridge RIDGE --out OUT [--radius RADIUS] [--grid GRID]
+                      [--zoom ZOOM] [--focal-scales FOCAL_SCALES]
+                      [--f35-range F35_RANGE] [--focal-metric {auto,deg,px}]
+                      [--near-dist NEAR_DIST] [--near-clear-w NEAR_CLEAR_W]
+                      [--perp-line PERP_LINE] [--perp-tol PERP_TOL]
+                      [--perp-reach PERP_REACH] [--az-step AZ_STEP]
+                      [--near NEAR] [--range RANGE] [--nsamp NSAMP]
+                      [--eye EYE] [--cam-flat CAM_FLAT]
+                      [--cam-flat-radius CAM_FLAT_RADIUS]
+                      [--min-peak MIN_PEAK] [--cc-max CC_MAX]
+                      [--roll-max ROLL_MAX] [--flat-clear FLAT_CLEAR]
+                      [--flat-w FLAT_W] [--flat-step FLAT_STEP] [--line LINE]
+                      [--line-dist LINE_DIST] [--line-win LINE_WIN]
+                      [--line-scale LINE_SCALE] [--line-order {none,asc,desc}]
+                      [--line-w LINE_W] [--line-min LINE_MIN]
+                      [--line-sample LINE_SAMPLE] [--line-reach LINE_REACH]
+                      [--skip-tag SKIP_TAG] [--top TOP] [--keep KEEP]
+                      [--sheet SHEET] [--overlay PHOTO]
+                      [--sheet-cols SHEET_COLS] [--sheet-width SHEET_WIDTH]
+                      [--allow-missing]
+
+Batch skyline scoring: in each candidate cluster, lay a camera-position grid (one every --grid meters within --radius), compute the 360° horizon at each camera position,
+convert ridge.json's ridge points to (bearing offset, elevation angle), and compare against all headings × --focal-scales at once:
+  rms     = RMS of the ridge elevation-angle residuals (the residual median serves as horizon offset cc, clamped to ±--cc-max)
+  flatpen = mean of max(0, horizon elevation angle − cc − --flat-clear) over the flat-horizon columns
+  score   = rms + --flat-w × flatpen (+ --near-clear-w × nclearpen for two-layer ridge.json)
+  rms_px  = rms converted to pixels (rms × f × π/180), for judging whether candidates can be separated (on an f35 ladder the score itself is compared in pixels, --focal-metric): when the top few all come out about as large as
+            the error of the ridge sampling itself (a few to a dozen or so pixels), the skyline can't separate them; you need a second constraint
+Camera positions first pass two filters: height difference within --cam-flat-radius ≤ --cam-flat (the camera stands on flat ground in the frame),
+highest horizon elevation angle ≥ --min-peak (there are mountains to compare). A cluster with no flat grid point at all (slope, mountain road) scores its
+flattest points instead and marks them flat_relaxed; a WARNING follows when most positions fail --cam-flat.
+With --line (GeoJSON from osm.py geom), one more independent constraint is added: for each heading, the nearest distance dL/dC/dR of infrastructure sample points inside the frame's left/center/right bearing windows
+(--line-win); distances outside the --line-dist intervals are penalized by meters/--line-scale (--line-order can also penalize the order),
+total = score + --line-w × line_pen; headings where any of the three windows has no infrastructure don't count. Without --line, total = score.
+
+Focal: --focal-scales auto (default) tries ×0.9/1/1.12 around an EXIF or --f0 focal, and a 13–135 mm equivalent ladder when ridge.json's focal was
+assumed (no EXIF). If the leading results sit on an end of the ladder, fit prints a WARNING and writes focal_edge: rerun with --f35-range widened past
+that end before trusting ranking, heading or focal. Running to the new end again means the focal is absorbing another error (bad ridge points, hrow, wrong place).
+Two-layer (ridge.json has near / near_clear): the near layer = highest terrain within D1 m, D1 tried from --near-dist; near points share rms, cc and roll
+with the far ridge. A far-only fit of a two-layer photo can match the far outline at a wrong heading and focal.
+--perp-line keeps headings within --perp-tol of perpendicular to the nearest line (wires crossing the frame almost level).
+Distant ranges: --range (default 15 km) must reach the far ridge; for ranges 20–40 km away use --range 45000 and lower --min-peak.
+
+The coarse-search defaults are the ones from the real case: 2 km / 250 m / z11 / 0.5°; for fine search switch to --radius 800 --grid 100 --zoom 13 --az-step 0.25.
+The skyline only gives one sight line (moving a few hundred meters forward or back along it doesn't change the outline); always look at the --sheet overlay for the top few, then pin the point with a second constraint.
+
+Two things not to treat as conclusions:
+  1. The output H and f have a systematic bias, which comes from hrow in ridge.json. In the same coarse search, hand-set hrow 935 gave H 80.5 / f 1436,
+     and the auto-estimated 909 gave H 79.0 / f 1282 — a difference of 1.5° and 12% in focal length (cc can only absorb ±--cc-max). Cluster ranking isn't affected
+     (both runs ranked the ground-truth cluster 1st), but before you argue from H/f, get hrow right first (check the blue line on ridge --png).
+  2. Fine search (z13) is not guaranteed to be more accurate than coarse search. In tests on the same pipeline, fine search actually ended up farther from the ground truth than coarse search:
+     the z13 flat filter (--cam-flat / --cam-flat-radius) filters out the points near the ground truth, and the skyline only gives one sight line anyway.
+     In this pipeline, fine search's job is to give geo.py spacing a reliable --center, not to bring the error down by itself.
+Method in references/geometry.md 7.4, corridors.md 4.3.
+
+Output JSON (--out):
+  {"params": {...all parameters used in this run, including f0/hrow/cx/hfov under photo...},
+   "n_clusters", "n_cams": number of camera positions scored, "n_skipped": {"not_flat","no_peak","no_line","dup","missing_dem","no_perp_line"},
+   "focal_edge": null | {"top1": "long"|"short"|null, "long", "short", "of": leading results counted, "range_f35": [lo, hi] mm},
+   "dem_failed_clusters": hit indices whose elevation tiles failed to download (not scored),
+   "clusters": [{"hit": the cluster's index in --hits, "name", "hit_ll": [lat,lon], "n", "max_ang", "n_cams", "rank",
+                 "best": <camera record>}, ...],                      # best camera position of each cluster, ascending by total
+   "cams":     [<camera record>, ...]}                                 # all camera positions ascending by total, at most --keep entries
+  camera record: {"hit","name","hit_ll", "cam": [lat,lon], "d": distance from cluster center m, "brg": bearing cluster center→camera position °,
+            "g": ground elevation m, "H": heading °, "fs": focal scale, "f": focal length px, "f35": 35mm-equivalent mm, "cc": horizon offset °, "roll",
+            "rms", "rms_px", "flatpen", "score", [two-layer: "D1" m, "rms_near_px", "nclearpen"], [--perp-line: "line_brg"],
+            [with --line: "dL","dC","dR" m, "line_pen"], "total"}
+--sheet: with multiple clusters, draws the top --top of the per-cluster best camera positions; with a single cluster/--at, draws the top --top camera positions; red line = synthetic skyline, orange line = synthetic near layer, yellow dots = photo ridge points,
+cyan dots = photo near points.
+
+options:
+  -h, --help            show this help message and exit
+  --hits HITS           scan output JSON (uses the clusters field) or a
+                        cluster-list JSON
+  --at AT               instead of --hits, give one center lat,lon directly
+                        (for fine search)
+  --select SELECT       only run the clusters at these indices in --hits,
+                        comma-separated (for validation and chunked runs)
+  --ridge RIDGE         output of terrain.py ridge
+  --out OUT             output JSON
+  --radius RADIUS       camera-position grid radius per cluster m (default
+                        2000; fine search 800)
+  --grid GRID           camera-position grid spacing m (default 250; fine
+                        search 100)
+  --zoom ZOOM           elevation tile zoom level (default 11, one cell ~70 m;
+                        fine search 13)
+  --focal-scales FOCAL_SCALES
+                        focal length scales of ridge.json's f0, comma-
+                        separated. Default auto: EXIF or --f0 focal →
+                        0.9,1,1.12; no EXIF → a ladder over --f35-range
+                        (13–135 mm equivalent, ~18% steps), because a guessed
+                        main camera misses zoomed shots, which are common for
+                        distant mountains
+  --f35-range F35_RANGE
+                        lo:hi 35mm-equivalent focal range for the ladder, e.g.
+                        40:270 after the best focal hit the long end;
+                        overrides auto even with EXIF
+  --focal-metric {auto,deg,px}
+                        unit in which scores are compared across focal
+                        lengths: deg (as before) or px (score × focal scale).
+                        Default auto: px for an f35 ladder, deg for ×0.9–1.12;
+                        degrees favour the longest focal on a wide ladder
+  --near-dist NEAR_DIST
+                        two-layer only: candidate distances m out to which the
+                        near layer reaches, comma-separated (default
+                        3000,5000,8000,12000)
+  --near-clear-w NEAR_CLEAR_W
+                        two-layer only: weight of nclearpen (default 1.5)
+  --perp-line PERP_LINE
+                        linear infrastructure GeoJSON (osm.py geom); keep only
+                        headings near perpendicular to the nearest line, for
+                        wires crossing the frame almost level overhead
+  --perp-tol PERP_TOL   with --perp-line: allowed deviation ° from
+                        perpendicular (default 35)
+  --perp-reach PERP_REACH
+                        with --perp-line: camera positions farther than this
+                        from any line m are skipped (default 1500)
+  --az-step AZ_STEP     heading/bearing step ° (default 0.5; fine search 0.25;
+                        must divide 360 evenly)
+  --near NEAR           how near the sight line starts sampling m (default
+                        150)
+  --range RANGE         how far the sight line looks m (default 15000)
+  --nsamp NSAMP         samples per sight line, dense near and sparse far
+                        (default 260; fine search 400)
+  --eye EYE             eye height above ground m (default 1.6)
+  --cam-flat CAM_FLAT   height difference limit around the camera position m;
+                        above it, it isn't a flat-ground camera position
+                        (default 8; fine search has used 6). A cluster where
+                        no grid point passes scores its flattest points,
+                        marked flat_relaxed
+  --cam-flat-radius CAM_FLAT_RADIUS
+                        radius m for judging whether the camera position is
+                        flat (default 300; fine search has used 200)
+  --min-peak MIN_PEAK   minimum highest horizon elevation angle in degrees for
+                        a camera position to be scored (default 6)
+  --cc-max CC_MAX       limit of horizon offset cc ° (default 0.7, i.e. hrow
+                        may be off by a dozen or so pixels)
+  --roll-max ROLL_MAX   roll angle limit ° (default 1.0, the usual range of
+                        handheld tilt; 0 = don't solve roll, same as the old
+                        version)
+  --flat-clear FLAT_CLEAR
+                        on the flat-horizon columns, horizon up to this many
+                        degrees above cc is not penalized (default 1.0)
+  --flat-w FLAT_W       flatpen weight (default 1.5)
+  --flat-step FLAT_STEP
+                        take one column every this many pixels in the flat-
+                        horizon column range (default 20)
+  --line LINE           linear infrastructure GeoJSON (output of osm.py geom);
+                        if given, adds the left/center/right distance
+                        constraint
+  --line-dist LINE_DIST
+                        three distance intervals left:center:right m, e.g.
+                        350-750:550-900:800-1700 (required with --line)
+  --line-win LINE_WIN   three bearing windows left/center/right, offset angle
+                        ° from the frame center (default -27:-21,-3:3,18:27,
+                        set for a 53° horizontal field of view; writing
+                        --line-win=-27:... or putting the value right after
+                        both work)
+  --line-scale LINE_SCALE
+                        penalty scale m of each of the three windows (default
+                        200,200,300: 200 m out of bounds = penalty 1)
+  --line-order {none,asc,desc}
+                        order constraint on the three distances: asc =
+                        left<center<right (the infrastructure crosses the
+                        frame diagonally from near on the left to far on the
+                        right), desc the reverse; penalty 1 if not met
+                        (default none)
+  --line-w LINE_W       line_pen weight (default 0.3)
+  --line-min LINE_MIN   infrastructure points closer to the camera position
+                        than this distance don't count (default 150)
+  --line-sample LINE_SAMPLE
+                        take one point every this many meters along the
+                        infrastructure line (default 50)
+  --line-reach LINE_REACH
+                        only consider infrastructure points within this
+                        distance of the camera position m (default 3000)
+  --skip-tag SKIP_TAG   in --line, skip lines carrying this tag, key=value,
+                        repeatable (default electrified=no; none means skip
+                        none)
+  --top TOP             how many top entries to print in the terminal and draw
+                        in --sheet (default 20)
+  --keep KEEP           maximum number of entries written to the cams list
+                        (default 5000)
+  --sheet SHEET         overlay sheet jpg of the top --top
+  --overlay, --photo PHOTO
+                        photo for the overlay; if omitted, uses the path
+                        recorded in ridge.json
+  --sheet-cols SHEET_COLS
+                        overlay images per row (default 4)
+  --sheet-width SHEET_WIDTH
+                        width of each overlay image px (default 360)
+  --allow-missing       fill tiles that still fail after retries as missing
+                        (skipped in scan/fit, see-through in view/profile)
+                        instead of exiting; default: any failed tile is an
+                        error, because treating it as 0 m silently fakes sea-
+                        level terrain

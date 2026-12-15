@@ -1,0 +1,29 @@
+usage: sun.py compass [-h] --at AT [--time TIME] [--dates DATES]
+                      [--step-days STEP_DAYS] [--tz TZ] [--elev-max ELEV_MAX]
+                      [--elev ELEV] --sun-x SUN_X --width WIDTH [--hfov HFOV]
+                      [--x X]
+
+options:
+  -h, --help            show this help message and exit
+  --at AT               any point in the candidate region, lat,lon
+  --time TIME           clock time 07:40, or full 2024-09-20T07:40; if
+                        omitted, computes morning and evening groups for a low
+                        sun
+  --dates DATES         date range 2024-09-01:2024-10-15; if omitted, uses the
+                        whole year
+  --step-days STEP_DAYS
+  --tz TZ
+  --elev-max ELEV_MAX   when no time is given: upper limit of sun elevation °
+                        (use 5–12 when the sun in the frame is close to the
+                        horizon)
+  --elev ELEV           sun elevation range ° lo:hi (estimate from how high
+                        the sun is above the horizon / tree line in the
+                        frame): with a time given, drops dates whose elevation
+                        doesn't fit; with no time, replaces 0–--elev-max
+  --sun-x SUN_X         pixel column of the sun in the frame
+  --width WIDTH         frame width (pixels)
+  --hfov HFOV           horizontal field of view range °; phone main camera
+                        about 65–75 in landscape, about 50–60 in portrait,
+                        narrower for crops / zoom
+  --x X                 pixel columns of objects to compute bearings for,
+                        comma-separated or repeated

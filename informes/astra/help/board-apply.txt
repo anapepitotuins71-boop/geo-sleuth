@@ -1,0 +1,14 @@
+usage: board.py apply [-h] --kind KIND [--country COUNTRY] --value VALUE
+                      [--clue CLUE] [--file FILE] [--lr LR]
+
+options:
+  -h, --help         show this help message and exit
+  --kind KIND        calling-code/driving-side/territories, or a region-pack
+                     kind (plate, area-code, …: `regions.py list`)
+  --country COUNTRY  restrict region-pack lookups to this country (default:
+                     the board's country, else every pack)
+  --value VALUE
+  --clue CLUE        id of an already recorded clue; if omitted, a new read
+                     clue is created
+  --file FILE        zoomed image the text was read from
+  --lr LR

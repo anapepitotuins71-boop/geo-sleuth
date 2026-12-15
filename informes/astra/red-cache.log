@@ -1,0 +1,63 @@
+..F......F...F..FF......
+======================================================================
+FAIL: test_cover_spacing_is_in_metres (__main__.Integrity.test_cover_spacing_is_in_metres)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 236, in test_cover_spacing_is_in_metres
+    self.assertEqual([x[0] for x in result], ["a", "c"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['a', 'b', 'c'] != ['a', 'c']
+
+First differing element 1:
+'b'
+'c'
+
+First list contains 1 additional elements.
+First extra element 2:
+'c'
+
+- ['a', 'b', 'c']
+?       -----
+
++ ['a', 'c']
+
+======================================================================
+FAIL: test_no_blank_polar_fetch (__main__.Integrity.test_no_blank_polar_fetch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 213, in test_no_blank_polar_fetch
+    with patch.object(tiles, "_get", return_value=False) as get, self.assertRaises((ValueError, SystemExit)):
+                                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'SystemExit'>) not raised
+
+======================================================================
+FAIL: test_polar_padding_separate_from_failures (__main__.Integrity.test_polar_padding_separate_from_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 226, in test_polar_padding_separate_from_failures
+    self.assertEqual(data.get("outside_tiles"), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 3
+
+======================================================================
+FAIL: test_render_cache_preserves_tenths (__main__.Integrity.test_render_cache_preserves_tenths) (module='gsv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 209, in test_render_cache_preserves_tenths
+    self.assertEqual(len(set(urls)), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3
+
+======================================================================
+FAIL: test_render_cache_preserves_tenths (__main__.Integrity.test_render_cache_preserves_tenths) (module='baidu_pano')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 209, in test_render_cache_preserves_tenths
+    self.assertEqual(len(set(urls)), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.328s
+
+FAILED (failures=5)

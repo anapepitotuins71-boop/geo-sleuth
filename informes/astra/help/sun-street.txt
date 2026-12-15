@@ -1,0 +1,20 @@
+usage: sun.py street [-h] --at AT --date DATE --shadow-rel SHADOW_REL [--both]
+                     [--elev ELEV] [--ratio RATIO] [--tol TOL] [--tz TZ]
+                     [--step-min STEP_MIN]
+
+options:
+  -h, --help            show this help message and exit
+  --at AT               any point in the city, lat,lon
+  --date DATE
+  --shadow-rel SHADOW_REL
+                        angle in a top-down view, clockwise from the street
+                        direction to the shadow direction; 90 if the shadow is
+                        perpendicular to the street
+  --both                list both when you can't tell clockwise from
+                        counterclockwise
+  --elev ELEV           measured sun elevation angle, used to keep only the
+                        matching times
+  --ratio RATIO         shadow ratio; either this or --elev
+  --tol TOL
+  --tz TZ
+  --step-min STEP_MIN

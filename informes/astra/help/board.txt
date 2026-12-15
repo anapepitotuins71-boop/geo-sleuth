@@ -1,0 +1,71 @@
+usage: board.py [-h] [--board BOARD]
+                {init,country,add,children,provenance,clue,evidence,exclude,scan-bbox,urban,falsify,rank,next,check,report,apply,move,pattern,ingest,log} ...
+
+Candidate board: every candidate, clue, piece of evidence and exclusion during geolocation is recorded here; ranking and the next step are computed by the script, not from memory.
+
+Rules are written as code, not left to self-discipline:
+- There is no "delete candidate" operation. Exclusion has exactly one entry point, `exclude`, and it must be given a computed file (output of geo.py frame, terrain.py and the like);
+  the clue itself must be text that was read or a computed result; an inference can only down-weight (likelihood ratio clamped to 1/3–3).
+- Exclusion scope must be ≤ evidence scope: for candidates with extent (district/area/road), exclude must state with --covers which stretch the evidence covers;
+  coverage under half is rejected. Looking at one point and excluding the whole road (one point standing in for the whole area) is a mistake that recurred twice.
+- Discrete candidates are never averaged to a midpoint: the main answer in report is always first place; the rest go to alternatives.
+- Population and fame are not evidence: the prior is uniform by default (optionally by area); there is no by-population option.
+- Scan order is by "share ÷ pages": scan small districts first, put large districts last with a page cap.
+- When discriminating tests can't separate the candidates, next gives a definite next step instead of stalling.
+
+  init       create board.json
+  add        add candidates (country/province/city/district/area/point); --from bulk-imports output of poi.py / gazetteer.py / osm.py geom
+  children   use gazetteer.py to add every subdivision of an admin area as a candidate ("list the whole category first")
+  clue       record a clue: seen / text read / inferred / computed
+  evidence   a clue's likelihood ratio for some candidates (>1 supports, <1 opposes)
+  exclude    exclude a candidate (needs a computed file)
+  scan-bbox  set a candidate's scan extent (built-up area); pages are counted from it
+  urban      fill scan-bbox automatically with gazetteer.py urban
+  falsify    write the falsification condition before scanning/confirming
+  rank       current ranking (score, share, evidence, pages, share/page)
+  next       suggested next step
+  check      checklist before the conclusion
+  report     generate the candidates/alternatives/excluded/unused-clues fields of result.json
+  pattern    observed visual patterns (patterns.py) add a clue and country-level evidence (capped as observed)
+  apply      lookup clues (calling code, driving side, territories; plates, area codes… from region packs) add candidates and evidence automatically (uses clues.py)
+  move       put a candidate under another candidate (a point under its road) so its supporting evidence counts there
+  country    set the country context: apply restricts region-pack lookups to it, next uses its pack's tips
+  ingest     record the clues intake.py found (intake.json); calling codes are looked up, country hints (script, ccTLD, currency, UTC offset) become capped evidence
+  log        print the ledger
+
+Examples:
+  board.py init --photo photo.jpg
+  board.py children <municipality or province name>       # all 38 districts become candidates, uniform prior
+  board.py add --from pois.json --level area --parent <city>   # fine-level candidates (same-name campuses, OSM walled compounds) all go on the board; don't hand-pick
+  board.py clue "bus yellow on top, green below; green rear stripe curves down" --kind livery --status observed --file bus_zoom.png
+  board.py evidence --clue K1 --for <district A>:5 --for <district B>:2 --why "compared bus rears one by one across both districts' bus photos" --file livery_sheet.jpg
+  board.py apply --kind plate --value <first two plate characters>
+  board.py urban <district A> --within <municipality or province name>
+  board.py rank
+  board.py next
+  board.py falsify <district A> --text "give up if the sports field's long axis isn't north-south"
+  board.py exclude <district B> --clue K4 --computed frame.json --why "by the view-angle range X should be in frame and ≥40px; it isn't in the image"
+  board.py check
+  board.py report --merge result.json
+  board.py ingest intake/intake.json                     # after intake.py: its clues on the board, lookups applied
+
+positional arguments:
+  {init,country,add,children,provenance,clue,evidence,exclude,scan-bbox,urban,falsify,rank,next,check,report,apply,move,pattern,ingest,log}
+    country             set the country context (code or name; 'none' clears
+                        it)
+    children            list every subordinate admin area with gazetteer.py
+                        and add them as candidates
+    provenance          audit SHA-256, changed files and shared clue origins
+    apply               lookup clues add candidates and evidence automatically
+                        (clues.py)
+    move                put a candidate under another candidate (e.g. a point
+                        under its road); evidence stays with it
+    pattern             observed visual patterns (patterns.py: scripts,
+                        plates, bollards, signs, poles…) → clues + country
+                        evidence
+    ingest              record the clues intake.py found (intake.json) and
+                        apply calling-code lookups and country hints
+
+options:
+  -h, --help            show this help message and exit
+  --board BOARD

@@ -1,0 +1,14 @@
+{
+  "candidate": "Sol",
+  "bbox": [
+    40.4159,
+    -3.7055,
+    40.4178,
+    -3.7023
+  ],
+  "terms": [
+    "Puerta del Sol"
+  ],
+  "query": "[out:json][timeout:60];(nwr[~\"^(name(:[a-z-]+)?|brand|operator|addr:street)$\"~\"(p[uúùûü][eéèêë]rt[aáàâãä][[:space:][:punct:]]+d[eéèêë]l[[:space:][:punct:]]+s[oóòôõö]l)\",i](40.4159,-3.7055,40.4178,-3.7023););out center 101;",
+  "status": "planned"
+}

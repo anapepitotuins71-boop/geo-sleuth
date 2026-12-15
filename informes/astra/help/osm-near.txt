@@ -1,0 +1,25 @@
+usage: osm.py near [-h] --a A --b B [--within WITHIN] [--c C]
+                   [--within-c WITHIN_C] [--report REPORT]
+                   [--rank-near RANK_NEAR] [--proxy PROXY] [--cache CACHE]
+                   [--bbox BBOX] [--area AREA] [--out OUT] [--limit LIMIT]
+
+options:
+  -h, --help            show this help message and exit
+  --a A                 the main feature to find
+  --b B                 feature that must be near the main feature
+  --within WITHIN       max distance from A to B (meters)
+  --c C                 optional: a third required feature
+  --within-c WITHIN_C
+  --report REPORT       write the actual B/C distances and key tags for each A
+                        (JSON), for ranking
+  --rank-near RANK_NEAR
+                        rank by distance to the nearest feature of a kind,
+                        e.g. '["place"~"^(city|town)$"]' (ranks only, never
+                        deletes)
+  --proxy PROXY         can also go after the subcommand
+  --cache CACHE
+  --bbox BBOX           south,west,north,east
+  --area AREA           OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu
+                        Province), "深圳市" (Shenzhen)
+  --out OUT             write {name:[lat,lon]}
+  --limit LIMIT         max rows printed to the terminal

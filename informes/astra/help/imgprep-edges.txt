@@ -1,0 +1,9 @@
+usage: imgprep.py edges [-h] [--frac FRAC] --out-dir OUT_DIR image
+
+positional arguments:
+  image
+
+options:
+  -h, --help         show this help message and exit
+  --frac FRAC        edge strip as a fraction of the whole image, default 0.18
+  --out-dir OUT_DIR

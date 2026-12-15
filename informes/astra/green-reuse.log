@@ -1,0 +1,32 @@
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.170s
+
+OK
+..................................................
+----------------------------------------------------------------------
+Ran 50 tests in 4.667s
+
+OK
+..................................................360 Maps did not return JSON: {}
+..............................No Overpass mirror returned a result, retrying in 15 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+No Overpass mirror returned a result, retrying in 30 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+.Rechecking an old empty area cache against the mirrors
+./usr/lib/python3.14/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 504: 'Gateway Timeout'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+.Rechecking an old empty area cache against the mirrors
+Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+Rechecking an old empty area cache against the mirrors
+..............
+----------------------------------------------------------------------
+Ran 98 tests in 17.742s
+
+OK
+# Step 1 report: photo.jpg
+
+Total time 1s; per step: measure 0.2s, exif 0.1s, variants 0.1s, edges 0.7s, rev-baidu 0.0s, rev-yandex 0.0s
+
+Next: `board.py ingest /tmp/tmplq7ifciw/out/intake.json` records the 0 clues below on the board (and applies the lookups); then record what you see (`clue`), list the candidates in full first (`children`), then rank.
+
+-> /tmp/tmplq7ifciw/out/intake.md (read this)

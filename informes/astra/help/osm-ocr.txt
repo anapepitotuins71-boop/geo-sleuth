@@ -1,0 +1,20 @@
+usage: osm.py ocr [-h] [--board BOARD] --candidate CANDIDATE
+                  [--max-terms {1,2,3,4,5,6,7,8}] [--dry-run] [--json]
+                  [--out OUT] [--proxy PROXY] [--cache CACHE]
+                  intake
+
+positional arguments:
+  intake                intake.json with OCR text
+
+options:
+  -h, --help            show this help message and exit
+  --board BOARD
+  --candidate CANDIDATE
+                        open board candidate with a local scan_bbox or bbox
+  --max-terms {1,2,3,4,5,6,7,8}
+                        maximum distinct readings to send
+  --dry-run             review the query without contacting Overpass
+  --json                print JSON instead of text
+  --out OUT             save a JSON audit of the query and any hits
+  --proxy PROXY
+  --cache CACHE

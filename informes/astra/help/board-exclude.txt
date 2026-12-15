@@ -1,0 +1,15 @@
+usage: board.py exclude [-h] --clue CLUE --computed COMPUTED [--covers COVERS]
+                        [--why WHY]
+                        name
+
+positional arguments:
+  name
+
+options:
+  -h, --help           show this help message and exit
+  --clue CLUE
+  --computed COMPUTED  computed file (must exist)
+  --covers COVERS      where the evidence actually covers: 'lat,lon' or
+                       'lat,lon:lat,lon'; required for district/area/road
+                       candidates
+  --why WHY

@@ -1,0 +1,8 @@
+usage: baidu_pano.py near [-h] [--proxy PROXY] latlon
+
+positional arguments:
+  latlon
+
+options:
+  -h, --help     show this help message and exit
+  --proxy PROXY  proxy URL or 'direct'

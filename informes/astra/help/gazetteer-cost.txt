@@ -1,0 +1,9 @@
+usage: gazetteer.py cost [-h] --bbox BBOX [--zoom ZOOM] [--cell CELL]
+                         [--cols COLS]
+
+options:
+  -h, --help   show this help message and exit
+  --bbox BBOX
+  --zoom ZOOM
+  --cell CELL
+  --cols COLS

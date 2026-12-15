@@ -1,0 +1,19 @@
+usage: sun.py overlay [-h] --image IMAGE --at AT --time TIME [--tz TZ]
+                      --heading HEADING --hfov HFOV [--pitch PITCH]
+                      [--horizon-row HORIZON_ROW] [--seasons] [--out OUT]
+
+options:
+  -h, --help            show this help message and exit
+  --image IMAGE
+  --at AT
+  --time TIME
+  --tz TZ
+  --heading HEADING     compass bearing ° the camera points to
+  --hfov HFOV           horizontal field of view °
+  --pitch PITCH         camera pitch °, + looking up (ignored with --horizon-
+                        row)
+  --horizon-row HORIZON_ROW
+                        image row of the level horizon: pins the pitch
+  --seasons             also draw the paths of the two solstices and the
+                        equinox (how the season moves the sun)
+  --out OUT

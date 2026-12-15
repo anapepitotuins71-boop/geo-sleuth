@@ -1,0 +1,5 @@
+usage: board.py log [-h] [-n N]
+
+options:
+  -h, --help  show this help message and exit
+  -n N

@@ -1,0 +1,58 @@
+extremes
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.248s
+
+OK
+sun
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.650s
+
+OK
+intake_clues
+..................................................
+----------------------------------------------------------------------
+Ran 50 tests in 12.215s
+
+OK
+tiles
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.503s
+
+OK
+gazetteer
+........Skipping Beni: its ISO 3166-2 code BO-B is not in QQ
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping Outside: QQ admin table places it outside North
+..Skipping Outside: QQ admin table places it outside North
+.Skipping Across: its ISO 3166-2 code ZZ-1 is not in QQ
+.Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in GP
+Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in AX
+..............
+----------------------------------------------------------------------
+Ran 29 tests in 0.349s
+
+OK
+audit
+...E............Nominatim did not return JSON (check service availability with doctor.py --network): {}
+...........
+======================================================================
+ERROR: test_map (__main__.Geometry.test_map)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 99, in test_map
+    px = mosaic.to_px(*p)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/tiles.py", line 128, in to_px
+    centre = self.ox * 256 + self.meta["size"][0] / 2
+                             ^^^^^^^^^
+AttributeError: 'Mosaic' object has no attribute 'meta'
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.450s
+
+FAILED (errors=1)
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]

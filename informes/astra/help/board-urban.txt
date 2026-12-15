@@ -1,0 +1,9 @@
+usage: board.py urban [-h] [--within WITHIN] [--proxy PROXY] name
+
+positional arguments:
+  name
+
+options:
+  -h, --help       show this help message and exit
+  --within WITHIN
+  --proxy PROXY    proxy URL or 'direct'

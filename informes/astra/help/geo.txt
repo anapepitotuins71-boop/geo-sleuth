@@ -1,0 +1,55 @@
+usage: geo.py [-h]
+              {convert,bearing,dest,range,fov,line,intersect,frame,bearings,spacing} ...
+
+Coordinate-system conversion + bearing/distance + camera geometry. All other scripts import this file.
+
+Coordinate systems:
+  wgs   WGS84: GPS / Google satellite imagery / OSM
+  gcj   GCJ-02: Amap (Gaode) / Tencent / Google China road map
+  bd    BD-09 lat/lon: Baidu
+  bdmc  Baidu Mercator plane coordinates (the @x,y in Baidu Maps URLs, the x,y of the panorama API)
+
+All lat/lon arguments are always in (lat, lon) order.
+
+CLI examples:
+  geo.py convert --from bdmc --to wgs 12697689.83 2568072.49
+  geo.py bearing 22.6045,114.0520 22.6072,114.0564
+  geo.py dest 22.6045,114.0520 --bearing 47 --dist 120
+  geo.py range --real 55 --pixels 195 --image-width 1279 --hfov 53
+  geo.py range --real 300 --pixels 420 --image-width 1080 --hfov 12:70     # zoom unknown: field-of-view range gives a distance range
+  geo.py line --near 22.6060,114.0550 --far 22.6072,114.0564 --range 50:1500 --out line.json
+  geo.py intersect --align1 N1lat,N1lon:F1lat,F1lon --align2 N2lat,N2lon:F2lat,F2lon --sigma 1
+  geo.py bearings --at <lat,lon> --geojson buildings.geojson --target 306 --tol 8   # bearing first, then identify the structure: which building lies on that bearing
+  geo.py frame --at 22.60,114.10 --anchor A:22.61,114.05:px=1000 --width 1080 --hfov 12:70 \
+               --pt B:22.62,114.06:h=300:w=60 --pt C:22.58,114.04:h=150:w=40      # compute before excluding: should B and C be in the frame
+  geo.py spacing --cols '39,133,219,296,369;745,788,829' --line rail.geojson --line-name 城际 --span 32 \
+                 --center 35.4983,138.7688 --radius 1500 --grid 50 --headings 55:115 --focals 1200:1500 \
+                 --cx 640 --out spacing.json     # pixel columns of a row of bridge piers → camera position, heading, focal length (7.7)
+
+positional arguments:
+  {convert,bearing,dest,range,fov,line,intersect,frame,bearings,spacing}
+    convert             coordinate-system conversion
+    bearing             bearing and distance between two points (wgs)
+    dest                walk a given number of meters from a point along a
+                        bearing (wgs)
+    range               estimate distance from an object's real size and pixel
+                        size
+    fov                 equivalent focal length → field of view
+    line                alignment line: near is in front of far → the
+                        extension line the camera position is on; outputs
+                        sample points along it
+    intersect           intersect two sight lines (with error radius)
+    frame               frame check before excluding: from a candidate camera
+                        position, should a landmark appear in the frame, and
+                        would it be blocked
+    bearings            bearing, angular width and distance of each GeoJSON
+                        feature from the camera position; with --target,
+                        sorted by bearing difference (bearing first, then
+                        identify the structure)
+    spacing             camera position from a row of evenly spaced structures
+                        (bridge piers, utility poles): pixel columns → rays →
+                        intersect with the line → neighbor chainage
+                        differences should be constant
+
+options:
+  -h, --help            show this help message and exit

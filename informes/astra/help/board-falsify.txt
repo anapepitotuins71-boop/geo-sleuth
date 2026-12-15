@@ -1,0 +1,8 @@
+usage: board.py falsify [-h] --text TEXT name
+
+positional arguments:
+  name
+
+options:
+  -h, --help   show this help message and exit
+  --text TEXT

@@ -1,0 +1,8 @@
+You are reviewing "geo-sleuth" v2.1, an agent skill (for Claude Code and similar agents) that geolocates and chronolocates photos with tool-verified reasoning. It lives at /home/pepito/geo-sleuth/skills/geo-sleuth : SKILL.md (the agent's main instructions), references/*.md, scripts/*.py (intake.py, board.py candidate board, clues.py, regions.py, ocr.py, sat_scan.py, match.py, sun.py, terrain.py, geo.py, osm.py, poi.py, gsv.py, revimg.py ...), region packs in regions/<cc>/ (format in regions/README.md), tests/*.py (each is a uv script: `uv run tests/test_x.py`). CHANGELOG.md says what v2.1 changed today.
+
+DO NOT edit any file. Read as much as you need, think hard, and produce a prioritized improvement plan for v2.2. Be concrete and verifiable:
+1. Real bugs: file:line, what breaks, the input that triggers it, the fix. Only report bugs you actually traced in the code; say how sure you are.
+2. Method gaps: places where SKILL.md / references let the agent skip verification, contradict each other, are stale (old step numbers, broken links between docs), are too long for an agent to follow, or miss an important geolocation technique.
+3. Region packs: which countries would give the most value next (think of what people actually ask to geolocate: Spain-speaking world, Europe, Latin America...), and any factual errors you spot in existing packs (with source).
+4. Tests that are missing for the riskiest code.
+Rank everything by value/effort. Write the answer in English, max ~1200 words, as markdown with sections 1-4 and a final "Top 10 for v2.2" list.

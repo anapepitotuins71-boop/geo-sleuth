@@ -1,0 +1,56 @@
+usage: plan_search.py plan [-h] [--prior PRIOR] [--board BOARD]
+                           [--stages {auto,2,3}] [--macro-zoom MACRO_ZOOM]
+                           [--stage0-keep STAGE0_KEEP]
+                           [--coarse-zoom COARSE_ZOOM] [--fine-zoom FINE_ZOOM]
+                           [--keep-frac KEEP_FRAC] [--focus {full,road,urban}]
+                           [--cell CELL] [--no-multi-scale]
+                           [--max-tiles MAX_TILES] [--max-minutes MAX_MINUTES]
+                           [--max-gb MAX_GB] [--target-prob TARGET_PROB]
+                           [--min-lift MIN_LIFT]
+                           [--min-prob-per-1k-tiles MIN_PROB_PER_1K_TILES]
+                           [--preset PRESET] [--query QUERY] [--top TOP]
+                           [--out OUT] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --prior PRIOR         prior.json output from prior.py
+  --board BOARD         board.json (computes prior directly if --prior is
+                        omitted)
+  --stages {auto,2,3}   zoom pyramid depth: auto (3-stage when HPD80 > 40k
+                        km2, else 2-stage), 2, or 3
+  --macro-zoom MACRO_ZOOM
+                        Stage-0 macro landscape screening zoom in 3-stage mode
+                        (default 11)
+  --stage0-keep STAGE0_KEEP
+                        fraction of Stage-0 0.25-deg cells promoted to Stage 1
+                        in 3-stage mode (default 0.20)
+  --coarse-zoom COARSE_ZOOM
+                        Stage-1 coarse screening zoom (default 14 in 3-stage
+                        mode, 13 in 2-stage mode)
+  --fine-zoom FINE_ZOOM
+                        Stage-2 fine target zoom (default 17)
+  --keep-frac KEEP_FRAC
+                        fraction of Stage-1 coarse cells promoted to Stage 2
+                        (default 0.15)
+  --focus {full,road,urban}
+                        sub-cell focus weight for Stage 2
+  --cell CELL           pixels per sat_scan cell (default 320)
+  --no-multi-scale      disable 5-crop multi-scale CLIP in Stage 2
+  --max-tiles MAX_TILES
+                        tile budget cap (default 15000)
+  --max-minutes MAX_MINUTES
+                        CPU/wall time budget cap in minutes (default 15)
+  --max-gb MAX_GB       bandwidth/disk budget cap in GB (default 0.5)
+  --target-prob TARGET_PROB
+                        stop once cumulative posterior probability reaches
+                        this target (default 0.85)
+  --min-lift MIN_LIFT   stop when marginal probability/tile drops below this
+                        multiple of uniform search (default 1.5)
+  --min-prob-per-1k-tiles MIN_PROB_PER_1K_TILES
+                        stop when marginal probability per 1,000 tiles drops
+                        below this floor (default 0.0005)
+  --preset PRESET       sat_scan preset name for command preview
+  --query QUERY         custom CLIP query for command preview
+  --top TOP
+  --out OUT             write plan JSON
+  --json
