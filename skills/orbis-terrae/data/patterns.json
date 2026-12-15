@@ -1,7 +1,7 @@
 {
  "_meta": {
   "kind": "patterns",
-  "count": 101,
+  "count": 123,
   "fetched": "2026-12-12",
   "source": [
    "Wikipedia articles and Unicode code charts named per entry; normative texts (UK, Mercosur, Russia, Quebec, Japan, US MUTCD) where cited",
@@ -18,7 +18,11 @@
    "poles": "utility poles",
    "markings": "road surface markings",
    "furniture": "post boxes, mirrors and other street furniture",
-   "architecture": "roofs and building habits"
+   "architecture": "roofs and building habits",
+   "walls": "wall materials and finishes: whitewash, tile, timber, stone, earth",
+   "floors": "paving, tiles and interior floors",
+   "ground": "soil, rock and ground colour",
+   "light": "sun direction effects: panel tilt (use sun.py for the compass and time)"
   }
  },
  "patterns": [
@@ -2385,6 +2389,677 @@
    "compare": "rebar on rooftops",
    "sources": [
     "https://en.wikipedia.org/wiki/Rebar"
+   ]
+  },
+  {
+   "id": "wall-whitewashed-trim",
+   "category": "walls",
+   "name": "Whitewashed walls with blue, green or ochre trim",
+   "look_for": "Thick lime-whitewashed walls, small windows, doors and shutters picked out in one strong colour, flowerpots on the wall",
+   "countries": [
+    "ES",
+    "GR",
+    "PT"
+   ],
+   "also": [
+    "CY",
+    "MA",
+    "TN",
+    "IT"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Mediterranean-style villas, hotels and resorts copy it worldwide; Moroccan and Tunisian towns share the whitewash with different trims; Malta builds in honey limestone instead",
+   "compare": "whitewashed village blue shutters",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Whitewash"
+   ]
+  },
+  {
+   "id": "wall-azulejo-facade",
+   "category": "walls",
+   "name": "Glazed tile (azulejo) facades",
+   "look_for": "Whole house fronts or gables covered in painted glazed tiles, often blue-and-white or one repeating pattern",
+   "countries": [
+    "PT"
+   ],
+   "also": [
+    "BR",
+    "ES",
+    "MX"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "within": "",
+   "counterexamples": "Brazilian cities with Portuguese heritage (São Luís) and Spain (Seville, Valencia) also tile facades; Puebla (Mexico) uses talavera tile; tiled panels are sold and copied abroad",
+   "compare": "fachada azulejos casa",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Azulejo"
+   ]
+  },
+  {
+   "id": "wall-half-timbered",
+   "category": "walls",
+   "name": "Half-timbered walls (dark beams, pale infill)",
+   "look_for": "A visible timber frame with plaster or brick between the beams; diagonal braces, jettied upper floors",
+   "countries": [
+    "DE",
+    "FR",
+    "GB"
+   ],
+   "also": [
+    "CH",
+    "AT",
+    "NL",
+    "BE",
+    "DK",
+    "PL",
+    "CZ"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "A common revival style (Tudor-style pubs, mock-Tudor suburbs, theme parks) far from the origin; the pattern of the beams differs by region",
+   "compare": "Fachwerkhaus colombage",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Timber_framing"
+   ]
+  },
+  {
+   "id": "wall-crow-stepped-gable",
+   "category": "walls",
+   "name": "Crow-stepped gables",
+   "look_for": "Gable ends cut as a staircase up to the ridge, often brick, in a row along a street or canal",
+   "countries": [
+    "NL",
+    "BE",
+    "DK"
+   ],
+   "also": [
+    "DE",
+    "PL",
+    "LT",
+    "LV",
+    "EE",
+    "GB",
+    "SE"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Hanseatic and Flemish-influenced towns around the North and Baltic Seas share it; Scottish and Dutch-colonial copies exist",
+   "compare": "trapgevel stepped gable street",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Crow-stepped_gable"
+   ]
+  },
+  {
+   "id": "wall-adobe-mud-brick",
+   "category": "walls",
+   "name": "Mud-brick or rammed-earth walls",
+   "look_for": "Thick earth-coloured walls with softly rounded corners and surface cracks, flat roofs, wooden beams sticking out",
+   "countries": [
+    "MA",
+    "YE",
+    "ML"
+   ],
+   "also": [
+    "PE",
+    "MX",
+    "IR",
+    "UZ",
+    "AF",
+    "US",
+    "ES",
+    "EG",
+    "BO",
+    "PK",
+    "SD"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Found across dry regions of every continent; the colour of the soil, not the technique, is what differs between places",
+   "compare": "adobe mud brick houses",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Adobe"
+   ]
+  },
+  {
+   "id": "wall-dry-stone",
+   "category": "walls",
+   "name": "Dry-stone field walls",
+   "look_for": "Field and terrace walls of stacked stones with no mortar, thinning to a ragged top, around small fields",
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "also": [
+    "ES",
+    "FR",
+    "IT",
+    "GR",
+    "HR",
+    "CH",
+    "PT"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Also built on Mediterranean terraces and islands, in New England, Peru and Chile; the stone type (slate, limestone, granite) is the clue",
+   "compare": "dry stone wall fields",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dry_stone"
+   ]
+  },
+  {
+   "id": "wall-flint-flushwork",
+   "category": "walls",
+   "name": "Knapped-flint walls",
+   "look_for": "Walls of black and grey flint nodules, often split to show a glassy face, with stone or brick bands and corners",
+   "countries": [
+    "GB",
+    "FR"
+   ],
+   "also": [
+    "DK"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Only where flint is local (chalk country: southern and eastern England, Normandy, Champagne, Denmark); flint can be shipped for church restorations",
+   "compare": "knapped flint wall church",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Flushwork"
+   ]
+  },
+  {
+   "id": "wall-slate-stone",
+   "category": "walls",
+   "name": "Dark slate slabs in walls, fences and roofs",
+   "look_for": "Grey to blue-black thin stone slabs, laid in layers or stood on edge as fence posts, matching slate roofs",
+   "countries": [
+    "GB",
+    "ES"
+   ],
+   "also": [
+    "PT",
+    "FR",
+    "IT",
+    "DE",
+    "BE",
+    "LU"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Slate is quarried in many mountain regions (Wales, Galicia, León, Ardennes, Liguria, Brazil, Vermont) and roof slate travels; check the rock in the ground next to it",
+   "compare": "slate stone houses roofs",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Slate"
+   ]
+  },
+  {
+   "id": "wall-mashrabiya",
+   "category": "walls",
+   "name": "Carved wooden lattice bay windows (mashrabiya)",
+   "look_for": "Projecting closed wooden balconies or screens of turned or latticed wood on upper floors of old houses",
+   "countries": [
+    "EG",
+    "SA",
+    "IQ"
+   ],
+   "also": [
+    "SY",
+    "YE",
+    "JO",
+    "LB",
+    "TR",
+    "PS"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "within": "",
+   "counterexamples": "Modern buildings copy the lattice in metal or concrete screens in Gulf cities and in Western architecture",
+   "compare": "mashrabiya windows old city",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mashrabiya"
+   ]
+  },
+  {
+   "id": "floor-calcada-portuguesa",
+   "category": "floors",
+   "name": "Portuguese pavement (calçada): black-and-white stone mosaic",
+   "look_for": "Pavements and squares laid in small white limestone and black basalt cubes forming waves, stars and coats of arms",
+   "countries": [
+    "PT"
+   ],
+   "also": [
+    "BR",
+    "MO",
+    "AO",
+    "MZ",
+    "CV",
+    "TL"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "within": "",
+   "counterexamples": "Spread through the Portuguese-speaking world (Copacabana, Macau, Luanda, Maputo, Praia); other places lay black-and-white wave patterns as an homage",
+   "compare": "calçada portuguesa pavement",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cal%C3%A7ada_Portuguesa"
+   ]
+  },
+  {
+   "id": "floor-zellige-mosaic",
+   "category": "floors",
+   "name": "Zellige geometric tile mosaics",
+   "look_for": "Floors, fountains and wall bands of small hand-cut glazed tiles in interlocking stars and polygons, green, blue, white, ochre",
+   "countries": [
+    "MA"
+   ],
+   "also": [
+    "DZ",
+    "TN",
+    "ES"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "medium",
+   "within": "",
+   "counterexamples": "Alhambra-style tiling in southern Spain; riads and hotels worldwide reuse Moroccan tile; Algerian and Tunisian tiles look similar",
+   "compare": "zellige tile floor",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zellige"
+   ]
+  },
+  {
+   "id": "floor-cement-tile",
+   "category": "floors",
+   "name": "Patterned cement (hydraulic) floor tiles",
+   "look_for": "Entrance halls and old rooms floored with flat tiles in repeating flowers or geometric borders, matte pigments",
+   "countries": [
+    "ES",
+    "FR"
+   ],
+   "also": [
+    "PT",
+    "CU",
+    "MX",
+    "AR",
+    "MA",
+    "VN",
+    "IT",
+    "TN",
+    "BE",
+    "LB"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "A 19th-century fashion in all of Europe and its colonies, and a current decorative trend in new cafés everywhere",
+   "compare": "baldosa hidráulica",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cement_tile"
+   ]
+  },
+  {
+   "id": "floor-clinker-brick-paving",
+   "category": "floors",
+   "name": "Brick (clinker) paving laid in herringbone",
+   "look_for": "Streets, cycle paths and squares paved in small hard red-brown bricks in herringbone or stretcher patterns",
+   "countries": [
+    "NL"
+   ],
+   "also": [
+    "BE",
+    "DE",
+    "DK",
+    "GB"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Brick paving is used in many northern European towns, and in old US streets (Savannah, Boston); the brick size and mixing of colours differ",
+   "compare": "klinkerbestrating straat",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Clinker_brick"
+   ]
+  },
+  {
+   "id": "floor-tatami",
+   "category": "floors",
+   "name": "Tatami mat floors and sliding paper doors inside",
+   "look_for": "Rectangular woven rush mats fitted edge to edge, bordered by dark cloth, shoji or fusuma panels, low tables",
+   "countries": [
+    "JP"
+   ],
+   "also": [],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Japanese-style rooms in hotels and homes abroad (Korea, Taiwan, Hawaii, Brazil) and Japanese restaurants; mats alone do not give the country",
+   "compare": "tatami room",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tatami"
+   ]
+  },
+  {
+   "id": "ground-terra-rossa",
+   "category": "ground",
+   "name": "Brick-red soil among limestone (terra rossa)",
+   "look_for": "Bright red-brown fields, road cuts and paths set in pale grey limestone, olive trees, vines, dry-stone terraces",
+   "countries": [
+    "HR",
+    "ES",
+    "IT",
+    "GR",
+    "TR",
+    "AL",
+    "ME",
+    "SI"
+   ],
+   "also": [
+    "CY",
+    "LB",
+    "IL",
+    "MA",
+    "TN",
+    "PT",
+    "FR",
+    "BA"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Red soil from other rocks: laterite in the tropics, red sandstone in Utah or central Australia; the limestone is what makes it Mediterranean",
+   "compare": "terra rossa red soil limestone",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Terra_rossa_(soil)"
+   ]
+  },
+  {
+   "id": "ground-red-laterite",
+   "category": "ground",
+   "name": "Red-orange laterite dirt roads and earth",
+   "look_for": "Rust-red to orange-red clay roads and road cuts, red dust on walls, vehicles and roadside plants, green vegetation",
+   "countries": [
+    "UG",
+    "GH",
+    "CI",
+    "NG",
+    "BF",
+    "BR",
+    "IN",
+    "KE"
+   ],
+   "also": [
+    "ML",
+    "TZ",
+    "TH",
+    "KH",
+    "LA",
+    "VN",
+    "AU",
+    "ID",
+    "CM",
+    "MG",
+    "RW",
+    "SN"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Iron-rich soil also covers the US Southeast, parts of China and central Australia; the vegetation and road signs decide the continent",
+   "compare": "red laterite dirt road",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Laterite"
+   ]
+  },
+  {
+   "id": "ground-chernozem",
+   "category": "ground",
+   "name": "Black earth fields with no stones",
+   "look_for": "Deep black soil in huge flat ploughed fields, almost no trees, shelterbelts of narrow tree rows",
+   "countries": [
+    "UA",
+    "RU",
+    "KZ",
+    "MD"
+   ],
+   "also": [
+    "RO",
+    "HU",
+    "BG",
+    "CA",
+    "US",
+    "AR",
+    "CN",
+    "RS"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Black soils also exist in the US Midwest and Canadian prairies, Argentina's pampas and parts of China (Northeast)",
+   "compare": "chernozem black soil field",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chernozem"
+   ]
+  },
+  {
+   "id": "ground-white-chalk",
+   "category": "ground",
+   "name": "White chalk soil and cliffs",
+   "look_for": "Fields that look white where ploughed, white chalk pits, cliffs and sunken lanes with white banks",
+   "countries": [
+    "GB",
+    "FR"
+   ],
+   "also": [
+    "DK",
+    "DE",
+    "PL"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Chalk and white limestone outcrops reach from Kent to Champagne, Rügen, Møn, Texas, Kansas and Israel; limestone quarries can look the same",
+   "compare": "chalk downs white soil",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chalk"
+   ]
+  },
+  {
+   "id": "ground-black-lava",
+   "category": "ground",
+   "name": "Black basalt sand, lava rock and moss fields",
+   "look_for": "Black sand, rough dark lava fields covered in pale moss or lichen, little tree cover",
+   "countries": [
+    "IS"
+   ],
+   "also": [
+    "ES",
+    "IT",
+    "US",
+    "NZ",
+    "ID",
+    "JP",
+    "PH",
+    "CV",
+    "GT"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Any volcanic island or flank (Canary Islands, Hawaii, Etna, Java) gives black ground; vegetation and structures separate them",
+   "compare": "black lava field moss",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lava_field"
+   ]
+  },
+  {
+   "id": "ground-red-outback",
+   "category": "ground",
+   "name": "Deep red earth with pale grass and scrub",
+   "look_for": "Intensely red sandy ground and tracks beneath sparse pale grass, mulga or spinifex, flat horizons, red dust on vehicles",
+   "countries": [
+    "AU"
+   ],
+   "also": [
+    "NA",
+    "US",
+    "JO",
+    "SA",
+    "ZA",
+    "BW"
+   ],
+   "against": [],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Red desert ground also appears in Namibia, the US Southwest, Wadi Rum and Saudi Arabia; roads and signs separate them",
+   "compare": "outback red dirt road",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Outback"
+   ]
+  },
+  {
+   "id": "light-panels-tilt-north",
+   "category": "light",
+   "name": "Solar panels tilted toward the north",
+   "look_for": "Fixed solar panels or rooftop water heaters on frames, all tilted the same way, their upper edge toward the south. Judge the compass heading with sun.py first",
+   "countries": [
+    "AU",
+    "NZ",
+    "AR",
+    "CL",
+    "UY",
+    "ZA"
+   ],
+   "also": [
+    "BR",
+    "PE",
+    "BO",
+    "PY",
+    "NA",
+    "BW",
+    "ZW",
+    "ZM",
+    "MZ",
+    "AO",
+    "MG",
+    "MW",
+    "FJ"
+   ],
+   "against": [
+    "US",
+    "CA",
+    "GB",
+    "DE",
+    "FR",
+    "ES",
+    "IT",
+    "PL",
+    "TR",
+    "JP",
+    "KR",
+    "CN",
+    "NL",
+    "BE",
+    "AT",
+    "CH",
+    "SE",
+    "NO",
+    "FI"
+   ],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Near the equator panels may face either way or lie almost flat; roof-mounted panels copy the roof pitch whatever its direction; trackers and east-west arrays do not point to the equator",
+   "compare": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Solar_panel"
+   ]
+  },
+  {
+   "id": "light-panels-tilt-south",
+   "category": "light",
+   "name": "Solar panels tilted toward the south",
+   "look_for": "Fixed panels or collectors on frames, all tilted the same way, facing the south (the equator side). Judge the compass heading with sun.py first",
+   "countries": [
+    "US",
+    "CA",
+    "GB",
+    "DE",
+    "FR",
+    "ES",
+    "IT",
+    "PL",
+    "TR",
+    "JP",
+    "KR",
+    "CN",
+    "NL",
+    "BE",
+    "AT",
+    "CH",
+    "SE",
+    "NO",
+    "FI",
+    "GR",
+    "PT",
+    "IL",
+    "IR",
+    "RU",
+    "DK",
+    "CZ",
+    "IE"
+   ],
+   "also": [
+    "MX",
+    "IN",
+    "VN",
+    "EG",
+    "SA",
+    "PK",
+    "TW",
+    "MA"
+   ],
+   "against": [
+    "AU",
+    "NZ",
+    "AR",
+    "CL",
+    "UY",
+    "ZA"
+   ],
+   "closed": false,
+   "strength": "weak",
+   "within": "",
+   "counterexamples": "Within about 20° of the equator panels often lie almost flat; panels on a pitched roof face the roof, and east-west arrays face neither way",
+   "compare": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Solar_panel"
    ]
   }
  ]

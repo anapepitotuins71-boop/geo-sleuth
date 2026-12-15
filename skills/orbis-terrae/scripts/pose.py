@@ -56,6 +56,10 @@ _R_EARTH = 6371008.8
 _K_REFRACTION = 0.13                  # same standard refraction as terrain.py / geo.py
 
 
+def _wrap(deg):
+    return deg if -180 <= deg < 180 else (deg + 180) % 360 - 180
+
+
 def _frame(lat0: float):
     return 111320.0 * math.cos(math.radians(lat0)), 110540.0
 
@@ -116,13 +120,23 @@ def lm(p0, free, pts, obs, W, H, iters=200):
     return p, cost, J
 
 
+def _control_names(points):
+    names = [str(q.get("name", i)) for i, q in enumerate(points)]
+    if len(set(names)) != len(names):
+        raise SystemExit("Use unique control names so residuals and leave-one-out scores cannot overwrite each other.")
+    return names
+
+
 def solve(spec: dict, search_radius: float, restarts: int, seed: int = 7,
           pt_sigma: float = 5.0) -> dict:
+    if not math.isfinite(pt_sigma) or pt_sigma < 0:
+        raise SystemExit("--pt-sigma must be finite and nonnegative (metres).")
     W, H = spec["image_size"]
+    names = _control_names(spec["points"])
     init = spec.get("init", {})
     lat0, lon0 = init["at"]
     kx, ky = _frame(lat0)
-    pts = np.array([[(q["ll"][1] - lon0) * kx, (q["ll"][0] - lat0) * ky, q.get("h", 0.0)] for q in spec["points"]])
+    pts = np.array([[_wrap(q["ll"][1] - lon0) * kx, (q["ll"][0] - lat0) * ky, q.get("h", 0.0)] for q in spec["points"]])
     obs = np.array([q["px"] for q in spec["points"]], dtype=float)
     hfov = init.get("hfov", 65)
     f0 = (W / 2) / math.tan(math.radians(hfov / 2))
@@ -133,7 +147,9 @@ def solve(spec: dict, search_radius: float, restarts: int, seed: int = 7,
     n_obs, k = obs.size, len(free)
     if n_obs < k:
         raise SystemExit(f"Too few points: {len(obs)} points give only {n_obs} equations for {k} unknowns. Give at least {math.ceil(k / 2)} points, or fix hfov/roll with fix")
-    base = np.array([0.0, 0.0, init.get("height", 30.0), init.get("heading", 0.0), init.get("pitch", 0.0), 0.0, f0])
+    if len(np.unique(pts, axis=0)) * 2 < k or not np.isfinite(pts).all() or not np.isfinite(obs).all():
+        raise SystemExit("Degenerate control points: supply distinct finite correspondences")
+    base = np.array([0.0, 0.0, init.get("height", 30.0), init.get("heading", 0.0), init.get("pitch", 0.0), init.get("roll", 0.0), f0])
     rng = np.random.default_rng(seed)
     best = None
     for t in range(max(1, restarts)):
@@ -150,15 +166,17 @@ def solve(spec: dict, search_radius: float, restarts: int, seed: int = 7,
         if best is None or cost < best[1]:
             best = (p, cost, J)
     p, cost, J = best
+    if p[6] <= 0 or np.any(project(p, pts, W, H)[1] <= 1e-3) or np.linalg.matrix_rank(J) < k:
+        raise SystemExit("Degenerate camera solution: check control points and initial orientation")
     dof = n_obs - k
     rms = math.sqrt(cost / len(obs))
-    out = {"camera_ll": [round(lat0 + p[1] / ky, 7), round(lon0 + p[0] / kx, 7)], "height": round(p[2], 1),
+    out = {"camera_ll": [round(lat0 + p[1] / ky, 7), round(_wrap(lon0 + p[0] / kx), 7)], "height": round(p[2], 1),
            "heading": round(p[3] % 360, 2), "pitch": round(p[4], 2), "roll": round(p[5], 2),
            "hfov": round(2 * math.degrees(math.atan((W / 2) / p[6])), 2), "rms_px": round(rms, 2),
            "points": len(obs), "unknowns": k, "dof": dof}
     uv, _ = project(p, pts, W, H)
-    out["residuals_px"] = {q.get("name", str(i)): [round(float(a), 1), round(float(b), 1)]
-                           for i, (q, (a, b)) in enumerate(zip(spec["points"], uv - obs))}
+    out["residuals_px"] = {names[i]: [round(float(a), 1), round(float(b), 1)]
+                           for i, (a, b) in enumerate(uv - obs)}
     if dof > 0 and J is not None:
         sigma2 = cost / dof
         try:
@@ -178,9 +196,12 @@ def solve(spec: dict, search_radius: float, restarts: int, seed: int = 7,
     out["radius_m"] = mc["radius_m"]
     out["radius_note"] = (f"95% radius, Monte Carlo {mc['trials']} trials: control-point coordinates perturbed by ±{pt_sigma:g} m"
                           f" (--pt-sigma), pixels by ±{mc['px_sigma_used']:g} px. "
-                          f"Median offset {mc['p50_m']:g} m. The old pixel-noise-only measure is in radius_px_only_m; it doesn't cover the ground truth.")
+                          f"Median offset {mc['p50_m']:g} m. Shared map offsets are not simulated. The old pixel-noise-only measure is in radius_px_only_m; it doesn't cover the ground truth.")
     out["pt_sigma_m"] = pt_sigma
     out["leave_one_out"] = leave_one_out(p, free, pts, obs, W, H, spec["points"])
+    if rms > 15 or out["leave_one_out"].get("suspect"):
+        out["warning"] = ("Check control labels and height datums. The simulated radius assumes correct "
+                          "correspondences and cannot establish precision for this fit.")
     return out
 
 
@@ -233,13 +254,17 @@ def leave_one_out(p, free, pts, obs, W, H, spec_pts) -> dict:
                     "unreliable for level shots and few points; nothing flagged doesn't mean there is no misidentified point; most_improved is listed whether or not it passes the threshold, check it first"}
 
 
-def _fit_at(e, n, h, pts, obs, W, H, free, f0, pitch0, p_start=None):
+def _fit_at(e, n, h, pts, obs, W, H, free, f0, pitch0, p_start=None, roll0=0.0):
     """Camera position fixed at (e, n, h); solve only heading/pitch/roll (and the focal length if not fixed). With p_start, start from it and don't try multiple starts."""
-    starts = [p_start] if p_start is not None else [np.array([e, n, h, hd, pt, 0.0, f0])
+    starts = [p_start] if p_start is not None else [np.array([e, n, h, hd, pt, roll0, f0])
                                                     for hd in range(0, 360, 30) for pt in (pitch0 - 10, pitch0, pitch0 + 10)]
     best = None
     for p0 in starts:
-        p, cost, _ = lm(np.array(p0, dtype=float), free, pts, obs, W, H)
+        p, cost, J = lm(np.array(p0, dtype=float), free, pts, obs, W, H)
+        if not math.isfinite(cost) or p[6] <= 0 or np.any(project(p, pts, W, H)[1] <= 1e-3):
+            continue
+        if np.linalg.matrix_rank(J) < len(free):
+            continue
         if abs(p[4]) > 89 or abs(p[5]) > 60:          # flipped solutions (camera facing backward, upside down) don't count
             continue
         if best is None or cost < best[1]:
@@ -252,13 +277,17 @@ def check(spec: dict, cands: dict, px_sigma: float) -> dict:
     Suited to cases where "two or three places fit geometrically and you must pick one", e.g. the viewing platform marked on the map vs another stretch of shore on satellite imagery, or several buildings on the same alignment line.
     A single misidentified point can flip the ranking (synthetic cases: in downward shots, ground truth ranked first dropped from 15/15 to 1/15), so each point is also dropped in turn and rescored:
     robust_delta_chi2 takes the smallest over all drops; only candidates where that is also large count as inconsistent."""
+    if not math.isfinite(px_sigma) or px_sigma <= 0:
+        raise SystemExit("--px-sigma must be finite and positive (pixels).")
+    if not cands or not spec["points"]:
+        raise SystemExit("Supply candidate locations and control points.")
     W, H = spec["image_size"]
+    names = _control_names(spec["points"])
     init = spec.get("init", {})
     lat0, lon0 = init["at"]
     kx, ky = _frame(lat0)
-    pts = np.array([[(q["ll"][1] - lon0) * kx, (q["ll"][0] - lat0) * ky, q.get("h", 0.0)] for q in spec["points"]])
+    pts = np.array([[_wrap(q["ll"][1] - lon0) * kx, (q["ll"][0] - lat0) * ky, q.get("h", 0.0)] for q in spec["points"]])
     obs = np.array([q["px"] for q in spec["points"]], dtype=float)
-    names = [q.get("name", str(i)) for i, q in enumerate(spec["points"])]
     fixed = set(spec.get("fix", []))
     f0 = (W / 2) / math.tan(math.radians(init.get("hfov", 65) / 2))
     free = [3, 4] + ([] if "roll" in fixed else [5]) + ([] if "hfov" in fixed else [6])     # honour "fix" like solve() does
@@ -268,8 +297,12 @@ def check(spec: dict, cands: dict, px_sigma: float) -> dict:
     res, costs = {}, {}
     for name, c in cands.items():
         ll, h = (c[:2], c[2]) if len(c) > 2 else (c, init.get("height", 30.0))
-        e, n = (ll[1] - lon0) * kx, (ll[0] - lat0) * ky
-        p, cost = _fit_at(e, n, h, pts, obs, W, H, free, f0, init.get("pitch", 0.0))
+        e, n = _wrap(ll[1] - lon0) * kx, (ll[0] - lat0) * ky
+        p, cost = _fit_at(e, n, h, pts, obs, W, H, free, f0, init.get("pitch", 0.0), roll0=init.get("roll", 0.0))
+        if not math.isfinite(cost):
+            res[name] = {"rms_px": None, "delta_chi2": None, "robust_delta_chi2": None, "robust_by": None,
+                         "warning": "No physical fit. Check control geometry, visibility and camera coordinates."}
+            continue
         costs[name] = {"all_points": cost}
         for sname, keep in subsets[1:]:
             costs[name][sname] = _fit_at(e, n, h, pts[keep], obs[keep], W, H, free, f0, 0, p_start=p)[1]
@@ -279,17 +312,26 @@ def check(spec: dict, cands: dict, px_sigma: float) -> dict:
                      "hfov": round(2 * math.degrees(math.atan((W / 2) / p[6])), 1),
                      "residuals_px": {nm: [round(float(a), 1), round(float(b), 1)] for nm, (a, b) in zip(names, uv - obs)}}
     for sname, keep in subsets:
-        best = min(costs[c][sname] for c in cands)
-        sig2 = max(px_sigma ** 2, best / len(keep))           # when even the best candidate can't fit to px_sigma, loosen to its rms
-        for c in cands:
-            costs[c][sname] = (costs[c][sname] - best) / sig2
-    for c in cands:
-        d = costs[c]
+        valid = [d for d in costs.values() if math.isfinite(d[sname])]
+        if not valid:
+            continue
+        best = min(d[sname] for d in valid)
+        sig2 = max(px_sigma ** 2, best / len(keep))
+        for d in valid:
+            d[sname] = (d[sname] - best) / sig2
+    for c, d in costs.items():
         res[c]["delta_chi2"] = round(d["all_points"], 1)
+        if len(subsets) == 1 or not all(map(math.isfinite, d.values())):
+            res[c].update(robust_delta_chi2=None, robust_by=None,
+                          warning="Insufficient redundancy or a failed leave-one-out fit. Add independent controls before excluding.")
+            continue
         worst_drop = min(d, key=d.get)
         res[c]["robust_delta_chi2"] = round(d[worst_drop], 1)
         res[c]["robust_by"] = worst_drop
-    return dict(sorted(res.items(), key=lambda kv: (kv[1]["robust_delta_chi2"], kv[1]["delta_chi2"])))
+    def order(item):
+        return tuple(math.inf if item[1][k] is None else item[1][k] for k in ("robust_delta_chi2", "delta_chi2"))
+
+    return dict(sorted(res.items(), key=order))
 
 
 def sanity(pose: dict, pts: list[dict], horizon_row: float | None = None) -> list[str]:
@@ -302,26 +344,34 @@ def sanity(pose: dict, pts: list[dict], horizon_row: float | None = None) -> lis
     # pitch is positive looking up (project()): a camera tilted down sees the horizon ABOVE the frame centre, row = H/2 + f·tan(pitch + dip).
     # dip = how far the sea horizon lies below the true horizontal for a camera h_cam above the sea (standard refraction k = 0.13).
     dip = math.degrees(math.sqrt(2 * h_cam * (1 - _K_REFRACTION) / _R_EARTH)) if h_cam > 0 else 0.0
+    roll_cos = math.cos(math.radians(_roll))
+    if abs(roll_cos) < 1e-8:
+        return ["Horizon is vertical: a centre-column row cannot constrain pitch."]
     dip_txt = f", {dip:.2f}° dip below level for a camera {h_cam:.0f} m above the sea" if dip >= 0.05 else ""
     out = [(f"Self-check pitch={pitch:.1f}°: the true horizon (sea horizon / distant flat horizon) should fall on row "
-            f"{H / 2 + f * math.tan(math.radians(pitch + dip)):.0f} of the frame ({H} rows, frame center {H // 2}{dip_txt}). "
+            f"{H / 2 + f * math.tan(math.radians(pitch + dip)) / roll_cos:.0f} of the frame ({H} rows, frame center {H // 2}{dip_txt}). "
             f"If the sea horizon in the photo is not near this row, pitch was filled in wrong: the target's depression angle ≠ the camera's pitch.")]
     if horizon_row is not None:
-        pitch_h = math.degrees(math.atan2(float(horizon_row) - H / 2, f)) - dip
+        pitch_h = math.degrees(math.atan2((float(horizon_row) - H / 2) * roll_cos, f)) - dip
         d = abs(pitch_h - pitch)
         out.append(f"  Sea horizon in the photo is on row {float(horizon_row):.0f} → pitch should be {pitch_h:.1f}° (current {pitch:.1f}°, off by {d:.1f}°)")
         if d > 2.0:
             out.append(f"  !! pitch contradicts the sea horizon by {d:.1f}° > 2°: calibrate pitch from the sea horizon first, then project/solve")
     out.append(f"Self-check camera height {h_cam:.1f} (same datum as each point's h); the \"expected row\" in the table below must match the actual row of that feature in the photo:")
     for q in pts:
-        e = (q["ll"][1] - lon0) * kx - e0
+        e = _wrap(q["ll"][1] - lon0) * kx - e0
         n = (q["ll"][0] - lat0) * ky - n0
         dist = math.hypot(e, n)
         if dist < 1.0:
             continue
         dh = h_cam - q.get("h", 0.0)
         dep = math.degrees(math.atan2(dh, dist))
-        row = H / 2 + f * math.tan(math.radians(dep + pitch))
+        uv, depth = project(pose["_params"], np.array([[e + e0, n + n0, q.get("h", 0.0)]]),
+                            pose["_frame"]["image_size"][0], H)
+        if depth[0] <= 1e-3:
+            out.append(f"  {q.get('name', '?')}: behind camera, no predicted row")
+            continue
+        row = uv[0, 1]
         note = ""
         if "px" in q and len(q["px"]) > 1:
             note = f"  actual row {q['px'][1]:.0f}, off by {abs(row - q['px'][1]):.0f} px"
@@ -335,7 +385,7 @@ def draw(photo: Path, pose: dict, pts: list[dict], out: Path, observed: bool) ->
     sx, sy = im.width / W, im.height / H
     lat0, lon0 = pose["_frame"]["lat0"], pose["_frame"]["lon0"]
     kx, ky = _frame(lat0)
-    enu = np.array([[(q["ll"][1] - lon0) * kx, (q["ll"][0] - lat0) * ky, q.get("h", 0.0)] for q in pts])
+    enu = np.array([[_wrap(q["ll"][1] - lon0) * kx, (q["ll"][0] - lat0) * ky, q.get("h", 0.0)] for q in pts])
     uv, z = project(np.array(pose["_params"]), enu, W, H)
     d = ImageDraw.Draw(im)
     for q, (u, v), zz in zip(pts, uv, z):
@@ -368,7 +418,7 @@ def main() -> None:
     s.add_argument("--save", type=Path, default=Path("pose.json"))
     s.add_argument("--pt-sigma", type=float, default=5.0,
                    help="coordinate error of the control points themselves m (clicking a building corner on satellite imagery: typically 5–15 m). The error radius uses it for Monte Carlo; set 0 to fall back to pixel noise only")
-    ck = sub.add_parser("check", help="score discrete candidate camera positions: each candidate solves only the heading; compare reprojection errors")
+    ck = sub.add_parser("check", help="compare reprojection errors at fixed positions, fitting orientation and any free focal length")
     ck.add_argument("spec", type=Path)
     ck.add_argument("--cands", type=Path, required=True, help='{"cand_name": [lat, lon] or [lat, lon, height]}; without height, init.height is used')
     ck.add_argument("--px-sigma", type=float, default=5.0, help="pixel measurement error, used to convert to chi2")
@@ -406,8 +456,12 @@ def main() -> None:
         out = check(spec, cands, args.px_sigma)
         args.save.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         for name, v in out.items():
+            if v.get("warning"):
+                print(f"{name:24s} Warning: {v['warning']}")
+                continue
             print(f"{name:24s} rms {v['rms_px']:6.1f} px  Δchi2 {v['delta_chi2']:8.1f}  robust Δchi2 {v['robust_delta_chi2']:8.1f} ({v['robust_by']})"
                   f"  heading {v['heading']:6.1f}  pitch {v['pitch']:5.1f}")
+        print("Check a reference from another map or survey first. A shared shift in all controls survives every single-point drop.")
         print(f"-> {args.save} (only robust Δchi2 > 9 counts as inconsistent: dropping any one point can't rescue it; when two candidates differ only on one point, verify that point first)")
     else:
         pose = json.loads(args.pose.read_text(encoding="utf-8"))

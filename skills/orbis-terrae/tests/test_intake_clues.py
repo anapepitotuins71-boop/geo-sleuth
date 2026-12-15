@@ -184,6 +184,17 @@ class TextClueTests(unittest.TestCase):
         k = self.kinds([item("Hauptstraße 5")])
         self.assertTrue(any(c[0] == "street-word" and "German" in c[1] for c in k))
 
+    def test_sign_phrases_survive_glued_ocr(self):
+        # OCR of u2.jpg read a banner as one word: the spaced street-word rules saw nothing and the board got 0 clues
+        for text in ("PORTESOBERTES", "PORTES OBERTES", "Portes obertes Llar d'Infants"):
+            k = self.kinds([item(text)])
+            self.assertTrue(any(c[0] == "sign-phrase" and "Catalan" in c[1] for c in k), text)
+        k = self.kinds([item("PORTESOBERTES")])
+        sp = next(v for key, v in k.items() if key[0] == "sign-phrase")
+        self.assertEqual(sp["countries"], ["ES", "AD"])
+        for text in ("OPEN HOUSE", "Gate B12", "Navigate", "SORTIE DE SECOURS"):
+            self.assertFalse(any(c[0] == "sign-phrase" for c in self.kinds([item(text)])), text)
+
     def test_no_false_clues_from_ordinary_text(self):
         # Prices, times, dates, English words and abbreviations that earlier versions read as phones, domains, streets or money
         for text in ("Menu 10.00 12.50 13.75", "09:30-18:00 2023.12.01", "12.03.2024 14:30", "Tel 12/03/2024 08:30", "Gate B12", "Navigate",

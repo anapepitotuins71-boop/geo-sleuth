@@ -53,6 +53,29 @@ def check(name: str, status: str, detail: str, fix: str = "") -> dict:
 
 
 def probe(item: tuple[str, str], proxy: str | None) -> dict:
+    result = _http_probe(item, proxy)
+    if item[0] != "Overpass" or result["status"] == "PASS":
+        return result
+    # The status endpoint covers only the primary instance. A mirror needs
+    # to execute a real read-only query before it can count as reachable.
+    import osm
+    # Count amenities in a small central Madrid box. No dependence on one mutable object ID.
+    ql = '[out:json][timeout:10];nwr["amenity"](40.4150,-3.7060,40.4185,-3.7020);out count;'
+    for ep in osm.ENDPOINTS:
+        data, _ = osm._post(ep, ql, proxy, 10)
+        rows = (data or {}).get("elements") or []
+        if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+            continue
+        tags = rows[0].get("tags")
+        total = str(tags.get("total", "")) if isinstance(tags, dict) else ""
+        if rows[0].get("type") == "count" and total.isascii() and total.isdecimal() and total.strip("0") and not data.get("remark"):
+            return check(item[0], "WARN", f"{result['detail']} Query succeeded on mirror {ep}.",
+                         "The primary status probe failed. Check coverage on the responding mirror.")
+    return check(item[0], "FAIL", f"{result['detail']} No mirror confirmed the test query.",
+                 "Check connectivity and Overpass availability before relying on OSM searches.")
+
+
+def _http_probe(item: tuple[str, str], proxy: str | None) -> dict:
     name, url = item
     try:
         result = subprocess.run(

@@ -15,12 +15,15 @@ Examples:
   gsv.py sheet --ids ID1,ID2 --toward 35.6600,139.7010 --out s.jpg                     # every point faces the same target
   gsv.py sheet --points pts.json --heading 90 --date 2018 --out s2018.jpg              # only one capture (the year of the street-view watermark in the photo)
   gsv.py targets --points churches.json --per 2 --out churches.index.json              # every target seen from the panoramas around it, for match.py rank --items
+  gsv.py cover --bbox 41.47,-1.39,41.49,-1.36 --spacing 25 --out town.index.json         # every panorama of a town from the coverage layer, OSM or not
 """
 from __future__ import annotations
 
 import argparse
-from _net import curl_args, PROXY_HELP
+from _image import check_raster
+from _net import warn_stale, curl_args, PROXY_HELP
 import json
+import time
 import math
 import os
 import re
@@ -49,7 +52,7 @@ _COVERAGE_LOCKS = [threading.Lock() for _ in range(64)]
 
 
 def _curl(url: str, proxy: str | None, out: Path | None = None, data: str | None = None) -> bytes:
-    cmd = ["curl", "-q", "-s", "-m", "40", "-A", UA]
+    cmd = ["curl", "-q", "-fsS", "-m", "40", "-A", UA]
     cmd += curl_args(proxy)
     if out:
         cmd += ["-o", str(out)]
@@ -57,6 +60,8 @@ def _curl(url: str, proxy: str | None, out: Path | None = None, data: str | None
         cmd += ["-X", "POST", "-H", "content-type: application/json+protobuf",
                 "-H", "x-user-agent: grpc-web-javascript/0.1", "--data", data]
     r = subprocess.run(cmd + [url], capture_output=True)
+    if r.returncode:
+        raise ServiceError(f"Street View request failed (curl exit {r.returncode}). Check connectivity and quota.")
     return r.stdout
 
 
@@ -88,14 +93,19 @@ def near(lat: float, lon: float, radius: float, proxy: str | None) -> dict | Non
         if code == 5 and "no images" in t.lower():  # [[5, "generic", "Search returned no images."]]
             return None
         raise ServiceError(f"error reply: {t[:160]}")
+    if code != 0:
+        raise ServiceError(f"Street View error status {code}")
     out: dict = {}
     try:
         out["id"] = body[1][1]
         loc = body[5][0][1]
         out["wgs"] = [loc[0][2], loc[0][3]]
         out["pano_heading"] = round(loc[2][0], 1) if loc[2] else None
-    except (IndexError, TypeError):
-        return None
+        if (not isinstance(out["id"], str) or not out["id"]
+                or not (-90 <= out["wgs"][0] <= 90 and -180 <= out["wgs"][1] <= 180)):
+            raise ValueError("invalid panorama")
+    except (IndexError, KeyError, TypeError, ValueError):
+        raise ServiceError("Incomplete panorama metadata. Check the service response.") from None
     try:
         out["address"] = " / ".join(x[0] for x in body[3][2])
     except (IndexError, TypeError):
@@ -155,6 +165,13 @@ def _coverage_rows(t: str) -> list:
     rows = d[1][1] if len(d[1]) > 1 else None
     if not (rows is None or isinstance(rows, list)):
         raise ServiceError(f"unexpected coverage reply: {t[:160]}")
+    for row in rows or []:
+        try:
+            pid, ll = row[0][0][1], row[0][2][0]
+            if not isinstance(pid, str) or not pid or not (-90 <= float(ll[2]) <= 90 and -180 <= float(ll[3]) <= 180):
+                raise ValueError("invalid panorama")
+        except (IndexError, KeyError, TypeError, ValueError):
+            raise ServiceError("Malformed Street View coverage row. Check the service response.") from None
     return rows or []
 
 
@@ -167,6 +184,7 @@ def tile_panos(x: int, y: int, proxy: str | None, cache: Path) -> list[tuple[str
     with _COVERAGE_LOCKS[hash(p.resolve()) % len(_COVERAGE_LOCKS)]:
         try:
             rows = _coverage_rows(p.read_text(encoding="utf-8", errors="replace"))
+            warn_stale(p)
         except (FileNotFoundError, ServiceError):
             p.unlink(missing_ok=True)  # missing, empty, or invalid cache: fetch again
             t = _curl(COVERAGE.format(x=x, y=y), proxy).decode("utf-8", "replace")
@@ -219,25 +237,68 @@ def panos_around(lat: float, lon: float, min_d: float, max_d: float, per: int, s
     return picked
 
 
+def panos_in_bbox(s: float, w: float, n: float, e: float, spacing: float, proxy: str | None, cache: Path,
+                  threads: int = 8) -> tuple[list[tuple[str, float, float]], int]:
+    """Every official panorama inside the box from the coverage layer (no road data needed), thinned to one per `spacing` m.
+    Returns (panoramas, number of tiles whose lookup failed); failed tiles aren't cached, so a rerun retries only those."""
+    x0, y0 = (int(v // 256) for v in geo.ll2px(17, n, w))
+    x1, y1 = (int(v // 256) for v in geo.ll2px(17, s, e))
+    tiles = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+
+    def one(t):
+        try:
+            return tile_panos(t[0], t[1], proxy, cache), False
+        except ServiceError:
+            return [], True
+
+    found, failed = [], 0
+    with ThreadPoolExecutor(threads) as ex:
+        for rows, bad in ex.map(one, tiles):
+            failed += bad
+            found += [r for r in rows if s <= r[1] <= n and w <= r[2] <= e]
+    found.sort(key=lambda r: (r[1], r[2], r[0]))
+    if spacing <= 0:
+        return found, failed
+    # Size the longitude cells for the narrowest parallel in the box.
+    cell = math.degrees(spacing / geo._R)
+    lon_cell = cell / max(1e-6, math.cos(math.radians(max(abs(s), abs(n)))))
+    grid: dict[tuple[int, int], list[tuple[float, float]]] = {}
+    kept = []
+    for pid, la, lo in found:
+        gx, gy = int(la / cell), int(lo / lon_cell)
+        near_pts = [q for dx in (-1, 0, 1) for dy in (-1, 0, 1) for q in grid.get((gx + dx, gy + dy), [])]
+        if all(geo.distance((la, lo), q) >= spacing for q in near_pts):
+            kept.append((pid, la, lo))
+            grid.setdefault((gx, gy), []).append((la, lo))
+    return kept, failed
+
+
 def render(pid: str, heading: float, pitch: float, fov: float, w: int, h: int, proxy: str | None,
            cache: Path, strict: bool = False) -> Image.Image:
     """heading: compass bearing; positive pitch = looking up; fov: horizontal field of view.
     A reply that isn't an image (HTTP error page, truncated transfer) is never cached, so the next call asks again.
     On failure returns a gray image, or raises RuntimeError with strict=True (match.py, which must not rank a placeholder)."""
     cache.mkdir(parents=True, exist_ok=True)
-    p = cache / f"{pid}_{heading:.0f}_{pitch:.0f}_{fov:.0f}_{w}x{h}.jpg"
+    # Both services receive yaw and pitch to tenths. Keep existing integer keys.
+    yaw_key = f"{heading:.1f}".removesuffix(".0")
+    pitch_key = f"{pitch:.1f}".removesuffix(".0")
+    p = cache / f"{pid}_{yaw_key}_{pitch_key}_{fov:.0f}_{w}x{h}.jpg"
     if p.exists() and p.stat().st_size > 2000:
         try:
-            return Image.open(p).convert("RGB")
+            with Image.open(p) as raw:
+                check_raster(raw, (w, h) if strict else None)
+                im = raw.convert("RGB")
+            warn_stale(p)
+            return im
         except Exception:  # noqa: BLE001
             p.unlink(missing_ok=True)       # a bad file cached by an older release
     tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.part")
     try:
         _curl(THUMB.format(id=pid, w=w, h=h, yaw=heading % 360, pitch=-pitch, fov=fov), proxy, tmp)
         if tmp.exists() and tmp.stat().st_size > 2000:
-            im = Image.open(tmp)
-            im.load()
-            im = im.convert("RGB")
+            with Image.open(tmp) as raw:
+                check_raster(raw, (w, h) if strict else None)
+                im = raw.convert("RGB")
             os.replace(tmp, p)
             return im
     except Exception:  # noqa: BLE001
@@ -249,10 +310,13 @@ def render(pid: str, heading: float, pitch: float, fov: float, w: int, h: int, p
     return Image.new("RGB", (w, h), "gray")
 
 
+MAX_SHEET_CELLS = 450          # 3 columns x 150 rows x 360 px = 54000 px: under the 65500 px limit of a JPEG
+
+
 def sheet(items: list[dict], out: Path, proxy: str | None, cache: Path, cols: int = 3, tw: int = 480, th: int = 360) -> None:
     with ThreadPoolExecutor(8) as ex:
         ims = list(ex.map(lambda it: render(it["id"], it["heading"], it.get("pitch", 0), it.get("fov", 90),
-                                           640, 480, proxy, cache), items))
+                                           640, 480, proxy, cache, strict=True), items))
     rows = (len(items) + cols - 1) // cols
     S = Image.new("RGB", (cols * tw, max(1, rows) * th), "black")
     d = ImageDraw.Draw(S)
@@ -327,6 +391,17 @@ def main() -> None:
     t.add_argument("--limit", type=int, default=12)
     t.add_argument("--out", type=Path, required=True, help="writes the .index.json for match.py rank --items")
 
+    c = sub.add_parser("cover", help="every panorama in a box from the coverage layer (no OSM needed) -> .index.json for match.py")
+    common(c)
+    c.add_argument("--bbox", required=True, help="s,w,n,e")
+    c.add_argument("--spacing", type=float, default=25, help="keep one panorama per this many metres")
+    c.add_argument("--headings", default="0,90,180,270", help="one view per heading per panorama")
+    c.add_argument("--pitch", type=float, default=0)
+    c.add_argument("--fov", type=float, default=100)
+    c.add_argument("--history", action="store_true", help="also add every panorama's historical captures (one lookup per panorama); "
+                   "the coverage layer lists current captures only")
+    c.add_argument("--out", type=Path, required=True, help="writes the .index.json for match.py rank --items [--all]")
+
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     if args.cmd == "near":
         lat, lon = map(float, args.latlon.split(","))
@@ -336,8 +411,45 @@ def main() -> None:
             sys.exit(f"Google Street View lookup failed ({e}); run doctor.py --network to check service access")
         print(json.dumps(res, ensure_ascii=False, indent=1) if res else f"no Google Street View panorama within {args.radius:.0f} m (increase --radius or check coverage)")
     elif args.cmd == "render":
-        render(args.id, args.heading, args.pitch, args.fov, args.width, args.height, args.proxy, args.cache).save(args.out)
+        render(args.id, args.heading, args.pitch, args.fov, args.width, args.height, args.proxy, args.cache, strict=True).save(args.out)
         print(args.out)
+    elif args.cmd == "cover":
+        s_, w_, n_, e_ = map(float, args.bbox.split(","))
+        if not (s_ < n_ and w_ < e_):
+            sys.exit("--bbox must be s,w,n,e with s < n and w < e")
+        panos, failed = panos_in_bbox(s_, w_, n_, e_, args.spacing, args.proxy, args.cache)
+        dated, hist_failed = [(pid, la, lo, "") for pid, la, lo in panos], 0
+        if args.history:
+            def hist(p):
+                try:
+                    return p, near(p[1], p[2], 10, args.proxy)
+                except ServiceError:
+                    return p, False                   # a failed lookup, not "no panorama here"
+            seen = {pid for pid, *_ in panos}
+            with ThreadPoolExecutor(8) as ex:
+                looked = list(ex.map(hist, panos))
+            dated = []
+            for (pid, la, lo), res in looked:
+                hist_failed += res is False
+                res = res or {}
+                dated.append((pid, la, lo, (res.get("date") or "") if res.get("id") == pid else ""))
+                for h in res.get("history", []):
+                    if h["id"] not in seen:
+                        seen.add(h["id"])
+                        dated.append((h["id"], h["wgs"][0], h["wgs"][1], h.get("date") or ""))
+        heads = [float(h) for h in args.headings.split(",")]
+        items = [{"id": pid, "heading": hd, "pitch": args.pitch, "fov": args.fov, "wgs": [la, lo], "date": dt,
+                  "label": f"{i}: {la:.5f},{lo:.5f} {dt} h{hd:.0f}".replace("  ", " ")} for i, (pid, la, lo, dt) in enumerate(dated) for hd in heads]
+        out = args.out if args.out.name.endswith(".index.json") else args.out.with_suffix(".index.json")
+        out.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{len(panos)} panoramas (one per {args.spacing:.0f} m){f' + {len(dated) - len(panos)} historical captures' if args.history else ''} "
+              f"-> {len(items)} views -> {out}")
+        if len(items) > 400:
+            print("more than 400 views: rank them with match.py rank --all (batches) or split the box", file=sys.stderr)
+        if failed:
+            sys.exit(f"coverage lookup failed for {failed} tiles: those areas are missing; rerun to retry them (good tiles are cached)")
+        if hist_failed:
+            sys.exit(f"history lookup failed for {hist_failed} panoramas: their old captures are missing; rerun to retry")
     elif args.cmd == "targets":
         pts = json.loads(args.points.read_text(encoding="utf-8"))
 
@@ -383,11 +495,22 @@ def main() -> None:
             panos = {pid: {"ll": None, "name": "", "date": ""} for pid in args.ids.split(",")}
         else:
             pts = {"at": list(map(float, args.at.split(",")))} if args.at else json.loads(args.points.read_text(encoding="utf-8"))
+            lookup_failed: list[str] = []
             for name, (la, lo) in pts.items():
-                try:
-                    res = near(la, lo, args.radius, args.proxy)
-                except ServiceError as e:
-                    sys.exit(f"Google Street View lookup failed ({e}); run doctor.py --network to check service access")
+                res = None
+                for wait in (0, 3, 8, 20):                    # a transient "service unavailable" must not end a lookup of hundreds of points
+                    time.sleep(wait)
+                    try:
+                        res = near(la, lo, args.radius, args.proxy)
+                        break
+                    except ServiceError as e:
+                        last_err = e
+                else:
+                    lookup_failed.append(name)
+                    print(f"{name}: lookup failed after 4 tries ({last_err}); skipped", file=sys.stderr)
+                    if len(lookup_failed) >= 8 and len(lookup_failed) == len(pts) - len(panos) - 0 and not panos:
+                        sys.exit(f"Google Street View lookup failed for every point so far ({last_err}); run doctor.py --network to check service access")
+                    continue
                 if res and args.date:
                     p = pick_date(res, args.date)
                     if not p:
@@ -398,6 +521,9 @@ def main() -> None:
                     panos.setdefault(res["id"], {"ll": res["wgs"], "name": name, "date": res.get("date") or ""})
                 else:
                     print(f"{name}: no panorama nearby", file=sys.stderr)
+        if not args.ids and lookup_failed:
+            print(f"warning: {len(lookup_failed)} of {len(pts)} points could not be looked up (service errors) and are missing from the index; "
+                  "rerun to fill them in (found panoramas are cached)", file=sys.stderr)
         target = tuple(map(float, args.toward.split(","))) if args.toward else None
         items = []
         for pid, meta in panos.items():
@@ -420,12 +546,16 @@ def main() -> None:
                 label = " ".join(x for x in (meta["name"][:18], where, meta["date"], f"h{hd % 360:.0f}") if x)
                 items.append({"id": pid, "heading": hd % 360, "pitch": args.pitch, "fov": args.fov,
                               "label": f"{len(items)}: {label}", "point": meta["name"], "wgs": ll, "date": meta["date"]})
-        pages = [items[k:k + args.limit] for k in range(0, len(items), args.limit)] or [[]]
+        # the index is what match.py needs, so write it first: a failed contact sheet must not lose a long panorama lookup
+        args.out.with_suffix(".index.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
+        per_page = min(args.limit, MAX_SHEET_CELLS)
+        if per_page < args.limit:
+            print(f"note: --limit {args.limit} is more than one contact sheet can hold (a JPEG is at most 65500 px tall); using pages of {per_page}", file=sys.stderr)
+        pages = [items[k:k + per_page] for k in range(0, len(items), per_page)] or [[]]
         for pi, page in enumerate(pages):
             out = args.out if pi == 0 else args.out.with_name(f"{args.out.stem}_{pi + 1}{args.out.suffix}")
             sheet(page, out, args.proxy, args.cache)
             print(out)
-        args.out.with_suffix(".index.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

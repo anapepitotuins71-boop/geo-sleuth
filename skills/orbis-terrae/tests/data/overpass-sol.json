@@ -1,0 +1,20 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-15T16:16:25Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 510141904,
+      "lat": 40.4166278,
+      "lon": -3.7047732,
+      "tags": {
+        "addr:street": "Plaza de la Puerta del Sol",
+        "name": "La Mallorquina"
+      }
+    }
+  ]
+}

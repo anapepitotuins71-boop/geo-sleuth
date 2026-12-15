@@ -527,5 +527,196 @@ class CrossReviewFixes(unittest.TestCase):
         self.assertNotIn("None", hint)
 
 
+class JudgmentRuleTests(unittest.TestCase):
+    """Rules learnt on the u1-u3 cases (informes/opus-metodo.md)."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.path = self.root / "board.json"
+        (self.root / "out.json").write_text("{}", encoding="utf-8")
+        self.sh("init", "--photo", "photo.jpg")
+        self.sh("add", "A", "B", "--level", "city")
+
+    def sh(self, *args, ok=True):
+        r = subprocess.run([sys.executable, str(SCRIPTS / "board.py"), "--board", str(self.path), *args],
+                           cwd=self.root, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode == 0, ok, r.stdout + r.stderr)
+        return r
+
+    def shares(self):
+        return {r["name"]: r["share"] for r in board._scores(json.loads(self.path.read_text(encoding="utf-8")), "city", "none")}
+
+    def test_clues_of_one_group_count_once(self):
+        self.sh("clue", "dry winter sky", "--kind", "vegetation", "--status", "inferred", "--group", "climate")
+        self.sh("clue", "no green fields", "--kind", "vegetation", "--status", "inferred", "--group", "climate")
+        self.sh("evidence", "--clue", "K1", "--for", "A:3")
+        self.sh("evidence", "--clue", "K2", "--for", "A:2")
+        self.assertAlmostEqual(self.shares()["A"], 0.75, places=3)       # 3:1, not 6:1
+        self.assertIn("counted once", self.sh("check").stdout)
+
+    def test_ungrouped_clues_still_multiply(self):
+        self.sh("clue", "x", "--kind", "infra", "--status", "inferred")
+        self.sh("clue", "y", "--kind", "infra", "--status", "inferred")
+        self.sh("evidence", "--clue", "K1", "--for", "A:3")
+        self.sh("evidence", "--clue", "K2", "--for", "A:2")
+        self.assertAlmostEqual(self.shares()["A"], 6 / 7, places=3)
+
+    def test_depends_caps_a_computed_clue_at_its_weakest_link(self):
+        self.sh("clue", "bare pollarded tree", "--kind", "vegetation", "--status", "observed")
+        self.sh("clue", "B has no winter capture", "--kind", "season", "--status", "computed", "--file", "out.json", "--depends", "K1")
+        out = self.sh("evidence", "--clue", "K2", "--against", "B:0.05").stdout
+        self.assertIn("depends on observed K1", out)
+        ev = json.loads(self.path.read_text(encoding="utf-8"))["evidence"]
+        self.assertAlmostEqual(ev[0]["lr"], 0.2)
+        self.sh("exclude", "B", "--clue", "K2", "--computed", "out.json", ok=False)
+        self.sh("clue", "z", "--kind", "season", "--status", "computed", "--depends", "K9", ok=False)
+
+    def test_falsification_written_after_support_is_flagged(self):
+        self.sh("clue", "sign", "--kind", "text", "--status", "read", "--file", "out.json")
+        self.sh("evidence", "--clue", "K1", "--for", "A:5")
+        out = self.sh("check").stdout
+        self.assertIn("A (top 2) has no falsification condition", out)
+        self.sh("falsify", "A", "--text", "give up if the road bends left")
+        out = self.sh("check").stdout
+        self.assertIn("written after looking", out)
+        self.assertIn("give up if the road bends left", out)
+        self.sh("falsify", "B", "--text", "give up if no river")
+        self.assertNotIn("B: its first falsification", self.sh("check").stdout)
+
+    def test_negative_ranking_needs_a_recall_probe(self):
+        self.sh("clue", "match.py found nothing in B", "--kind", "streetview", "--status", "computed", "--file", "out.json")
+        self.sh("evidence", "--clue", "K1", "--against", "B:0.3", "--file", "b_rank.json")
+        self.assertIn("recall probe", self.sh("check").stdout)
+        self.sh("clue", "recall 3/3 in top 5", "--kind", "recall", "--status", "computed", "--file", "out.json")
+        self.assertNotIn("recall probe", self.sh("check").stdout)
+
+
+class RangeCoverageTests(unittest.TestCase):
+    """A blocked answer's search_bbox must cover every live alternative with share >= 15% (opus5 t02: the range held only the
+    leader, Mexico 35%, with Spain also at 35%; the photo was in Murcia)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.path = self.root / "board.json"
+        self.run_board("init", "--photo", "photo.jpg")
+        self.run_board("add", "Mexico", "--level", "country", "--bbox", "14.5,-118,32.7,-86.7")
+        self.run_board("add", "Spain", "--level", "country", "--bbox", "36,-9.3,43.8,3.3")
+        self.run_board("add", "Morocco", "--level", "country")
+
+    def run_board(self, *args):
+        r = subprocess.run([sys.executable, str(SCRIPTS / "board.py"), "--board", str(self.path), *args],
+                           cwd=self.root, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r
+
+    def report(self, bbox):
+        res = self.root / "result.json"
+        res.write_text(json.dumps({"lat": 19.9, "lon": -103.5, "radius_m": 200000, "confidence": "baja", "search_bbox": bbox}))
+        out = self.run_board("report", "--merge", str(res)).stdout
+        return out, json.loads(res.read_text())
+
+    def test_a_range_that_misses_an_alternative_is_flagged(self):
+        out, res = self.report([18, -104.5, 22, -97])
+        self.assertIn("search_bbox misses Spain", out)
+        self.assertIn("Spain", " ".join(res["board"]["range_gaps"]))
+        self.assertIn("Morocco", " ".join(res["board"]["range_gaps"]))      # no bbox: can't be checked, said so
+
+    def test_a_range_covering_every_alternative_is_quiet(self):
+        self.run_board("add", "Morocco2", "--level", "country", "--bbox", "27.6,-13.2,35.9,-1")
+        b = json.loads(self.path.read_text())
+        del b["candidates"]["Morocco"]
+        self.path.write_text(json.dumps(b))
+        out, res = self.report([10, -120, 45, 4])
+        self.assertNotIn("search_bbox misses", out)
+        self.assertEqual(res["board"]["range_gaps"], [])
+
+
+class CityReleaseTests(unittest.TestCase):
+    """opus6: 23 of 24 blind answers came out as ranges because any coordinate needed a street match. A city point is allowed
+    (at most 'media') when text read in the photo fixes the city and nothing else is left: opus5 bench2 t04 (Zadar, read
+    'ZADAR' on a mural) would have been 517 m off inside a 6 km radius. 'alta' keeps the street-level rule."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.path = self.root / "board.json"
+        (self.root / "zoom.jpg").write_bytes(b"x" * 64)
+        self.sh("init", "--photo", "photo.jpg")
+        self.sh("add", "Croatia", "--level", "country")
+        self.sh("add", "Zadar", "--level", "city", "--parent", "Croatia", "--bbox", "44.08,15.18,44.15,15.30")
+        self.sh("add", "Split", "--level", "city", "--parent", "Croatia", "--bbox", "43.49,16.38,43.54,16.50")
+        self.sh("falsify", "Zadar", "--text", "no Zadar-registered plates and no Croatian signage")
+
+    def sh(self, *args, ok=True):
+        r = subprocess.run([sys.executable, str(SCRIPTS / "board.py"), "--board", str(self.path), *args],
+                           cwd=self.root, capture_output=True, text=True, encoding="utf-8")
+        if ok:
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r
+
+    def read_text(self, lr="Zadar:30"):
+        self.sh("clue", "mural reads ZADAR", "--kind", "text", "--status", "read", "--file", "zoom.jpg")
+        self.sh("evidence", "--clue", "K1", "--for", lr, "--file", "zoom.jpg")
+
+    def merge(self, **base):
+        res = self.root / "result.json"
+        res.write_text(json.dumps(base or {"lat": 44.11, "lon": 15.24, "radius_m": 4000, "confidence": "alta"}))
+        out = self.sh("report", "--merge", str(res)).stdout
+        return out, json.loads(res.read_text())
+
+    def test_read_text_fixing_the_city_releases_a_city_point(self):
+        self.read_text()
+        out = self.sh("check").stdout
+        self.assertIn("COORDINATES BLOCKED", out)
+        self.assertIn("CITY POINT ALLOWED: Zadar", out)
+        _, res = self.merge()
+        self.assertAlmostEqual(res["lat"], 44.115, places=3)
+        self.assertAlmostEqual(res["lon"], 15.24, places=3)
+        self.assertGreater(res["radius_m"], 4000)                     # the city's extent, not the solver's guess
+        self.assertEqual(res["confidence"], "media")                  # 'alta' asked for, capped
+        self.assertEqual(res["board"]["release"]["level"], "city")
+
+    def test_an_alternative_at_15_percent_keeps_it_blocked(self):
+        self.read_text(lr="Zadar:3")                                  # weak: Split keeps >= 15%
+        self.assertNotIn("CITY POINT ALLOWED", self.sh("check").stdout)
+        _, res = self.merge()
+        self.assertIsNone(res["lat"])
+
+    def test_observations_alone_keep_it_blocked(self):
+        self.sh("clue", "Dalmatian stone houses", "--kind", "architecture", "--status", "observed")
+        self.sh("evidence", "--clue", "K1", "--for", "Zadar:30")
+        self.assertNotIn("CITY POINT ALLOWED", self.sh("check").stdout)
+        _, res = self.merge()
+        self.assertIsNone(res["lat"])
+
+    def test_no_counter_test_keeps_it_blocked(self):
+        b = json.loads(self.path.read_text(encoding="utf-8"))
+        b["falsify"] = {}
+        self.path.write_text(json.dumps(b), encoding="utf-8")
+        self.read_text()
+        self.assertNotIn("CITY POINT ALLOWED", self.sh("check").stdout)
+
+    def test_country_level_text_is_not_a_city_point(self):
+        self.sh("clue", "Croatian plate", "--kind", "text", "--status", "read", "--file", "zoom.jpg")
+        self.sh("evidence", "--clue", "K1", "--for", "Croatia:30", "--file", "zoom.jpg")
+        self.assertNotIn("CITY POINT ALLOWED", self.sh("check").stdout)
+
+    def test_a_huge_city_box_is_not_a_point(self):
+        self.sh("add", "Big", "--level", "city", "--parent", "Croatia", "--bbox", "42,13,46,19")
+        self.sh("falsify", "Big", "--text", "x")
+        self.sh("clue", "reads BIG", "--kind", "text", "--status", "read", "--file", "zoom.jpg")
+        self.sh("evidence", "--clue", "K1", "--for", "Big:60", "--file", "zoom.jpg")
+        self.assertNotIn("CITY POINT ALLOWED", self.sh("check").stdout)
+
+    def test_baja_stays_baja(self):
+        self.read_text()
+        _, res = self.merge(lat=44.11, lon=15.24, radius_m=4000, confidence="baja")
+        self.assertEqual(res["confidence"], "baja")
+
+
 if __name__ == "__main__":
     unittest.main()

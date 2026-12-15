@@ -40,7 +40,8 @@ from __future__ import annotations
 
 import argparse
 from _image import frame_of, open_image, open_photo
-from _net import curl_args, PROXY_HELP
+from _image import check_raster
+from _net import warn_stale, curl_args, PROXY_HELP
 import json
 import math
 import os
@@ -74,8 +75,9 @@ def _decode(p: Path) -> np.ndarray | None:
     """Decode a cached Terrarium tile; None if it is not a valid 256×256 image (truncated download, HTTP error body)."""
     try:
         with Image.open(p) as im:
-            if im.size != (256, 256):
-                return None
+            check_raster(im, (256, 256))
+            if im.format != "PNG":
+                return None  # Terrarium is losslessly encoded, not a satellite JPEG
             a = np.asarray(im.convert("RGB"), dtype=np.float32)
     except Exception:  # noqa: BLE001
         return None
@@ -88,6 +90,7 @@ def _fetch(z: int, x: int, y: int, cache: Path, proxy: str | None) -> np.ndarray
     if p.exists():
         a = _decode(p)
         if a is not None:
+            warn_stale(p)
             return a
         p.unlink(missing_ok=True)                                     # bad file left by an older version: download again
     tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.part")
@@ -107,7 +110,7 @@ def _fetch(z: int, x: int, y: int, cache: Path, proxy: str | None) -> np.ndarray
 def _fetch_all(jobs: list[tuple[int, int]], zoom: int, cache: Path, proxy: str | None, threads: int, progress: bool = False):
     """Yield ((x, y), array or None) for every tile; download failures come back as None."""
     with ThreadPoolExecutor(threads) as ex:
-        for i, item in enumerate(zip(jobs, ex.map(lambda t: _fetch(zoom, t[0], t[1], cache, proxy), jobs)), 1):
+        for i, item in enumerate(zip(jobs, ex.map(lambda t: _fetch(zoom, t[0] % (2 ** zoom), t[1], cache, proxy), jobs)), 1):
             if progress and i % 200 == 0:
                 print(f"  tiles {i}/{len(jobs)}", file=sys.stderr)
             yield item
@@ -156,13 +159,17 @@ class DEM:
         # without the -0.5 every sample read half a cell (~10–40 m per axis at z13–z11, less toward the poles) to the south-east
         x = (lon + 180) / 360 * n - self.tx0 * 256 - 0.5
         y = (1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * n - self.ty0 * 256 - 0.5
-        x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
-        fx, fy = x - x0, y - y0
         H, W = self.h.shape
+        if self.tx0 < 0 or self.tx0 * 256 + W > n:
+            x = x + np.rint((W / 2 - x) / n) * n
+        outside = (x < 0) | (x > W - 1) | (y < 0) | (y > H - 1)
+        x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
         x0, y0 = np.clip(x0, 0, W - 2), np.clip(y0, 0, H - 2)
+        fx, fy = x - x0, y - y0
         a, b = self.h[y0, x0], self.h[y0, x0 + 1]
         c, d = self.h[y0 + 1, x0], self.h[y0 + 1, x0 + 1]
-        return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+        value = (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+        return np.where(outside, np.nan, value)
 
 
 def _dest_np(lat0: float, lon0: float, brg: np.ndarray, dist: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -301,11 +308,15 @@ class _Mosaic:
 
     def sample(self, lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
         n = 256 * 2 ** self.z
-        x = ((lon + 180) / 360 * n - self.tx0 * 256).astype(int)
-        y = ((1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * n - self.ty0 * 256).astype(int)
+        x = np.floor((lon + 180) / 360 * n - self.tx0 * 256).astype(int)
+        y = np.floor((1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * n - self.ty0 * 256).astype(int)
+        H, W = self.h.shape
+        if self.tx0 < 0 or self.tx0 * 256 + W > n:
+            x = x + np.rint((W / 2 - x) / n).astype(int) * n
+        outside = (x < 0) | (x >= W) | (y < 0) | (y >= H)
         x = np.clip(x, 0, self.h.shape[1] - 1)
         y = np.clip(y, 0, self.h.shape[0] - 1)
-        return self.h[y, x].astype(np.float32)
+        return np.where(outside, self.MISSING, self.h[y, x]).astype(np.float32)
 
 
 def _line_points(gj: dict, step: float, skip: list[tuple[str, str]], bbox: tuple[float, float, float, float] | None):
@@ -332,7 +343,7 @@ def _line_points(gj: dict, step: float, skip: list[tuple[str, str]], bbox: tuple
             for k in range(int((acc + d) // step)):
                 t = (step * (k + 1) - acc) / d if d else 0
                 pts.append((c[i - 1][0] + (c[i][0] - c[i - 1][0]) * t,
-                            c[i - 1][1] + (c[i][1] - c[i - 1][1]) * t, tags))
+                            geo.wrap_lon(c[i - 1][1] + geo.wrap_lon(c[i][1] - c[i - 1][1]) * t), tags))
                 got += 1
             acc = (acc + d) % step
         # lines shorter than step overall, or whose ends nearly coincide (loops), get one midpoint added so the whole line isn't missed
@@ -390,19 +401,25 @@ def _cmd_scan(args) -> None:
         b = [float(x) for x in args.bbox.split(",")]
         if len(b) != 4:
             sys.exit("--bbox needs 4 numbers: s,w,n,e")
-        bbox = (min(b[0], b[2]), min(b[1], b[3]), max(b[0], b[2]), max(b[1], b[3]))
+        if b[1] > b[3]:
+            sys.exit("West exceeds east. Check --bbox or split a date-line scan into two boxes.")
+        bbox = (min(b[0], b[2]), b[1], max(b[0], b[2]), b[3])
 
     gj = json.loads(Path(args.lines).read_text(encoding="utf-8"))
     pts = _line_points(gj, args.step, skip, bbox)
     if not pts:
         sys.exit("0 sample points: --bbox encloses nothing, or the geojson has no LineString")
 
-    reach = float(dist.max()) + 500                                   # half a kilometer extra, enough even when a sample point falls on a tile edge
+    if any(abs(lat) > 85.05112878 or abs(lon) > 180 for lat, lon, _ in pts):
+        sys.exit("Sample outside Web Mercator. Check GeoJSON longitude and latitude.")
+    if max(p[1] for p in pts) - min(p[1] for p in pts) > 180:
+        sys.exit("Scan spans the date line or more than 180 degrees. Split it into two --bbox runs.")
+    reach = max(float(dist.max()), args.near_radius) + 500                                   # half a kilometer extra, enough even when a sample point falls on a tile edge
     need: set[tuple[int, int]] = set()
     for lat, lon, _ in pts:
         x, y = _tile_xy(lat, lon, args.zoom)
         r = reach / (40075016.7 * math.cos(math.radians(lat)) / 2 ** args.zoom)
-        for tx in range(int(x - r), int(x + r) + 1):
+        for tx in range(math.floor(x - r), math.floor(x + r) + 1):
             for ty in range(int(y - r), int(y + r) + 1):
                 need.add((tx, ty))
     print(f"need {len(need)} z{args.zoom} tiles", file=sys.stderr)

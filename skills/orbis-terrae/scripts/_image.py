@@ -250,3 +250,22 @@ def write_working_copy(path: Path | str, out: Path | str) -> dict | None:
     up.save(out, format="PNG", exif=exif, **extra)
     return {"original": str(path), "working": str(out), "reason": why, "format": im.format,
             "original_size": list(im.size), "working_size": list(up.size)}
+
+
+def check_raster(im: Image.Image, size: tuple[int, int] | None = None) -> None:
+    """Check a service raster before RGB conversion discards evidence of missing pixels."""
+    if size is not None and im.size != size:
+        raise ValueError(f"Expected {size} pixels, received {im.size}")
+    im.load()
+    if "A" in im.getbands() or "transparency" in im.info:
+        if im.convert("RGBA").getchannel("A").getextrema()[0] < 255:
+            raise ValueError("Incomplete service image: transparent pixels")
+
+
+def file_stamp(path: Path):
+    """Distinguish a newly written output from leftovers in a reused directory."""
+    try:
+        st = path.stat()
+    except FileNotFoundError:
+        return None
+    return st.st_ino, st.st_mtime_ns, st.st_ctime_ns, st.st_size

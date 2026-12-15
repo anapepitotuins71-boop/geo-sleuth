@@ -48,6 +48,8 @@ def _cache(args) -> Path:
 
 def _bbox_km2(b: list[float]) -> float:
     s, w, n, e = b
+    if w - e > 180:
+        e += 360
     return abs(n - s) * 110.574 * abs(e - w) * 111.320 * math.cos(math.radians((s + n) / 2))
 
 
@@ -115,11 +117,14 @@ def _rel_rows(data: dict) -> list[dict]:
             continue
         seen.add(el["id"])
         bbox = [b["minlat"], b["minlon"], b["maxlat"], b["maxlon"]]
+        mid_lon = (bbox[1] + bbox[3]) / 2
+        if bbox[1] - bbox[3] > 180:
+            mid_lon = geo.wrap_lon(mid_lon + 180)
         rows.append({"name": _plain_name(t, str(el["id"])), "name_en": t.get("name:en", ""), "osm_id": el["id"],
                      "names": sorted({v for k, v in t.items() if k in regions.osm_name_keys() and v}),
                      "admin_level": int(t.get("admin_level") or 0), "bbox": [round(v, 5) for v in bbox],
                      "bbox_km2": round(_bbox_km2(bbox), 1),
-                     "center": [round((bbox[0] + bbox[2]) / 2, 5), round((bbox[1] + bbox[3]) / 2, 5)],
+                     "center": [round((bbox[0] + bbox[2]) / 2, 5), round(mid_lon, 5)],
                      "population": t.get("population", ""),
                      "iso1": (t.get("ISO3166-1") or t.get("ISO3166-1:alpha2") or "").upper(),
                      "iso2": (t.get("ISO3166-2") or "").upper()})
@@ -282,6 +287,12 @@ def urban(name: str, proxy: str | None, cache: Path, within: str | None) -> dict
         seat = {"name": (best.get("tags") or {}).get("name", ""), "ll": (best["lat"], best["lon"]), "population": pop(best)}
         out["seat"] = seat
     if len(boxes) >= 3:
+        # Work in a continuous longitude interval around the seat (or first block).
+        origin = seat["ll"][1] if seat else boxes[0][1]
+        def local_lon(lon):
+            return lon if abs(lon - origin) <= 180 else origin + geo.wrap_lon(lon - origin)
+
+        boxes = [(s, local_lon(w), n, local_lon(e)) for s, w, n, e in boxes]
         # Connected blocks on a 2 km grid; take the block with the largest area
         cs = 2 / 110.574
         cell_of = {}
@@ -322,8 +333,9 @@ def urban(name: str, proxy: str | None, cache: Path, within: str | None) -> dict
             # The block doesn't cover the admin seat: merge in 1.5 km around the seat
             s2, w2 = geo.dest(geo.dest(seat["ll"], 180, 1500), 270, 1500)
             n2, e2 = geo.dest(geo.dest(seat["ll"], 0, 1500), 90, 1500)
-            bb = [min(bb[0], s2), min(bb[1], w2), max(bb[2], n2), max(bb[3], e2)]
+            bb = [min(bb[0], s2), min(bb[1], local_lon(w2)), max(bb[2], n2), max(bb[3], local_lon(e2))]
             how += "; merged in 1.5 km around the admin seat"
+        bb[1], bb[3] = geo.wrap_lon(bb[1]), geo.wrap_lon(bb[3])
         out.update({"urban_bbox": [round(v, 5) for v in bb], "urban_bbox_km2": round(_bbox_km2(bb), 1),
                     "urban_landuse_km2": round(block_area(chosen), 1), "blocks": len(blocks), "source": "landuse", "how": how})
         return out
@@ -342,13 +354,13 @@ def urban(name: str, proxy: str | None, cache: Path, within: str | None) -> dict
 
 
 def cost(bbox: list[float], zoom: int, cell: int, cols: int) -> dict:
-    s, w, n, e = bbox
+    s, w, n, e = geo.grid_bounds(bbox)
     mpp = 156543.03392 * math.cos(math.radians((s + n) / 2)) / 2 ** zoom
     step = cell * mpp * 0.9
     rows_ = max(1, math.ceil((n - s) * 110574 / step))
     cols_ = max(1, math.ceil((e - w) * 111320 * math.cos(math.radians((s + n) / 2)) / step))
     cells = rows_ * cols_
-    return {"bbox": bbox, "km2": round(_bbox_km2(bbox), 1), "zoom": zoom, "cell_px": cell, "cell_m": round(cell * mpp),
+    return {"bbox": bbox, "km2": round(_bbox_km2([s, w, n, e]), 1), "zoom": zoom, "cell_px": cell, "cell_m": round(cell * mpp),
             "cells": cells, "pages": math.ceil(cells / (cols * cols)), "per_page": cols * cols}
 
 

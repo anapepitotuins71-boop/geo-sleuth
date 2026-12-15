@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pillow"]
+# dependencies = ["pillow", "pillow-heif"]
 # ///
 """Sky geometry: sun position, shadows, satellite TV dishes.
 
@@ -16,6 +16,9 @@ Azimuths are always compass bearings: 0=north, clockwise. Times can carry a time
   street  known place and date + angle between shadow and street → street orientation candidates (morning and afternoon listed separately)
   facing  which walls are lit and which are shaded → camera heading range (use when there is no measurable shadow)
   compass sun in the frame → camera heading, and the true bearing of any object in the frame (with no time given, split into sunrise and sunset groups)
+  panel   tilt and facing of fixed solar panels / water heaters → hemisphere and a latitude band (panels face the equator, tilt follows latitude)
+  overlay draw the sun, its path through the day and the shadow direction on the photo, for a place, date and camera heading: a picture test of "was this the time?"
+  reflect sun glare in a window or on water → where it appears in the sky; or a glare seen at a known bearing → which way the glass faces
 
 Examples:
   sun.py pos --at 39.9042,116.4074 --time 2023-08-15T16:20 --tz Asia/Shanghai
@@ -29,6 +32,11 @@ Examples:
   sun.py dish --lat 31.2 --sat 92.2 --azimuth 215     # dish faces 215°, work back to longitude
   sun.py compass --at <lat,lon> --time 07:40 --dates 2024-09-01:2024-10-15 --tz <IANA time zone> --sun-x 1200 --width 4000 --hfov 60:70 --x 2900
   sun.py compass --at <lat,lon> --tz <IANA time zone> --sun-x 2600 --width 4032 --x 1500        # no time, no date: morning and evening groups over the whole year
+  sun.py overlay --image photo.jpg --at 40.4,-3.7 --time 2024-06-20T17:30 --tz Europe/Madrid --heading 250 --hfov 66 --horizon-row 430 --out sunpath.png
+  sun.py panel --tilt 35 --facing 180
+  sun.py reflect --at 40.4,-3.7 --time 2024-06-20T17:30 --tz Europe/Madrid --wall-normal 250
+  sun.py reflect --at 40.4,-3.7 --time 2024-06-20T17:30 --tz Europe/Madrid --glare-seen 70      # a window flashes toward bearing 70°
+  sun.py reflect --at 36.7,-4.4 --time 2024-08-01T19:40 --tz Europe/Madrid --water               # glitter path on the sea
   sun.py street --at 49.25,-123.10 --date 2025-04-01 --tz America/Vancouver --ratio 1.5 --tol 4 --shadow-rel 90
 """
 from __future__ import annotations
@@ -166,12 +174,25 @@ def _pair(s: str) -> tuple[float, float]:
 _EXIF_DATE = re.compile(r"^(\d{4}):(\d{2}):(\d{2})(?=[ T]|$)")
 
 
-def _to_utc(s: str, tz: str | None) -> datetime:
+def _local_time(s: str, tz: str | None) -> datetime:
     # exif.py prints DateTimeOriginal as "2024:06:06 15:39:00" (colons in the date): read it as the same date with dashes
-    dt = datetime.fromisoformat(_EXIF_DATE.sub(r"\1-\2-\3", s))
+    stamp = _EXIF_DATE.sub(r"\1-\2-\3", s.replace("Z", "+00:00"))
+    # Python 3.10 accepts exactly three or six fractional digits.
+    stamp = re.sub(r"(?<=:\d\d)[.,](\d+)(?=[+-]|$)", lambda m: "." + m[1][:6].ljust(6, "0"), stamp)
+    dt = datetime.fromisoformat(stamp)
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=ZoneInfo(tz) if tz else timezone.utc)
-    return dt.astimezone(timezone.utc)
+    return dt
+
+
+def _to_utc(s: str, tz: str | None) -> datetime:
+    return _local_time(s, tz).astimezone(timezone.utc)
+
+
+# At 89.5 degrees a 1 m object casts less than 9 mm of shadow.
+# Conservative observability guard, not an astronomical error estimate.
+ZENITH_LIMIT = 89.5
+ZENITH_NOTE = "Sun near zenith: azimuth is unstable. Do not infer directions from shadows or lit faces."
 
 
 def _target_elev(args) -> float | None:
@@ -195,9 +216,11 @@ def cmd_pos(args) -> None:
     az, el = sun_position(lat, lon, t)
     ss = subsolar_point(t)
     print(json.dumps({
-        "utc": t.isoformat(timespec="minutes"), "sun_azimuth": round(az, 2), "sun_elevation": round(el, 2),
+        "utc": t.isoformat(), "sun_azimuth": round(az, 2) if el < ZENITH_LIMIT else None, "sun_elevation": round(el, 2),
         "shadow_len_per_1m": None if el <= 0 else round(shadow_ratio(el), 3),
-        "shadow_bearing": round((az + 180) % 360, 1), "subsolar_point": [round(ss[0], 3), round(ss[1], 3)],
+        "shadow_bearing": round((az + 180) % 360, 1) if 0 < el < ZENITH_LIMIT else None,
+        **({"warning": ZENITH_NOTE} if el >= ZENITH_LIMIT else {}),
+        "subsolar_point": [round(ss[0], 3), round(ss[1], 3)],
     }, ensure_ascii=False))
 
 
@@ -213,7 +236,7 @@ def _matches(lat, lon, times, tel, tol, taz, az_tol) -> bool:
         az, el = sun_position(lat, lon, t)
         if tel is not None and abs(el - tel) > tol:
             continue
-        if taz is not None and _ang_diff(az, taz) > az_tol:
+        if taz is not None and (el >= ZENITH_LIMIT or _ang_diff(az, taz) > az_tol):
             continue
         if el <= 0:
             continue
@@ -290,7 +313,7 @@ def _scan_day(lat, lon, day: date, tz: ZoneInfo, tel, tol, taz, az_tol, step_min
     for i in range(0, 24 * 60, step_min):
         lt = start + timedelta(minutes=i)
         az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
-        ok = el > 0 and (tel is None or abs(el - tel) <= tol) and (taz is None or _ang_diff(az, taz) <= az_tol)
+        ok = el > 0 and (tel is None or abs(el - tel) <= tol) and (taz is None or (el < ZENITH_LIMIT and _ang_diff(az, taz) <= az_tol))
         if ok:
             cur = [lt, lt, []] if cur is None else [cur[0], lt, cur[2]]
             cur[2].append((az, el))
@@ -363,6 +386,9 @@ def cmd_facing(args) -> None:
     lat, lon = args.at
     t = _to_utc(args.time, args.tz)
     az, el = sun_position(lat, lon, t)
+    if el >= ZENITH_LIMIT:
+        print(ZENITH_NOTE)
+        return
     if el <= 0:
         print(f"The sun is below the horizon at this time (elevation {el:.1f}°); the lit-face method doesn't apply")
         return
@@ -409,7 +435,7 @@ def cmd_street(args) -> None:
     for i in range(0, 24 * 60, args.step_min):
         lt = start + timedelta(minutes=i)
         az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
-        if el <= 2 or (tel is not None and abs(el - tel) > args.tol):
+        if not 2 < el < ZENITH_LIMIT or (tel is not None and abs(el - tel) > args.tol):
             continue
         shadow = (az + 180) % 360
         cands = {round((shadow - args.shadow_rel) % 180)}
@@ -453,10 +479,15 @@ def cmd_compass(args) -> None:
     """
     lat, lon = args.at
     tz = ZoneInfo(args.tz) if args.tz else timezone.utc
+    clock = None
+    if args.time:
+        # Keep seconds and any explicit UTC offset when scanning dates.
+        stamp = args.time if "T" in args.time else "2000-01-01T" + args.time
+        clock = _local_time(stamp, args.tz)
     if args.dates:
         a, b = (date.fromisoformat(x) for x in args.dates.split(":"))
-    elif args.time and "T" in args.time:
-        a = b = datetime.fromisoformat(args.time).date()
+    elif clock and "T" in args.time:
+        a = b = clock.date()
     else:
         a, b = date(2025, 1, 1), date(2025, 12, 31)
         print("No date given: computing over the whole year. Posting time is not capture time; when phenology, clothing or snow can pin down the season, narrow it with --dates")
@@ -464,13 +495,15 @@ def cmd_compass(args) -> None:
     lo_el, hi_el = (float(x) for x in args.elev.split(":")) if args.elev else (None, None)
     dropped: list[date] = []
     d = a
+    skipped_zenith = False
     while d <= b:
-        if args.time:
-            hh, mm = (args.time.split("T")[-1].split(":") + ["0"])[:2]
-            lt = datetime(d.year, d.month, d.day, int(hh), int(mm), tzinfo=tz)
+        if clock:
+            lt = datetime.combine(d, clock.timetz())
             az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
-            if (el > -1 if lo_el is None else lo_el <= el <= hi_el):
-                groups.setdefault(f"{int(hh):02d}:{int(mm):02d}", []).append(az)
+            if el >= ZENITH_LIMIT:
+                skipped_zenith = True
+            elif (el > -1 if lo_el is None else lo_el <= el <= hi_el):
+                groups.setdefault(lt.strftime("%H:%M"), []).append(az)
             elif lo_el is not None:
                 dropped.append(d)
         else:
@@ -479,8 +512,15 @@ def cmd_compass(args) -> None:
                 lt = start + timedelta(minutes=i)
                 az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
                 if (0 < el <= args.elev_max) if lo_el is None else (lo_el <= el <= hi_el):
+                    if el >= ZENITH_LIMIT:
+                        skipped_zenith = True
+                        continue
                     groups.setdefault("morning (sunrise side)" if az < 180 else "evening (sunset side)", []).append(az)
         d += timedelta(days=max(1, args.step_days))
+    if skipped_zenith:
+        print(ZENITH_NOTE)
+        if not groups:
+            return
     if dropped:
         runs, s0 = [], dropped[0]
         for x, y in zip(dropped, dropped[1:] + [None]):
@@ -513,6 +553,218 @@ def cmd_compass(args) -> None:
                   f"{_px_angle(x, args.width, h0) - _px_angle(args.sun_x, args.width, h0):+.1f}° to "
                   f"{_px_angle(x, args.width, h1) - _px_angle(args.sun_x, args.width, h1):+.1f}°)")
     print("When a range crosses north (e.g. 350°–10°), read it clockwise. If the field of view is uncertain, widen --hfov; when the sunrise and sunset groups can't be told apart, you must build top-down templates for both headings.")
+
+
+def panel_hemisphere(facing: float) -> tuple[str, str]:
+    """(hemisphere, reason) from the compass bearing a fixed panel faces: panels face the equator, so south = north hemisphere."""
+    to_south, to_north = _ang_diff(facing, 180.0), _ang_diff(facing, 0.0)
+    if to_south <= 60:
+        return "N", f"faces {facing:.0f}° (within {to_south:.0f}° of south): the equator is south, so the northern hemisphere"
+    if to_north <= 60:
+        return "S", f"faces {facing:.0f}° (within {to_north:.0f}° of north): the equator is north, so the southern hemisphere"
+    return "?", f"faces {facing:.0f}°, more than 60° from both north and south: an east-west or roof-pitch layout says nothing about the hemisphere"
+
+
+def panel_latitude(tilt: float) -> tuple[float, float, float]:
+    """(best, low, high) |latitude| in degrees from a fixed tilt, with the common annual-yield rule tilt ≈ 0.76·|lat| + 3.1°.
+    Installers deviate by roughly ±10° of tilt, which the band carries; a low tilt only says the site is near the equator."""
+    best = max(0.0, (tilt - 3.1) / 0.76)
+    return best, max(0.0, (tilt - 10 - 3.1) / 0.76), min(90.0, (tilt + 10 - 3.1) / 0.76)
+
+
+def cmd_panel(args) -> None:
+    hemi, why = panel_hemisphere(args.facing)
+    print(f"Facing: {why}")
+    if args.tilt is None:
+        return
+    best, lo, hi = panel_latitude(args.tilt)
+    if (args.tilt - 3.1) / 0.76 > 90 or lo >= 90:
+        print(f"Tilt {args.tilt:g}° is steeper than any latitude-optimised fixed panel (the rule tops out near 69° at the poles): a facade, "
+              "a snow-shedding or a wall-mounted panel; it says nothing about latitude")
+        return
+    if args.tilt < 12:
+        print(f"Tilt {args.tilt:g}° is nearly flat: consistent with the tropics (|latitude| below about {hi:.0f}°), or with a panel lying on a flat roof, so it says little")
+    else:
+        side = {"N": "N", "S": "S", "?": "N or S"}[hemi]
+        print(f"Tilt {args.tilt:g}° → |latitude| about {best:.0f}° (band {lo:.0f}°–{hi:.0f}°{', ' + side if hemi != '?' else ''})")
+    print("Weak clue: panels on a pitched roof copy the roof, trackers and east-west arrays don't aim at the equator, and the tilt rule varies by country and "
+          "by whether the system is sized for summer, winter or annual yield. Use it to rank hemispheres and latitude bands, never to exclude")
+
+
+def glare_bearing(sun_az: float, normal: float) -> float:
+    """Bearing the glare appears at, seen from the place the reflected beam lands, for a vertical mirror whose outward normal is `normal`:
+    the viewer looks back along 2n + 180 − sun azimuth, and sees the sun image at the sun's elevation."""
+    return (2 * normal + 180 - sun_az) % 360
+
+
+def normal_from_glare(sun_az: float, seen: float) -> list[float]:
+    """The two normals (n and n + 180) of a vertical mirror that sends the sun toward a viewer looking along `seen`; invert glare_bearing."""
+    n = ((seen + sun_az - 180) / 2) % 180
+    return [n, n + 180]
+
+
+def cmd_reflect(args) -> None:
+    lat, lon = args.at
+    t = _to_utc(args.time, args.tz)
+    az, el = sun_position(lat, lon, t)
+    if el >= ZENITH_LIMIT:
+        print(ZENITH_NOTE)
+        return
+    print(f"Sun azimuth {az:.1f}°, elevation {el:.1f}° (shadow bearing {(az + 180) % 360:.1f}°)")
+    if el <= 0:
+        print("The sun is below the horizon: no direct reflection")
+        return
+    if args.water:
+        print(f"Water: the glitter path runs from the observer straight toward bearing {az:.0f}° (the sun's azimuth), "
+              f"centred under the sun: its mirror image sits {el:.1f}° below the horizon. A glitter path in a photo therefore gives the camera heading "
+              f"(±the field of view) without any shadow; when it is off-centre, the camera heading is {az:.0f}° minus how many degrees right of the frame centre it appears (plus, if left)")
+        print(f"Rough water spreads the glitter wider (up to ±{min(25.0, el * 0.8 + 3):.0f}° across for a choppy sea) and lower waves shorten it")
+    if args.wall_normal is not None:
+        b = glare_bearing(az, args.wall_normal)
+        lit = _ang_diff(az, args.wall_normal) < 90
+        if not lit:
+            print(f"A wall facing {args.wall_normal:.0f}° is in shade at this time (the sun is behind it): no glare off it")
+        else:
+            print(f"Glass facing {args.wall_normal:.0f}°: a viewer who stands where the reflected beam lands, looking along {b:.0f}°, sees the sun's image in "
+                  f"the window at elevation {el:.1f}° (the beam lands on the ground in front of the wall, along bearing {(2 * args.wall_normal - az) % 360:.0f}°)")
+            print(f"Glare is strongest when the viewer is within a few degrees of that line; curved or tinted facades smear it")
+    if args.glare_seen is not None:
+        cands = normal_from_glare(az, args.glare_seen)
+        toward_viewer = (args.glare_seen + 180) % 360                         # the viewer is on the wall's outward side, in this direction from it
+        outward = min(cands, key=lambda n: _ang_diff(n, toward_viewer))
+        if _ang_diff(az, outward) >= 88:
+            print(f"Degenerate: looking along {args.glare_seen:.0f}° is looking at the sun's own azimuth ({az:.0f}°); the only glass that sends the sun along "
+                  "that line would be edge-on to the sun, which doesn't reflect it. The glare must come from the sun itself, haze or another source: "
+                  "no wall direction can be inferred from it")
+            return
+        print(f"A glare seen looking along {args.glare_seen:.0f}° comes off glass whose outward normal is {outward:.0f}° "
+              f"(a vertical surface facing {outward:.0f}°; the other solution, {(outward + 180) % 360:.0f}°, points away from the viewer)")
+        print(f"The glass wall itself runs along {(outward + 90) % 180:.0f}°/{(outward + 90) % 180 + 180:.0f}°; with a street or building footprint "
+              "on the map, which wall faces that way is a bearing check: `geo.py bearings`")
+    if not args.water and args.wall_normal is None and args.glare_seen is None:
+        sys.exit("Give --water, --wall-normal <bearing the glass faces>, or --glare-seen <bearing you look along when the glare appears>")
+
+
+def project_direction(az: float, el: float, heading: float, pitch: float, width: float, height: float, hfov: float,
+                      horizon_row: float | None = None) -> tuple[float, float, bool]:
+    """Pixel (x, y) of the direction (azimuth ° / elevation °) seen by a camera pointing at `heading` ° with `pitch` ° (+ up), roll ignored.
+    The third value is False when the direction is behind the camera (the pixel is then the mirror image and must not be drawn).
+    horizon_row replaces the pitch: the level horizon is that row (pitch = atan((row − height/2)/f))."""
+    f = (width / 2) / math.tan(_R(hfov) / 2)
+    if horizon_row is not None:
+        pitch = _D(math.atan((horizon_row - height / 2) / f))
+    a, e, h, p = _R(az), _R(el), _R(heading), _R(pitch)
+    v = (math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e))
+    fwd = (math.cos(p) * math.sin(h), math.cos(p) * math.cos(h), math.sin(p))
+    right = (math.cos(h), -math.sin(h), 0.0)
+    up = (-math.sin(p) * math.sin(h), -math.sin(p) * math.cos(h), math.cos(p))
+    dot = lambda a_, b_: sum(x * y for x, y in zip(a_, b_))
+    zc = dot(v, fwd)
+    if zc <= 1e-6:
+        return math.nan, math.nan, False
+    return width / 2 + f * dot(v, right) / zc, height / 2 - f * dot(v, up) / zc, True
+
+
+def cmd_overlay(args) -> None:
+    from PIL import Image, ImageDraw, ImageFont
+    from _image import open_photo
+    im = open_photo(args.image).convert("RGB")
+    W, H = im.size
+    lat, lon = args.at
+    t = _to_utc(args.time, args.tz)
+    tz = ZoneInfo(args.tz) if args.tz else _local_time(args.time, None).tzinfo
+    sz = max(W, H) / 1000
+    d = ImageDraw.Draw(im)
+    try:
+        font = ImageFont.load_default(size=max(14, int(17 * sz)))
+    except TypeError:
+        font = ImageFont.load_default()
+    lw = max(2, int(2.5 * sz))
+
+    def label(xy, text, fill=(255, 255, 255), anchor="la"):
+        d.text(xy, text, fill=fill, font=font, anchor=anchor, stroke_width=max(2, lw - 1), stroke_fill=(0, 0, 0))
+
+    def proj(az, el):
+        return project_direction(az, el, args.heading, args.pitch, W, H, args.hfov, args.horizon_row)
+
+    f = (W / 2) / math.tan(_R(args.hfov) / 2)
+    pitch = _D(math.atan((args.horizon_row - H / 2) / f)) if args.horizon_row is not None else args.pitch
+    if args.horizon_row is not None:
+        for x in range(0, W, int(lw * 14)):
+            d.line([(x, args.horizon_row), (x + lw * 7, args.horizon_row)], fill=(110, 200, 255), width=lw)
+    def day_path(day: datetime, colour, hourly: bool, tag: str | None = None) -> None:
+        """The sun's path across the frame on `day` (UTC midnight of the local date), every 10 minutes."""
+        prev, first = None, None
+        end = local_midnight(day.astimezone(tz).date() + timedelta(days=1))
+        for k in range(math.ceil((end - day).total_seconds() / 600)):
+            tt = day + timedelta(minutes=10 * k)
+            az_, el_ = sun_position(lat, lon, tt)
+            x_, y_, front_ = proj(az_, el_)
+            ok = el_ > 0 and front_
+            if ok and prev is not None and abs(x_ - prev[0]) < W and abs(y_ - prev[1]) < H:
+                d.line([prev, (x_, y_)], fill=colour, width=lw)
+            prev = (x_, y_) if ok else None
+            if ok and first is None and 0 <= x_ < W and 40 <= y_ < H:
+                first = (x_, y_)
+            if ok and (-0.2 * W <= x_ <= 1.2 * W) and (-0.2 * H <= y_ <= 1.2 * H):
+                if hourly and k % 6 == 0:
+                    r_ = lw * 2
+                    d.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=colour, outline=(0, 0, 0))
+                    label((x_ + r_ + 3, y_ - r_), tt.astimezone(tz).strftime("%H:%M"), fill=(255, 225, 120))
+        if tag and first is not None:                                     # label the path where it first enters the frame
+            label((first[0], first[1] - lw * 3), tag, fill=colour, anchor="ms" if first[0] > 150 else "ls")
+
+    def local_midnight(dd: date) -> datetime:
+        """00:00 local time of that date as an aware UTC datetime (daylight-saving offsets of that very midnight)."""
+        return datetime(dd.year, dd.month, dd.day, tzinfo=tz).astimezone(timezone.utc)
+
+    if args.seasons:                                                      # the same view on the solstices and the equinox: how the season moves the sun
+        yr = t.astimezone(tz).year
+        n_hemi = lat >= 0
+        for dd, name, col in ((date(yr, 6, 21), "summer solstice" if n_hemi else "winter solstice", (255, 150, 90)),
+                              (date(yr, 3, 20), "equinox", (170, 220, 255)),
+                              (date(yr, 12, 21), "winter solstice" if n_hemi else "summer solstice", (130, 160, 255))):
+            day_path(local_midnight(dd), col, False, f"{name} {dd.day} {dd.strftime('%b')}")
+    day0 = local_midnight(t.astimezone(tz).date())
+    day_path(day0, (255, 205, 70), True)
+    az, el = sun_position(lat, lon, t)
+    x, y, front = proj(az, el)
+    rel = (az - args.heading + 180) % 360 - 180
+    if el <= 0:
+        msg = f"sun below the horizon (elevation {el:.1f}°)"
+    elif el >= ZENITH_LIMIT:
+        msg = ZENITH_NOTE
+    elif not front:
+        msg = f"the sun is behind the camera ({rel:+.0f}° from the heading, elevation {el:.1f}°)"
+    else:
+        r = lw * 6
+        inside = 0 <= x < W and 0 <= y < H
+        if inside:
+            d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 60, 40), width=lw + 1)
+            d.line([(x - r * 1.8, y), (x + r * 1.8, y)], fill=(255, 60, 40), width=lw)
+            d.line([(x, y - r * 1.8), (x, y + r * 1.8)], fill=(255, 60, 40), width=lw)
+            label((x + r * 2, y + r * 0.3), f"sun {t.astimezone(tz):%H:%M} az {az:.0f}° el {el:.0f}°", fill=(255, 120, 100))
+        if not inside:
+            ex, ey = min(max(x, r * 2), W - r * 2), min(max(y, r * 2 + font.size * 3 if hasattr(font, "size") else 80), H - r * 2)
+            d.ellipse([ex - r, ey - r, ex + r, ey + r], outline=(255, 60, 40), width=lw + 1)
+            side = "left" if x < 0 else "right" if x >= W else ""
+            where = f"{'above' if y < 0 else 'below' if y >= H else ''}{' ' if side and (y < 0 or y >= H) else ''}{side}"
+            anchor, lx = ("ra", ex - r - 4) if ex > W * 0.6 else ("la", ex + r + 4)
+            label((lx, ey - r), f"sun is off-frame ({where})", fill=(255, 120, 100), anchor=anchor)
+        msg = (f"sun at pixel ({x:.0f}, {y:.0f}): {'inside' if inside else 'outside'} the frame, {rel:+.0f}° from the heading, "
+               f"elevation {el:.1f}°")
+    # where shadows converge: the horizon point opposite the sun, if it is in front of the camera
+    sx, sy, sfront = proj((az + 180) % 360, 0.0)
+    if sfront and 0 < el < ZENITH_LIMIT and 0 <= sx < W and 0 <= sy < H:
+        d.ellipse([sx - lw * 3, sy - lw * 3, sx + lw * 3, sy + lw * 3], outline=(120, 255, 160), width=lw)
+        label((sx + lw * 4, sy - lw * 10), f"shadows point here ({(az + 180) % 360:.0f}°)", fill=(150, 255, 180))
+    label((lw * 3, lw * 3), f"{t.astimezone(tz).isoformat()}  heading {args.heading:.0f}°  hfov {args.hfov:g}°  pitch {pitch:+.1f}°", fill=(255, 255, 255))
+    label((lw * 3, lw * 3 + font.size * 1.5 if hasattr(font, "size") else 30), msg, fill=(255, 215, 110))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
+    print(msg)
+    print(f"wrote {out}")
 
 
 def _neg_coords(argv: list[str]) -> list[str]:
@@ -601,9 +853,33 @@ def main() -> None:
     cp.add_argument("--hfov", default="55:75", help="horizontal field of view range °; phone main camera about 65–75 in landscape, about 50–60 in portrait, narrower for crops / zoom")
     cp.add_argument("--x", action="append", help="pixel columns of objects to compute bearings for, comma-separated or repeated")
 
+    pn = sub.add_parser("panel", help="solar panel tilt + facing → hemisphere and latitude band")
+    pn.add_argument("--facing", type=float, required=True, help="compass bearing ° the panel faces (use compass / facing to turn what you see into a bearing)")
+    pn.add_argument("--tilt", type=float, help="tilt from horizontal ° (flat = 0, vertical = 90); estimate from the side view")
+
+    rf = sub.add_parser("reflect", help="sun glare in glass or on water → bearing and elevation where it appears / which way the glass faces")
+    rf.add_argument("--at", type=_pair, required=True)
+    rf.add_argument("--time", required=True)
+    rf.add_argument("--tz")
+    rf.add_argument("--water", action="store_true", help="a glitter path on water")
+    rf.add_argument("--wall-normal", type=float, help="bearing ° a vertical glass face points to (its outward normal)")
+    rf.add_argument("--glare-seen", type=float, help="bearing ° you look along when you see the glare in the window")
+
+    ov = sub.add_parser("overlay", help="draw the sun, its path and the shadow direction on the photo")
+    ov.add_argument("--image", required=True)
+    ov.add_argument("--at", type=_pair, required=True)
+    ov.add_argument("--time", required=True)
+    ov.add_argument("--tz")
+    ov.add_argument("--heading", type=float, required=True, help="compass bearing ° the camera points to")
+    ov.add_argument("--hfov", type=float, required=True, help="horizontal field of view °")
+    ov.add_argument("--pitch", type=float, default=0.0, help="camera pitch °, + looking up (ignored with --horizon-row)")
+    ov.add_argument("--horizon-row", type=float, help="image row of the level horizon: pins the pitch")
+    ov.add_argument("--seasons", action="store_true", help="also draw the paths of the two solstices and the equinox (how the season moves the sun)")
+    ov.add_argument("--out", default="sun_overlay.png")
+
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     {"pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
-     "street": cmd_street, "facing": cmd_facing, "compass": cmd_compass}[args.cmd](args)
+     "street": cmd_street, "facing": cmd_facing, "compass": cmd_compass, "panel": cmd_panel, "reflect": cmd_reflect, "overlay": cmd_overlay}[args.cmd](args)
 
 
 if __name__ == "__main__":

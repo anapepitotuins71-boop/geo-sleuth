@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import argparse
 from _browser import launch_browser
-from _image import ImageReadError, open_image, upright, write_working_copy
+from _image import ImageReadError, file_stamp, open_image, upright, write_working_copy
 from _net import fetch_bytes, PROXY_HELP
 import asyncio
 import io
@@ -59,6 +59,31 @@ TEXT_URL = {"bing": "https://cn.bing.com/search?q={q}", "baiduimg": "https://ima
             "sogouimg": "https://pic.sogou.com/pics?query={q}",
             "bingintl": "https://www.bing.com/search?q={q}&setlang=en&cc=us"}
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+
+
+def _watch_navigation(page) -> list[int]:
+    """The upload can navigate to an error document even after HTTP 200 on the landing page."""
+    errors = []
+
+    def record(response):
+        if (response.status >= 400 and response.request.is_navigation_request()
+                and response.frame == page.main_frame):
+            errors.append(response.status)
+
+    page.on("response", record)
+    return errors
+
+
+def _checked(result: dict, errors: list[int]) -> dict:
+    if errors:
+        return {"error": f"HTTP {errors[-1]} on search page. Check the screenshot and try a different engine."}
+    if result.get("error"):
+        return result
+    if "安全验证" in result.get("text_head", "") or "captcha" in result.get("url", "").lower():
+        return {"error": "Human verification required. Switch engines."}
+    if not any(result.get(key) for key in ("guess", "links", "similar")):
+        return {"error": "No usable search results extracted. Inspect the screenshot for a block, changed layout or empty search."}
+    return result
 
 
 async def _collect(page, engine: str) -> dict:
@@ -140,6 +165,7 @@ def _similar_sheet(query: Path, items: list[dict], out: Path, cols: int = 5, til
 
 async def _baidu(ctx, img: Path, shot: Path, similar_pages: int = 2, sheet_n: int = 24, proxy: str | None = None) -> dict:
     page = await ctx.new_page()
+    errors = _watch_navigation(page)
     simi: list = []                                   # "相似图片" (similar images) cards aren't DOM links; they come from ajax/pcsimi responses
 
     async def grab(resp):
@@ -193,11 +219,12 @@ async def _baidu(ctx, img: Path, shot: Path, similar_pages: int = 2, sheet_n: in
             res["similar_sheet_note"] = f"{min(sheet_n, len(similar)) - ok} thumbnails failed to download"
     if not res["guess"] and any(w in res["text_head"] for w in BAIDU_REFUSED):
         res["error"] = "Baidu refused to process this image (the \"功能优化中\" (\"under optimization\") page); this does not count as searched with no result: try another crop, retry later, or use only Yandex"
-    return res
+    return _checked(res, errors)
 
 
 async def _yandex(ctx, img: Path, shot: Path) -> dict:
     page = await ctx.new_page()
+    errors = _watch_navigation(page)
     await page.goto("https://yandex.com/images/search?rpt=imageview", wait_until="domcontentloaded", timeout=60000)
     await page.wait_for_timeout(2500)
     inp = await page.query_selector("input[type=file]")
@@ -222,14 +249,14 @@ async def _yandex(ctx, img: Path, shot: Path) -> dict:
     await page.screenshot(path=str(shot), full_page=True, clip={"x": 0, "y": 0, "width": 1400, "height": 3200})
     res = await _collect(page, "yandex")
     await page.close()
-    return res
+    return _checked(res, errors)
 
 
 async def _text(ctx, engine: str, query: str, shot: Path) -> dict:
     from urllib.parse import quote
 
     page = await ctx.new_page()
-    await page.goto(TEXT_URL[engine].format(q=quote(query)), wait_until="domcontentloaded", timeout=60000)
+    response = await page.goto(TEXT_URL[engine].format(q=quote(query)), wait_until="domcontentloaded", timeout=60000)
     await page.wait_for_timeout(3500)
     head = await page.evaluate("document.body ? document.body.innerText.slice(0, 400) : ''")
     if "安全验证" in head or "captcha" in page.url.lower():
@@ -248,7 +275,7 @@ async def _text(ctx, engine: str, query: str, shot: Path) -> dict:
     else:
         res = await _collect(page, engine)
     await page.close()
-    return res
+    return _checked(res, [response.status] if response and response.status >= 400 else [])
 
 
 def _names(images: list[Path]) -> list[str]:
@@ -306,11 +333,12 @@ async def run(images: list[Path], engines: list[str], out_dir: Path, proxy: str 
             for k, q in enumerate(queries):
                 for eng in text_engines or []:
                     shot = out_dir / f"q{k + 1:02d}_{eng}.png"
+                    previous = file_stamp(shot)
                     try:
                         res = await _text(ctx, eng, q, shot)
                     except Exception as e:  # noqa: BLE001
                         res = {"error": str(e)[:300]}
-                    res.update({"query": q, "engine": eng, "screenshot": str(shot), "image": f"q{k + 1:02d}"})
+                    res.update({"query": q, "engine": eng, "screenshot": str(shot) if shot.is_file() and file_stamp(shot) != previous else None, "image": f"q{k + 1:02d}"})
                     (out_dir / f"q{k + 1:02d}_{eng}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
                     results.append(res)
             await b.close()
@@ -323,11 +351,12 @@ async def run(images: list[Path], engines: list[str], out_dir: Path, proxy: str 
                 if up is None:
                     continue
                 shot = out_dir / f"{name}_{eng}.png"
+                previous = file_stamp(shot)
                 try:
                     res = await (_baidu(ctx, up, shot, similar_pages, sheet_n, proxy) if eng == "baidu" else _yandex(ctx, up, shot))
                 except Exception as e:  # noqa: BLE001
                     res = {"error": str(e)[:300]}
-                res.update({"image": str(img), "engine": eng, "screenshot": str(shot)})
+                res.update({"image": str(img), "engine": eng, "screenshot": str(shot) if shot.is_file() and file_stamp(shot) != previous else None})
                 if up != img:
                     res["uploaded"] = str(up)
                 (out_dir / f"{name}_{eng}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -371,6 +400,8 @@ def main() -> None:
             print(f"   note: exclude words appear in the results; {len(r['links']) - len(links)} hidden; they may still be visible in the screenshot")
         for ln in links[:8]:
             print(f"   - {ln['title'][:60]}  ({ln['site']})")
+        if r.get("similar_sheet_note"):
+            print(f"Warning: {r['similar_sheet_note']}", file=sys.stderr)
         if r.get("similar"):
             tally = ", ".join(f"{s} {n}" for s, n in Counter(x["site"] for x in r["similar"]).most_common(6))
             print(f"   similar images: {len(r['similar'])} ({tally})" + (f"  contact sheet {r['similar_sheet']} (open it and look for the same object/scene)" if r.get("similar_sheet") else ""))
@@ -381,6 +412,8 @@ def main() -> None:
         print(f"revimg: {len(unreadable)} of {len(args.images)} images could not be read and were not uploaded: "
               + "; ".join(f"{p} ({why})" for p, why in unreadable.items()), file=sys.stderr)
         sys.exit(2)
+    if not results or all("error" in r for r in results):
+        sys.exit("No search completed successfully. Check the engines and network.")
 
 
 if __name__ == "__main__":

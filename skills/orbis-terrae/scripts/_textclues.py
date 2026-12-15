@@ -106,6 +106,19 @@ STREET_WORDS = [
     (rf"\b{CAP}\w+(?:katu|tie|KATU)\b", "Finnish", ["FI"]),
 ]
 _STREET_RX = [(re.compile(rx), lang, c) for rx, lang, c in STREET_WORDS]
+# Distinctive sign phrases, matched on the text with spaces, apostrophes and dots removed: OCR often glues a big banner into one word
+# ("PORTESOBERTES"), and street words need the spaces. (condensed upper-case regex, language, countries)
+SIGN_PHRASES = [
+    (r"PORTESOBERTES|LLARDINFANTS|AJUNTAMENT|ESLLOGA|ESVEN\b|TANCAT|OBERTDE", "Catalan", ["ES", "AD"]),
+    (r"AYUNTAMIENTO|SESALQUILA|SEVENDE|ABIERTO(?:DE|LOS)", "Spanish", None),
+    (r"CÂMARAMUNICIPAL|CAMARAMUNICIPAL|ALUGA-?SE|VENDE-?SE|JUNTADEFREGUESIA", "Portuguese", ["PT", "BR", "AO", "MZ", "CV", "GW", "ST", "TL", "MO"]),
+    (r"MAIRIE|ÀLOUER|ALOUER|ÀVENDRE|AVENDRE|PORTESOUVERTES", "French", ["FR", "BE", "CH", "LU", "MC", "CA"]),
+    (r"COMUNEDI|AFFITTASI|VENDESI|CHIUSO(?:PER|IL)", "Italian", ["IT", "CH", "SM", "VA"]),
+    (r"CONCELLO|UDALA|UDALETXEA", "Galician/Basque", ["ES"]),
+    (r"RATHAUS|GEÖFFNET|GESCHLOSSEN|ZUVERMIETEN|ZUVERKAUFEN", "German", ["DE", "AT", "CH", "LU", "LI"]),
+]
+_SIGN_RX = [(re.compile(rx), lang, c) for rx, lang, c in SIGN_PHRASES]
+_CONDENSE_RX = re.compile(r"[\s'’`´.,;:\-_/]+")
 EURO = ["AT", "BE", "BG", "HR", "CY", "EE", "FI", "FR", "DE", "GR", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PT", "SK", "SI", "ES",
         "AD", "MC", "SM", "VA", "ME", "XK"]   # Bulgaria since 2026-01-01
 
@@ -340,6 +353,16 @@ def from_ocr(items: list[dict]) -> list[dict]:
             mm = rx.search(t)
             if mm:
                 c = {"kind": "street-word", "value": f"{lang}: {mm.group(0).strip()}", "text": f"street word \"{mm.group(0).strip()}\" ({lang}) in \"{t[:60]}\"",
+                     "status": st, "source": src}
+                if countries:
+                    c.update(countries=countries, lr=2)
+                add(c)
+        # sign phrases the OCR glued into one word
+        glued = _CONDENSE_RX.sub("", t.upper())
+        for rx, lang, countries in _SIGN_RX:
+            mm = rx.search(glued)
+            if mm:
+                c = {"kind": "sign-phrase", "value": f"{lang}: {mm.group(0)}", "text": f"sign phrase \"{mm.group(0)}\" ({lang}) in \"{t[:60]}\"",
                      "status": st, "source": src}
                 if countries:
                     c.update(countries=countries, lr=2)

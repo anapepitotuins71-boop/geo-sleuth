@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -427,7 +428,7 @@ AREA_META = {"kind": "area-code", "normalize": {"digits_only": True, "ensure_pre
 # ---------------------------------------------------------------- fetch / write
 
 def _fetch(url: str, proxy: str | None) -> str:
-    cmd = ["curl", "-q", "-s", "-m", "90", "-A", UA, "-L"]
+    cmd = ["curl", "-q", "-fsS", "-m", "90", "-A", UA, "-L"]
     cmd += curl_args(proxy)
     r = subprocess.run(cmd + [url], capture_output=True)
     if r.returncode != 0 or len(r.stdout) < 1000:
@@ -437,18 +438,41 @@ def _fetch(url: str, proxy: str | None) -> str:
 
 def _write(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        tmp = Path(handle.name)
+    try:
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
     print(f"{path.relative_to(HERE.parent)}: {payload['_meta'].get('count')} entries ({path.stat().st_size // 1024} KB)")
 
 
 def refresh(name: str, raw: str) -> None:
+    # A truncated page can still contain several complete tables. The current
+    # feeds close whole HTML documents. Retain support for local fragments.
+    if name != "cn/admin" and re.search(r"<html\b", raw, re.I) and not re.search(r"</html\s*>", raw, re.I):
+        sys.exit(f"Incomplete HTML document for {name}. Download the full page before replacing the table.")
+
+    def require_source(rows):
+        if not rows:
+            sys.exit(f"No source records parsed for {name}. Check the source format before replacing the table.")
+
     today = date.today().isoformat()
     meta = {"source": SOURCES[name], "fetched": today, "license": LICENSE.get(name, WIKI_LICENSE)}
     if name in ("calling_codes", "driving_side", "territories"):
         data = {"calling_codes": parse_calling_codes, "driving_side": parse_driving_side, "territories": parse_territories}[name](raw)
+        # Local supplements can make a broken download look populated.
+        if name == "territories":
+            require_source(any(not r.get("curated") for group in data["by_sovereign"].values() for r in group))
+        elif name == "driving_side":
+            require_source(any(not r.get("curated") for r in data.values()))
+        else:
+            require_source(data)
         _write(DATA / f"{name}.json", {"_meta": dict(meta, count=data.get("count") or len(data)), **data})
     elif name == "cn/admin":
         data = parse_cn_admin(raw)
+        require_source(data["items"])
         _write(CN / "admin.json", {"_meta": dict(meta, count=len(data["items"])), **data})
     else:
         adm = _CNAdmin(json.loads((CN / "admin.json").read_text(encoding="utf-8"))["items"])
@@ -456,6 +480,7 @@ def refresh(name: str, raw: str) -> None:
             entries, extra = cn_plates_table(parse_cn_plates(raw), adm), PLATE_META
         else:
             entries, extra = cn_area_codes_table(parse_cn_area_codes(raw), adm), AREA_META
+        require_source(entries)
         _write(CN / f"{name.split('/')[1]}.json", {"_meta": dict(extra, **meta, count=len(entries)), "entries": entries})
 
 
