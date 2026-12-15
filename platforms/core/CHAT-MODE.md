@@ -20,6 +20,7 @@ Spain     | K1:2  K2:1/3 K3:1             | 0.67    | 2%    | down-weighted (K2)
 ```
 
 - **Share** = product of the candidate's ratios ÷ sum of all products at that level (use 1 for "no evidence").
+- Count all crops and reposts of one underlying fact once. Log empty searches and unavailable services separately with no change in score.
 - **Ratio caps**: inferred 1/3–3, observed 1/5–5, read/computed up to 50. Never go beyond them because a clue "feels strong".
 - **Status**: open · down-weighted · excluded (only with a read/computed fact, and say which) · confirmed.
 - A finer candidate (a street) goes under the coarser one that contains it (its city).

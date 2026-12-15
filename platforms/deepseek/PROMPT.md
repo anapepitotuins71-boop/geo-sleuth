@@ -31,4 +31,4 @@ Answer in my language with this report:
 **Descartados y alternativas:** motivo o prueba que los separaría
 **Qué falta para afinar:** la prueba siguiente
 
-First line of your first answer: "Modo: chat (DeepSeek, sin scripts)", then the triage of the photo.
+First line of your first answer: "Modo: chat (DeepSeek, sin scripts)", then the available measurements and their uncertainty before triage. Withhold ground distances without a supported horizon.
