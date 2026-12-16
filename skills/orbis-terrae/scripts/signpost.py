@@ -40,21 +40,40 @@ def _q(s: str) -> str:
 
 
 def destinations(name: str, country: str | None, run, query: str | None = None, search=None) -> list[dict]:
-    """Places whose name matches the regex. Found with Nominatim (a name regex over a whole country times out on every
-    Overpass mirror: opus6), then filtered with the regex; Overpass only gets the small 'around' queries."""
+    """Places whose name matches the regex. Found with Photon, then Nominatim (a name regex over a whole country times out on
+    every Overpass mirror: opus6), then filtered with the regex; Overpass only gets the small 'around' queries. Nominatim
+    alone returned 4 of the 11 French 'Pouilly-' and missed Pouilly-sur-Loire, the one on the sign (opus6 tanda1 t03)."""
     import re
     rx = re.compile(name, re.I)
     q = query or re.sub(r"[\^$\\.*+?()\[\]{}|]", " ", name).strip(" -")
-    rows = (search or nominatim)(q, country)
-    out, seen = [], set()
+    if search:
+        rows = search(q, country)
+    else:
+        rows = []
+        for fn in (photon, nominatim):
+            try:
+                rows += fn(q, country)
+            except Exception as e:   # noqa: BLE001 - one geocoder down still leaves the other
+                print(f"{fn.__name__} failed: {e}", file=sys.stderr)
+    out = []
     for e in rows:
-        nm = e.get("name") or ""
-        key = (nm, round(float(e["lat"]), 2), round(float(e["lon"]), 2))
+        nm, at = e.get("name") or "", [float(e["lat"]), float(e["lon"])]
         if rx.search(nm) and e.get("addresstype", e.get("type")) in ("city", "town", "village", "municipality", "hamlet", "suburb", None) \
-                and key not in seen:
-            seen.add(key)
-            out.append({"name": nm, "wgs": [float(e["lat"]), float(e["lon"])], "place": e.get("addresstype")})
+                and not any(o["name"] == nm and dist_m(o["wgs"], at) < 3000 for o in out):     # same place from both geocoders
+            out.append({"name": nm, "wgs": at, "place": e.get("addresstype")})
     return out
+
+
+def photon(q: str, country: str | None) -> list[dict]:
+    """Photon (komoot, OSM data, no key): place features as Nominatim-like rows, restricted to the country afterwards."""
+    import urllib.parse
+    import urllib.request
+    url = "https://photon.komoot.io/api/?" + urllib.parse.urlencode({"q": q, "limit": 50, "osm_tag": "place"})
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "orbis-terrae/1.0"}), timeout=40) as r:
+        feats = json.loads(r.read().decode("utf-8")).get("features", [])
+    return [{"name": f["properties"].get("name"), "lat": f["geometry"]["coordinates"][1], "lon": f["geometry"]["coordinates"][0],
+             "addresstype": f["properties"].get("osm_value")} for f in feats
+            if not country or (f["properties"].get("countrycode") or "").upper() == country.upper()]
 
 
 def nominatim(q: str, country: str | None) -> list[dict]:
@@ -123,11 +142,17 @@ def main() -> None:
     if len(dests) > args.max_dest:
         sys.exit(f"{len(dests)} places match: narrow --to (whole name, ^…$) or pass --country, or raise --max-dest")
     rows = []
+    failed = []
     for d in dests:
-        cands = origins(d, args.km, args.min_ratio, args.max_ratio, args.levels, run)
-        n0 = len(cands)
-        if args.road:
-            cands = near_road(cands, d, args.km, args.max_ratio, args.road, args.road_m, run)
+        try:
+            cands = origins(d, args.km, args.min_ratio, args.max_ratio, args.levels, run)
+            n0 = len(cands)
+            if args.road:
+                cands = near_road(cands, d, args.km, args.max_ratio, args.road, args.road_m, run)
+        except SystemExit as e:      # osm.run gives up with SystemExit; one busy query must not drop the other destinations
+            failed.append(d["name"])
+            print(f"  {d['name']}: Overpass failed ({str(e)[:80]}…)", file=sys.stderr)
+            continue
         print(f"  {d['name']}: {n0} settlements at {args.min_ratio * args.km:.1f}–{args.max_ratio * args.km:.1f} km"
               + (f", {len(cands)} within {args.road_m:.0f} m of a road '{args.road}'" if args.road else ""))
         rows += cands
@@ -137,10 +162,14 @@ def main() -> None:
               + (f"  {r['road']} at {r['road_m']} m" if r.get("road") else ""))
     print(f"{len(rows)} candidate places. Next: rank the panoramas of each (gsv.py targets --points <out> or match.py rings per place); "
           "every one goes on the board, not only the nearest")
+    if failed:
+        print(f"NOT SEARCHED (Overpass failed): {', '.join(failed)} → rerun later; cached queries are not repeated")
     if args.out:
         args.out.write_text(json.dumps({f"{r['name']} (→{r['to']} {r['straight_km']} km)": r["wgs"] for r in rows},
                                        ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"-> {args.out}")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

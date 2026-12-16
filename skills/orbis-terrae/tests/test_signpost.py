@@ -22,6 +22,34 @@ class Signpost(unittest.TestCase):
         d = signpost.destinations("^Pouilly-", "FR", None, search=lambda q, c: rows)
         self.assertEqual([x["name"] for x in d], ["Pouilly-sur-Loire"])
 
+    def test_both_geocoders_are_asked(self):
+        # Nominatim alone missed Pouilly-sur-Loire (opus6 tanda1 t03); Photon had it
+        nomi = [{"name": "Pouilly-en-Auxois", "lat": "47.26", "lon": "4.55", "addresstype": "village"}]
+        phot = [{"name": "Pouilly-sur-Loire", "lat": 47.28, "lon": 2.96, "addresstype": "village"},
+                {"name": "Pouilly-en-Auxois", "lat": 47.262, "lon": 4.556, "addresstype": "village"}]
+        from unittest.mock import patch
+        with patch.object(signpost, "photon", lambda q, c: phot), patch.object(signpost, "nominatim", lambda q, c: nomi):
+            d = signpost.destinations("^Pouilly-", "FR", None)
+        self.assertEqual(sorted(x["name"] for x in d), ["Pouilly-en-Auxois", "Pouilly-sur-Loire"])
+
+    def test_one_failed_destination_does_not_drop_the_others(self):
+        import io
+        from contextlib import redirect_stdout, redirect_stderr
+        from unittest.mock import patch
+        dests = [{"name": "A", "wgs": [47.0, 3.0]}, {"name": "B", "wgs": [46.0, 4.0]}]
+        def run(ql):
+            if "47.0," in ql:
+                raise SystemExit("Overpass query failed on every mirror")
+            return {"elements": [{"type": "node", "lat": 46.0 + 12 * KM, "lon": 4.0, "tags": {"name": "Kept", "place": "village"}}]}
+        out = io.StringIO()
+        with patch.object(signpost, "destinations", lambda *a, **k: dests), patch.object(signpost.osm, "run", lambda ql, p, c: run(ql)), \
+                patch.object(sys, "argv", ["signpost.py", "--to", "x", "--km", "15"]), redirect_stdout(out), redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as e:
+                signpost.main()
+        self.assertEqual(e.exception.code, 1)
+        self.assertIn("Kept", out.getvalue())
+        self.assertIn("NOT SEARCHED (Overpass failed): A", out.getvalue())
+
     def test_origins_in_the_ring_and_near_the_road(self):
         dest = {"name": "P", "wgs": [47.0, 3.0]}
         nodes = {"elements": [{"type": "node", "lat": 47.0 + 3 * KM, "lon": 3.0, "tags": {"name": "TooClose", "place": "village"}},
