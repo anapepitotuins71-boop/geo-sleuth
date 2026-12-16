@@ -357,6 +357,8 @@ def _band_f(s: str) -> tuple[float, float]:
 def _landmark(s: str) -> dict:
     """name:lat,lon[:h=height m][:w=width m][:px=pixel x] → dict."""
     parts = s.split(":")
+    if len(parts) < 2:
+        raise ValueError(f"{s!r}: expected name:lat,lon[:h=..][:w=..]")
     d = {"name": parts[0], "ll": _pair(parts[1])}
     for kv in parts[2:]:
         k, v = kv.split("=")
@@ -886,6 +888,17 @@ def main() -> None:
     sp.add_argument("--proxy", default=os.environ.get("GEO_PROXY"), help="proxy URL or 'direct'")
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    if args.cmd in ("frame", "range") and getattr(args, "hfov", None):
+        try:
+            _band_f(args.hfov)
+        except ValueError:
+            ap.error(f"--hfov {args.hfov!r}: expected degrees, one value (65) or a range (12:70)")
+    if args.cmd == "line":
+        try:
+            if len([float(x) for x in args.range.split(":")]) != 2:
+                raise ValueError(args.range)
+        except ValueError:
+            ap.error(f"--range {args.range!r}: expected min:max in metres, e.g. 50:1500")
     if args.cmd == "convert":
         x, y = convert(args.a, args.b, args.src, args.dst)
         print(f"{x:.7f},{y:.7f}")
@@ -1115,15 +1128,21 @@ def main() -> None:
             for name, ll in pts.items():
                 print(f"  {name}: {ll[0]},{ll[1]}")
     elif args.cmd == "intersect":
-        def ray(align, sight):
-            if align:
-                n, fr = align.split(":")
-                return ray_from_alignment(_pair(n), _pair(fr))
-            if sight:
-                ll, brg = sight.split("@")
-                return ray_from_sighting(_pair(ll), float(brg))
+        def ray(k: int):
+            align, sight = getattr(args, f"align{k}"), getattr(args, f"sight{k}")
+            try:
+                if align:
+                    n, fr = align.split(":")
+                    return ray_from_alignment(_pair(n), _pair(fr))
+                if sight:
+                    ll, brg = sight.split("@")
+                    return ray_from_sighting(_pair(ll), float(brg))
+            except ValueError:
+                if align:
+                    ap.error(f"--align{k} {align!r}: expected near_lat,near_lon:far_lat,far_lon")
+                ap.error(f"--sight{k} {sight!r}: expected lat,lon@bearing (bearing in degrees)")
             ap.error("each line needs --alignN or --sightN")
-        r1, r2 = ray(args.align1, args.sight1), ray(args.align2, args.sight2)
+        r1, r2 = ray(1), ray(2)
         res = intersect_with_error(r1, r2, args.sigma)
         if res is None:
             print("The two lines are parallel, or the intersection is behind the objects (check whether near/far are swapped)")
