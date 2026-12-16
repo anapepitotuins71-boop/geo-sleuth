@@ -1,0 +1,29 @@
+usage: measure.py range [-h] [--top TOP] [--bottom BOTTOM]
+                        [--px-height PX_HEIGHT] [--vertical] [--image IMAGE]
+                        [--size SIZE] [--hfov HFOV] [--focal-px FOCAL_PX]
+                        [--focal-35mm FOCAL_35MM] [--out OUT] [--json JSON]
+                        --object-height OBJECT_HEIGHT [--row-sigma ROW_SIGMA]
+
+options:
+  -h, --help            show this help message and exit
+  --top TOP             x,y of the object's top
+  --bottom BOTTOM       x,y of the object's foot
+  --px-height PX_HEIGHT
+                        the object's size in pixels instead of --top/--bottom
+  --vertical            use only the row difference of --top/--bottom
+  --image IMAGE         photo (upright frame: EXIF orientation applied); not
+                        needed with --size
+  --size SIZE           WxH pixels when there is no photo, e.g. 4000x3000
+  --object-height OBJECT_HEIGHT
+  --row-sigma ROW_SIGMA
+
+focal length (one of):
+  --hfov HFOV           horizontal field of view in degrees
+  --focal-px FOCAL_PX   focal length in pixels of this image
+  --focal-35mm FOCAL_35MM
+                        35mm-equivalent focal length (the photo's EXIF is read
+                        when none is given)
+
+output:
+  --out OUT             annotated PNG (default measure_<command>.png)
+  --json JSON           also write the result to this JSON file

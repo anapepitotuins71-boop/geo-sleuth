@@ -1,0 +1,27 @@
+usage: tiles.py [-h] {fetch,mark,sheet,px2ll} ...
+
+Download satellite tiles, stitch them into one large image (mosaic), and mark points on it.
+
+A .json with the same name is written next to the mosaic (zoom level, top-left tile index, center point);
+evidence.py and the mark subcommand use it to convert lat/lon to image pixels.
+
+Google satellite imagery is the default (WGS84, the same coordinate system as GPS, no offset correction needed in China).
+Other sources: --source esri (worldwide), --source pnoa (Spain only: IGN official orthophoto, often newer and sharper than Google outside cities).
+
+Examples:
+  tiles.py fetch 22.6050,114.0540 --zoom 18 --radius 4 --out area.jpg
+  tiles.py mark area.jpg --points panos.json --out area_panos.jpg --label
+  tiles.py mark area.jpg --points cands.json --geojson power.geojson --geojson rail.geojson            --sector 22.6045,114.0520,265,40,3000 --out area_lines.jpg       # overlay line features + camera-position view sector
+  tiles.py sheet --points cands.json --zoom 18 --out cands_sheet.jpg     # one centered thumbnail per candidate point, numbered
+  tiles.py px2ll area.jpg --px 812,440 --px 300,95                      # mosaic pixels → lat/lon (for a cropped image add --crop x0,y0 --scale s)
+  tiles.py sheet --grid <s,w,n,e> --zoom 17 --size 320 --cols 5 --out town.jpg   # tile a whole urban area with a grid and look cell by cell (find running tracks, factory buildings)
+
+positional arguments:
+  {fetch,mark,sheet,px2ll}
+    sheet               centered satellite thumbnail for each candidate point,
+                        laid out as a numbered comparison page
+    px2ll               pixels on a mosaic (or a cropped/scaled copy of it) →
+                        lat/lon
+
+options:
+  -h, --help            show this help message and exit

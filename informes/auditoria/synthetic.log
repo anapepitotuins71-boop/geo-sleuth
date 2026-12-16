@@ -1,0 +1,7 @@
+blank {'row': 300.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None} 0
+toolbar {'row': 300.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None} 0
+footer {'row': 300.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None} 0
+open {'row': 298.3, 'roll_deg': 0.0, 'source': 'found in the photo (agreement 100%)', 'reliable': True, 'support_fraction': 1.0, 'assumed_sigma_px': 15} 4
+wall {'row': 238.3, 'roll_deg': -0.0, 'source': 'found in the photo (agreement 100%)', 'reliable': True, 'support_fraction': 1.0, 'assumed_sigma_px': 15} 4
+night {'row': 300.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None} 0
+tilted {'row': 277.8, 'roll_deg': 2.86, 'source': 'found in the photo (agreement 100%)', 'reliable': True, 'support_fraction': 1.0, 'assumed_sigma_px': 15} 4

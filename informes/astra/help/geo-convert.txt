@@ -1,0 +1,10 @@
+usage: geo.py convert [-h] --from {wgs,gcj,bd,bdmc} --to {wgs,gcj,bd,bdmc} a b
+
+positional arguments:
+  a
+  b
+
+options:
+  -h, --help            show this help message and exit
+  --from {wgs,gcj,bd,bdmc}
+  --to {wgs,gcj,bd,bdmc}

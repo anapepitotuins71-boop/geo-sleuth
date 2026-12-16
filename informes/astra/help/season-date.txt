@@ -1,0 +1,28 @@
+usage: season.py date [-h] --at AT [--year YEAR]
+                      [--regime {temperate,mediterranean}]
+                      (--noon-elev NOON_ELEV | --noon-shadow NOON_SHADOW |
+                      --sunrise-az SUNRISE_AZ | --sunset-az SUNSET_AZ |
+                      --day-length DAY_LENGTH) [--day-tol DAY_TOL] [--tol TOL]
+                      [--cue {snow,bare-trees,leaf-out,full-leaf,autumn-colour,blossom,harvest,green-crops,dry-grass,short-days-low-sun,green-grass,green-shoots-in-dry-grass}]
+
+options:
+  -h, --help            show this help message and exit
+  --at AT               lat,lon (the latitude drives everything)
+  --year YEAR
+  --regime {temperate,mediterranean}
+                        climate regime for the grass/crop cues: mediterranean
+                        = dry summer, green winter
+  --noon-elev NOON_ELEV
+                        sun elevation at local solar noon, degrees
+  --noon-shadow NOON_SHADOW
+                        noon shadow length for an object of height 1
+  --sunrise-az SUNRISE_AZ
+                        sunrise azimuth, degrees from north (0-180)
+  --sunset-az SUNSET_AZ
+                        sunset azimuth, degrees from north (180-360)
+  --day-length DAY_LENGTH
+                        sunrise to sunset, hours
+  --day-tol DAY_TOL     ± hours for --day-length, default 0.1
+  --tol TOL             ± declination tolerance °, default 1 (about 2-3 weeks
+                        near the equinox)
+  --cue {snow,bare-trees,leaf-out,full-leaf,autumn-colour,blossom,harvest,green-crops,dry-grass,short-days-low-sun,green-grass,green-shoots-in-dry-grass}

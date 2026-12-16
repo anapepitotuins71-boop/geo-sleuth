@@ -1,0 +1,90 @@
+test_board (__main__.Geometry.test_board) ... ok
+test_curvature (__main__.Geometry.test_curvature) ... ok
+test_exact (__main__.Geometry.test_exact) ... ok
+test_map (__main__.Geometry.test_map) ... ok
+test_projection (__main__.Geometry.test_projection) ... ok
+test_solar (__main__.Geometry.test_solar) ... ok
+test_date_line (__main__.Regression.test_date_line) ... FAIL
+test_empty_tiles (__main__.Regression.test_empty_tiles) ... FAIL
+test_failed_render (__main__.Regression.test_failed_render) ... FAIL
+test_intervals (__main__.Regression.test_intervals) ... FAIL
+test_risks (__main__.Regression.test_risks) ... FAIL
+test_roll (__main__.Regression.test_roll) ... FAIL
+test_single_direction (__main__.Regression.test_single_direction) ... FAIL
+
+======================================================================
+FAIL: test_date_line (__main__.Regression.test_date_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 141, in test_date_line
+    self.assertLess(abs(geo.dest((0,179.999),90,500)[1]),180)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 180.0034966018186 not less than 180
+
+======================================================================
+FAIL: test_empty_tiles (__main__.Regression.test_empty_tiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 157, in test_empty_tiles
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_failed_render (__main__.Regression.test_failed_render)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 152, in test_failed_render
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_intervals (__main__.Regression.test_intervals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 170, in test_intervals
+    self.assertGreater(q["error_radius_m"],43)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 28 not greater than 43
+
+======================================================================
+FAIL: test_risks (__main__.Regression.test_risks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 185, in test_risks
+    self.assertIsNone(data["lat"])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 42 is not None
+
+======================================================================
+FAIL: test_roll (__main__.Regression.test_roll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 147, in test_roll
+    self.assertIn("row 820 ",pose.sanity(record,[],820)[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'row 820 ' not found in "Self-check pitch=20.0°: the true horizon (sea horizon / distant flat horizon) should fall on row 764 of the frame (800 rows, frame center 400). If the sea horizon in the photo is not near this row, pitch was filled in wrong: the target's depression angle ≠ the camera's pitch."
+
+======================================================================
+FAIL: test_single_direction (__main__.Regression.test_single_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 166, in test_single_direction
+    self.assertEqual(json.loads(Path(t+"/survey.json").read_text())["ground_distances"],[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'row': 302.5, 'low': {'m': 5.33, 'km': 0[829 chars] m'}] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+{'row': 302.5, 'low': {'m': 5.33, 'km': 0.0053, 'ft': 17.5, 'mi': 0.0033, 'text': '5.33 m (17.5 ft)'}, 'high': {'m': 23.91, 'km': 0.0239, 'ft': 78.5, 'mi': 0.0149, 'text': '24 m (78 ft, 0.01 mi)'}, 'text': '5.33 m to 24 m'}
+
+Diff is 1341 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.515s
+
+FAILED (failures=7)
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]
+/tmp/tmpdcjj7gxb/bad.jpg

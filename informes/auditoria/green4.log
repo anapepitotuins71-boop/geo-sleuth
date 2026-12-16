@@ -1,0 +1,8 @@
+................Nominatim did not return JSON (check service availability with doctor.py --network): {}
+.........
+----------------------------------------------------------------------
+Ran 25 tests in 0.222s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]

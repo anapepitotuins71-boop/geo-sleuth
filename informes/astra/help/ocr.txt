@@ -1,0 +1,44 @@
+usage: ocr.py [-h] [--langs LANGS]
+              [--backend {auto,vision,rapidocr,tesseract,all}] [--no-enhance]
+              [--upscale UPSCALE] [--tiles TILES] [--min-conf MIN_CONF]
+              [--out OUT] [--draw DRAW]
+              image
+
+Read the text in a photo (second reader): runs on the whole image, a contrast-enhanced copy, upscaled, and in tiles; merges
+and dedupes; records which passes agree on each line and which text was only readable after zooming.
+
+Backends: on macOS, Apple Vision (local, no download; the requested languages are matched to the ones this macOS supports,
+with automatic language detection where available); on other systems or when Vision isn't available, RapidOCR (Chinese and
+English models). When Tesseract is installed (`tesseract` on PATH, with language packs), it runs as a second reader for the
+requested languages the first backend can't read (Cyrillic, Thai, Korean, Arabic, Greek, accented Latin ...): `--backend`
+picks one explicitly. `doctor.py` lists the Tesseract languages installed.
+
+Each item: text, conf, box, pass (the pass whose reading was kept: full / enh / up / tile), passes (every pass that saw a
+line there), agree (how many passes read the same text), backends (how many different OCR readers read it the same way: passes
+of one reader share its errors, two readers are an independent check), backend, script (main writing system of the text).
+Text read only after upscaling or tiling (pass = up / tile) and seen by one pass is just an assumption; go back to the
+original image and zoom in to take a look. A line that two passes read the same way is much more reliable.
+
+  ocr.py photo.jpg [--langs zh-Hans,en] [--backend auto] [--upscale 2] [--tiles 2x2] [--no-enhance] [--min-conf 0.3] [--out ocr.json] [--draw ocr.png]
+
+Examples:
+  ocr.py photo.jpg --out ocr.json --draw ocr.png
+  ocr.py photo.jpg --langs zh-Hans,zh-Hant,en,ja --tiles 3x3 --upscale 3     # lots of small distant text: finer tiles, more upscaling
+  ocr.py photo.jpg --langs ru,uk,kk,en --backend tesseract                    # Cyrillic signage with Tesseract only
+
+positional arguments:
+  image
+
+options:
+  -h, --help            show this help message and exit
+  --langs LANGS         languages to read, BCP-47 style (zh-Hans, en, ru ...);
+                        each backend uses the ones it supports
+  --backend {auto,vision,rapidocr,tesseract,all}
+                        auto: Vision on macOS, else RapidOCR, plus Tesseract
+                        (if installed) for languages the first can't read
+  --no-enhance          skip the contrast-enhanced pass
+  --upscale UPSCALE
+  --tiles TILES
+  --min-conf MIN_CONF
+  --out OUT
+  --draw DRAW

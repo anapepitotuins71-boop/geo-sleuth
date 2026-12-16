@@ -1,0 +1,15 @@
+narrow: 2/2 after 47 draws
+  narrow rejected: 39 x pixel class check failed at every heading
+  narrow rejected: 21 x seed: no panorama within --world-snap of a land point
+  narrow rejected: 14 x seed: no OSM place node near the panorama (or Overpass failed)
+  narrow rejected: 4 x no OSM buildings on both sides
+  narrow rejected: 4 x no panorama near the seed
+  narrow rejected: 4 x OSM buildings unknown (Overpass failed)
+city: 2/2 after 5 draws
+  city rejected: 1 x seed: no OSM place node near the panorama (or Overpass failed)
+  city rejected: 1 x no panorama near the seed
+  city rejected: 1 x seed: no panorama within --world-snap of a land point
+mountain: 2/2 after 5 draws
+  mountain rejected: 2 x seed: no panorama within --world-snap of a land point
+  mountain rejected: 1 x seed: relief below --min-relief at the panorama
+built 6 tests in casos/opus6/tanda7; answer key in /home/pepito/.cache/opus6/key7.json (do not put it in the repo)

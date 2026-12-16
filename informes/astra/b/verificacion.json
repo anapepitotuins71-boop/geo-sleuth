@@ -1,0 +1,61 @@
+{
+ "results": [
+  {
+   "id": "osm-ocr",
+   "tool": "osm.py ocr",
+   "what": "build a local OCR query without contacting Overpass",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Created board.json",
+   "seconds": 0.3,
+   "commands": [
+    "uv run board.py init --photo photo.jpg",
+    "uv run board.py add Test --level city --bbox 42,-8,42.01,-7.99",
+    "uv run osm.py ocr intake.json --candidate Test --dry-run --json --out query.json"
+   ],
+   "files": [
+    "query.json"
+   ]
+  },
+  {
+   "id": "exif-check",
+   "tool": "exif.py --check",
+   "what": "list metadata checks, omissions and conflicts",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"file\": \"photo.jpg\", \"checked\": {}, \"issues\": [], \"skipped\": {\"clocks\": \"No EXIF dates or offsets\", \"gps_offset\": \"Requires GPS, a timestamp and an explicit camera offset\", \"shadow\": \"No measured sha",
+   "seconds": 0.1,
+   "commands": [
+    "uv run exif.py photo.jpg --check"
+   ],
+   "files": []
+  },
+  {
+   "id": "provenance",
+   "tool": "board.py provenance",
+   "what": "detect reused content across clues",
+   "net": false,
+   "level": "OK",
+   "status": "OK",
+   "note": "Created board.json",
+   "seconds": 0.4,
+   "commands": [
+    "uv run board.py init --photo photo.jpg",
+    "uv run board.py clue one --kind text --status read --file photo.jpg",
+    "uv run board.py clue two --kind text --status read --file photo.jpg",
+    "uv run board.py provenance --json"
+   ],
+   "files": [
+    "board.json"
+   ]
+  }
+ ],
+ "unit_tests": [],
+ "tools_ok": [
+  "board.py provenance",
+  "exif.py --check",
+  "osm.py ocr"
+ ]
+}

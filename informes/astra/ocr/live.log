@@ -1,0 +1,53 @@
+searched Sol: Puerta del Sol
+[out:json][timeout:60];(nwr[~"^(name(:[a-z-]+)?|brand|operator|addr:street)$"~"(p[uúùûü][eéèêë]rt[aáàâãä][[:space:][:punct:]]+d[eéèêë]l[[:space:][:punct:]]+s[oóòôõö]l)",i](40.4159,-3.7055,40.4178,-3.7023););out center 101;
+node/510141904 [40.4166278, -3.7047732] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'La Mallorquina'}
+node/1782593812 [40.4172011, -3.7038162] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/1782593815 [40.4172414, -3.7032947] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3194185602 [40.4171489, -3.7025303] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Farmacia Company'}
+node/3247667987 [40.4172536, -3.7024749] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Hostal Puerta del Sol'}
+node/3512921641 [40.4170233, -3.7042768] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3512921642 [40.4171485, -3.7028239] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3512921643 [40.4171165, -3.7026333] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3512921646 [40.4166232, -3.7025309] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Apartamentos en Sol'}
+node/3512921647 [40.4166393, -3.7026671] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3512921648 [40.4166302, -3.7028517] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3512921650 [40.4166195, -3.7030726] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/3512921653 [40.4169322, -3.7045394] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/4358898496 [40.4166065, -3.7025024] {'addr:street': 'Plaza de la Puerta del Sol', 'brand': 'Vips', 'name': 'Vips'}
+node/5209961483 [40.4172168, -3.7038042] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/5363453870 [40.4176957, -3.7027019] {'addr:street': 'Calle de la Montera', 'name': 'B&B Puerta del Sol', 'operator': 'B&B'}
+node/5363453873 [40.4172316, -3.7031514] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Casa de Diego'}
+node/5431727969 [40.4172321, -3.703712] {'addr:street': 'Plaza de la Puerta del Sol', 'brand': 'Sephora', 'name': 'Sephora'}
+node/6553906792 [40.4166447, -3.7025345] {'addr:street': 'Plaza de la Puerta del Sol'}
+node/8445763518 [40.4165735, -3.7026913] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Fisioterapia y osteopatía Fuencarral', 'name:en': 'Physiotherapy and Osteopathy Fuencarral'}
+node/9104637017 [40.4165611, -3.7037977] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Reloj de la Puerta del Sol', 'name:en': 'Puerta del Sol Clock', 'name:es': 'Reloj de la Puerta del Sol', 'name:fr': "L'horloge de la Puerta del Sol", 'name:it': 'Orologio della Puerta del Sol', 'name:pt': 'Relógio da Porta do Sol'}
+node/9369769171 [40.4172241, -3.7038471] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Hostal Americano'}
+node/11234280738 [40.4166096, -3.7029067] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Centro de Turismo de Sol', 'name:de': 'Touristeninformation Sol', 'name:en': 'Sol Tourist Centre', 'name:es': 'Centro de Turismo de Sol'}
+node/13064242054 [40.4172458, -3.7032546] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Gelato Fiorenza', 'operator': 'Helados Italianos Florencia'}
+node/14290879859 [40.4165164, -3.7027063] {'name': 'Fotocopias Puerta del Sol'}
+node/14316300744 [40.4172522, -3.7033728] {'addr:street': 'Puerta del Sol', 'name': 'Exact Change'}
+way/5930472 [40.4169142, -3.7023807] {'name': 'Plaza de la Puerta del Sol'}
+way/43410308 [40.4166518, -3.7040043] {'name': 'Plaza de la Puerta del Sol'}
+way/66835169 [40.4167419, -3.7028308] {'name': 'Plaza de la Puerta del Sol'}
+way/549535250 [40.4170497, -3.7035418] {'name': 'Plaza de la Puerta del Sol'}
+way/685983424 [40.4166135, -3.7044282] {'name': 'Plaza de la Puerta del Sol'}
+way/687458372 [40.4169972, -3.7024888] {'name': 'Plaza de la Puerta del Sol'}
+way/984794658 [40.4165424, -3.7037943] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Reloj de la Puerta del Sol', 'name:en': 'Puerta del Sol Clock', 'name:es': 'Reloj de la Puerta del Sol', 'name:fr': "L'horloge de la Puerta del Sol", 'name:it': 'Orologio della Puerta del Sol'}
+way/1226955267 [40.4172402, -3.7038428] {'addr:street': 'Plaza de la Puerta del Sol', 'name': 'Tio Pepe'}
+way/1273098722 [40.4170334, -3.7029859] {'name': 'Plaza de la Puerta del Sol'}
+way/1285653608 [40.4167942, -3.7032622] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336073 [40.4167667, -3.7045386] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336084 [40.4168535, -3.702774] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336087 [40.4167695, -3.7036237] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336088 [40.4168532, -3.7024684] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336089 [40.416711, -3.7042924] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336090 [40.4168345, -3.702719] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336091 [40.4166958, -3.7035167] {'name': 'Plaza de la Puerta del Sol'}
+way/1328336092 [40.4167873, -3.7034084] {'name': 'Plaza de la Puerta del Sol'}
+way/1468992962 [40.4167473, -3.7023244] {'name': 'Plaza de la Puerta del Sol'}
+way/1468992963 [40.4170628, -3.7023838] {'name': 'Plaza de la Puerta del Sol'}
+way/1482183504 [40.4171152, -3.7050588] {'addr:street': 'Calle del Arenal', 'brand': 'Petit Palace Hotelity', 'name': 'Petit Palace Puerta del Sol', 'operator': 'Hotelatelier'}
+relation/4098953 [40.4163404, -3.7037649] {'addr:street': 'Plaza Puerta del Sol', 'name': 'Presidencia de la Comunidad de Madrid'}
+relation/7424032 [40.4168622, -3.7034948] {'name': 'Puerta del Sol', 'name:ar': 'باب الشمس', 'name:es': 'Puerta del Sol', 'name:ja': 'プエルタ・デル・ソル', 'name:ko': '푸에르타 델 솔', 'name:ru': 'Пуэрта-дель-Соль', 'name:uk': 'Пуерта-дель-Соль', 'name:zh': '太阳门'}
+relation/9520706 [40.4152561, -3.698526] {'name': 'Ruta ciclista 04. Puerta del Sol'}
+relation/18282021 [40.4171187, -3.7043471] {'addr:street': 'Plaza de la Puerta del Sol', 'brand': 'El Corte Inglés', 'name': 'El Corte Inglés', 'name:es': 'El Corte Inglés', 'name:ru': 'ТЦ Эль Корте Инглес'}

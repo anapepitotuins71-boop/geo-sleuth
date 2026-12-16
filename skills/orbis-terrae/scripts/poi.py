@@ -20,6 +20,8 @@ Examples:
   poi.py "<street address or place name>" --region mx     # packs without a poi service: OSM restricted to that country
   poi.py "<compound name>"                                # no --region: sources of the pack whose keyword script matches (CN: Han characters)
   poi.py "<hotel name>" --city <city> --out pois.json && tiles.py sheet --points pois.json --zoom 18 --out pois_sheet.jpg
+  poi.py "Luxx" --region gb --with "Sibella"             # two names read in one photo: only places where both are within 300 m
+OSM results whose name doesn't carry the keyword are listed apart and not written (--any-name keeps them).
 
 Baidu Maps web place search requires a CAPTCHA, so the script doesn't use it; the Tencent and Amap APIs require a key, so it doesn't use them either.
 """
@@ -42,14 +44,29 @@ import regions  # noqa: E402
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 
+class _FailedLookup(list):
+    """Empty for library callers, distinguishable from a valid no-match in the CLI."""
+
+
 def _curl(url: str, proxy: str | None = None, ua: str = UA, timeout: int = 25) -> str:
-    cmd = ["curl", "-q", "-sS", "-m", str(timeout), "-A", ua, url]
+    cmd = ["curl", "-q", "-fsS", "-m", str(timeout), "-A", ua, url]
     cmd += curl_args(proxy)
     # Pages are UTF-8. Without encoding=, Chinese Windows decodes as GBK, and stdout is None when decoding fails
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(f"Request failed (curl exit code {r.returncode}): {r.stderr.strip()[:200]}", file=sys.stderr)
+        return ""
     return r.stdout
+
+
+def _coordinates(lat, lon):
+    try:
+        lat, lon = float(lat), float(lon)
+    except (ValueError, TypeError):
+        raise RuntimeError("Missing or unreadable POI coordinates") from None
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise RuntimeError("Invalid POI coordinates. Check the source and coordinate order.")
+    return lat, lon
 
 
 def search_so(kw: str, city: str | None, n: int, proxy: str | None = None) -> tuple[list[dict], list[dict]]:
@@ -59,16 +76,15 @@ def search_so(kw: str, city: str | None, n: int, proxy: str | None = None) -> tu
     raw = _curl("https://restapi.map.so.com/newapi?" + urllib.parse.urlencode(q), proxy=proxy)
     try:
         d = json.loads(raw)
-        if not isinstance(d, dict):
+        if (not isinstance(d, dict) or "error" in d
+                or not any(isinstance(d.get(k), list) for k in ("poi", "citysuggestion"))):
             raise json.JSONDecodeError("not an object", raw, 0)
     except json.JSONDecodeError:
         print(f"360 Maps did not return JSON: {raw[:120]}", file=sys.stderr)
-        return [], []
+        return _FailedLookup(), []
     rows = []
     for p in d.get("poi") or []:
-        if not p.get("x") or not p.get("y"):
-            continue
-        lat, lon = geo.gcj2wgs(float(p["y"]), float(p["x"]))
+        lat, lon = geo.gcj2wgs(*_coordinates(p.get("y"), p.get("x")))
         rows.append({"src": "so", "name": p.get("name", ""), "city": p.get("city", ""), "area": p.get("area", ""),
                      "address": p.get("address", ""), "type": p.get("cat_new_name") or p.get("type", ""),
                      "wgs": [round(lat, 6), round(lon, 6)]})
@@ -89,10 +105,38 @@ def search_osm(kw: str, city: str | None, n: int, proxy: str | None, country: st
             raise json.JSONDecodeError("not a list", raw, 0)
     except json.JSONDecodeError:
         print(f"Nominatim did not return JSON (check service availability with doctor.py --network): {raw[:120]}", file=sys.stderr)
-        return []
+        return _FailedLookup()
     return [{"src": "osm", "name": p.get("name") or p.get("display_name", "").split(",")[0],
              "city": "", "area": "", "address": p.get("display_name", ""), "type": f"{p.get('category')}/{p.get('type')}",
-             "wgs": [round(float(p["lat"]), 6), round(float(p["lon"]), 6)]} for p in d]
+             "wgs": [round(x, 6) for x in _coordinates(p.get("lat"), p.get("lon"))]} for p in d]
+
+
+def _fold(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t or "")
+    return re.sub(r"[^0-9a-z]+", " ", "".join(ch for ch in t if not unicodedata.combining(ch)).lower()).strip()
+
+
+def names_it(kw: str, row: dict) -> bool:
+    """Does the result's name carry every word (>= 3 letters) of a Latin-script keyword? Nominatim's free-text search returns
+    the nearest thing when the name isn't mapped ("Bella Italia" Manchester → a Wingstop, opus5 t05). Non-Latin keywords
+    (district + name with no spaces) are not checked."""
+    words = [w for w in _fold(kw).split() if len(w) >= 3]
+    if not words or re.search(r"[^\x00-\x7f]", re.sub(r"[\u00c0-\u024f]", "", kw)):
+        return True
+    name = _fold(row.get("name", ""))
+    return all(re.search(rf"\b{re.escape(w)}", name) for w in words)
+
+
+def colocated(rows: list[dict], others: list[dict], max_m: float) -> list[dict]:
+    """Rows with a result of the other name within max_m metres, each tagged with that neighbour: two names read in one photo
+    (opus5 bench2 t03: 'LUXX' and 'Sibella Shisha') fix a place where one name alone matched the wrong branch."""
+    out = []
+    for r in rows:
+        near = [o for o in others if geo.distance(r["wgs"], o["wgs"]) <= max_m]
+        if near:
+            out.append({**r, "with": near[0]["name"], "with_m": round(geo.distance(r["wgs"], near[0]["wgs"]))})
+    return out
 
 
 def search_sug(kw: str, proxy: str | None = None) -> list[dict]:
@@ -100,12 +144,15 @@ def search_sug(kw: str, proxy: str | None = None) -> list[dict]:
     try:
         d = json.loads(raw)
     except json.JSONDecodeError:
-        return []
+        return _FailedLookup()
+    if not isinstance(d, dict) or "error" in d or not isinstance(d.get("s"), list):
+        return _FailedLookup()
     out = []
     for s in d.get("s") or []:
         parts = s.split("$")
-        if len(parts) >= 4:
-            out.append({"src": "sug", "city": parts[0], "area": parts[1], "name": parts[3]})
+        if len(parts) < 4:
+            raise RuntimeError("Malformed Baidu suggestion. Check the service response.")
+        out.append({"src": "sug", "city": parts[0], "area": parts[1], "name": parts[3]})
     return out
 
 
@@ -137,6 +184,10 @@ def main() -> None:
     ap.add_argument("--country", help="Nominatim country code (default: the region pack's; without one, no restriction)")
     ap.add_argument("--proxy", default=os.environ.get("GEO_PROXY"), help=PROXY_HELP)
     ap.add_argument("--out", type=Path, help="write {name: [lat, lon]} (WGS84) for tiles.py mark / sheet")
+    ap.add_argument("--any-name", action="store_true", help="keep OSM results whose name doesn't carry the keyword (default: listed apart, not written)")
+    ap.add_argument("--with", dest="with_", action="append", default=[],
+                    help="another name read in the same photo: keep only results with a match of it within --with-m (repeatable)")
+    ap.add_argument("--with-m", type=float, default=300.0, help="max metres between the keyword's result and the --with name's")
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     svc = {}
     if args.region:
@@ -154,10 +205,14 @@ def main() -> None:
     args.sources = args.sources or svc.get("sources") or (by_script or {}).get("sources") or "osm"
     args.country = args.country if args.country is not None else svc.get("country", "")
 
-    src = set(args.sources.split(","))
+    src = {s.strip() for s in args.sources.split(",")}
+    if not src <= {"so", "osm", "sug"}:
+        ap.error("Unknown POI source. Use --sources so,osm,sug or a subset.")
     rows: list[dict] = []
     if "so" in src:
         so_rows, cities = search_so(args.keyword, args.city, args.limit, args.proxy)
+        if isinstance(so_rows, _FailedLookup):
+            raise RuntimeError("360 Maps lookup failed")
         if args.city and so_rows and not any(args.city in (r["city"] + r["area"] + r["address"]) for r in so_rows):
             print(f"Note: none of the 360 Maps results is in \"{args.city}\" — it doesn't recognize this city name and silently switched to another city. "
                   f"Pass a prefecture-level city or municipality to --city (e.g. 重庆 (Chongqing)), and put the district name in the keyword (e.g. \"<district> <name>\")")
@@ -166,9 +221,28 @@ def main() -> None:
             print("360 Maps: cities in China with same-name results (result count)")
             print("  " + ", ".join(f"{c['city']}({c['count']})" for c in cities[:30]))
     if "osm" in src:
-        rows += search_osm(args.keyword, args.city, args.limit, args.proxy, args.country)
+        osm = search_osm(args.keyword, args.city, args.limit, args.proxy, args.country)
+        if isinstance(osm, _FailedLookup):
+            raise RuntimeError("Nominatim lookup failed")
+        if not args.any_name:
+            off = [r for r in osm if not names_it(args.keyword, r)]
+            osm = [r for r in osm if names_it(args.keyword, r)]
+            if off:
+                print(f"Not named '{args.keyword}' (dropped; --any-name keeps them): "
+                      + "; ".join(f"{r['name'] or '?'} {r['wgs'][0]},{r['wgs'][1]}" for r in off[:8]))
+        rows += osm
+    for other in args.with_:
+        theirs = search_osm(other, args.city, max(args.limit, 40), args.proxy, args.country)
+        if isinstance(theirs, _FailedLookup):
+            raise RuntimeError("Nominatim lookup failed")
+        theirs = [r for r in theirs if args.any_name or names_it(other, r)]
+        before = len(rows)
+        rows = colocated(rows, theirs, args.with_m)
+        print(f"--with '{other}': {len(theirs)} results of it; {len(rows)}/{before} of '{args.keyword}' have one within {args.with_m:.0f} m")
     if "sug" in src:
         sug = search_sug(args.keyword, args.proxy)
+        if isinstance(sug, _FailedLookup):
+            raise RuntimeError("Baidu lookup failed")
         if sug:
             print("Baidu suggestions (no coordinates; only shows which districts have this name):")
             print("  " + "; ".join(f"{s['city']}{s['area']} {s['name']}" for s in sug[:15]))
@@ -180,7 +254,8 @@ def main() -> None:
     for i, r in enumerate(uniq, 1):
         label = f"{i:02d} {r['name']} {r['area']}".strip()
         pts[label] = r["wgs"]
-        print(f"  {label}  {r['wgs'][0]},{r['wgs'][1]}  [{r['src']}] {r['type']}  {r['address'][:60]}")
+        print(f"  {label}  {r['wgs'][0]},{r['wgs'][1]}  [{r['src']}] {r['type']}  {r['address'][:60]}"
+              + (f"  (+ {r['with']} at {r['with_m']} m)" if r.get("with") else ""))
     if not uniq:
         print("  None. Try another spelling (drop the \"小区/花园\" (compound/garden) suffix, add the district name), or use revimg.py --query to search the web for an address")
     if args.out:

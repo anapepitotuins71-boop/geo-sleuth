@@ -1,0 +1,8 @@
+usage: geo.py bearing [-h] p q
+
+positional arguments:
+  p
+  q
+
+options:
+  -h, --help  show this help message and exit

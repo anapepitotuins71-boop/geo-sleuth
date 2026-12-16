@@ -1,0 +1,168 @@
+service_integrity
+test_bad_coordinates_or_malformed_list (__main__.Integrity.test_bad_coordinates_or_malformed_list) ... ok
+test_baidu_error_despite_null_payload (__main__.Integrity.test_baidu_error_despite_null_payload) ... ok
+test_coverage_corrupt_row_not_cached (__main__.Integrity.test_coverage_corrupt_row_not_cached) ... ok
+test_failed_search_never_votes (__main__.Integrity.test_failed_search_never_votes) ... ok
+test_gsv_corrupt_success_body (__main__.Integrity.test_gsv_corrupt_success_body) ... ok
+test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) ... ok
+test_incomplete_sheet (__main__.Integrity.test_incomplete_sheet) ... ok
+test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) ... ok
+test_overpass_bad_cache (__main__.Integrity.test_overpass_bad_cache) ... ok
+test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) ... ok
+test_overpass_partial_not_reused_silently (__main__.Integrity.test_overpass_partial_not_reused_silently) ... ok
+test_refresh_failed_replace (__main__.Integrity.test_refresh_failed_replace) ... ok
+test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) ... ok
+test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) ... ok
+test_stale_cache_warns (__main__.Integrity.test_stale_cache_warns) ... ok
+test_transparent_tile_and_panorama (__main__.Integrity.test_transparent_tile_and_panorama) ... ok
+test_unknown_poi_source (__main__.Integrity.test_unknown_poi_source) ... ok
+test_wrong_size_render (__main__.Integrity.test_wrong_size_render) ... ok
+test_wrong_size_tile (__main__.Integrity.test_wrong_size_tile) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.103s
+
+OK
+net
+test_corrupt_cached_file_is_refetched (__main__.BaiduRenderCache.test_corrupt_cached_file_is_refetched) ... ok
+test_non_image_reply_is_not_cached (__main__.BaiduRenderCache.test_non_image_reply_is_not_cached) ... ok
+test_bad_file_cached_by_an_older_release_is_refetched (__main__.GsvRenderCache.test_bad_file_cached_by_an_older_release_is_refetched) ... ok
+test_error_page_is_not_cached_and_is_retried (__main__.GsvRenderCache.test_error_page_is_not_cached_and_is_retried) ... ok
+test_strict_render_raises_instead_of_returning_a_placeholder (__main__.GsvRenderCache.test_strict_render_raises_instead_of_returning_a_placeholder) ... ok
+test_error_objects_instead_of_lists_do_not_crash (__main__.PoiDedupe.test_error_objects_instead_of_lists_do_not_crash) ... Nominatim did not return JSON (check service availability with doctor.py --network): {"error": "rate limited"}
+360 Maps did not return JSON: [1, 2]
+ok
+test_same_place_from_two_sources_is_merged_and_far_namesakes_are_kept (__main__.PoiDedupe.test_same_place_from_two_sources_is_merged_and_far_namesakes_are_kept) ... ok
+test_unnamed_result_does_not_swallow_a_named_neighbour (__main__.PoiDedupe.test_unnamed_result_does_not_swallow_a_named_neighbour) ... ok
+test_direct_and_explicit_proxy_arguments (__main__.Proxy.test_direct_and_explicit_proxy_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.154s
+
+OK
+runtime
+test_both_browsers_missing_gives_install_fix (__main__.BrowserTests.test_both_browsers_missing_gives_install_fix) ... ok
+test_chromium_fallback_uses_same_route (__main__.BrowserTests.test_chromium_fallback_uses_same_route) ... ok
+test_explicit_direct_overrides_saved_browser_proxy (__main__.BrowserTests.test_explicit_direct_overrides_saved_browser_proxy) ... ok
+test_reverse_search_all_engines_get_selected_route (__main__.BrowserTests.test_reverse_search_all_engines_get_selected_route) ... ok
+test_disappearing_coverage_cache_is_refetched (__main__.CoverageTests.test_disappearing_coverage_cache_is_refetched) ... ok
+test_empty_tile_vs_failed_lookup (__main__.CoverageTests.test_empty_tile_vs_failed_lookup) ... ok
+test_failed_reply_is_not_cached (__main__.CoverageTests.test_failed_reply_is_not_cached) ... ok
+test_high_latitude_default_radius (__main__.CoverageTests.test_high_latitude_default_radius) ... ok
+test_radius_wider_than_one_tile (__main__.CoverageTests.test_radius_wider_than_one_tile) ... ok
+test_shared_coverage_tile_uses_one_fetch (__main__.CoverageTests.test_shared_coverage_tile_uses_one_fetch) ... ok
+test_targets_reports_failed_lookups (__main__.CoverageTests.test_targets_reports_failed_lookups) ... ok
+test_tile_range_stays_small (__main__.CoverageTests.test_tile_range_stays_small) ... ok
+test_auto_selection_order (__main__.DeviceTests.test_auto_selection_order) ... ok
+test_both_model_scripts_use_the_shared_helper (__main__.DeviceTests.test_both_model_scripts_use_the_shared_helper) ... ok
+test_explicit_override (__main__.DeviceTests.test_explicit_override) ... ok
+test_invalid_value_exits_with_one_line (__main__.DeviceTests.test_invalid_value_exits_with_one_line) ... ok
+test_unavailable_device_exits_instead_of_falling_back (__main__.DeviceTests.test_unavailable_device_exits_instead_of_falling_back) ... ok
+test_local_checks_do_not_probe_network_or_print_proxy_credentials (__main__.DoctorTests.test_local_checks_do_not_probe_network_or_print_proxy_credentials) ... ok
+test_probe_distinguishes_transport_failure_and_service_block (__main__.DoctorTests.test_probe_distinguishes_transport_failure_and_service_block) ... ok
+test_invalid_path_and_item_types_are_named (__main__.EvidenceSpecTests.test_invalid_path_and_item_types_are_named) ... ok
+test_invalid_spec_cli_exits_without_traceback (__main__.EvidenceSpecTests.test_invalid_spec_cli_exits_without_traceback) ... ok
+test_item_keys_and_panel_images (__main__.EvidenceSpecTests.test_item_keys_and_panel_images) ... ok
+test_map_without_georeference (__main__.EvidenceSpecTests.test_map_without_georeference) ... ok
+test_missing_files_are_reported_together (__main__.EvidenceSpecTests.test_missing_files_are_reported_together) ... ok
+test_missing_map_is_named_instead_of_key_error (__main__.EvidenceSpecTests.test_missing_map_is_named_instead_of_key_error) ... ok
+test_valid_spec (__main__.EvidenceSpecTests.test_valid_spec) ... ok
+test_first_available_font_is_used (__main__.FontTests.test_first_available_font_is_used) ... ok
+test_geo_font_is_tried_first (__main__.FontTests.test_geo_font_is_tried_first) ... ok
+test_windows_cjk_fonts_are_tried (__main__.FontTests.test_windows_cjk_fonts_are_tried) ... ok
+test_failure_categories (__main__.ImageLoadingTests.test_failure_categories) ... ok
+test_find_images_keeps_old_order_then_adds_new_formats (__main__.ImageLoadingTests.test_find_images_keeps_old_order_then_adds_new_formats) ... ok
+test_heic_decodes_and_keeps_metadata (__main__.ImageLoadingTests.test_heic_decodes_and_keeps_metadata) ... ok
+test_heif_failure_keeps_its_cause (__main__.ImageLoadingTests.test_heif_failure_keeps_its_cause) ... ok
+test_open_or_exit_is_one_line (__main__.ImageLoadingTests.test_open_or_exit_is_one_line) ... ok
+test_photo_scripts_exit_cleanly_on_raw_and_read_heic (__main__.ImageLoadingTests.test_photo_scripts_exit_cleanly_on_raw_and_read_heic) ... ok
+test_sniff_reads_content_not_suffix (__main__.ImageLoadingTests.test_sniff_reads_content_not_suffix) ... ok
+test_supported_formats_open_whatever_the_suffix (__main__.ImageLoadingTests.test_supported_formats_open_whatever_the_suffix) ... ok
+test_tiff_based_raw_is_rejected_by_content (__main__.ImageLoadingTests.test_tiff_based_raw_is_rejected_by_content)
+Structure of an iPhone ProRAW DNG: the first image is a full-size 8-bit preview marked reduced-resolution, ... ok
+test_all_visual_steps_failing_exits_nonzero_and_keeps_the_report (__main__.IntakeStatusTests.test_all_visual_steps_failing_exits_nonzero_and_keeps_the_report) ... ok
+test_disabled_step_is_not_a_failure (__main__.IntakeStatusTests.test_disabled_step_is_not_a_failure) ... ok
+test_heic_photo_runs_every_step_with_metadata_from_the_original (__main__.IntakeStatusTests.test_heic_photo_runs_every_step_with_metadata_from_the_original) ... ok
+test_ordinary_photo_uses_the_original (__main__.IntakeStatusTests.test_ordinary_photo_uses_the_original) ... ok
+test_oriented_photo_is_routed_through_an_upright_copy (__main__.IntakeStatusTests.test_oriented_photo_is_routed_through_an_upright_copy) ... ok
+test_partial_failure_is_reported_as_partial (__main__.IntakeStatusTests.test_partial_failure_is_reported_as_partial) ... ok
+test_unreadable_photo_exits_2_with_a_report (__main__.IntakeStatusTests.test_unreadable_photo_exits_2_with_a_report) ... ok
+test_all_unreadable_exits_with_one_line (__main__.MatchImageLoadingTests.test_all_unreadable_exits_with_one_line) ... ok
+test_heic_only_folder (__main__.MatchImageLoadingTests.test_heic_only_folder) ... ok
+test_missing_decoder_is_reported_as_such (__main__.MatchImageLoadingTests.test_missing_decoder_is_reported_as_such) ... ok
+test_mixed_folder_keeps_ids_aligned (__main__.MatchImageLoadingTests.test_mixed_folder_keeps_ids_aligned) ... ok
+test_unreadable_files_are_skipped_with_reasons (__main__.MatchImageLoadingTests.test_unreadable_files_are_skipped_with_reasons) ... ok
+test_all_poi_sources_forward_proxy (__main__.NetworkTests.test_all_poi_sources_forward_proxy) ... 360 Maps did not return JSON: {}
+ok
+test_baidu_near_forwards_proxy (__main__.NetworkTests.test_baidu_near_forwards_proxy) ... ok
+test_curl_reaches_direct_and_explicit_proxy_despite_ambient_settings (__main__.NetworkTests.test_curl_reaches_direct_and_explicit_proxy_despite_ambient_settings) ... ok
+test_intake_forwards_route_to_both_engines (__main__.NetworkTests.test_intake_forwards_route_to_both_engines) ... ok
+test_model_route_overrides_ambient_variables (__main__.NetworkTests.test_model_route_overrides_ambient_variables) ... ok
+test_route_precedence (__main__.NetworkTests.test_route_precedence) ... ok
+test_a_size_that_fits_neither_frame_is_flagged (__main__.OrientationTests.test_a_size_that_fits_neither_frame_is_flagged) ... ok
+test_all_eight_orientations_match_the_upright_control (__main__.OrientationTests.test_all_eight_orientations_match_the_upright_control) ... ok
+test_exif_altitude_below_sea_level_is_negative (__main__.OrientationTests.test_exif_altitude_below_sea_level_is_negative) ... ok
+test_exif_gives_the_upright_size_only_when_it_differs_in_frame (__main__.OrientationTests.test_exif_gives_the_upright_size_only_when_it_differs_in_frame) ... ok
+test_fit_sheet_draws_old_ridge_records_on_the_stored_pixels (__main__.OrientationTests.test_fit_sheet_draws_old_ridge_records_on_the_stored_pixels) ... ok
+test_frames_are_read_from_the_record_not_guessed_from_the_size (__main__.OrientationTests.test_frames_are_read_from_the_record_not_guessed_from_the_size) ... ok
+test_heif_is_not_rotated_again (__main__.OrientationTests.test_heif_is_not_rotated_again)
+libheif applies irot/imir itself and pillow-heif resets the EXIF tag; the HEIF spec says EXIF orientation is ... ok
+test_imgprep_crops_use_the_upright_frame (__main__.OrientationTests.test_imgprep_crops_use_the_upright_frame) ... ok
+test_jpeg_orientations_match_within_compression_noise (__main__.OrientationTests.test_jpeg_orientations_match_within_compression_noise) ... ok
+test_legacy_pose_specs_solve_in_the_stored_frame (__main__.OrientationTests.test_legacy_pose_specs_solve_in_the_stored_frame)
+Re-running an old input spec must preserve its overlay, not just reading an old solved pose.json. ... ok
+test_match_query_and_candidates_use_the_upright_frame (__main__.OrientationTests.test_match_query_and_candidates_use_the_upright_frame) ... ok
+test_new_pose_specs_solve_in_the_upright_frame (__main__.OrientationTests.test_new_pose_specs_solve_in_the_upright_frame) ... ok
+test_normal_photo_is_returned_untouched (__main__.OrientationTests.test_normal_photo_is_returned_untouched) ... ok
+test_old_pose_records_draw_as_they_did (__main__.OrientationTests.test_old_pose_records_draw_as_they_did)
+A pose.json from before #29 has no frame: its points were drawn on the stored pixels, and still are. Covers the ... ok
+test_pose_overlay_uses_the_upright_frame (__main__.OrientationTests.test_pose_overlay_uses_the_upright_frame) ... ok
+test_pose_solve_records_the_frame_of_its_points (__main__.OrientationTests.test_pose_solve_records_the_frame_of_its_points) ... ok
+test_spacing_warns_when_an_old_ridge_meets_upright_columns (__main__.OrientationTests.test_spacing_warns_when_an_old_ridge_meets_upright_columns) ... ok
+test_terrain_ridge_points_and_overlay_use_the_upright_frame (__main__.OrientationTests.test_terrain_ridge_points_and_overlay_use_the_upright_frame) ... ok
+test_bbox_empty_is_trusted (__main__.OverpassMirrorTests.test_bbox_empty_is_trusted) ... ok
+test_confirmed_empty_cache_is_reused_without_leaking_cache_metadata (__main__.OverpassMirrorTests.test_confirmed_empty_cache_is_reused_without_leaking_cache_metadata) ... ok
+test_empty_admin_level_inside_a_relation_needs_a_second_mirror (__main__.OverpassMirrorTests.test_empty_admin_level_inside_a_relation_needs_a_second_mirror) ... ok
+test_empty_confirmed_by_two_mirrors_is_cached (__main__.OverpassMirrorTests.test_empty_confirmed_by_two_mirrors_is_cached) ... ok
+test_empty_from_one_mirror_is_checked_on_another (__main__.OverpassMirrorTests.test_empty_from_one_mirror_is_checked_on_another) ... ok
+test_error_remark_not_cached (__main__.OverpassMirrorTests.test_error_remark_not_cached) ... ok
+test_failure_names_every_mirror (__main__.OverpassMirrorTests.test_failure_names_every_mirror) ... No Overpass mirror returned a result, retrying in 15 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+No Overpass mirror returned a result, retrying in 30 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+ok
+test_legacy_empty_area_cache_is_rechecked_and_replaced (__main__.OverpassMirrorTests.test_legacy_empty_area_cache_is_rechecked_and_replaced) ... Rechecking an old empty area cache against the mirrors
+ok
+test_tls_failure_resends_the_same_post_without_curl (__main__.OverpassMirrorTests.test_tls_failure_resends_the_same_post_without_curl)
+Windows 10's Schannel curl has no TLS 1.3, which overpass-api.de requires, so curl exits 35 before any HTTP. ... /usr/lib/python3.14/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 504: 'Gateway Timeout'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_unconfirmed_empty_is_returned_but_not_cached (__main__.OverpassMirrorTests.test_unconfirmed_empty_is_returned_but_not_cached) ... Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+ok
+test_unconfirmed_refresh_does_not_turn_legacy_cache_into_confirmed_empty (__main__.OverpassMirrorTests.test_unconfirmed_refresh_does_not_turn_legacy_cache_into_confirmed_empty) ... Rechecking an old empty area cache against the mirrors
+Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+Rechecking an old empty area cache against the mirrors
+ok
+test_zero_area_count_needs_a_second_mirror (__main__.OverpassMirrorTests.test_zero_area_count_needs_a_second_mirror) ... ok
+test_cli_exits_2_naming_each_unreadable_input (__main__.RevimgInputTests.test_cli_exits_2_naming_each_unreadable_input) ... ok
+test_cli_with_only_unreadable_inputs_starts_no_browser (__main__.RevimgInputTests.test_cli_with_only_unreadable_inputs_starts_no_browser) ... ok
+test_names_are_unique_without_regard_to_case (__main__.RevimgInputTests.test_names_are_unique_without_regard_to_case) ... ok
+test_same_stems_upload_their_own_pixels (__main__.RevimgInputTests.test_same_stems_upload_their_own_pixels) ... ok
+test_unreadable_inputs_are_reported_and_not_uploaded (__main__.RevimgInputTests.test_unreadable_inputs_are_reported_and_not_uploaded) ... ok
+test_frontmatter_meets_agent_skills_spec (__main__.SkillMetadataTests.test_frontmatter_meets_agent_skills_spec) ... ok
+test_lookup_replies (__main__.StreetViewTests.test_lookup_replies) ... ok
+test_native_upright_photos_are_used_as_they_are (__main__.WorkingCopyTests.test_native_upright_photos_are_used_as_they_are) ... ok
+test_oriented_jpeg_gets_an_upright_png_with_its_exif (__main__.WorkingCopyTests.test_oriented_jpeg_gets_an_upright_png_with_its_exif) ... ok
+test_revimg_uploads_a_compatible_copy_only_when_needed (__main__.WorkingCopyTests.test_revimg_uploads_a_compatible_copy_only_when_needed) ... ok
+test_unreadable_photo_raises (__main__.WorkingCopyTests.test_unreadable_photo_raises) ... ok
+test_webp_and_heic_get_a_copy (__main__.WorkingCopyTests.test_webp_and_heic_get_a_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 98 tests in 44.001s
+
+OK
+# Step 1 report: photo.jpg
+
+Total time 2s; per step: measure 0.6s, exif 0.4s, variants 0.4s, edges 1.7s, rev-baidu 0.0s, rev-yandex 0.0s
+
+Next: `board.py ingest /tmp/tmp7oe61yg5/out/intake.json` records the 0 clues below on the board (and applies the lookups); then record what you see (`clue`), list the candidates in full first (`children`), then rank.
+
+-> /tmp/tmp7oe61yg5/out/intake.md (read this)

@@ -1,0 +1,27 @@
+usage: regions.py [-h] {list,show,lint} ...
+
+Region packs: country-specific clues, lookup tables and service preferences, kept out of the core.
+
+A pack is a folder regions/<cc>/ (cc = ISO 3166-1 alpha-2, lower case) holding only data and documents:
+  region.json   manifest: names, admin levels, lookup tables, preferred services, tips (format: regions/README.md)
+  clues.md      clue entries in the shared entry format
+  data/*.json   lookup tables in the shared prefix-table format
+  tests.json    lookup cases: input → expected matches
+Packs never contain code. The core scripts read the manifest; a lookup kind a pack doesn't declare is reported as unsupported, never answered from another country's table.
+
+  list              installed packs: code, name, status, lookups, clue entries
+  show <cc>         one pack's card: lookups, services, tips, and a one-line index of its clue entries with line numbers
+  lint [cc ...]     check packs against the contract (manifest, sources, entry fields, no code, tests); exit 1 on errors
+
+Extra pack folders (private packs, tests) can be added with orbis-terrae_REGIONS=<dir>[:<dir>...]; a pack there overrides a bundled pack with the same code.
+
+Examples:
+  regions.py list
+  regions.py show cn
+  regions.py lint
+
+positional arguments:
+  {list,show,lint}
+
+options:
+  -h, --help        show this help message and exit

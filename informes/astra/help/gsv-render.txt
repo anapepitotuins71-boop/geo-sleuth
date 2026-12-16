@@ -1,0 +1,18 @@
+usage: gsv.py render [-h] [--proxy PROXY] [--cache CACHE] --heading HEADING
+                     [--pitch PITCH] [--fov FOV] [--width WIDTH]
+                     [--height HEIGHT] --out OUT
+                     id
+
+positional arguments:
+  id
+
+options:
+  -h, --help         show this help message and exit
+  --proxy PROXY      can go before or after the subcommand
+  --cache CACHE
+  --heading HEADING
+  --pitch PITCH      positive = looking up
+  --fov FOV          horizontal field of view
+  --width WIDTH
+  --height HEIGHT
+  --out OUT

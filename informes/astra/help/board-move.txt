@@ -1,0 +1,8 @@
+usage: board.py move [-h] --parent PARENT name
+
+positional arguments:
+  name
+
+options:
+  -h, --help       show this help message and exit
+  --parent PARENT

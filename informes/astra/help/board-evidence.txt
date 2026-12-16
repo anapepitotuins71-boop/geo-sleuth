@@ -1,0 +1,13 @@
+usage: board.py evidence [-h] --clue CLUE [--for FOR_] [--against AGAINST]
+                         [--why WHY] [--file FILE] [--command COMMAND_]
+
+options:
+  -h, --help          show this help message and exit
+  --clue CLUE
+  --for FOR_          name:likelihood_ratio (>1), repeatable; name alone
+                      defaults to 3
+  --against AGAINST   name:likelihood_ratio (<1), repeatable; name alone
+                      defaults to 1/3
+  --why WHY
+  --file FILE
+  --command COMMAND_  the command that produced this evidence

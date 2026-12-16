@@ -1,0 +1,21 @@
+usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]
+
+Maintainer tool: re-fetch the bundled lookup tables from their sources and rewrite them in the shared formats.
+
+Global tables go to data/; the China pack's tables go to regions/cn/data/ in the prefix-table and admin-table formats (regions/README.md).
+Lookups never call this; they read the JSON only. Contributed packs ship their data with `_meta.source` and don't need a parser here.
+
+  refresh.py [table|all]       tables: calling_codes driving_side territories cn/admin cn/plates cn/area_codes
+  refresh.py all --from-dir D  parse already-downloaded source files instead of fetching (names in LOCAL_NAMES)
+
+cn/plates and cn/area_codes resolve place names against cn/admin, so refresh cn/admin first (all does).
+
+positional arguments:
+  table                all or one of calling_codes, driving_side, territories,
+                       cn/admin, cn/plates, cn/area_codes
+
+options:
+  -h, --help           show this help message and exit
+  --proxy PROXY        proxy URL or 'direct'
+  --from-dir FROM_DIR  directory of already-downloaded source files (for
+                       development)

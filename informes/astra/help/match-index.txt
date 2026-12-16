@@ -1,0 +1,9 @@
+usage: match.py index [-h] --images IMAGES [--method {dino,clip}] --out OUT
+                      [--proxy PROXY]
+
+options:
+  -h, --help            show this help message and exit
+  --images IMAGES
+  --method {dino,clip}
+  --out OUT
+  --proxy PROXY

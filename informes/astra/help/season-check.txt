@@ -1,0 +1,15 @@
+usage: season.py check [-h] --at AT [--year YEAR]
+                       [--regime {temperate,mediterranean}]
+                       [--month {1,2,3,4,5,6,7,8,9,10,11,12}]
+                       --cue {snow,bare-trees,leaf-out,full-leaf,autumn-colour,blossom,harvest,green-crops,dry-grass,short-days-low-sun,green-grass,green-shoots-in-dry-grass}
+
+options:
+  -h, --help            show this help message and exit
+  --at AT               lat,lon (the latitude drives everything)
+  --year YEAR
+  --regime {temperate,mediterranean}
+                        climate regime for the grass/crop cues: mediterranean
+                        = dry summer, green winter
+  --month {1,2,3,4,5,6,7,8,9,10,11,12}
+                        1-12; without it, ranks all months
+  --cue {snow,bare-trees,leaf-out,full-leaf,autumn-colour,blossom,harvest,green-crops,dry-grass,short-days-low-sun,green-grass,green-shoots-in-dry-grass}

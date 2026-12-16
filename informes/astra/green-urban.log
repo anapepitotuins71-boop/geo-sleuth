@@ -1,0 +1,19 @@
+.................1 lines (0 skipped by --skip-tag), 4 sample points
+..........
+----------------------------------------------------------------------
+Ran 27 tests in 3.045s
+
+OK
+........Skipping Beni: its ISO 3166-2 code BO-B is not in QQ
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping Outside: QQ admin table places it outside North
+..Skipping Outside: QQ admin table places it outside North
+.Skipping Across: its ISO 3166-2 code ZZ-1 is not in QQ
+.Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in GP
+Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in AX
+..............
+----------------------------------------------------------------------
+Ran 29 tests in 0.311s
+
+OK

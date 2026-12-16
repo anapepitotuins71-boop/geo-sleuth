@@ -1,0 +1,39 @@
+usage: terrain.py view [-h] --at AT [--height HEIGHT | --alt ALT]
+                       --heading HEADING [--hfov HFOV] [--range RANGE]
+                       [--zoom ZOOM] [--width WIDTH] [--near NEAR] --out OUT
+                       [--allow-missing] [--pitch PITCH] [--vfov VFOV]
+                       [--photo PHOTO] [--roll ROLL] [--overlay]
+
+options:
+  -h, --help         show this help message and exit
+  --at AT            candidate camera position lat,lon (WGS84)
+  --height HEIGHT    height above ground m (for a shot from a building, use
+                     floor × 3)
+  --alt ALT          absolute altitude m (for aerial and mountaintop camera
+                     positions)
+  --heading HEADING  compass bearing of the frame center
+  --hfov HFOV        horizontal field of view; phone main camera about 65
+                     landscape, about 50 portrait
+  --range RANGE      how far to look (m)
+  --zoom ZOOM        elevation tile zoom level, 12 ≈ 25–30 m per cell
+  --width WIDTH
+  --near NEAR        how near to start sampling, m; if spiky false ridgelines
+                     appear up close, raise to 150–300
+  --out OUT
+  --allow-missing    fill tiles that still fail after retries as missing
+                     (skipped in scan/fit, see-through in view/profile)
+                     instead of exiting; default: any failed tile is an error,
+                     because treating it as 0 m silently fakes sea-level
+                     terrain
+  --pitch PITCH      pitch of the frame center, looking up is positive: a
+                     photo whose horizon sits below its middle was shot
+                     looking up (positive pitch)
+  --vfov VFOV        vertical field of view; default derived from hfov for a
+                     3:2 frame
+  --photo PHOTO      scale the photo to the same width and place it above the
+                     render for comparison
+  --roll ROLL        frame roll angle (clockwise positive), for downward shots
+                     from tall buildings and handheld tilt
+  --overlay          also output a separate image: draw the synthetic skyline
+                     (red line) directly on the photo with the same
+                     heading/pitch/field of view

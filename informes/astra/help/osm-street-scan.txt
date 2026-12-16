@@ -1,0 +1,36 @@
+usage: osm.py street-scan [-h] --bearing BEARING
+                          [--right {building,empty,any}]
+                          [--left {building,empty,any}] [--band BAND]
+                          [--clear CLEAR] [--ahead AHEAD]
+                          [--min-area MIN_AREA] [--look LOOK] [--types TYPES]
+                          [--anywhere] [--every EVERY] [--proxy PROXY]
+                          [--cache CACHE] [--bbox BBOX] [--area AREA]
+                          [--out OUT] [--limit LIMIT]
+
+options:
+  -h, --help            show this help message and exit
+  --bearing BEARING     bearing range of the street the camera looks down,
+                        e.g. 320:80 (may cross north)
+  --right {building,empty,any}
+                        right side of the street
+  --left {building,empty,any}
+                        left side of the street
+  --band BAND           'building' test band: lateral distance from the street
+                        centerline, m
+  --clear CLEAR         'empty' test band: no building may be in this lateral
+                        range, m
+  --ahead AHEAD         how far ahead along the street to look, m
+  --min-area MIN_AREA   minimum footprint m² required for 'building'
+  --look LOOK           how many meters ahead are used to compute the street
+                        bearing
+  --types TYPES
+  --anywhere            the camera isn't necessarily at an intersection: try
+                        every --every meters along the street
+  --every EVERY
+  --proxy PROXY         can also go after the subcommand
+  --cache CACHE
+  --bbox BBOX           south,west,north,east
+  --area AREA           OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu
+                        Province), "深圳市" (Shenzhen)
+  --out OUT             write {name:[lat,lon]}
+  --limit LIMIT         max rows printed to the terminal

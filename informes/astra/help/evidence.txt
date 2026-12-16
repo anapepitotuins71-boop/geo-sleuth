@@ -1,0 +1,29 @@
+usage: evidence.py [-h] --out OUT spec
+
+Make the evidence image: mark the camera position, heading wedge and key features on satellite imagery, with street-view comparison panels below.
+
+Input is a JSON spec file:
+{
+  "map": "area.jpg",                         # required: output of tiles.py fetch (needs the same-name .json next to it)
+  "crop": [x0, y0, x1, y1],                  # optional, crop in original-image pixels
+  "width": 1280,                             # output width
+  "camera": [lat, lon],
+  "heading": 52, "hfov": 54, "range_m": 560, # heading wedge
+  "labels": [{"at": [lat, lon], "text": "Xinghe Twin Towers", "color": "#ffdd55", "dx": 0, "dy": 0}],
+  "lines":  [{"from": [lat, lon], "bearing": 47, "length_m": 75, "color": "#00ffff"}],
+  "panels": [{"image": "sv1.jpg", "caption": "Street view: same road, looking northeast"}]
+}
+
+All coordinates are WGS84, and the map must be WGS84-aligned imagery as tiles.py fetches it. A GCJ-02 mosaic
+(Amap and other Chinese road maps) shifts every mark by several hundred meters in China; use tiles.py imagery
+instead. Convert GCJ-02 input coordinates to WGS84 with geo.py convert --from gcj --to wgs. Paths are relative
+to the spec file.
+
+Example: evidence.py spec.json --out evidence.jpg
+
+positional arguments:
+  spec
+
+options:
+  -h, --help  show this help message and exit
+  --out OUT

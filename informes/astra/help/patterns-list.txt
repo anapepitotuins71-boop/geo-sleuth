@@ -1,0 +1,5 @@
+usage: patterns.py list [-h] [--category CATEGORY]
+
+options:
+  -h, --help           show this help message and exit
+  --category CATEGORY

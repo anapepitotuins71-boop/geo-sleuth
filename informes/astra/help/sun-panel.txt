@@ -1,0 +1,8 @@
+usage: sun.py panel [-h] --facing FACING [--tilt TILT]
+
+options:
+  -h, --help       show this help message and exit
+  --facing FACING  compass bearing ° the panel faces (use compass / facing to
+                   turn what you see into a bearing)
+  --tilt TILT      tilt from horizontal ° (flat = 0, vertical = 90); estimate
+                   from the side view

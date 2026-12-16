@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_revimg_does_not_claim_previous_screenshot (__main__.Integrity.test_revimg_does_not_claim_previous_screenshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 298, in test_revimg_does_not_claim_previous_screenshot
+    self.assertFalse(row.get("screenshot"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/tmphud1tjqs/q01_bing.png' is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (failures=1)

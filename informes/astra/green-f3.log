@@ -1,0 +1,10 @@
+test_a_given_horizon_row_is_used (__main__.Survey.test_a_given_horizon_row_is_used) ... ok
+test_distances_shrink_toward_the_camera (__main__.Survey.test_distances_shrink_toward_the_camera) ... ok
+test_isolated_transition_is_not_level_evidence (__main__.Survey.test_isolated_transition_is_not_level_evidence) ... ok
+test_no_horizon_means_no_invented_distances (__main__.Survey.test_no_horizon_means_no_invented_distances) ... ok
+test_open_horizon_gives_a_table_in_every_unit_and_names_its_assumptions (__main__.Survey.test_open_horizon_gives_a_table_in_every_unit_and_names_its_assumptions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.489s
+
+OK

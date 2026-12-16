@@ -54,6 +54,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import hashlib
 from _net import PROXY_HELP
 import json
 import math
@@ -66,6 +67,7 @@ from datetime import datetime
 from pathlib import Path
 
 import regions
+from geo import wrap_lon
 
 HERE = Path(__file__).parent
 # uv run writes its own path into the UV env var: call child scripts with it, so uv is found even when it isn't on PATH (e.g. just installed, terminal not reopened)
@@ -81,6 +83,129 @@ COVERS_MIN = 0.5  # --covers must cover at least this fraction of the candidate'
 STATUS = ["observed", "read", "inferred", "computed"]
 # Likelihood ratio caps: inferences can only rank; only text read and computed results can move the score a lot
 LR_CAP = {"inferred": 3.0, "observed": 5.0, "read": 50.0, "computed": 50.0}
+
+
+def _weakest(b: dict, kid: str) -> tuple[str, str]:
+    """(status, clue id) of the weakest link among a clue and what it --depends on: a computed result that only means
+    something together with an observed detail is worth no more than the observation."""
+    best, seen, todo = (b["clues"][kid]["status"], kid), set(), [kid]
+    while todo:
+        k = todo.pop()
+        if k in seen or k not in b["clues"]:
+            continue
+        seen.add(k)
+        st = b["clues"][k]["status"]
+        if LR_CAP.get(st, 50.0) < LR_CAP.get(best[0], 50.0):
+            best = (st, k)
+        todo += b["clues"][k].get("depends", [])
+    return best
+
+
+COVERAGE_ONLY = {"search-miss", "search-failed"}
+
+
+def _digest(path):
+    if not path:
+        return None
+    try:
+        p = Path(path)
+        if not p.is_file() or not p.stat().st_size:
+            return None
+        h = hashlib.sha256()
+        with p.open("rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except OSError:
+        return None
+
+
+def _stamp_file(record):
+    if record.get("file"):
+        digest = _digest(record["file"])
+        if digest:
+            record["sha256"] = digest
+            record["file"] = str(Path(record["file"]).absolute())
+        else:
+            print(f"Warning: cannot fingerprint {record['file']}. Supply a readable nonempty file.", file=sys.stderr)
+
+
+def _provenance(b):
+    """Connect declared causes and identical content, including renamed copies on older boards."""
+    labels, files, changed, unreadable = {}, {}, set(), set()
+    parent = {k: k for k in b["clues"]}
+
+    def root(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    def link(k, key):
+        first = labels.setdefault(key, k)
+        parent[root(k)] = root(first)
+
+    def visit(k, record):
+        path = record.get("file")
+        if not path:
+            return
+        if path not in files:
+            files[path] = _digest(path)
+        current, saved = files[path], record.get("sha256")
+        if saved and saved != current:
+            changed.add(k)
+        if not current:
+            unreadable.add(k)
+        for value in (saved, current):
+            if value:
+                link(k, ("sha256", value))
+
+    for k, c in b["clues"].items():
+        for tag in ("group", "origin"):
+            if c.get(tag):
+                link(k, (tag, " ".join(c[tag].casefold().split())))
+        visit(k, c)
+    for e in b.get("evidence", []):
+        visit(e["clue"], e)
+    groups = {}
+    for k in parent:
+        groups.setdefault(root(k), []).append(k)
+    shared = [ks for ks in groups.values() if len(ks) > 1]
+    return {"shared": shared, "changed": sorted(changed), "unreadable": sorted(unreadable), "files": files}
+
+
+def cmd_provenance(args, p):
+    report = _provenance(_load(p))
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False))
+        return
+    for path, digest in report["files"].items():
+        print(f"{digest or 'unreadable'}  {path}")
+    for key in ("shared", "changed", "unreadable"):
+        print(f"{key}: {report[key]}")
+    if not report["files"]:
+        print("No files to compare. Declare known common facts with clue --origin.")
+
+
+def _group_once(b: dict, ev: list[dict], groups=None) -> tuple[list[dict], dict[str, int]]:
+    """Evidence from clues of one --group (one cause: the same climate, the same builder) counts once per candidate:
+    the entry with the largest |log lr| stands for the group. Returns the kept entries and {group: entries collapsed}."""
+    keep, best, dropped = [], {}, {}
+    for e in ev:
+        g = (groups or {}).get(e["clue"]) or b["clues"].get(e["clue"], {}).get("group")
+        if not g:
+            keep.append(e)
+        elif g not in best or abs(math.log(max(e["lr"], 1e-9))) > abs(math.log(max(best[g]["lr"], 1e-9))):
+            if g in best:
+                dropped[g] = dropped.get(g, 0) + 1
+            best[g] = e
+        else:
+            dropped[g] = dropped.get(g, 0) + 1
+    return keep + list(best.values()), dropped
+
+
+def _falsify_texts(b: dict, name: str) -> list[str]:
+    return [f["text"] if isinstance(f, dict) else f for f in b["falsify"].get(name, [])]
 INGEST_SCRIPT_KINDS = ("script", "language", "letters")   # ingest clue kinds that read the writing system, as script patterns do
 GLOBAL_KINDS = ("calling-code", "driving-side", "territories")   # clues.py tables in data/, not region packs
 CHEAP_OPS = [
@@ -146,9 +271,17 @@ def _run(cmd: list[str], live: bool = False) -> subprocess.CompletedProcess:
                           stderr=None if live else subprocess.PIPE, env={**os.environ, "PYTHONUTF8": "1"})
 
 
+def _east(w: float, e: float) -> float:
+    return e + 360 if w - e > 180 else e
+
+
+def _mid_lon(bb) -> float:
+    return wrap_lon((bb[1] + _east(bb[1], bb[3])) / 2)
+
+
 def _bbox_km2(bb: list[float]) -> float:
     s, w, n, e = bb
-    return abs(n - s) * 110.574 * abs(e - w) * 111.320 * math.cos(math.radians((s + n) / 2))
+    return abs(n - s) * 110.574 * abs(_east(w, e) - w) * 111.320 * math.cos(math.radians((s + n) / 2))
 
 
 def _pages(bb: list[float], zoom: int, cell: int, cols: int) -> int:
@@ -156,7 +289,7 @@ def _pages(bb: list[float], zoom: int, cell: int, cols: int) -> int:
     mpp = 156543.03392 * math.cos(math.radians((s + n) / 2)) / 2 ** zoom
     step = cell * mpp * 0.9
     r = max(1, math.ceil((n - s) * 110574 / step))
-    c = max(1, math.ceil((e - w) * 111320 * math.cos(math.radians((s + n) / 2)) / step))
+    c = max(1, math.ceil((_east(w, e) - w) * 111320 * math.cos(math.radians((s + n) / 2)) / step))
     return math.ceil(r * c / (cols * cols))
 
 
@@ -217,6 +350,8 @@ def _inherited(b: dict, name: str, own_clues: set[str], parents: dict[str, str] 
 def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
     rows = []
     parents = _parents(b)
+    audit = _provenance(b)
+    groups = {kid: b["clues"][ks[0]].get("group") or "shared " + ks[0] for ks in audit["shared"] for kid in ks}
     for name, c in b["candidates"].items():
         if c["level"] != level:
             continue
@@ -226,13 +361,15 @@ def _scores(b: dict, level: str, prior_by: str) -> list[dict]:
         logit = math.log(prior) + math.log(max(c.get("prior", 1.0), 1e-9))
         ev = [e for e in b["evidence"] if e["candidate"] == name]
         ev += _inherited(b, name, {e["clue"] for e in ev}, parents)
+        ev = [e for e in ev if e["clue"] not in audit["changed"] and b["clues"][e["clue"]].get("kind") not in COVERAGE_ONLY]
+        ev, collapsed = _group_once(b, ev, groups)
         for e in ev:
             logit += math.log(max(e["lr"], 1e-9))
         rows.append({"name": name, "logit": logit, "n_ev": len(ev),
                      "n_verified": sum(1 for e in ev if b["clues"][e["clue"]]["status"] in ("read", "computed")),
                      # verified evidence *for* it: verified opposition that happens to be milder than the others' isn't support
                      "n_support": sum(1 for e in ev if e["lr"] > 1 and b["clues"][e["clue"]]["status"] in ("read", "computed")),
-                     "excluded": c.get("status") == "excluded", "c": c, "ev": ev})
+                     "excluded": c.get("status") == "excluded", "c": c, "ev": ev, "collapsed": collapsed})
     open_rows = [r for r in rows if not r["excluded"]]
     if open_rows:
         m = max(r["logit"] for r in open_rows)
@@ -349,7 +486,7 @@ def cmd_country(args, p: Path) -> None:
 
 def _bbox_around(lat: float, lon: float, r: float) -> list[float]:
     dy, dx = r / 110574, r / (111320 * math.cos(math.radians(lat)))
-    return [round(lat - dy, 6), round(lon - dx, 6), round(lat + dy, 6), round(lon + dx, 6)]
+    return [round(lat - dy, 6), round(wrap_lon(lon - dx), 6), round(lat + dy, 6), round(wrap_lon(lon + dx), 6)]
 
 
 def _coords(g) -> list[tuple[float, float]]:
@@ -377,7 +514,7 @@ def _read_from(path: Path, radius: float) -> list[tuple[str, dict]]:
             bb = v.get("bbox")
             c = v.get("center") or ([v["lat"], v["lon"]] if "lat" in v and "lon" in v else None)
             if bb:
-                rows.append((name, {"center": c or [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2], "bbox": bb}))
+                rows.append((name, {"center": c or [(bb[0] + bb[2]) / 2, _mid_lon(bb)], "bbox": bb}))
             elif c:
                 rows.append((name, {"center": c, "bbox": _bbox_around(float(c[0]), float(c[1]), radius)}))
             else:
@@ -394,9 +531,13 @@ def _read_from(path: Path, radius: float) -> list[tuple[str, dict]]:
             lons, lats = [q[0] for q in pts], [q[1] for q in pts]
             name = pr.get("name") or f"{pr.get('@id') or pr.get('id') or f'#{i}'}"
             bb = [min(lats), min(lons), max(lats), max(lons)]
+            if bb[3] - bb[1] > 180:
+                shifted = [v % 360 for v in lons]
+                if max(shifted) - min(shifted) < 180:
+                    bb[1], bb[3] = wrap_lon(min(shifted)), wrap_lon(max(shifted))
             if len(pts) == 1:
                 bb = _bbox_around(lats[0], lons[0], radius)
-            rows.append((name, {"center": [round((bb[0] + bb[2]) / 2, 6), round((bb[1] + bb[3]) / 2, 6)],
+            rows.append((name, {"center": [round((bb[0] + bb[2]) / 2, 6), round(_mid_lon(bb), 6)],
                                 "bbox": [round(v, 6) for v in bb]}))
     elif isinstance(d, dict):
         for name, v in d.items():
@@ -564,15 +705,28 @@ def cmd_clue(args, p: Path) -> None:
         if not output or not Path(output).is_file():
             sys.exit("--resolves requires --file pointing to an existing computed output file")
         output = str(Path(output).resolve())
+    depends = list(dict.fromkeys(getattr(args, "depends", None) or []))
+    unknown = [k for k in depends if k not in b["clues"]]
+    if unknown:
+        sys.exit(f"Unknown clues in --depends: {', '.join(unknown)}")
     kind = _clue_kind(args.kind)
     b["clues"][kid] = {"text": args.text, "kind": kind, "status": args.status, "file": output,
                        "source": args.source or "", "used": False}
+    _stamp_file(b["clues"][kid])
+    if getattr(args, "origin", None):
+        b["clues"][kid]["origin"] = args.origin.strip()
     if resolves:
         b["clues"][kid]["resolves"] = resolves
+    if depends:
+        b["clues"][kid]["depends"] = depends
+    if getattr(args, "group", None):
+        b["clues"][kid]["group"] = args.group
     _log(b, f"clue {kid} [{kind}/{args.status}] {args.text}" + (f"; resolves {', '.join(resolves)}" if resolves else ""))
     _save(p, b)
-    cap = LR_CAP[args.status]
-    print(f"{kid} recorded. Status {args.status}: likelihood ratio cap {cap:g}" + (", can only rank, can't exclude" if args.status in ("inferred", "observed") else ", usable for exclude (still needs a computed file)"))
+    st, via = _weakest(b, kid)
+    cap = LR_CAP[st]
+    print(f"{kid} recorded. Status {args.status}" + (f" (depends on {st} {via})" if via != kid else "") + f": likelihood ratio cap {cap:g}"
+          + (", can only rank, can't exclude" if st in ("inferred", "observed") else ", usable for exclude (still needs a computed file)"))
 
 
 def _parse_lr(items: list[str] | None, default: float | None) -> list[tuple[str, float]]:
@@ -597,6 +751,7 @@ def _put_evidence(b: dict, rec: dict) -> dict | None:
     old = next((e for e in b["evidence"] if (e["clue"], e["candidate"]) == key), None)
     if old is not None:
         previous = dict(old)
+        old.pop("sha256", None)
         old.update(rec)
         b["evidence"] = [e for e in b["evidence"] if e is old or (e["clue"], e["candidate"]) != key]
         return previous
@@ -610,7 +765,10 @@ def cmd_evidence(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}; run `board.py clue` first")
     cl = b["clues"][args.clue]
-    cap = LR_CAP[cl["status"]]
+    if cl.get("kind") in COVERAGE_ONLY:
+        sys.exit("Search logs describe coverage only. Record an independent observation before scoring or excluding.")
+    st, via = _weakest(b, args.clue)
+    cap = LR_CAP[st]
     fors, againsts = _parse_lr(args.for_, 3.0), _parse_lr(args.against, 1 / 3)
     # The direction is in the flag: --against X:4 used to be recorded as support ×4, --for X:0.3 as opposition
     wrong = [f"--for {n}:{v:g}" for n, v in fors if v < 1] + [f"--against {n}:{v:g}" for n, v in againsts if v > 1]
@@ -628,6 +786,7 @@ def cmd_evidence(args, p: Path) -> None:
         if abs(lr2 - lr) > 1e-9:
             clipped.append(f"{cname}:{lr:g}→{lr2:g}")
         rec = {"clue": args.clue, "candidate": cname, "lr": lr2, "why": args.why or "", "file": args.file or "", "cmd": args.command_ or ""}
+        _stamp_file(rec)
         # one clue counts once per candidate: recording it again revises that estimate instead of multiplying it in a second time
         old = _put_evidence(b, rec)
         if old:
@@ -638,7 +797,8 @@ def cmd_evidence(args, p: Path) -> None:
     _log(b, f"evidence {args.clue} → {', '.join(f'{n}:{v:g}' for n, v in pairs)}")
     _save(p, b)
     if clipped:
-        print(f"Clue {args.clue} is \"{cl['status']}\", likelihood ratio clamped to 1/{cap:g}–{cap:g}: {'; '.join(clipped)}. "
+        print((f"Clue {args.clue} depends on {st} {via}" if via != args.clue else f"Clue {args.clue} is \"{cl['status']}\"")
+              + f", likelihood ratio clamped to 1/{cap:g}–{cap:g}: {'; '.join(clipped)}. "
               f"For more weight, first verify the clue as read/computed (read the text, run a script), then record a new clue.")
     if replaced:
         print(f"Clue {args.clue} already had evidence for these candidates; replaced it instead of counting it twice: {'; '.join(replaced)}. "
@@ -652,6 +812,11 @@ def cmd_exclude(args, p: Path) -> None:
     if args.clue not in b["clues"]:
         sys.exit(f"No clue {args.clue}")
     cl = b["clues"][args.clue]
+    if cl.get("kind") in COVERAGE_ONLY:
+        sys.exit("Search logs describe coverage only. Record an independent observation before scoring or excluding.")
+    st, via = _weakest(b, args.clue)
+    if via != args.clue and st not in ("read", "computed"):
+        sys.exit(f"Clue {args.clue} depends on {st} {via}: a result resting on an observation or inference can't exclude, only `evidence --against {cname}:0.34`.")
     if cl["status"] not in ("read", "computed"):
         sys.exit(f"Clue {args.clue} is \"{cl['status']}\" (inferred/observed): it can't exclude, only `evidence --against {cname}:0.34`. "
                  f"Hard rule 9: exclusion and confirmation use the same standard.")
@@ -719,7 +884,9 @@ def cmd_urban(args, p: Path) -> None:
 def cmd_falsify(args, p: Path) -> None:
     b = _load(p)
     cname = _find(b, args.name)
-    b["falsify"].setdefault(cname, []).append(args.text)
+    # remember how much evidence existed: a condition written after the candidate already looked right may be fitted to it
+    seen = max((int(e["id"][1:]) for e in b["evidence"] if e["candidate"] == cname and e["lr"] > 1), default=0)
+    b["falsify"].setdefault(cname, []).append({"text": args.text, "after_evidence": seen})
     _log(b, f"falsify {cname}: {args.text}")
     _save(p, b)
     print("Falsification condition recorded. If it shows up, give up; don't look for reasons to explain it away.")
@@ -774,7 +941,7 @@ def cmd_next(args, p: Path) -> None:
         return
     top = rows[0]
     second = rows[1] if len(rows) > 1 else None
-    unused = [k for k, c in b["clues"].items() if not c["used"]]
+    unused = [k for k, c in b["clues"].items() if not c["used"] and c.get("kind") not in COVERAGE_ONLY]
     print(f"Current frontier: {LEVEL_LABEL[lv]}, {len(rows)} not excluded; first {top['name']} {top['share']:.0%}"
           + (f", second {second['name']} {second['share']:.0%}" if second else ""))
     if unused:
@@ -835,7 +1002,7 @@ def _parse_covers(s: str) -> list[tuple[float, float]]:
 
 def _cov_span_m(a: tuple[float, float], b: tuple[float, float]) -> float:
     kx = 111320.0 * math.cos(math.radians((a[0] + b[0]) / 2))
-    return math.hypot((b[1] - a[1]) * kx, (b[0] - a[0]) * 110540.0)
+    return math.hypot(((b[1] - a[1] + 180) % 360 - 180) * kx, (b[0] - a[0]) * 110540.0)
 
 
 def _covers_ratio(c: dict, pts: list[tuple[float, float]]) -> tuple[float, float] | None:
@@ -861,6 +1028,12 @@ def _clip(a: tuple[float, float], z: tuple[float, float], bb: tuple[float, float
           pad_m: float = 30) -> tuple[tuple[float, float], tuple[float, float]] | None:
     """The part of segment a→z inside bbox (s, w, n, e) padded by pad_m (a road's bbox is thin across it), or None."""
     s, w, n, e = bb
+    # Put the short evidence segment and candidate in a common longitude frame.
+    e = _east(w, e)
+    centre = (w + e) / 2
+    end = a[1] + wrap_lon(z[1] - a[1])
+    shift = 360 * round((centre - (a[1] + end) / 2) / 360)
+    a, z = (a[0], a[1] + shift), (z[0], end + shift)
     lat = (s + n) / 2
     dy, dx = pad_m / 110574, pad_m / (111320 * max(math.cos(math.radians(lat)), 1e-6))
     s, w, n, e = min(s, n) - dy, min(w, e) - dx, max(s, n) + dy, max(w, e) + dx
@@ -889,7 +1062,7 @@ def _center_of(c: dict) -> tuple[float, float] | None:
     if c.get("center"):
         return float(c["center"][0]), float(c["center"][1])
     bb = c.get("bbox")
-    return ((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2) if bb else None
+    return ((bb[0] + bb[2]) / 2, _mid_lon(bb)) if bb else None
 
 
 def _inside(c: dict, lat: float, lon: float, pad_m: float = 30) -> bool | None:
@@ -898,7 +1071,8 @@ def _inside(c: dict, lat: float, lon: float, pad_m: float = 30) -> bool | None:
     if not bb:
         return None
     dy, dx = pad_m / 110574, pad_m / (111320 * math.cos(math.radians(lat)))
-    return bb[0] - dy <= lat <= bb[2] + dy and bb[1] - dx <= lon <= bb[3] + dx
+    east = _east(bb[1], bb[3])
+    return bb[0] - dy <= lat <= bb[2] + dy and any(bb[1] - dx <= x <= east + dx for x in (lon, lon - 360, lon + 360))
 
 
 def _skipped_level(b: dict, name: str) -> tuple[str, list[str], str | None] | None:
@@ -938,10 +1112,87 @@ def _skip_hint(b: dict, name: str) -> str | None:
             f"its evidence never reaches the {lv} ranking: {where}")
 
 
+def _blockers(b, rows, alive):
+    """Minimum conditions for releasing coordinates, independent of rank."""
+    issues = list(b.get("risks") or [])
+    if not rows:
+        return issues + ["no candidate"]
+    top = rows[0]
+    if b["candidates"][top["name"]]["level"] not in ("road", "point"):
+        issues.append("no road or point match")
+    if any(r["name"] != top["name"] and r["share"] >= .15 for r in alive):
+        issues.append("unresolved alternatives")
+    if not b["falsify"].get(top["name"]):
+        issues.append("missing counter-test")
+    files = set()
+    clues = set()
+    for e in top["ev"]:
+        clue = b["clues"][e["clue"]]
+        path = e.get("file") or clue.get("file")
+        if (e["lr"] > 1 and clue["status"] in ("read", "computed") and path
+                and Path(path).is_file() and Path(path).stat().st_size):
+            files.add(Path(path).resolve())
+            clues.add(e["clue"])
+    if min(len(files), len(clues)) < 2:
+        issues.append("need two distinct verified clues with files")
+    return issues
+
+
+CITY_LEVELS = ("city", "district", "area")
+CITY_RELEASE_MAX_M = 25000   # a "city point" wider than this is a region, and stays a range
+CITY_ONLY_BLOCKERS = {"no road or point match", "need two distinct verified clues with files"}
+
+
+def _city_release(b, rows, alive, blockers):
+    """A city/zone point (bbox centre, radius to its corner, confidence at most 'media') when the street-level rule blocks
+    coordinates only for lack of a street match: the top is a city/district/area with a bbox <= 25 km, text read in the photo
+    (status read, with a file) supports it, no alternative keeps >= 15% and it has a counter-test. None otherwise.
+    opus5: 2 city points blocked this way were 303 and 517 m off; 'alta' still needs the street-level rule."""
+    if not rows or not blockers or set(blockers) - CITY_ONLY_BLOCKERS:
+        return None
+    top = rows[0]
+    c = b["candidates"][top["name"]]
+    bb = c.get("bbox")
+    if c["level"] not in CITY_LEVELS or not bb:
+        return None
+    reads = sorted({e["clue"] for e in top["ev"] if e["lr"] > 1 and b["clues"][e["clue"]]["status"] == "read"
+                    and (e.get("file") or b["clues"][e["clue"]].get("file"))
+                    and _digest(e.get("file") or b["clues"][e["clue"]]["file"])})
+    if not reads:
+        return None
+    lat, lon = (bb[0] + bb[2]) / 2, _mid_lon(bb)
+    radius = math.hypot((bb[2] - bb[0]) / 2 * 110574, (_east(bb[1], bb[3]) - bb[1]) / 2 * 111320 * math.cos(math.radians(lat)))
+    if radius > CITY_RELEASE_MAX_M:
+        return None
+    return {"level": "city", "name": top["name"], "lat": round(lat, 6), "lon": round(lon, 6), "radius_m": round(radius),
+            "max_confidence": "media", "read_clues": reads, "street_blockers": list(blockers)}
+
+
 def cmd_check(args, p: Path) -> None:
     b = _load(p)
+    if getattr(args, "risk", None):
+        b["risks"] = sorted(set(b.get("risks", [])) | set(args.risk))
+        _log(b, "Unresolved risks: " + ", ".join(args.risk))
+        _save(p, b)
     ok = True
     print("Pre-conclusion check:")
+    audit = _provenance(b)
+    for k, clue in b["clues"].items():
+        if clue.get("kind") not in COVERAGE_ONLY:
+            continue
+        if any(e["clue"] == k for e in b["evidence"]) or any(
+                (c.get("excluded_by") or {}).get("clue") == k for c in b["candidates"].values()):
+            print(f"  FAIL {k} records search coverage only. Remove its score or exclusion before reporting.")
+            ok = False
+        elif not clue.get("file") or k in audit["unreadable"]:
+            print(f"  WARN {k} lacks a search log. Record query, extent, service, date and outcome.")
+    for ids in audit["shared"]:
+        print(f"  WARN shared content or origin: {', '.join(ids)} count once")
+    for kid in audit["changed"]:
+        print(f"  FAIL {kid} evidence changed or disappeared. Recheck the file and record a new clue.")
+        ok = False
+    if audit["unreadable"]:
+        print("  WARN cannot hash empty, missing or non-file sources: " + ", ".join(audit["unreadable"]))
     for name, c in b["candidates"].items():
         if c.get("status") == "excluded":
             ex = c.get("excluded_by", {})
@@ -993,9 +1244,32 @@ def cmd_check(args, p: Path) -> None:
         if down:
             names = sorted({n for n, _ in down})
             print(f"  NOTE candidates down-weighted by inference but not excluded: {', '.join(names[:10])} → when no candidate matches, look back at these first")
+        for r in alive[:2]:
+            fs = b["falsify"].get(r["name"], [])
+            if not fs:
+                print(f"  WARN {r['name']} (top 2) has no falsification condition → `board.py falsify {r['name']} --text \"…\"` before searching further")
+                continue
+            first = min((f.get("after_evidence", 0) if isinstance(f, dict) else 0) for f in fs)
+            if first > 0:
+                print(f"  WARN {r['name']}: its first falsification condition was written after it already had supporting evidence (E{first}): "
+                      f"written after looking, it may be fitted to the answer → add one written from the photo alone and test it")
+        groups = {}
+        for r in rows:
+            for g, n in r.get("collapsed", {}).items():
+                groups.setdefault(g, set()).add(r["name"])
+        if groups:
+            print("  NOTE counted once (same cause): " + "; ".join(f"group {g} on {', '.join(sorted(ns)[:3])}" for g, ns in groups.items()))
+    ranked_neg = [e for e in b["evidence"] if e["lr"] < 1 and ("match.py" in (e.get("cmd") or "") or "rank" in Path(e.get("file") or "").name)]
+    if ranked_neg and not any(c.get("kind") == "recall" for c in b["clues"].values()):
+        print(f"  WARN {len(ranked_neg)} piece(s) of evidence against come from a ranking that found nothing ({', '.join(sorted({e['candidate'] for e in ranked_neg})[:3])}): "
+              f"a ranking that found nothing is negative evidence only after a recall probe (`match.py recall`) on the same items → "
+              f"record it as `board.py clue \"recall k/n\" --kind recall --status computed --file recall.json`")
     for k, c in b["clues"].items():
         if c["status"] in ("read", "computed") and not c.get("file"):
             print(f"  WARN {k} is {c['status']} but has no file: text read needs a zoomed image, computed results need an output file")
+    if not any(c.get("kind") == "measure" for c in b["clues"].values()):
+        print("  WARN no measurement recorded: the first thing to do with a photo is `measure.py survey` (intake.py runs it); then "
+              "`board.py clue \"<camera height, horizon, distances>\" --kind measure --status computed --file <survey.json>` so the report can quote it")
     # fine-level answer needs the evidence image the Output section asks for
     fine = [n for n, c in b["candidates"].items() if c["level"] in ("area", "road", "point") and c.get("status") != "excluded"
             and any(e["candidate"] == n and e["lr"] > 1 for e in b["evidence"])]
@@ -1007,19 +1281,33 @@ def cmd_check(args, p: Path) -> None:
                   f"(camera + heading wedge on satellite, comparison panels), or pass --evidence <path>")
         else:
             print(f"  ok   evidence image {ev}")
-    unused = [k for k, c in b["clues"].items() if not c["used"]]
+    unused = [k for k, c in b["clues"].items() if not c["used"] and c.get("kind") not in COVERAGE_ONLY]
     if unused:
         print(f"  NOTE unused clues: {', '.join(unused)} → write them into unused_clues")
     for name in [n for n, c in b["candidates"].items() if c.get("status") != "excluded"]:
         if b["falsify"].get(name):
-            print(f"  ok   {name} falsification condition: {'; '.join(b['falsify'][name])}")
-    print("Result: " + ("pass" if ok else "has FAIL, fix those first"))
+            print(f"  ok   {name} falsification condition: {'; '.join(_falsify_texts(b, name))}")
+    blockers = _blockers(b, rows, alive)
+    if blockers:
+        print("  COORDINATES BLOCKED: " + ", ".join(blockers))
+        if b.get("risks"):
+            ok = False
+    rel = _city_release(b, rows, alive, blockers) if lv else None
+    if rel:
+        print(f"  CITY POINT ALLOWED: {rel['name']} at {rel['lat']}, {rel['lon']} ±{rel['radius_m']} m, confidence 'media' at most "
+              f"(read: {', '.join(rel['read_clues'])}); 'alta' still needs a street match → `report --merge` writes it")
+    if blockers and ok and rel:
+        print("Result: city point allowed (media at most), street coordinates blocked")
+    elif blockers and ok:
+        print("Result: unresolved, coordinates blocked")
+    else:
+        print("Result: " + ("pass" if ok else "has FAIL, fix those first"))
 
 
 def cmd_report(args, p: Path) -> None:
     b = _load(p)
     lv, rows, alive = _frontier_rows(b, args.prior_by)
-    rep = {"candidate_levels": {}, "main": None, "alternatives": [], "excluded": [], "unused_clues": [],
+    rep = {"blockers": _blockers(b, rows, alive), "candidate_levels": {}, "main": None, "alternatives": [], "excluded": [], "unused_clues": [],
            "downweighted_not_excluded": [], "falsify": b["falsify"]}
     for l2 in LEVELS:
         lrows = _scores(b, l2, args.prior_by)
@@ -1044,18 +1332,43 @@ def cmd_report(args, p: Path) -> None:
             ex = c.get("excluded_by", {})
             rep["excluded"].append({"name": name, "clue": b["clues"].get(ex.get("clue"), {}).get("text", ""),
                                     "computed": ex.get("computed"), "why": ex.get("why", "")})
-    rep["unused_clues"] = [c["text"] for c in b["clues"].values() if not c["used"]]
+    rep["unused_clues"] = [c["text"] for c in b["clues"].values() if not c["used"] and c.get("kind") not in COVERAGE_ONLY]
     rep["downweighted_not_excluded"] = sorted({e["candidate"] for e in b["evidence"] if e["lr"] < 1
                                                and b["clues"][e["clue"]]["status"] in ("inferred", "observed")
                                                and b["candidates"][e["candidate"]].get("status") != "excluded"})
     if args.merge:
         mp = Path(args.merge)
         base = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
-        if rep["main"] and isinstance(base.get("lat"), (int, float)) and isinstance(base.get("lon"), (int, float)):
+        valid = (all(type(base.get(k)) in (int, float) and math.isfinite(base[k]) for k in ("lat", "lon", "radius_m"))
+                 and abs(base["lat"]) <= 90 and abs(base["lon"]) <= 180 and base["radius_m"] > 0)
+        if not valid and any(k in base for k in ("lat", "lon", "confidence")):
+            rep["blockers"].append("invalid coordinates or radius")
+        if rep["main"] and valid:
             inside = _inside(b["candidates"][rep["main"]["name"]], base["lat"], base["lon"], pad_m=max(30, float(base.get("radius_m") or 0)))
             if inside is False:
                 rep["main_mismatch"] = (f"result.json lat/lon is outside the board's main answer {rep['main']['name']} ({rep['main']['level']}): "
                                         f"the answer's candidate isn't on that level, or the board ranking disagrees with the conclusion")
+        if rep["level_gaps"] or rep.get("main_mismatch"):
+            rep["blockers"].append("location contradicts candidate hierarchy")
+        rel = _city_release(b, rows, alive, rep["blockers"]) if lv else None
+        if rel:
+            rep["release"] = rel
+            base.update(lat=rel["lat"], lon=rel["lon"], radius_m=max(rel["radius_m"], float(base.get("radius_m") or 0)) if valid else rel["radius_m"],
+                        confidence=base.get("confidence") if base.get("confidence") in ("media", "baja") else "media",
+                        search_bbox=b["candidates"][rel["name"]]["bbox"])
+        elif rep["blockers"]:
+            base.update(lat=None, lon=None, radius_m=None, confidence="unlocated",
+                        search_bbox=base.get("search_bbox") or [-90, -180, 90, 180])
+            # a range must hold every live alternative with share >= 15%, not only the leader (opus5 t02)
+            sb, rep["range_gaps"] = base["search_bbox"], []
+            for r in alive if lv else []:
+                bb = b["candidates"][r["name"]].get("bbox")
+                if r["share"] < 0.15:
+                    continue
+                if not bb:
+                    rep["range_gaps"].append(f"{r['name']} (share {r['share']:.0%}) has no bbox: can't check that search_bbox covers it")
+                elif bb[2] < sb[0] or bb[0] > sb[2] or bb[3] < sb[1] or bb[1] > sb[3]:
+                    rep["range_gaps"].append(f"search_bbox misses {r['name']} (share {r['share']:.0%}): widen the range or lower its confidence")
         base["board"] = rep
         if rep["alternatives"]:
             base.setdefault("alternatives", [])
@@ -1066,7 +1379,7 @@ def cmd_report(args, p: Path) -> None:
         _write_atomic(mp, json.dumps(base, ensure_ascii=False, indent=1))
         print(f"Merged into {mp} (board field + alternatives/excluded/unused_clues)")
     print(json.dumps(rep, ensure_ascii=False, indent=1)[:4000])
-    for w in rep["level_gaps"] + ([rep["main_mismatch"]] if rep.get("main_mismatch") else []):
+    for w in rep["level_gaps"] + ([rep["main_mismatch"]] if rep.get("main_mismatch") else []) + rep.get("range_gaps", []):
         print(f"WARN {w}")
     if rep["main"] and rep["alternatives"]:
         print("\nReminder: main answer = first place, alternatives listed separately; no midpoint, no big circle.")
@@ -1205,7 +1518,7 @@ def cmd_apply(args, p: Path) -> str:
         _save(p, b)
         return d.get("status") or "none"
     # Hard rule 9: the clue's status caps the ratio, also when apply scores an observed or inferred clue given with --clue
-    cap = LR_CAP.get(b["clues"][kid]["status"], 50.0)
+    cap = LR_CAP.get(_weakest(b, kid)[0], 50.0)
     lr = min(args.lr, cap)
     if lr < args.lr:
         print(f"Clue {kid} is \"{b['clues'][kid]['status']}\": likelihood ratio clamped {args.lr:g}→{lr:g} (others 1/{lr:g}).")
@@ -1650,12 +1963,18 @@ def main() -> None:
                                         "parent already on the candidate board → its next level, otherwise district")
     ch.add_argument("--proxy", default=os.environ.get("GEO_PROXY"), help=PROXY_HELP)
 
+    provenance = sub.add_parser("provenance", help="audit SHA-256, changed files and shared clue origins")
+    provenance.add_argument("--json", action="store_true", help="print the audit as JSON")
     c = sub.add_parser("clue")
+    c.add_argument("--origin", help="stable identifier of one fact, shared across derived clues and different crops")
     c.add_argument("text")
-    c.add_argument("--kind", required=True, help="plate/area-code/text/livery/terrain/sun/infra/vegetation/network/municipal/ip/hint/pattern/…; infrastructure is an alias for infra")
+    c.add_argument("--kind", required=True, help="plate/area-code/text/search-miss/search-failed/livery/terrain/sun/infra/vegetation/network/municipal/ip/hint/pattern/…; infrastructure is an alias for infra")
     c.add_argument("--status", required=True, help="/".join(STATUS))
     c.add_argument("--file", help="zoomed image, script output")
     c.add_argument("--source", help="where in the image, who said it")
+    c.add_argument("--group", help="correlation group: clues with the same cause (same climate, same builder, same sign) count once per candidate")
+    c.add_argument("--depends", action="append", metavar="CLUE_ID",
+                   help="earlier clue this one only means something together with; the weakest status caps the likelihood ratio and blocks exclude")
     c.add_argument("--resolves", action="append", metavar="CLUE_ID",
                    help="earlier clue actually tested by this computed result; repeatable, requires --status computed and an existing --file")
 
@@ -1696,6 +2015,7 @@ def main() -> None:
 
     k = sub.add_parser("check")
     rank_opts(k)
+    k.add_argument("--risk", action="append", help="persist an unresolved risk and block coordinates (repeatable)")
     k.add_argument("--evidence", help="evidence image path (default: evidence.jpg next to board.json)")
 
     rp = sub.add_parser("report")
@@ -1732,7 +2052,7 @@ def main() -> None:
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     p = args.board
-    fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "evidence": cmd_evidence,
+    fn = {"init": cmd_init, "add": cmd_add, "children": cmd_children, "clue": cmd_clue, "provenance": cmd_provenance, "evidence": cmd_evidence,
           "exclude": cmd_exclude, "scan-bbox": cmd_scan_bbox, "urban": cmd_urban, "falsify": cmd_falsify,
           "rank": cmd_rank, "next": cmd_next, "check": cmd_check, "report": cmd_report, "apply": cmd_apply, "log": cmd_log,
           "country": cmd_country, "move": cmd_move, "pattern": cmd_pattern, "ingest": cmd_ingest}

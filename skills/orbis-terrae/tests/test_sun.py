@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import io
+import math
 from pathlib import Path
 import re
 import sys
@@ -138,6 +139,67 @@ class NegativeValueCli(unittest.TestCase):
         with unittest.mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(buf):
             sun.main()
         self.assertIn("sun azimuth", buf.getvalue())
+
+
+class PanelAndGlare(unittest.TestCase):
+    def test_panel_hemisphere_follows_the_equator(self):
+        self.assertEqual(sun.panel_hemisphere(180.0)[0], "N")
+        self.assertEqual(sun.panel_hemisphere(0.0)[0], "S")
+        self.assertEqual(sun.panel_hemisphere(90.0)[0], "?")                  # east-west layout says nothing
+        self.assertEqual(sun.panel_hemisphere(215.0)[0], "N")
+
+    def test_panel_latitude_band_contains_the_rule(self):
+        best, lo, hi = sun.panel_latitude(0.76 * 40 + 3.1)
+        self.assertAlmostEqual(best, 40.0, places=6)
+        self.assertLess(lo, best)
+        self.assertGreater(hi, best)
+
+    def test_facing_mirror_reflects_the_sun_back_at_the_viewer(self):
+        # sun straight behind the viewer, mirror facing the viewer: the image appears straight ahead (looking back along the normal)
+        self.assertAlmostEqual(sun.glare_bearing(90.0, 90.0), 270.0)
+        self.assertAlmostEqual(sun.glare_bearing(250.0, 250.0), 70.0)
+
+    def test_glare_and_wall_normal_invert_each_other(self):
+        for n in (10.0, 135.0, 250.0, 330.0):
+            seen = sun.glare_bearing(200.0, n)
+            self.assertTrue(any(abs((m - n + 180) % 360 - 180) < 1e-9 for m in sun.normal_from_glare(200.0, seen)))
+
+    def test_panel_steeper_than_any_latitude_rule_is_refused(self):
+        r = __import__("subprocess").run([sys.executable, str(Path(sun.__file__)), "panel", "--facing", "0", "--tilt", "90"],
+                                         capture_output=True, text=True)
+        self.assertIn("says nothing about latitude", r.stdout)
+        self.assertNotIn("114", r.stdout)
+
+    def test_glare_along_the_sun_azimuth_is_not_a_wall(self):
+        sp = __import__("subprocess")
+        base = [sys.executable, str(Path(sun.__file__)), "reflect", "--at", "40,0", "--time", "2025-03-20T12:00"]
+        from datetime import datetime, timezone
+        az, _ = sun.sun_position(40.0, 0.0, datetime(2025, 3, 20, 12, 0, tzinfo=timezone.utc))
+        out = sp.run(base + ["--glare-seen", f"{az:.3f}"], capture_output=True, text=True).stdout
+        self.assertIn("Degenerate", out)
+
+    def test_overlay_path_starts_at_local_midnight(self):
+        import re as _re
+        src = Path(sun.__file__).read_text()
+        self.assertIn("astimezone(timezone.utc)", src)            # local midnight built from the zone, not from the UTC date
+
+    def test_sun_projection_geometry(self):
+        # heading on the sun, level camera: the sun sits at the centre column, f·tan(elevation) above the centre row
+        W_, H_ = 1000.0, 800.0
+        f = (W_ / 2) / math.tan(math.radians(33))
+        x, y, front = sun.project_direction(120.0, 30.0, 120.0, 0.0, W_, H_, 66.0)
+        self.assertTrue(front)
+        self.assertAlmostEqual(x, W_ / 2, places=6)
+        self.assertAlmostEqual(y, H_ / 2 - f * math.tan(math.radians(30)), places=6)
+        # 20° to the right of the heading at the horizon: x = cx + f·tan(20°)
+        x, y, front = sun.project_direction(140.0, 0.0, 120.0, 0.0, W_, H_, 66.0)
+        self.assertAlmostEqual(x, W_ / 2 + f * math.tan(math.radians(20)), places=6)
+        self.assertAlmostEqual(y, H_ / 2, places=6)
+        # behind the camera is never drawn
+        self.assertFalse(sun.project_direction(300.0, 10.0, 120.0, 0.0, W_, H_, 66.0)[2])
+        # horizon_row pins the pitch: the level horizon lands on that row
+        x, y, front = sun.project_direction(120.0, 0.0, 120.0, 0.0, W_, H_, 66.0, horizon_row=300.0)
+        self.assertAlmostEqual(y, 300.0, places=6)
 
 
 if __name__ == "__main__":

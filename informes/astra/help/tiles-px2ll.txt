@@ -1,0 +1,16 @@
+usage: tiles.py px2ll [-h] --px PX [--crop CROP] [--scale SCALE] [--out OUT]
+                      image
+
+positional arguments:
+  image          mosaic from tiles.py fetch (needs the same-name .json next to
+                 it)
+
+options:
+  -h, --help     show this help message and exit
+  --px PX        x,y, repeatable; if you measured on a cropped/scaled image,
+                 pair with --crop/--scale
+  --crop CROP    top-left x0,y0, in the original mosaic, of the image you
+                 measured pixels on
+  --scale SCALE  scale of that image relative to the original mosaic (0.5 for
+                 half size)
+  --out OUT      write {p1: [lat, lon], ...}

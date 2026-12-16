@@ -1,0 +1,11 @@
+usage: geo.py intersect [-h] [--align1 ALIGN1] [--align2 ALIGN2]
+                        [--sight1 SIGHT1] [--sight2 SIGHT2] [--sigma SIGMA]
+
+options:
+  -h, --help       show this help message and exit
+  --align1 ALIGN1  near_lat,near_lon:far_lat,far_lon (first aligned pair)
+  --align2 ALIGN2  second aligned pair, same format
+  --sight1 SIGHT1  lat,lon@bearing: compass bearing from the camera position
+                   to this landmark
+  --sight2 SIGHT2  same as above
+  --sigma SIGMA    bearing error of each sight line (degrees), default 1

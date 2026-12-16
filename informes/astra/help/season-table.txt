@@ -1,0 +1,10 @@
+usage: season.py table [-h] --at AT [--year YEAR]
+                       [--regime {temperate,mediterranean}]
+
+options:
+  -h, --help            show this help message and exit
+  --at AT               lat,lon (the latitude drives everything)
+  --year YEAR
+  --regime {temperate,mediterranean}
+                        climate regime for the grass/crop cues: mediterranean
+                        = dry summer, green winter

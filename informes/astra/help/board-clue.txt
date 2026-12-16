@@ -1,0 +1,27 @@
+usage: board.py clue [-h] [--origin ORIGIN] --kind KIND --status STATUS
+                     [--file FILE] [--source SOURCE] [--group GROUP]
+                     [--depends CLUE_ID] [--resolves CLUE_ID]
+                     text
+
+positional arguments:
+  text
+
+options:
+  -h, --help          show this help message and exit
+  --origin ORIGIN     stable identifier of one fact, shared across derived
+                      clues and different crops
+  --kind KIND         plate/area-code/text/livery/terrain/sun/infra/vegetation
+                      /network/municipal/ip/hint/pattern/…; infrastructure is
+                      an alias for infra
+  --status STATUS     observed/read/inferred/computed
+  --file FILE         zoomed image, script output
+  --source SOURCE     where in the image, who said it
+  --group GROUP       correlation group: clues with the same cause (same
+                      climate, same builder, same sign) count once per
+                      candidate
+  --depends CLUE_ID   earlier clue this one only means something together
+                      with; the weakest status caps the likelihood ratio and
+                      blocks exclude
+  --resolves CLUE_ID  earlier clue actually tested by this computed result;
+                      repeatable, requires --status computed and an existing
+                      --file

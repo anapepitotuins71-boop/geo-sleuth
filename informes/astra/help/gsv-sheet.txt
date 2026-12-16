@@ -1,0 +1,26 @@
+usage: gsv.py sheet [-h] [--proxy PROXY] [--cache CACHE] (--ids IDS |
+                    --at AT | --points POINTS) (--heading HEADING |
+                    --headings HEADINGS | --toward TOWARD) [--offset OFFSET]
+                    [--pitch PITCH] [--fov FOV] [--radius RADIUS]
+                    [--date DATE] [--limit LIMIT] --out OUT
+
+options:
+  -h, --help           show this help message and exit
+  --proxy PROXY        can go before or after the subcommand
+  --cache CACHE
+  --ids IDS            comma-separated panoids
+  --at AT              lat,lon: take the nearest panorama point
+  --points POINTS      JSON {name:[lat,lon]}: take the nearest panorama point
+                       for each
+  --heading HEADING
+  --headings HEADINGS  comma-separated, e.g. 0,60,120,180,240,300
+  --toward TOWARD      lat,lon: every point faces this target
+  --offset OFFSET
+  --pitch PITCH
+  --fov FOV
+  --radius RADIUS
+  --date DATE          only this capture (2018 or 2018-07), picked from this
+                       panorama and its historical captures; use it for the
+                       street-view watermark year in the photo
+  --limit LIMIT
+  --out OUT

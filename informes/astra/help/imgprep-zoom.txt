@@ -1,0 +1,10 @@
+usage: imgprep.py zoom [-h] --box BOX [--scale SCALE] --out OUT image
+
+positional arguments:
+  image
+
+options:
+  -h, --help     show this help message and exit
+  --box BOX
+  --scale SCALE
+  --out OUT

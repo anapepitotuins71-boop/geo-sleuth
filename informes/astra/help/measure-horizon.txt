@@ -1,0 +1,12 @@
+usage: measure.py horizon [-h] --height HEIGHT [--target-height TARGET_HEIGHT]
+                          [--distance DISTANCE] [--flat] [--out OUT]
+                          [--json JSON]
+
+options:
+  -h, --help            show this help message and exit
+  --height HEIGHT       eye height
+  --target-height TARGET_HEIGHT
+  --distance DISTANCE   distance to the target
+  --flat                no refraction (geometric horizon)
+  --out OUT
+  --json JSON

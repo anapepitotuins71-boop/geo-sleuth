@@ -1,0 +1,7 @@
+usage: prior.py inspect [-h] latlon
+
+positional arguments:
+  latlon      lat,lon
+
+options:
+  -h, --help  show this help message and exit

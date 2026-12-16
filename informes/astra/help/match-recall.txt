@@ -1,0 +1,34 @@
+usage: match.py recall [-h] --items ITEMS [--render {baidu,gsv}] [--n N]
+                       [--seed SEED] [--offset OFFSET] [--qfov QFOV]
+                       [--shift-m SHIFT_M] [--spread-headings SPREAD_HEADINGS]
+                       [--pitch PITCH] [--fov FOV]
+                       [--max-candidates MAX_CANDIDATES] [--all] [--keep KEEP]
+                       [--method {dino,clip,both}] [--refine {none,sift}]
+                       [--refine-top REFINE_TOP] [--min-inliers MIN_INLIERS]
+                       --out OUT [--proxy PROXY] [--cache CACHE]
+
+options:
+  -h, --help            show this help message and exit
+  --items ITEMS
+  --render {baidu,gsv}
+  --n N
+  --seed SEED
+  --offset OFFSET       probe heading = item heading + this
+  --qfov QFOV           probe horizontal field of view (screenshots are wide)
+  --shift-m SHIFT_M     render each probe from ANOTHER panorama about this far
+                        away (gsv): a real photo is rarely taken at an indexed
+                        panorama; a hit is a ranked view within shift+15 m of
+                        that camera
+  --spread-headings SPREAD_HEADINGS
+  --pitch PITCH
+  --fov FOV
+  --max-candidates MAX_CANDIDATES
+  --all
+  --keep KEEP
+  --method {dino,clip,both}
+  --refine {none,sift}
+  --refine-top REFINE_TOP
+  --min-inliers MIN_INLIERS
+  --out OUT
+  --proxy PROXY
+  --cache CACHE

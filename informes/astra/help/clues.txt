@@ -1,0 +1,39 @@
+usage: clues.py [-h] {lookup,list} ...
+
+Lookup-table clues. Tables are local JSON; lookups don't go online.
+
+Global tables (data/):
+  lookup calling-code +594      international calling code → country/region
+  lookup driving-side left      countries that drive on the left; `driving-side --country Japan` → left
+  lookup territories France     overseas territories/dependencies of France; `--continent "South America"` lists only that continent
+Region-pack tables (regions/<cc>/, see `regions.py list`):
+  lookup <kind> <value> [--country cc]   kinds the packs declare, e.g. plate, area-code; without --country every pack with
+                                that kind is searched and matches from several countries are all returned; with --country only
+                                that pack is used, and a pack that lacks the kind (or isn't installed) answers "unsupported"
+  lookup admin <name> [--country cc]     parent chain from a pack's admin table; `admin --children <name>` lists the children;
+                                case and accents are ignored when nothing matches exactly, and `--exact` turns that and
+                                alias joins off (the lookup as it was before them)
+  list                          global tables and installed packs with entry counts and fetch dates
+
+--json output follows one contract (used by board.py apply):
+  {"kind", "value", "status": ok|no_match|not_applicable|unsupported|error, "matches": [...], "searched": [pack codes], "source", "table_fetched", "note"}
+  not_applicable = the value doesn't have the table's format (the note repeats each table's usage); without --country
+           this is the answer when every installed table with the kind rejected the format, and
+           error when no table could search it because at least one of them is broken
+  error = no table could search the value: a pack's table is missing or doesn't load, or (with --country) that
+           country's pack is broken
+  region matches: {"country", "country_code", "admin1", "admin2"?, "city"?, "district"?, "note", "unverified"?} — levels are explicit
+  global matches: {"country", "continent"?, "subregion"?, "side"?, "utc"?, "note"}
+
+Examples:
+  clues.py lookup plate <plate prefix> --country cn
+  clues.py lookup area-code 0817 --json
+  clues.py lookup calling-code +594
+  clues.py lookup territories France --continent "South America"
+Tables are refreshed by maintainers with refresh.py.
+
+positional arguments:
+  {lookup,list}
+
+options:
+  -h, --help     show this help message and exit

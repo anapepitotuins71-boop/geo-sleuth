@@ -1,0 +1,337 @@
+A01 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_overpass_http_and_schema
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+A01 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_overpass_bad_cache
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+A01 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_overpass_partial_not_reused_silently
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A02 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_lookup_services_missing_schema
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+A02 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_unknown_poi_source
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK
+A03 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_bad_coordinates_or_malformed_list
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+OK
+A04 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_refresh_failed_replace
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+A04 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_refresh_preserves_previous_table
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+A05 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_gsv_curl_error_even_with_body
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+A06 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_gsv_corrupt_success_body
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+A06 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_coverage_corrupt_row_not_cached
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+A07 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_baidu_error_despite_null_payload
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A08 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_wrong_size_render
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+OK
+A08 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_wrong_size_tile
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK
+A08 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_incomplete_sheet
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
+A09 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_transparent_tile_and_panorama
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+OK
+A10 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_stale_cache_warns
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+A11 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_render_cache_preserves_tenths
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+OK
+A12 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_no_blank_polar_fetch
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A12 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_polar_padding_separate_from_failures
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.062s
+
+OK
+A13 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_cover_spacing_is_in_metres
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+A14 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_revimg_unusable_page
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+OK
+A15 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_failed_search_never_votes
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK
+A16 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_revimg_does_not_claim_previous_screenshot
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+OK
+A17 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_intake_reused_output_isolated
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+OK
+A17 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_error_page_cannot_supply_keyword_links
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+OK
+A18 uv run skills/orbis-terrae/tests/test_service_integrity.py Integrity.test_board_ingest_failure_is_reported
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK
+A19 uv run skills/orbis-terrae/tests/test_measure.py Survey.test_isolated_transition_is_not_level_evidence
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.833s
+
+OK
+A20 uv run skills/orbis-terrae/tests/test_extremes.py Wrap.test_grid_and_cost
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A20 uv run skills/orbis-terrae/tests/test_extremes.py Wrap.test_mosaic_crosses_both_ways
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A20 uv run skills/orbis-terrae/tests/test_extremes.py Wrap.test_sheet_wrap
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK
+A21 uv run skills/orbis-terrae/tests/test_extremes.py Wrap.test_relation_crossing
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+A21 uv run skills/orbis-terrae/tests/test_extremes.py Wrap.test_seat_near_date_line
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A22 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_board_crossing_extent
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+A22 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_coverage_cannot_exclude_other_hemisphere
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+A22 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_import_date_line
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A23 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_osm_short_route
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+A23 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_osm_cluster_at_date_line
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+A23 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_osm_along
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+A23 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_terrain_short_route
+1 lines (0 skipped by --skip-tag), 4 sample points
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+A24 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_step_must_advance
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK
+A25 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_dem_does_not_extrapolate
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+A25 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_xyz_fetch_wrap
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A25 uv run skills/orbis-terrae/tests/test_extremes.py Sampling.test_unsupported_terrain_box_rejected
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+A26 uv run skills/orbis-terrae/tests/test_extremes.py Clock.test_compass_offsets_and_seconds
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+OK
+A26 uv run skills/orbis-terrae/tests/test_extremes.py Clock.test_pos_timestamp_not_truncated
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+A27 uv run skills/orbis-terrae/tests/test_extremes.py Clock.test_overlay_tracks_a_local_day
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.075s
+
+OK
+A28 uv run skills/orbis-terrae/tests/test_extremes.py Clock.test_near_zenith_direction_methods
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+A29 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_nonzero_fixed_roll
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.243s
+
+OK
+A30 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_duplicate_names_do_not_overwrite_diagnostics
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A30 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_swapped_controls_warning_in_saved_solution
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.714s
+
+OK
+A31 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_no_robust_exclusion_without_redundancy
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.132s
+
+OK
+A31 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_invalid_candidate_does_not_get_a_robust_score
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.453s
+
+OK
+A32 uv run skills/orbis-terrae/tests/test_extremes.py BoardAndPose.test_noise_requires_physical_units
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+A33 uv run --python 3.10 skills/orbis-terrae/tests/test_measure.py
+....................................
+----------------------------------------------------------------------
+Ran 36 tests in 10.707s
+
+OK
+A34 uv run --python 3.10 skills/orbis-terrae/tests/test_extremes.py Clock.test_pos_timestamp_not_truncated
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

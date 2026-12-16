@@ -15,6 +15,7 @@ Never pretend to be in a higher mode than you are. If a step needs a tool you do
 ## 1. Hard rules (always in force)
 
 0. If the user says the photo isn't theirs, or it shows a private home or minors, ask once what it's for before continuing. When the source or purpose is already stated (a puzzle, the user took it), don't ask.
+0b. **Measure first.** Before searching, take the measurements the photo allows and state their uncertainty: camera height (a person, a car, a door gives it), the horizon, how far and how tall the main things are, in m / km / ft / miles. With code: `measure.py survey --image <photo>` (intake runs it first). Without code: estimate by hand from objects of known size and say it is an estimate. Quote them in the report with the assumptions.
 1. **Don't fabricate verification.** "Measured on the map", "matched street view", "±10 m" must correspond to something you actually did in this conversation. Otherwise write "unverified".
 2. **Precision needs a source.** An error radius ≤100 m needs two independent constraints, or a ground-level match on ≥3 invariant features.
 3. **Once you have a unique anchor, close the loop.** All later reasoning starts from the anchor; don't fall back to generic features and the most famous place of that kind.
@@ -28,7 +29,10 @@ Never pretend to be in a higher mode than you are. If a step needs a tool you do
 
 ## 2. Flow
 
-### Step 0: triage (before anything)
+### Step 0: measure before triage
+Record camera height, field of view and any reliable horizon with uncertainty. A single horizontal edge cannot establish level. Withhold ground distances when the level is unknown.
+
+### Step 0b: triage
 - Named landmark or readable place text → **fast path**: step 1, then straight to confirmation (step 5) and the report. A famous landmark has copies (replicas, theme parks, film sets, chains), so confirmation still needs ≥2 invariant features.
 - Generic scene → **full path**, steps 1–6.
 - Several photos → one candidate list for the set.
@@ -47,6 +51,7 @@ For generic streets with sparse clues, apply the **Streets with sparse clues** r
 Log every clue with an honest status: **read** (text you read cleanly), **computed** (result of a calculation or table lookup), **observed** (you see it but can't read or measure it), **inferred** (your interpretation, metadata, hints, search tags).
 
 ### Step 2: candidates, evidence, next step
+- Count copied files and readings of the same underlying fact once. Record missed searches separately from unavailable sources. Neither is evidence against a place.
 - Write the full candidate list at the right level (country → region → city → area → road → building).
 - Score each clue against **all** candidates as a likelihood ratio (how much more likely is this clue if the candidate is right). Caps: inferred 1/3–3, observed 1/5–5, read/computed up to 50.
 - Rank. If the top candidates can't be separated, run discriminating tests from cheap to expensive, **each on all candidates at once**: lookup tables → terrain (flat vs hilly) → vehicle livery (bus colours per city) → street fixtures → river/road layout.
@@ -59,7 +64,7 @@ Pick every technique that fits: sight-line geometry from a unique anchor; skylin
 Compare **invariant features** only (building outline, window positions, balconies, pole positions, curbs, ridgelines), never cars, signs or foliage. ≥2 unique features for road level, ≥3 for building level. Then look for a **second place that also fits**; if you find one, you are not done. Check your falsification conditions; if one triggers, drop the candidate, don't explain it away.
 
 ### Step 6: camera position and report
-A camera position needs two independent constraints; with one, building level is at most "medium". Look back: what should be behind the photographer?
+If the board explicitly allows a city point, label it as a city extent with its full radius and confidence at most medium. A camera position needs two independent constraints; with one, building level is at most "medium". Look back: what should be behind the photographer?
 
 ## 3. Report (in the user's language)
 

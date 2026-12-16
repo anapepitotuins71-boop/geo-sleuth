@@ -47,7 +47,7 @@ def parse_offset(s) -> int | None:
         return None
     sign = -1 if m.group(1) in "-−" else 1
     mins = int(m.group(2)) * 60 + int(m.group(3) or 0)
-    return sign * mins if mins <= 14 * 60 else None
+    return sign * mins if int(m.group(3) or 0) < 60 and mins <= 14 * 60 else None
 
 
 def fmt_offset(mins: int) -> str:
@@ -60,6 +60,8 @@ def gps_utc(datestamp, timestamp) -> datetime | None:
     try:
         y, mo, d = (int(x) for x in re.split(r"[:\-]", str(datestamp).strip("\x00 "))[:3])
         h, mi, s = (float(x) for x in timestamp)
+        if not (0 <= h < 24 and 0 <= mi < 60 and 0 <= s < 60):
+            return None
         return datetime(y, mo, d, tzinfo=timezone.utc) + timedelta(hours=h, minutes=mi, seconds=s)
     except Exception:  # noqa: BLE001
         return None
@@ -224,7 +226,9 @@ def sun_check(lat: float, lon: float, utc: datetime) -> dict:
     az, el = sun.sun_position(lat, lon, utc)
     out = {"utc": utc.astimezone(timezone.utc).isoformat(timespec="seconds"), "at": [round(lat, 5), round(lon, 5)],
            "sun_azimuth": round(az, 1), "sun_elevation": round(el, 1)}
-    if el > 0:
+    if el >= sun.ZENITH_LIMIT:
+        out.update(sun_azimuth=None, warning=sun.ZENITH_NOTE)
+    elif el > 0:
         out["shadow_bearing"] = round((az + 180) % 360, 1)
         out["shadow_ratio"] = round(sun.shadow_ratio(el), 2)
     out["phase"] = ("day" if el > 6 else "golden hour" if el > 0 else "civil twilight" if el > -6
@@ -252,9 +256,9 @@ def sun_table(lat: float, lon: float, day: date, offset_min: int, hours=range(5,
         az, el = sun.sun_position(lat, lon, utc)
         if el <= -1:
             continue
-        rows.append({"local": f"{h:02d}:00", "sun_azimuth": round(az), "sun_elevation": round(el, 1),
-                     "shadow_bearing": round((az + 180) % 360) if el > 0 else None,
-                     "shadow_ratio": round(sun.shadow_ratio(el), 2) if el > 0 else None})
+        rows.append({"local": f"{h:02d}:00", "sun_azimuth": round(az) if el < sun.ZENITH_LIMIT else None, "sun_elevation": round(el, 1),
+                     "shadow_bearing": round((az + 180) % 360) if 0 < el < sun.ZENITH_LIMIT else None,
+                     "shadow_ratio": round(sun.shadow_ratio(el), 2) if 0 < el < sun.ZENITH_LIMIT else None})
     return rows
 
 

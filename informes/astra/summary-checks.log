@@ -1,0 +1,63 @@
+browser-antes 42 14 Counter({'empty': 6, 'quota': 6, 'unavailable': 6, 'html': 6, 'challenge': 2, 'timeout': 2})
+browser-v6 42 42 Counter()
+matriz-base 366 50 Counter({'EXIT': 276, 'SILENT': 75, 'REVIEW': 10, 'WARN': 5})
+  denied Counter({'EXIT': 47})
+  empty Counter({'EXIT': 40, 'SILENT': 6, 'WARN': 1})
+  error_json Counter({'EXIT': 27, 'SILENT': 19, 'WARN': 1})
+  full Counter({'EXIT': 47})
+  html Counter({'EXIT': 35, 'SILENT': 11, 'WARN': 1})
+  partial Counter({'SILENT': 6, 'EXIT': 5})
+  quota Counter({'EXIT': 29, 'SILENT': 17, 'WARN': 1})
+  stale Counter({'SILENT': 16, 'REVIEW': 10})
+  timeout Counter({'EXIT': 46, 'WARN': 1})
+matriz-v6 453 52 Counter({'EXIT': 418, 'WARN': 35})
+  denied Counter({'EXIT': 49})
+  dest-denied Counter({'EXIT': 33})
+  dest-full Counter({'EXIT': 33})
+  empty Counter({'EXIT': 48, 'WARN': 1})
+  error_json Counter({'EXIT': 48, 'WARN': 1})
+  full Counter({'EXIT': 49})
+  html Counter({'EXIT': 48, 'WARN': 1})
+  partial Counter({'EXIT': 14})
+  quota Counter({'EXIT': 48, 'WARN': 1})
+  stale Counter({'WARN': 30})
+  timeout Counter({'EXIT': 48, 'WARN': 1})
+survey 0 total 720 accepted 0 with_table 0 large_error 0
+survey 1 total 720 accepted 0 with_table 0 large_error 0
+survey 2 total 720 accepted 678 with_table 678 large_error 0
+pose clean total 120 solved 120 median_error_m 3.21 covered 115 suspect 0 warning 0 rms>15 0
+pose common_bias total 120 solved 120 median_error_m 30.33 covered 1 suspect 0 warning 0 rms>15 0
+pose mixed_datum total 120 solved 120 median_error_m 16.92 covered 119 suspect 3 warning 107 rms>15 107
+pose one_shift total 120 solved 120 median_error_m 56.9 covered 108 suspect 120 warning 120 rms>15 118
+pose swap total 120 solved 120 median_error_m 128.54 covered 116 suspect 11 warning 115 rms>15 114
+check clean 2 60 no robust 60 false exclusion all/robust 0 0 far excluded 0 truth first 53
+check clean 3 60 no robust 0 false exclusion all/robust 0 0 far excluded 37 truth first 59
+check clean 4 60 no robust 0 false exclusion all/robust 0 0 far excluded 57 truth first 60
+check clean 6 60 no robust 0 false exclusion all/robust 0 0 far excluded 60 truth first 60
+check clean 8 60 no robust 0 false exclusion all/robust 0 0 far excluded 60 truth first 60
+check one_shift 2 60 no robust 60 false exclusion all/robust 15 0 far excluded 0 truth first 28
+check one_shift 3 60 no robust 0 false exclusion all/robust 6 0 far excluded 2 truth first 32
+check one_shift 4 60 no robust 0 false exclusion all/robust 4 0 far excluded 8 truth first 36
+check one_shift 6 60 no robust 0 false exclusion all/robust 2 0 far excluded 19 truth first 36
+check one_shift 8 60 no robust 0 false exclusion all/robust 1 0 far excluded 29 truth first 37
+check swap 2 60 no robust 60 false exclusion all/robust 2 0 far excluded 0 truth first 29
+check swap 3 60 no robust 0 false exclusion all/robust 0 0 far excluded 0 truth first 33
+check swap 4 60 no robust 0 false exclusion all/robust 0 0 far excluded 2 truth first 34
+check swap 6 60 no robust 0 false exclusion all/robust 0 0 far excluded 8 truth first 40
+check swap 8 60 no robust 0 false exclusion all/robust 0 0 far excluded 13 truth first 41
+check common_bias 2 60 no robust 60 false exclusion all/robust 35 0 far excluded 0 truth first 6
+check common_bias 3 60 no robust 0 false exclusion all/robust 46 7 far excluded 29 truth first 1
+check common_bias 4 60 no robust 0 false exclusion all/robust 57 27 far excluded 52 truth first 0
+check common_bias 6 60 no robust 0 false exclusion all/robust 60 52 far excluded 60 truth first 0
+check common_bias 8 60 no robust 0 false exclusion all/robust 60 58 far excluded 60 truth first 0
+check mixed_datum 2 60 no robust 60 false exclusion all/robust 1 0 far excluded 0 truth first 52
+check mixed_datum 3 60 no robust 0 false exclusion all/robust 0 0 far excluded 6 truth first 57
+check mixed_datum 4 60 no robust 0 false exclusion all/robust 0 0 far excluded 22 truth first 60
+check mixed_datum 6 60 no robust 0 false exclusion all/robust 0 0 far excluded 48 truth first 60
+check mixed_datum 8 60 no robust 0 false exclusion all/robust 0 0 far excluded 57 truth first 60
+spacing 3744 3744
+source hash matches 36
+complete [('calling_codes', 281, True), ('driving_side', 239, True), ('territories', 60, True), ('cn/admin', 3420, True), ('cn/plates', 496, True), ('cn/area_codes', 353, True)]
+partial accepted 12
+complete [('calling_codes', 281, True), ('driving_side', 239, True), ('territories', 60, True), ('cn/admin', 3420, True), ('cn/plates', 496, True), ('cn/area_codes', 353, True)]
+partial accepted 0

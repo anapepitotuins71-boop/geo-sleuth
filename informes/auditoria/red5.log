@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_reverse_services (__main__.Regression.test_reverse_services)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_audit.py", line 144, in test_reverse_services
+    with patch.object(revimg,"run",return_value=replies), self.assertRaises(SystemExit) as exc:
+                                                          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)

@@ -1,0 +1,92 @@
+usage: terrain.py scan [-h] --lines LINES --out OUT
+                       [--clusters-out CLUSTERS_OUT] [--bbox BBOX]
+                       [--step STEP] [--zoom ZOOM] [--near-flat NEAR_FLAT]
+                       [--near-radius NEAR_RADIUS] [--near-step NEAR_STEP]
+                       [--min-peak MIN_PEAK] [--max-low MAX_LOW]
+                       [--flat-run FLAT_RUN] [--min-low-deg MIN_LOW_DEG]
+                       [--flat-run-cap FLAT_RUN_CAP] [--eye EYE]
+                       [--az-step AZ_STEP] [--dist DIST] [--skip-tag SKIP_TAG]
+                       [--cluster-km CLUSTER_KM] [--threads THREADS]
+                       [--allow-missing] [--max-tiles MAX_TILES]
+
+Along linear infrastructure, compute the 360° horizon point by point, keep the points that are "flat nearby + a mountain + the mountain right next to a stretch of flat horizon", then cluster them.
+
+Use when: the frame shows only one railway/road/power line and a mountain you can't recognize, with no text at all. First
+get the lines with `osm.py geom '<filter>' --bbox <large region> --out lines.geojson`, then run this to cut the large region down to a few hundred patches;
+the selected clusters go into `terrain.py fit` for skyline scoring. Method and the reasoning behind the values: references/corridors.md 4.3.
+
+Set thresholds at about half of the photo estimate: one z10 cell is ~150 m, peaks get smoothed away, and the computed elevation angles come out smaller than the real ones.
+In a real case, a threshold set at the photo's estimated 6° left not a single point near the ground truth; it only got in after loosening to 4.5° — better too many than a miss; leave the count to the next ranking step.
+
+Output JSON (--out):
+  {"params": {...all thresholds used in this run, recorded as is...},
+   "n_samples": number of sample points, "n_hits": number of hit points, "n_clusters": number of clusters,
+   "hits":     [{"lat","lon","h0": ground elevation at the point m, "max_ang": highest horizon elevation angle °,
+                 "az": that bearing °, "relief": max relative height difference at that bearing m, "flat_run_deg": length of flat horizon right next to the mountain °,
+                 "name","hs"(highspeed),"elec"(electrified),"id": OSM tags of the line}, ...],
+   "clusters": [{...same as above..., "n": number of points in the cluster, "extent_m": distance to the farthest member m}, ...]}   # sorted by max_ang from largest to smallest; the cluster representative is the steepest point
+--clusters-out writes a separate JSON with only the cluster list (exactly the clusters field).
+
+options:
+  -h, --help            show this help message and exit
+  --lines LINES         linear infrastructure GeoJSON (output of osm.py geom);
+                        only LineString is read
+  --out OUT             output JSON
+  --clusters-out CLUSTERS_OUT
+                        also write a separate JSON with only the cluster list
+  --bbox BBOX           only scan sample points inside this range s,w,n,e (for
+                        validation and chunked runs; omitted = the whole
+                        geojson)
+  --step STEP           take one point every this many meters along the line
+                        (default 400; anything in 300–500 works)
+  --zoom ZOOM           elevation tile zoom level (default 10, one cell ~150
+                        m, enough for mountain outlines)
+  --near-flat NEAR_FLAT
+                        nearby relief limit m: if the height difference within
+                        --near-radius of the point exceeds it, the point is
+                        not flat and is dropped (default 40; the loosened
+                        version used 60)
+  --near-radius NEAR_RADIUS
+                        radius m for judging whether the nearby ground is flat
+                        (default 1200)
+  --near-step NEAR_STEP
+                        nearby sampling interval m (default 300)
+  --min-peak MIN_PEAK   mountain: horizon elevation angle of at least this
+                        many degrees (default 4.5, the value after loosening
+                        in a real case; the original strict value 6, estimated
+                        from that photo, filtered out all of the ground truth)
+  --max-low MAX_LOW     flat: a horizon elevation angle below this many
+                        degrees counts as flat horizon (default 1.2; the
+                        loosened version used 1.5)
+  --flat-run FLAT_RUN   the stretch of flat horizon right next to the mountain
+                        must be at least this many degrees (default 20;
+                        original strict value 30)
+  --min-low-deg MIN_LOW_DEG
+                        total flat horizon around the full circle of at least
+                        this many degrees (default same as --flat-run)
+  --flat-run-cap FLAT_RUN_CAP
+                        count flat-horizon length at most this many degrees to
+                        one side (default 100)
+  --eye EYE             eye height above ground m (default 1.5)
+  --az-step AZ_STEP     bearing step ° (default 5, must divide 360 evenly)
+  --dist DIST           distance steps measured outward along each bearing m,
+                        comma-separated (default 1.5–9 km)
+  --skip-tag SKIP_TAG   skip lines carrying this tag, key=value, repeatable
+                        (default electrified=no; --skip-tag none means skip
+                        none)
+  --cluster-km CLUSTER_KM
+                        clustering radius km (default 3.5)
+  --threads THREADS     tile download concurrency (default 8; failed tiles are
+                        retried with backoff)
+  --allow-missing       fill tiles that still fail after retries as missing
+                        (skipped in scan/fit, see-through in view/profile)
+                        instead of exiting; default: any failed tile is an
+                        error, because treating it as 0 m silently fakes sea-
+                        level terrain
+  --max-tiles MAX_TILES
+                        limit on the number of tiles to download; exits
+                        immediately if exceeded (default 4000). Memory is set
+                        by the bounding rectangle of these tiles, which can be
+                        several times the tile count when the line network is
+                        sparse; the actual usage is printed before the mosaic
+                        is built

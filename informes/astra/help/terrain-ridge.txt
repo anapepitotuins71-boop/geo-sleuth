@@ -1,0 +1,82 @@
+usage: terrain.py ridge [-h] [--x0 X0] [--x1 X1] [--step STEP] [--flat FLAT]
+                        [--hrow HROW] [--f0 F0] [--f35 F35] [--ymin YMIN]
+                        [--ymax YMAX] [--drop DROP] [--k K] [--hold HOLD]
+                        [--halfw HALFW] [--points POINTS] [--near NEAR]
+                        [--near-clear NEAR_CLEAR] --out OUT [--png PNG]
+                        photo
+
+Photo ridgeline sampling: in --x0..--x1, every --step columns, top to bottom, find the sky→mountain brightness jump (the k rows above are brighter than the k rows below by --drop or more,
+and the --hold rows further down are still dark), and take the maximum-gradient row as the ridge pixel. The output is for terrain.py fit.
+
+--flat gives the column range where "the frame shows flat horizon" (the stretch on the left or right with no distant mountains); fit uses it to penalize "a mountain blocking where it should be flat".
+Without --hrow, the horizon row is the median of the sky→ground jump rows in the --flat columns; without --flat, it is the frame midline.
+Note that this estimate lands on top of things like distant treetops and bridge decks, 10–30 px above the true 0° horizon (on that photo: auto estimate 909,
+hand-set 935); fit's horizon offset cc only absorbs ±0.7° (about ±16 px at f≈1300 px), so when there are tall objects in the distance, give --hrow by hand.
+Focal length: --f0 > EXIF 35mm-equivalent focal length > assumed from --f35 (default 26 mm, phone main camera), converted to pixels via the diagonal; the source is written to f0_source.
+An assumed focal is only the base: fit then searches 13–135 mm equivalent by default, so a zoomed shot is not forced into a main-camera fit.
+
+--points replaces detection with hand-picked skyline points (cloud on the peaks, snow against a pale sky).
+Two-layer photos (a lower near range in front of a higher far range, the near range ending mid-frame so the far range's foot shows):
+  --near x,y;...        points on the near range's top edge; fit scores them against the highest terrain within a near distance
+  --near-clear x0:x1@ROW columns past the near range's end, where nothing near may rise above ROW (the far range's foot / plain)
+
+Output JSON (--out):
+  {"photo": photo path (recorded exactly as given on the command line; if fit can't find it, it retries relative to the directory of ridge.json),
+   "image_size": [width, height], "cx": center column,
+   "frame": "upright",               # pixel coordinates are in the photo as a viewer shows it (EXIF orientation applied);
+                                     # a ridge.json without this key predates that and is drawn on the stored pixels
+   "ridge": [[x, y], ...],           # ridge pixel points, x column y row (y is the mountain's first row)
+   "missing_cols": [x, ...],         # columns where no jump was found
+   "ridge_source": "detected"|"points",
+   "near": [[x, y], ...], "near_clear": [[x0, x1, row], ...],   # two-layer input, empty when not given
+   "flat": [x0, x1] | null, "flat_rows": [jump row of each column in that range],
+   "hrow": horizon row, "hrow_source": "arg"|"flat"|"center",
+   "f0": focal length px, "f0_source": "arg"|"exif"|"assumed", "f35_equiv": 35mm-equivalent focal length,
+   "params": {...parameters used in this run...}}
+--png also outputs a check image: yellow dots = ridge points, red vertical lines = columns not found, blue line = hrow, cyan line = flat-horizon column range,
+orange dots / lines = near points / near-clear rows. Look at the image before going to fit.
+
+positional arguments:
+  photo                 photo
+
+options:
+  -h, --help            show this help message and exit
+  --x0 X0               ridge start column (inclusive, default 0)
+  --x1 X1               ridge end column (inclusive, default the last column)
+  --step STEP           take one point every this many columns (default 20)
+  --flat FLAT           flat-horizon column range x0:x1 (e.g. 0:280); omit if
+                        there is none
+  --hrow HROW           row of the horizon; if omitted, estimated from the
+                        --flat columns, and failing that, the frame midline
+  --f0 F0               focal length px; if given, EXIF is not read
+  --f35 F35             assumed 35mm-equivalent focal length mm when there is
+                        no EXIF (default 26, phone main camera; 2x telephoto
+                        48–52)
+  --ymin YMIN           only search below this row (default 0; for clouds in
+                        the sky or foreground occlusion)
+  --ymax YMAX           only search above this row (default the frame bottom)
+  --drop DROP           minimum amount the sky must be brighter than the
+                        mountain (0–255 brightness, default 30; in heavy haze
+                        lower to 15–20)
+  --k K                 rows taken above and below each when comparing
+                        brightness (default 4)
+  --hold HOLD           rows that must stay dark below the jump for it to
+                        count as mountain (default 12, used to skip wires and
+                        antennas)
+  --halfw HALFW         also average this many columns on each side of each
+                        column (default 1, i.e. 3 columns)
+  --points POINTS       hand-picked skyline points x,y;x,y;... (or a .json of
+                        [[x,y],...]) used instead of detection, when cloud,
+                        haze or snow against a pale sky breaks the brightness
+                        jump; --x0/--x1 are then ignored
+  --near NEAR           two-layer photos: points x,y;x,y;... on the top edge
+                        of the NEAR range where it stands in front of a higher
+                        far range (or a .json of [[x,y],...]); fit then scores
+                        the near layer too, see geometry.md 7.4
+  --near-clear NEAR_CLEAR
+                        two-layer photos: x0:x1@row = in these columns the
+                        near layer ends and the far range's foot or plain
+                        shows, so nothing within the near distance may rise
+                        above this row; repeatable
+  --out OUT             output ridge.json
+  --png PNG             check image path

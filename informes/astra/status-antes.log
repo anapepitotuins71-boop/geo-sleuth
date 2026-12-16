@@ -1,0 +1,59 @@
+ M AGENTS.md
+ M platforms/chatgpt/INSTRUCCIONES.md
+ M platforms/chatgpt/SKILL.md
+ M platforms/core/CORE.md
+ M platforms/core/SCRIPTS.md
+ M skills/orbis-terrae/CHANGELOG.md
+ M skills/orbis-terrae/SKILL.md
+ M skills/orbis-terrae/data/patterns.json
+ M skills/orbis-terrae/references/branches.md
+ M skills/orbis-terrae/references/data-sources.md
+ M skills/orbis-terrae/references/verify.md
+ M skills/orbis-terrae/scripts/_textclues.py
+ M skills/orbis-terrae/scripts/baidu_pano.py
+ M skills/orbis-terrae/scripts/board.py
+ M skills/orbis-terrae/scripts/geo.py
+ M skills/orbis-terrae/scripts/gsv.py
+ M skills/orbis-terrae/scripts/intake.py
+ M skills/orbis-terrae/scripts/match.py
+ M skills/orbis-terrae/scripts/poi.py
+ M skills/orbis-terrae/scripts/pose.py
+ M skills/orbis-terrae/scripts/revimg.py
+ M skills/orbis-terrae/scripts/sun.py
+ M skills/orbis-terrae/scripts/tiles.py
+ M skills/orbis-terrae/tests/test_board.py
+ M skills/orbis-terrae/tests/test_intake_clues.py
+ M skills/orbis-terrae/tests/test_match.py
+ M skills/orbis-terrae/tests/test_sun.py
+ M skills/orbis-terrae/tests/test_tiles.py
+?? casos/benchmark_answers_after.json
+?? casos/benchmark_answers_before.json
+?? casos/entrada/PROMPT-auditoria-global.md
+?? casos/entrada/PROMPT-bugs-criticos.md
+?? casos/entrada/PROMPT-gemini-4-carbon-high.md
+?? casos/entrada/PROMPT-gemini-4-neon-xhigh.md
+?? casos/entrada/PROMPT-gpt-astra-6.3-4h.md
+?? casos/entrada/PROMPT-gpt-astra-6.3-mid.md
+?? casos/entrada/PROMPT-opus-5.5-alto.md
+?? casos/entrada/antigravity/
+?? casos/entrada/claude/
+?? casos/entrada/codex/
+?? casos/entrada/mejora-u1/
+?? informes/
+?? revisiones/
+?? skills/orbis-terrae/data/geoprior/
+?? skills/orbis-terrae/references/clues/surfaces.md
+?? skills/orbis-terrae/references/judgment.md
+?? skills/orbis-terrae/references/no-database.md
+?? skills/orbis-terrae/scripts/measure.py
+?? skills/orbis-terrae/scripts/season.py
+?? skills/orbis-terrae/tests/test_audit.py
+?? skills/orbis-terrae/tests/test_gsv_sheet.py
+?? skills/orbis-terrae/tests/test_measure.py
+?? skills/orbis-terrae/tests/test_season.py
+?? tools/audit_mc.py
+?? tools/build_geoprior.py
+?? tools/make_blind_benchmark.py
+?? tools/mutation_check.py
+?? tools/test_benchmark.py
+?? tools/verify_tools.py

@@ -40,7 +40,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
-from _image import ImageReadError, write_working_copy
+from _image import ImageReadError, file_stamp, write_working_copy
 from _net import PROXY_HELP
 import json
 import os
@@ -114,10 +114,16 @@ def _classify(tag: str) -> str:
     return "other"
 
 
-def _collect_rev(rev_dir: Path) -> tuple[list[dict], dict]:
+def _new_output(path: Path, previous=None) -> bool:
+    return path.is_file() and (previous is None or previous.get(path) != file_stamp(path))
+
+
+def _collect_rev(rev_dir: Path, previous=None) -> tuple[list[dict], dict]:
     """Read revimg's .json files: guess/links for each image and engine, and do the tiered vote count."""
     entries = []
     for jf in sorted(rev_dir.glob("*.json")):
+        if not _new_output(jf, previous):
+            continue
         try:
             d = json.loads(jf.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
@@ -125,9 +131,13 @@ def _collect_rev(rev_dir: Path) -> tuple[list[dict], dict]:
         m = re.match(r"(.+)_(baidu|yandex|bing|baiduimg|sogouimg)$", jf.stem)
         if not m:
             continue
+        if d.get("error") or d.get("refused"):
+            # Retain coverage diagnostics, never infer from a failed response.
+            d = dict(d, guess=[], links=[], similar=[])
         simi = d.get("similar") or []
         entries.append({"variant": m.group(1), "engine": m.group(2), "guess": d.get("guess") or [], "links": (d.get("links") or [])[:8],
-                        "error": d.get("error"), "refused": bool(d.get("refused")), "shot": str(jf.with_suffix(".png").name),
+                        "error": d.get("error"), "refused": bool(d.get("refused")),
+                        "shot": jf.with_suffix(".png").name if _new_output(jf.with_suffix(".png"), previous) else None,
                         "json": jf.name, "similar_n": len(simi), "similar_sites": Counter(x.get("site") or "?" for x in simi).most_common(),
                         "similar_sheet": Path(d["similar_sheet"]).name if d.get("similar_sheet") else None,
                         "similar_note": d.get("similar_sheet_note")})
@@ -310,15 +320,17 @@ def _text_queries(items: list[dict], clues: list[dict], n: int = 3) -> list[str]
     return qs[:n]
 
 
-def _collect_text(q_dir: Path) -> list[dict]:
+def _collect_text(q_dir: Path, previous=None) -> list[dict]:
     out = []
     for jf in sorted(q_dir.glob("q*_*.json")):
+        if not _new_output(jf, previous):
+            continue
         try:
             d = json.loads(jf.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
-        out.append({"query": d.get("query"), "engine": d.get("engine"), "error": d.get("error"), "links": (d.get("links") or [])[:6],
-                    "shot": Path(d.get("screenshot") or jf.with_suffix(".png")).name})
+        out.append({"query": d.get("query"), "engine": d.get("engine"), "error": d.get("error"), "links": [] if d.get("error") or d.get("refused") else (d.get("links") or [])[:6],
+                    "shot": jf.with_suffix(".png").name if _new_output(jf.with_suffix(".png"), previous) else None})
     return out
 
 
@@ -385,7 +397,9 @@ def _time_lines(exif_json: dict, info: dict, sun: dict | None) -> list[str]:
     for n in info.get("notes") or []:
         L.append(f"- Note: {n}")
     if sun and sun["mode"] == "check":
-        if sun["sun_elevation"] > 0:
+        if sun.get("warning"):
+            L.append(f"- **Sun check**: {sun['warning']}")
+        elif sun.get("shadow_bearing") is not None:
             L.append(f"- **Sun check** at the EXIF position and time: sun azimuth {sun['sun_azimuth']}°, elevation {sun['sun_elevation']}° ({sun['phase']}); "
                      f"shadows should fall toward **{sun['shadow_bearing']}°** and be **{sun['shadow_ratio']}×** the height of what casts them. "
                      "Compare with the shadows and lit faces in the photo: a clear mismatch means the time, the time zone or the position is wrong (`sun.json`).")
@@ -398,7 +412,7 @@ def _time_lines(exif_json: dict, info: dict, sun: dict | None) -> list[str]:
         L.append("| Local | Sun az | Sun elev | Shadow toward | Shadow/height |")
         L.append("|---|---|---|---|---|")
         for r in sun["rows"]:
-            L.append(f"| {r['local']} | {r['sun_azimuth']}° | {r['sun_elevation']}° | {r['shadow_bearing'] if r['shadow_bearing'] is not None else '-'}° | {r['shadow_ratio'] or '-'} |")
+            L.append(f"| {r['local']} | {r['sun_azimuth'] if r['sun_azimuth'] is not None else '-'}° | {r['sun_elevation']}° | {r['shadow_bearing'] if r['shadow_bearing'] is not None else '-'}° | {r['shadow_ratio'] or '-'} |")
     if cap.get("utc") and not exif_json.get("gps_wgs84"):
         L.append(f"- No position: measure a shadow (length ratio and/or bearing) and run `sun.py locate --time {cap['utc'][:16]} --tz UTC --ratio <r> --tol 1.5 --bbox <s,w,n,e>` to get the band of places that fit.")
     L.append("")
@@ -452,10 +466,10 @@ def _build_clues(exif_json: dict, info: dict, sun: dict | None, text_clues: list
     ft = info.get("filename_time")
     if ft:
         add(kind="filename-time", status="inferred", value=ft["time"], text=f"file name {ft['pattern']}: {ft['kind']} {ft['time']}", source=photo.name)
-    if sun and sun.get("mode") == "check":
+    if sun and sun.get("mode") == "check" and not sun.get("warning"):
         add(kind="sun", status="computed", value=f"{sun['sun_azimuth']},{sun['sun_elevation']}", file=str(out / "sun.json"),
             text=(f"if the metadata is true: sun az {sun['sun_azimuth']}° elev {sun['sun_elevation']}°, shadows toward {sun['shadow_bearing']}°, ratio {sun['shadow_ratio']}"
-                  if sun["sun_elevation"] > 0 else f"if the metadata is true the sun was {abs(sun['sun_elevation'])}° below the horizon"))
+                  if sun.get("shadow_bearing") is not None else f"if the metadata is true the sun was {abs(sun['sun_elevation'])}° below the horizon"))
     for c in text_clues:
         add(**{**c, "file": str(out / "ocr.png")})
     for tag, engs in sorted((votes.get("country") or {}).items(), key=lambda kv: -len(kv[1])):
@@ -490,6 +504,8 @@ def main() -> None:
     ap.add_argument("--no-text-search", action="store_true", help="don't run keyword searches on the text read (domains, sign names)")
     ap.add_argument("--ocr-crops", type=int, default=2, help="search variants cropped around the text OCR found (0 = none)")
     ap.add_argument("--max-variants", type=int, default=4, help="max number of variants each engine searches (besides the original)")
+    ap.add_argument("--source", choices=["unknown", "phone", "eye", "streetview"], default="unknown",
+                    help="how the photo was taken: sets the camera height of the first measurements (default unknown: a standing person is assumed, widely)")
     ap.add_argument("--board", type=Path, help="record the clues on this candidate board too (board.py ingest; created with init if missing)")
     ap.add_argument("--proxy", default=os.environ.get("GEO_PROXY"), help=PROXY_HELP)
     args = ap.parse_args()
@@ -499,6 +515,15 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "edges").mkdir(exist_ok=True)
     (out / "variants").mkdir(exist_ok=True)
+    previous = {p: file_stamp(p) for name in ("edges", "variants", "rev", "q", "measure")
+                for p in (out / name).glob("*") if p.is_file()}
+    for p in (out / "ocr.json", out / "ocr.png"):
+        if p.is_file():
+            previous[p] = file_stamp(p)
+
+    def fresh(folder, pattern="*"):
+        return [p for p in folder.glob(pattern) if _new_output(p, previous)]
+
     t_all = time.time()
     timings: dict = {}
     status: dict = {}
@@ -538,6 +563,12 @@ def main() -> None:
     def ocr():
         return _run([*RUN, _script("ocr.py"), str(src), "--out", str(out / "ocr.json"), "--draw", str(out / "ocr.png")])
 
+    def measure():
+        return _run([*RUN, _script("measure.py"), "survey", "--image", str(photo), "--source", args.source, "--out-dir", str(out / "measure")])
+
+    # Step 0, before anything else: the first measurements (horizon, camera height, focal range, ground distances) with their assumptions
+    timed("measure", measure)
+
     # Batch 1: metadata, edges, variants, OCR in parallel
     with ThreadPoolExecutor(4) as ex:
         f_exif = ex.submit(timed, "exif", exif)
@@ -556,7 +587,7 @@ def main() -> None:
     (out / "exif.json").write_text(json.dumps(exif_json, ensure_ascii=False, indent=1), encoding="utf-8")
 
     ocr_items, ocr_meta = [], {}
-    if (out / "ocr.json").exists():
+    if status.get("ocr") == "ok" and _new_output(out / "ocr.json", previous):
         try:
             ocr_meta = json.loads((out / "ocr.json").read_text(encoding="utf-8"))
             ocr_items = ocr_meta.get("items", [])
@@ -593,7 +624,7 @@ def main() -> None:
                         rc, so, se = max(rc, r2[0]), so + r2[1], se + r2[2]
                     return rc, so, se
                 timed("ocr-crops", ocr_crops)
-        var_files = sorted((out / "variants").glob("*.jpg")) + sorted((out / "variants").glob("*.png"))
+        var_files = fresh(out / "variants", "*.jpg") + fresh(out / "variants", "*.png")
         prefer = sorted(var_files, key=lambda f: (_variant_rank(f.stem), f.stem))
         images = [str(src)] + [str(f) for f in prefer[: args.max_variants]]
 
@@ -622,16 +653,16 @@ def main() -> None:
                 searched[eng] = images
             if f_q:
                 f_q.result()
-        entries, votes = _collect_rev(rev_dir)
+        entries, votes = _collect_rev(rev_dir, previous)
         # Fallback: the first engine came back empty for every image → the original goes to the fallback engine
         for fb in fallback:
             empty = all(not e["guess"] and not e["links"] and not e["similar_n"] for e in entries if e["engine"] in engines)
             if empty:
                 timed(f"rev-{fb}", lambda fb=fb: rev(fb, [str(src)]))
                 searched[fb] = [str(src)]
-                entries, votes = _collect_rev(rev_dir)
+                entries, votes = _collect_rev(rev_dir, previous)
         if queries and q_dir.exists():
-            text_results = _collect_text(q_dir)
+            text_results = _collect_text(q_dir, previous)
 
     clues = _build_clues(exif_json, tinfo, sun, text_clues, votes, out, photo)
 
@@ -639,12 +670,38 @@ def main() -> None:
     visual = ["edges", "variants"] + ([] if args.no_ocr else ["ocr"])
     failed = [k for k, v in status.items() if v != "ok"]
     result = "failed" if all(status.get(k) != "ok" for k in visual) else "partial" if failed else "ok"
+    survey = out / "measure" / "survey.json"
+    measured = status.get("measure") == "ok" and _new_output(survey, previous)
+    record = {"photo": str(photo), "input": work, "result": result, "exif": exif_json, "time": tinfo, "sun": sun,
+              "ocr": ocr_items, "measure": _load_json(survey) if measured else None, "rev": entries, "votes": votes, "engines": {"used": searched, "why": engine_why},
+              "text_search": text_results, "clues": clues, "status": status, "timings": timings}
+
+    def save_record():
+        (out / "intake.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    save_record()
+    if args.board:
+        bcmd = [*RUN, _script("board.py"), "--board", str(args.board)]
+        def ingest():
+            if not args.board.exists():
+                init = _run(bcmd + ["init", "--photo", str(photo)])
+                if init[0]:
+                    return init
+            return _run(bcmd + ["ingest", str(out / "intake.json")])
+        rc, so, se = timed("board", ingest)
+        if rc:
+            failed.append("board")
+            if result == "ok":
+                result = record["result"] = "partial"
+            save_record()
+        else:
+            print(so.strip())
     L = [f"# Step 1 report: {photo.name}", "", f"Total time {time.time() - t_all:.0f}s; per step: " + ", ".join(f"{k} {v}s" for k, v in timings.items()), ""]
     if result == "failed":
         L += [f"**Result: failed.** Every enabled visual step failed ({', '.join(visual)}); reasons under Status. Fix that before going on.", ""]
     elif result == "partial":
         L += [f"**Result: partial.** Failed: {', '.join(failed)} (reasons under Status); the other steps' outputs below are usable.", ""]
-    L += [(f"Next: the {len(clues)} clues below were recorded on `{args.board}` (`board.py ingest`); " if args.board else
+    L += [(f"Next: the {len(clues)} clues below were recorded on `{args.board}` (`board.py ingest`); " if args.board and "board" not in failed else
            f"Next: `board.py ingest {out / 'intake.json'}` records the {len(clues)} clues below on the board (and applies the lookups); ")
           + "then record what you see (`clue`), list the candidates in full first (`children`), then rank.", ""]
     if work:
@@ -654,6 +711,9 @@ def main() -> None:
     warn = (exif_json.get("warnings") or [])
     if exif_json.get("ai"):
         L += [f"**Warning: AI-generation markers in the file** ({', '.join(exif_json['ai'])}). The scene may not exist; say so in the answer.", ""]
+    if previous:
+        L += ["**Warning:** reused output directory. Only changed or new files count here. Use a fresh directory for each photo.", ""]
+    L += _measure_lines(out, measured)
     L += ["## Metadata", ""]
     gps = exif_json.get("gps_wgs84") or exif_json.get("gps") or exif_json.get("GPS")
     has_meta = exif_json and (gps or exif_json.get("time") or exif_json.get("DateTimeOriginal") or exif_json.get("make") or exif_json.get("xmp") or exif_json.get("iptc"))
@@ -779,7 +839,7 @@ def main() -> None:
         L.append("### Each image, each engine")
         L.append("")
         for e in entries:
-            L.append(f"**{e['variant']} / {e['engine']}** (screenshot `rev/{e['shot']}`, always open it)")
+            L.append(f"**{e['variant']} / {e['engine']}**" + (f" (screenshot `rev/{e['shot']}`, always open it)" if e["shot"] else " (no screenshot)"))
             if e["similar_sheet"]:
                 L.append(f"- Similar images: {e['similar_n']}, contact sheet `rev/{e['similar_sheet']}` (see above)")
             for g in e["guess"]:
@@ -793,7 +853,7 @@ def main() -> None:
             if not text_results:
                 L.append(f"- Queries {queries}: {status.get('text-search', 'not run')}")
             for r in text_results:
-                L.append(f"**\"{r['query']}\" / {r['engine']}** (screenshot `q/{r['shot']}`)" + (f": failed, {_first(r['error'])}" if r["error"] else ""))
+                L.append(f"**\"{r['query']}\" / {r['engine']}**" + (f" (screenshot `q/{r['shot']}`)" if r["shot"] else " (no screenshot)") + (f": failed, {_first(r['error'])}" if r["error"] else ""))
                 for ln in r["links"]:
                     L.append(f"- [{ln.get('site', '')}] {ln.get('title', '')[:80]} — {ln.get('url', '')[:100]}")
                 L.append("")
@@ -808,30 +868,54 @@ def main() -> None:
     else:
         L.append("None found by the scripts: every clue has to come from looking at the image.")
     L.append("")
-    L += ["## Output files", "", f"- Edge crops: `edges/` ({len(list((out / 'edges').glob('*')))} images; look at the four edges and four corners one by one)",
-          f"- Variants: `variants/` ({len(list((out / 'variants').glob('*')))} images)", "- OCR annotated image: `ocr.png`" if not args.no_ocr else None,
-          f"- Image-search screenshots: `rev/` ({len(list(rev_dir.glob('*.png'))) if rev_dir.exists() else 0} images)" if not args.no_rev else None,
-          f"- Baidu similar-image contact sheets: `rev/*_baidu_similar.jpg` ({len(list(rev_dir.glob('*_baidu_similar.jpg'))) if rev_dir.exists() else 0})" if not args.no_rev else None,
-          f"- Keyword-search screenshots: `q/` ({len(list(q_dir.glob('*.png')))})" if q_dir.exists() else None,
+    L += ["## Output files", "", f"- Edge crops: `edges/` ({len(fresh(out / 'edges'))} images; look at the four edges and four corners one by one)",
+          f"- Variants: `variants/` ({len(fresh(out / 'variants'))} images)", "- OCR annotated image: `ocr.png`" if _new_output(out / "ocr.png", previous) else None,
+          f"- Image-search screenshots: `rev/` ({len(fresh(rev_dir, '*.png')) if rev_dir.exists() else 0} images)" if not args.no_rev else None,
+          f"- Baidu similar-image contact sheets: `rev/*_baidu_similar.jpg` ({len(fresh(rev_dir, '*_baidu_similar.jpg')) if rev_dir.exists() else 0})" if not args.no_rev else None,
+          f"- Keyword-search screenshots: `q/` ({len(fresh(q_dir, '*.png'))})" if q_dir.exists() else None,
           "- Sun check: `sun.json`" if sun else None, "",
           "## Status", ""]
     for k, v in status.items():
         L.append(f"- {k}: {v}")
     (out / "intake.md").write_text("\n".join(x for x in L if x is not None), encoding="utf-8")
-    (out / "intake.json").write_text(json.dumps({"photo": str(photo), "input": work, "result": result, "exif": exif_json, "time": tinfo, "sun": sun,
-                                                 "ocr": ocr_items, "rev": entries, "votes": votes, "engines": {"used": searched, "why": engine_why},
-                                                 "text_search": text_results, "clues": clues, "status": status, "timings": timings},
-                                                ensure_ascii=False, indent=1), encoding="utf-8")
-    if args.board:
-        bcmd = [*RUN, _script("board.py"), "--board", str(args.board)]
-        if not args.board.exists():
-            _run(bcmd + ["init", "--photo", str(photo)])
-        rc, so, se = _run(bcmd + ["ingest", str(out / "intake.json")])
-        print(so.strip() if rc == 0 else f"board.py ingest failed: {(se or so).strip()[-300:]}")
     print("\n".join(L[:6]))
     print(f"-> {out / 'intake.md'} (read this)")
     if result == "failed":
         sys.exit(f"intake: every enabled visual step failed ({', '.join(visual)}); see {out / 'intake.md'}")
+
+
+def _load_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return None
+
+
+def _measure_lines(out: Path, measured: bool = True) -> list[str]:
+    """The first measurements of `measure.py survey`, at the top of the report: numbers first, then what they assume."""
+    f = out / "measure" / "survey.json"
+    L = ["## First measurements (measure.py survey: do these before anything else)", ""]
+    if not measured or not f.exists():
+        return L + ["Not available (see Status). Run `measure.py survey --image <photo>` by hand before going on.", ""]
+    try:
+        m = json.loads(f.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return L + ["`measure/survey.json` could not be read; rerun `measure.py survey`.", ""]
+    hz, ch, fo = m["horizon"], m["camera_height"], m["focal"]
+    hf = fo["hfov_deg"]
+    L.append(f"- Camera height **{ch['m']:g} ± {ch['sigma_m']:g} m** ({ch['source']})")
+    if hz["reliable"]:
+        L.append(f"- Horizon row **{hz['row']:.0f}** of {m['image_size'][1]} ({hz['source']}), roll {hz['roll_deg']:+.1f}°")
+    L.append(f"- Field of view **{hf[0]:g}°" + (f"–{hf[-1]:g}°** (assumed range)" if len(hf) > 1 else "** (" + fo["source"] + ")"))
+    for t in m.get("ground_distances", []):
+        L.append(f"- Ground at row {t['row']:.0f}: **{t['text']}** ({t['low']['ft']:.0f}–{t['high']['ft']:.0f} ft)")
+    if hz["reliable"]:
+        L.append(f"- The visible horizon from this height is {m['horizon_distance']['text']} away")
+    for a in m.get("assumptions", []):
+        L.append(f"- **Assumption:** {a}")
+    L += ["", "Annotated image: `measure/survey.png`. Put these numbers in the report; tighten them with `measure.py camheight / vanishing / ground` as soon as the photo gives a car, a door, a person or road lines of known size. "
+          "Record them on the board: `board.py clue \"<what the numbers say>\" --kind measure --status computed --file measure/survey.json`.", ""]
+    return L
 
 
 def _unreadable_input(photo: Path, out: Path, err: ImageReadError, timed) -> None:

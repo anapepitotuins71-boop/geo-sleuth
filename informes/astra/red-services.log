@@ -1,0 +1,283 @@
+Installed 3 packages in 255ms
+test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) ... 
+  test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) (code=22) ... FAIL
+  test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) (code=28) ... FAIL
+test_incomplete_sheet (__main__.Integrity.test_incomplete_sheet) ... FAIL
+test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) ... 
+  test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) (src='so') ... FAIL
+  test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) (src='sug') ... FAIL
+test_overpass_bad_cache (__main__.Integrity.test_overpass_bad_cache) ... FAIL
+test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) ... 
+  test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{"elements":[]}', status=429) ... FAIL
+  test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{}', status=200) ... FAIL
+  test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{"elements":null}', status=200) ... FAIL
+  test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{"error":"quota","elements":[]}', status=200) ... FAIL
+test_overpass_partial_not_reused_silently (__main__.Integrity.test_overpass_partial_not_reused_silently) ... FAIL
+test_refresh_failed_replace (__main__.Integrity.test_refresh_failed_replace) ... FAIL
+test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) ... 
+  test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='calling_codes') ... FAIL
+  test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='driving_side') ... FAIL
+  test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='territories') ... FAIL
+  test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='cn/admin') ... FAIL
+  test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='cn/plates') ... FAIL
+  test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='cn/area_codes') ... FAIL
+test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) ... 
+  test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) (status=200, body='') ... FAIL
+  test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) (status=429, body='Quota') ... FAIL
+  test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) (status=200, body='Bad gateway') ... FAIL
+test_stale_cache_warns (__main__.Integrity.test_stale_cache_warns) ... FAIL
+test_unknown_poi_source (__main__.Integrity.test_unknown_poi_source) ... FAIL
+test_wrong_size_render (__main__.Integrity.test_wrong_size_render) ... 
+  test_wrong_size_render (__main__.Integrity.test_wrong_size_render) (service='gsv') ... FAIL
+  test_wrong_size_render (__main__.Integrity.test_wrong_size_render) (service='baidu_pano') ... FAIL
+test_wrong_size_tile (__main__.Integrity.test_wrong_size_tile) ... FAIL
+
+======================================================================
+FAIL: test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) (code=22)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 126, in test_gsv_curl_error_even_with_body
+    [], code, b'[[5, "generic", "Search returned no images."]]')), self.assertRaises(gsv.ServiceError):
+                                                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ServiceError not raised
+
+======================================================================
+FAIL: test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) (code=28)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 126, in test_gsv_curl_error_even_with_body
+    [], code, b'[[5, "generic", "Search returned no images."]]')), self.assertRaises(gsv.ServiceError):
+                                                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: ServiceError not raised
+
+======================================================================
+FAIL: test_incomplete_sheet (__main__.Integrity.test_incomplete_sheet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 158, in test_incomplete_sheet
+    self.assertIn("3", err.getvalue())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '3' not found in ''
+
+======================================================================
+FAIL: test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) (src='so')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 78, in test_lookup_services_missing_schema
+    with patch.object(poi, "_curl", return_value="{}"), self.assertRaises(RuntimeError):
+                                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_lookup_services_missing_schema (__main__.Integrity.test_lookup_services_missing_schema) (src='sug')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 78, in test_lookup_services_missing_schema
+    with patch.object(poi, "_curl", return_value="{}"), self.assertRaises(RuntimeError):
+                                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_overpass_bad_cache (__main__.Integrity.test_overpass_bad_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 62, in test_overpass_bad_cache
+    self.assertEqual(osm.run("q", None, self.root), {"elements": []})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'rate limit'} != {'elements': []}
+- {'error': 'rate limit'}
++ {'elements': []}
+
+======================================================================
+FAIL: test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{"elements":[]}', status=429)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 52, in test_overpass_http_and_schema
+    self.assertIsNone(data)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: {'elements': []} is not None
+
+======================================================================
+FAIL: test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{}', status=200)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 52, in test_overpass_http_and_schema
+    self.assertIsNone(data)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: {} is not None
+
+======================================================================
+FAIL: test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{"elements":null}', status=200)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 52, in test_overpass_http_and_schema
+    self.assertIsNone(data)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: {'elements': None} is not None
+
+======================================================================
+FAIL: test_overpass_http_and_schema (__main__.Integrity.test_overpass_http_and_schema) (body='{"error":"quota","elements":[]}', status=200)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 52, in test_overpass_http_and_schema
+    self.assertIsNone(data)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+AssertionError: {'error': 'quota', 'elements': []} is not None
+
+======================================================================
+FAIL: test_overpass_partial_not_reused_silently (__main__.Integrity.test_overpass_partial_not_reused_silently)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 70, in test_overpass_partial_not_reused_silently
+    self.assertEqual(osm.run("q", None, self.root), {"elements": []})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'remark': 'timeout', 'elements': [{'type': 'node', 'id': 1}]} != {'elements': []}
+- {'elements': [{'id': 1, 'type': 'node'}], 'remark': 'timeout'}
++ {'elements': []}
+
+======================================================================
+FAIL: test_refresh_failed_replace (__main__.Integrity.test_refresh_failed_replace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 108, in test_refresh_failed_replace
+    with self.assertRaises(OSError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='calling_codes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 99, in test_refresh_preserves_previous_table
+    with self.assertRaises(SystemExit):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='driving_side')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 99, in test_refresh_preserves_previous_table
+    with self.assertRaises(SystemExit):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='territories')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 99, in test_refresh_preserves_previous_table
+    with self.assertRaises(SystemExit):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='cn/admin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 99, in test_refresh_preserves_previous_table
+    with self.assertRaises(SystemExit):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='cn/plates')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 99, in test_refresh_preserves_previous_table
+    with self.assertRaises(SystemExit):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_refresh_preserves_previous_table (__main__.Integrity.test_refresh_preserves_previous_table) (name='cn/area_codes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 99, in test_refresh_preserves_previous_table
+    with self.assertRaises(SystemExit):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) (status=200, body='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 170, in test_revimg_unusable_page
+    self.assertIn("error", asyncio.run(read(status, body, rows)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'error' not found in {'url': 'https://example.org', 'guess': [], 'links': [], 'text_head': ''}
+
+======================================================================
+FAIL: test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) (status=429, body='Quota')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 170, in test_revimg_unusable_page
+    self.assertIn("error", asyncio.run(read(status, body, rows)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'error' not found in {'url': 'https://example.org', 'guess': [], 'links': [{'title': 'Shop', 'url': 'https://example.org/shop', 'site': 'example.org', 'snippet': 'info'}], 'text_head': ''}
+
+======================================================================
+FAIL: test_revimg_unusable_page (__main__.Integrity.test_revimg_unusable_page) (status=200, body='Bad gateway')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 170, in test_revimg_unusable_page
+    self.assertIn("error", asyncio.run(read(status, body, rows)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'error' not found in {'url': 'https://example.org', 'guess': [], 'links': [], 'text_head': ''}
+
+======================================================================
+FAIL: test_stale_cache_warns (__main__.Integrity.test_stale_cache_warns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 121, in test_stale_cache_warns
+    self.assertIn("stale", err.getvalue().lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'stale' not found in ''
+
+======================================================================
+FAIL: test_unknown_poi_source (__main__.Integrity.test_unknown_poi_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 84, in test_unknown_poi_source
+    self.assertRaises(SystemExit) as exc:
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_wrong_size_render (__main__.Integrity.test_wrong_size_render) (service='gsv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 135, in test_wrong_size_render
+    with self.subTest(service=service.__name__), self.assertRaises(RuntimeError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_wrong_size_render (__main__.Integrity.test_wrong_size_render) (service='baidu_pano')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 135, in test_wrong_size_render
+    with self.subTest(service=service.__name__), self.assertRaises(RuntimeError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_wrong_size_tile (__main__.Integrity.test_wrong_size_tile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 145, in test_wrong_size_tile
+    self.assertEqual(r["failed_tiles"], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.225s
+
+FAILED (failures=26)
+old.json: 1 entries (0 KB)
+calling_codes.json: 0 entries (0 KB)
+driving_side.json: 39 entries (4 KB)
+territories.json: 27 entries (7 KB)
+cn/admin.json: 0 entries (0 KB)
+cn/plates.json: 0 entries (0 KB)
+cn/area_codes.json: 0 entries (0 KB)

@@ -98,6 +98,18 @@ class TileDownload(unittest.TestCase):
         self.assertIn("-f", seen[0])
 
 
+class AllTilesFailed(unittest.TestCase):
+    def test_cli_fails_when_every_tile_fails(self):
+        # u2 review: the CLI exited 0 with a one-colour JPEG when the network was down
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([sys.executable, str(SCRIPTS / "tiles.py"), "fetch", "40.4168,-3.7038", "--zoom", "17", "--radius", "0",
+                                "--out", str(Path(tmp) / "a.jpg"), "--proxy", "http://127.0.0.1:9", "--cache", str(Path(tmp) / "c")],
+                               capture_output=True, text=True, timeout=120)
+            self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("blank placeholder", r.stderr)
+
+
 class AntimeridianFetch(unittest.TestCase):
     def test_tile_columns_wrap_and_polar_rows_are_skipped(self):
         urls = []

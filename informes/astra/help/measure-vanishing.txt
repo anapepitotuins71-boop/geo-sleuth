@@ -1,0 +1,13 @@
+usage: measure.py vanishing [-h] [--image IMAGE] [--size SIZE] --line LINE
+                            [--line2 LINE2] [--out OUT] [--json JSON]
+
+options:
+  -h, --help     show this help message and exit
+  --image IMAGE
+  --size SIZE
+  --line LINE    x1,y1,x2,y2 of a line parallel (in the world) to the others
+                 of this group; repeat, at least 2
+  --line2 LINE2  a second group, perpendicular to the first in the world (e.g.
+                 facade lines vs road edges)
+  --out OUT
+  --json JSON

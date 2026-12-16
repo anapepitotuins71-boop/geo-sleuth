@@ -1,0 +1,57 @@
+usage: osm.py [-h] [--proxy PROXY] [--cache CACHE]
+              {ocr,find,near,crossings,route,raw,intersect,coverage,along,buildings,geom,street-scan} ...
+
+OpenStreetMap Overpass queries: find candidate points by "feature combinations" and "linear corridors" instead of searching the whole map.
+
+Suited to photos with "no name, but structure": a power tower next to a high-speed rail bridge, a church at a river bend, a level crossing with four tracks...
+Data outside China is very complete; in China, roads, rivers, railways, power lines and large buildings are usable, while small shops and compound interiors are basically missing.
+OSM data in China is incomplete: results can only be a source of candidates, not grounds for exclusion.
+
+  find       find features of one kind within an area
+  near       find A that has B within N meters (optionally also C)
+  crossings  line-to-point: bridges, dams, ferries, level crossings on a river / railway / road (level crossings estimate track count from node count)
+  route      bus / rail / ferry route number → sample points along the route, turning "search the whole city" into "search along one line"
+  intersect  crossing points of two kinds of linear features (railway × power line ...), optionally requiring a bend beyond the crossing (angle tower, river bend)
+  street-scan street view geometry template: bearing looking down a street + "building / no building" on each side → candidate intersections for a whole town
+  along      take points at a step along any road / river / line (optionally offset to one side of the road), for satellite thumbnails or street view scans of the roadside
+  buildings  list large buildings by footprint area (factories, warehouses, farm sheds), marking how sparse the surroundings are
+  coverage   how many features of a kind each candidate admin area has: check OSM coverage before enumerating candidates
+  geom       export GeoJSON for any filter (keeps line and polygon geometry) for custom analysis
+  raw        run your own Overpass QL ({{bbox}} is replaced with s,w,n,e)
+
+Run queries one after another: public Overpass servers reject parallel requests from one address (every mirror then fails), and a bbox query is often faster than --area for a whole province.
+
+Outputs JSON {name or id: [lat, lon]} (WGS84), which can go straight to tiles.py mark --points to draw on satellite imagery.
+
+Examples (江苏省 = Jiangsu Province, 长江 = Yangtze River):
+  osm.py find --bbox 30.24,120.12,30.27,120.17 '["highway"="street_lamp"]'
+  osm.py near --area 江苏省 --a '["railway"="rail"]["highspeed"="yes"]["bridge"]' --b '["power"="tower"]' --within 700 --c '["waterway"="river"]' --within-c 100
+  osm.py crossings --bbox 31.9,118.4,32.3,119.0 --line '["waterway"="river"]["name"="长江"]' --kind bridge,dam,ferry
+  osm.py crossings --bbox <s,w,n,e> --line '["railway"="rail"]' --kind level_crossing
+  osm.py route --bbox <s,w,n,e> --kind bus --ref <route number> --step 150 --out route.json
+  osm.py intersect --area <full name of province-level admin area> --a '["railway"="rail"]["electrified"="contact_line"]' --b '["power"="line"]' --bend-min 25 --rank-near '["place"~"^(city|town)$"]'
+  osm.py street-scan --bbox <town s,w,n,e> --bearing 320:80 --right building --left empty --out cands.json
+  osm.py geom '["building"]' --bbox 30.25,120.15,30.26,120.16 --out b.geojson
+  osm.py along --bbox <s,w,n,e> --line '["highway"]["ref"="<road number>"]' --step 400 --side north --offset 80 --out pts.json
+  osm.py buildings --bbox <s,w,n,e> --min-area 1500 --sort sparse --out big.json
+  osm.py coverage --areas <district A>,<district B>,<district C> --filter '["leisure"~"^(pitch|track)$"]'
+  osm.py raw query.overpassql --bbox 30.2,120.1,30.3,120.2
+
+positional arguments:
+  {ocr,find,near,crossings,route,raw,intersect,coverage,along,buildings,geom,street-scan}
+    ocr                 search OCR names, brands, operators and street names
+                        inside a board candidate
+    coverage            how many features of a kind each candidate admin area
+                        has: check OSM coverage before enumerating; blank
+                        areas can't be grounds for exclusion
+    along               take points at a step along a road / river / power
+                        line (optionally offset to one side), for satellite
+                        thumbnails or street view scans of the roadside
+    buildings           find large buildings by footprint area (factories,
+                        warehouses, farm sheds), marking how sparse the
+                        surroundings are
+
+options:
+  -h, --help            show this help message and exit
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

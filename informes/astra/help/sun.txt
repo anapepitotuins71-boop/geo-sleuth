@@ -1,0 +1,62 @@
+usage: sun.py [-h]
+              {pos,ratio,locate,when,dish,street,facing,compass,panel,reflect,overlay} ...
+
+Sky geometry: sun position, shadows, satellite TV dishes.
+
+Sun position uses the NOAA algorithm (Meeus), error about 0.01° for 1950–2050, with atmospheric refraction correction.
+Azimuths are always compass bearings: 0=north, clockwise. Times can carry a time zone (--tz Asia/Shanghai); the default is UTC.
+
+  pos     sun azimuth, elevation angle, shadow length of a 1 m object, and shadow bearing at a given place and time
+  ratio   shadow ratio ↔ sun elevation angle conversion (object height 1, shadow length r)
+  locate  known capture time + measured elevation angle (or shadow ratio) / shadow bearing → find the matching band within an area
+  when    known place + elevation angle / shadow bearing → work back to which times of day (or which days in a date range) match
+  dish    geostationary satellite dish pointing; given the dish azimuth it can also work back to longitude
+  street  known place and date + angle between shadow and street → street orientation candidates (morning and afternoon listed separately)
+  facing  which walls are lit and which are shaded → camera heading range (use when there is no measurable shadow)
+  compass sun in the frame → camera heading, and the true bearing of any object in the frame (with no time given, split into sunrise and sunset groups)
+  panel   tilt and facing of fixed solar panels / water heaters → hemisphere and a latitude band (panels face the equator, tilt follows latitude)
+  overlay draw the sun, its path through the day and the shadow direction on the photo, for a place, date and camera heading: a picture test of "was this the time?"
+  reflect sun glare in a window or on water → where it appears in the sky; or a glare seen at a known bearing → which way the glass faces
+
+Examples:
+  sun.py pos --at 39.9042,116.4074 --time 2023-08-15T16:20 --tz Asia/Shanghai
+  sun.py ratio --shadow 1.2
+  sun.py locate --time 2023-08-15T16:20 --tz Asia/Shanghai --ratio 1.2 --tol 1.5 --bbox 34,110,42,122
+  sun.py locate --time 2023-08-15T16:20 --tz Asia/Shanghai --elev 40 --shadow-bearing 60 --az-tol 10                 --bbox 34,110,42,122 --mosaic north.jpg --out band.jpg
+  sun.py when --at 30.25,120.16 --date 2024-10-01 --tz Asia/Shanghai --ratio 1.2 --shadow-bearing 30
+  sun.py when --at 30.25,120.16 --dates 2024-01-01:2024-12-31 --tz Asia/Shanghai --elev 40 --shadow-bearing 330
+  sun.py dish --at 31.23,121.47 --sat 92.2
+  sun.py dish --lat 31.2 --sat 92.2 --azimuth 215     # dish faces 215°, work back to longitude
+  sun.py compass --at <lat,lon> --time 07:40 --dates 2024-09-01:2024-10-15 --tz <IANA time zone> --sun-x 1200 --width 4000 --hfov 60:70 --x 2900
+  sun.py compass --at <lat,lon> --tz <IANA time zone> --sun-x 2600 --width 4032 --x 1500        # no time, no date: morning and evening groups over the whole year
+  sun.py overlay --image photo.jpg --at 40.4,-3.7 --time 2024-06-20T17:30 --tz Europe/Madrid --heading 250 --hfov 66 --horizon-row 430 --out sunpath.png
+  sun.py panel --tilt 35 --facing 180
+  sun.py reflect --at 40.4,-3.7 --time 2024-06-20T17:30 --tz Europe/Madrid --wall-normal 250
+  sun.py reflect --at 40.4,-3.7 --time 2024-06-20T17:30 --tz Europe/Madrid --glare-seen 70      # a window flashes toward bearing 70°
+  sun.py reflect --at 36.7,-4.4 --time 2024-08-01T19:40 --tz Europe/Madrid --water               # glitter path on the sea
+  sun.py street --at 49.25,-123.10 --date 2025-04-01 --tz America/Vancouver --ratio 1.5 --tol 4 --shadow-rel 90
+
+positional arguments:
+  {pos,ratio,locate,when,dish,street,facing,compass,panel,reflect,overlay}
+    pos                 sun position at a given place and time
+    ratio               shadow ratio ↔ elevation angle
+    locate              known time → find the band that matches the sun
+                        conditions
+    when                known place → work back to capture time / date
+    dish                satellite dish pointing / work back to longitude from
+                        the pointing
+    street              angle between shadow and street → street orientation
+                        candidates
+    facing              which walls are lit → camera heading range
+    compass             sun in the frame → camera heading, bearings of objects
+                        in the frame (lists sunrise and sunset groups when
+                        there is no time)
+    panel               solar panel tilt + facing → hemisphere and latitude
+                        band
+    reflect             sun glare in glass or on water → bearing and elevation
+                        where it appears / which way the glass faces
+    overlay             draw the sun, its path and the shadow direction on the
+                        photo
+
+options:
+  -h, --help            show this help message and exit

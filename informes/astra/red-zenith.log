@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_near_zenith_direction_methods (__main__.Clock.test_near_zenith_direction_methods) (cmd='facing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 105, in test_near_zenith_direction_methods
+    self.assertIn("zenith", result.lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'zenith' not found in "sun azimuth 270.0°, elevation 90.0° (shadow bearing 90.0°)\npossible camera heading ranges: 276°–85°\ntip: at the range edges the walls are nearly parallel to the sunlight and the light/dark difference is small; don't treat them as hard edges (--margin sets how conservative)\n"
+
+======================================================================
+FAIL: test_near_zenith_direction_methods (__main__.Clock.test_near_zenith_direction_methods) (cmd='reflect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 105, in test_near_zenith_direction_methods
+    self.assertIn("zenith", result.lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'zenith' not found in "sun azimuth 270.0°, elevation 90.0° (shadow bearing 90.0°)\nwater: the glitter path runs from the observer straight toward bearing 270° (the sun's azimuth), centred under the sun: its mirror image sits 90.0° below the horizon. a glitter path in a photo therefore gives the camera heading (±the field of view) without any shadow; when it is off-centre, the camera heading is 270° minus how many degrees right of the frame centre it appears (plus, if left)\nrough water spreads the glitter wider (up to ±25° across for a choppy sea) and lower waves shorten it\n"
+
+======================================================================
+FAIL: test_near_zenith_direction_methods (__main__.Clock.test_near_zenith_direction_methods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 107, in test_near_zenith_direction_methods
+    self.assertIsNone(_timeclues.sun_table(lat, lon, utc.date(), 0, [12])[0]["shadow_bearing"])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=3)

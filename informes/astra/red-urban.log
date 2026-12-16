@@ -1,0 +1,32 @@
+...F.FF.
+======================================================================
+FAIL: test_relation_crossing (__main__.Wrap.test_relation_crossing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 50, in test_relation_crossing
+    self.assertAlmostEqual(abs(row["center"][1]), 180)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 180 within 7 places (180.0 difference)
+
+======================================================================
+FAIL: test_seat_near_date_line (__main__.Wrap.test_seat_near_date_line) (west=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 65, in test_seat_near_date_line
+    self.assertLess(result["urban_bbox_km2"], 20)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 119540.6 not less than 20
+
+======================================================================
+FAIL: test_seat_near_date_line (__main__.Wrap.test_seat_near_date_line) (west=[179.994, 179.996, -179.999])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 63, in test_seat_near_date_line
+    self.assertLess(e, -179.9)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 179.9967 not less than -179.9
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+FAILED (failures=3)

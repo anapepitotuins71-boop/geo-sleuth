@@ -1,0 +1,12 @@
+
+1 candidates with coordinates (WGS84):
+  01 Plaza de Abastos - Mercado de San Blas  42.465711,-2.44718  [osm] amenity/marketplace  Plaza de Abastos - Mercado de San Blas, Calle el Peso, Casco
+
+1 candidates with coordinates (WGS84):
+  01 Piazza della Repubblica  42.634644,11.668029  [osm] place/square  Piazza della Repubblica, Pitigliano, Unione di Comuni Montan
+
+2 candidates with coordinates (WGS84):
+  01 Praça 8 de Maio  40.149314,-8.85631  [osm] place/square  Praça 8 de Maio, São Julião da Figueira da Foz, Figueira da 
+  02 Praça 8 de Maio  40.211064,-8.429183  [osm] place/square  Praça 8 de Maio, Santa Cruz, Baixa, Coimbra (Sé Nova, Santa 
+
+All 2 places must be candidates; don't take only the first one: add --out pois.json, then `board.py add --from pois.json --level area` puts them all on the candidate board

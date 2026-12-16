@@ -1,0 +1,32 @@
+{
+ "case": "t07",
+ "photo": "/tmp/orbis-extra37/t07.jpg",
+ "created": "2026-12-13T17:15:09",
+ "country": null,
+ "candidates": {},
+ "clues": {
+  "K1": {
+   "text": "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+   "kind": "measure",
+   "status": "computed",
+   "file": "survey.json",
+   "source": "",
+   "used": false
+  },
+  "K2": {
+   "text": "Scrub",
+   "kind": "infra",
+   "status": "observed",
+   "file": "",
+   "source": "",
+   "used": false
+  }
+ },
+ "evidence": [],
+ "falsify": {},
+ "log": [
+  "17:15 clue K1 [measure/computed] {'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "17:15 clue K2 [infra/observed] Scrub"
+ ],
+ "updated": "2026-12-13T17:15:09"
+}

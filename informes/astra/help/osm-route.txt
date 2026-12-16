@@ -1,0 +1,17 @@
+usage: osm.py route [-h] [--kind KIND] [--ref REF] [--name NAME] [--step STEP]
+                    [--proxy PROXY] [--cache CACHE] [--bbox BBOX]
+                    [--area AREA] [--out OUT] [--limit LIMIT]
+
+options:
+  -h, --help     show this help message and exit
+  --kind KIND    bus / trolleybus / tram / subway / train / light_rail / ferry
+  --ref REF      route number, e.g. 79
+  --name NAME    regex fragment of the route name
+  --step STEP    take a point every this many meters along the route
+  --proxy PROXY  can also go after the subcommand
+  --cache CACHE
+  --bbox BBOX    south,west,north,east
+  --area AREA    OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu Province),
+                 "深圳市" (Shenzhen)
+  --out OUT      write {name:[lat,lon]}
+  --limit LIMIT  max rows printed to the terminal

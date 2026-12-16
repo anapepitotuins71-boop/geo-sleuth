@@ -1,0 +1,57 @@
+usage: measure.py height [-h] [--top TOP] [--bottom BOTTOM]
+                         [--px-height PX_HEIGHT] [--vertical] [--image IMAGE]
+                         [--size SIZE] [--hfov HFOV] [--focal-px FOCAL_PX]
+                         [--focal-35mm FOCAL_35MM] [--out OUT] [--json JSON]
+                         [--distance DISTANCE] [--axial] [--ground-plane]
+                         [--height HEIGHT] [--person-height PERSON_HEIGHT]
+                         [--posture {eye,phone,chest,waist,kneeling,crouching}]
+                         [--horizon-row HORIZON_ROW] [--visible-horizon]
+                         [--pitch PITCH] [--flat]
+                         [--height-sigma HEIGHT_SIGMA]
+                         [--horizon-sigma HORIZON_SIGMA]
+                         [--row-sigma ROW_SIGMA] [--shadow-m SHADOW_M]
+                         [--sun-elev SUN_ELEV] [--lat LAT] [--lon LON]
+                         [--utc UTC]
+
+options:
+  -h, --help            show this help message and exit
+  --top TOP             x,y of the object's top
+  --bottom BOTTOM       x,y of the object's foot
+  --px-height PX_HEIGHT
+                        the object's size in pixels instead of --top/--bottom
+  --vertical            use only the row difference of --top/--bottom
+  --image IMAGE         photo (upright frame: EXIF orientation applied); not
+                        needed with --size
+  --size SIZE           WxH pixels when there is no photo, e.g. 4000x3000
+  --distance DISTANCE   distance to the object: the line of sight to its
+                        centre (use --axial if it is the depth along the
+                        optical axis)
+  --axial               --distance is already the depth along the optical axis
+  --ground-plane        from camera height + horizon + foot/top rows (no focal
+                        needed)
+  --height HEIGHT
+  --person-height PERSON_HEIGHT
+  --posture {eye,phone,chest,waist,kneeling,crouching}
+  --horizon-row HORIZON_ROW
+  --visible-horizon
+  --pitch PITCH
+  --flat
+  --height-sigma HEIGHT_SIGMA
+  --horizon-sigma HORIZON_SIGMA
+  --row-sigma ROW_SIGMA
+  --shadow-m SHADOW_M   shadow length on level ground
+  --sun-elev SUN_ELEV   sun elevation in degrees
+  --lat LAT
+  --lon LON
+  --utc UTC             capture time in UTC, ISO format
+
+focal length (one of):
+  --hfov HFOV           horizontal field of view in degrees
+  --focal-px FOCAL_PX   focal length in pixels of this image
+  --focal-35mm FOCAL_35MM
+                        35mm-equivalent focal length (the photo's EXIF is read
+                        when none is given)
+
+output:
+  --out OUT             annotated PNG (default measure_<command>.png)
+  --json JSON           also write the result to this JSON file

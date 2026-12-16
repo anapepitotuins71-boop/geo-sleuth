@@ -1,0 +1,28 @@
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.409s
+
+OK
+.....Nominatim did not return JSON (check service availability with doctor.py --network): {"error": "rate limited"}
+360 Maps did not return JSON: [1, 2]
+....
+----------------------------------------------------------------------
+Ran 9 tests in 0.399s
+
+OK
+.Warning: 10 tile(s) outside Web Mercator. Black padding is not imagery.
+.........
+----------------------------------------------------------------------
+Ran 10 tests in 0.432s
+
+OK
+....note: --limit 5000 is more than one contact sheet can hold (a JPEG is at most 65500 px tall); using pages of 450
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.034s
+
+OK
+1 panoramas (one per 25 m) -> 2 views -> /tmp/tmpqylzqk_v/town.index.json
+2 panoramas (one per 25 m) -> 4 views -> /tmp/tmpv64rabuv/town.index.json
+4 panoramas (one per 0 m) -> 8 views -> /tmp/tmp3khnsoe7/town.index.json
+/tmp/tmp1oq_0ncz/town.jpg

@@ -1,0 +1,10 @@
+usage: board.py init [-h] --photo PHOTO [--case CASE] [--force]
+                     [--country COUNTRY]
+
+options:
+  -h, --help         show this help message and exit
+  --photo PHOTO
+  --case CASE
+  --force
+  --country COUNTRY  country context when it's already known (code or name):
+                     region-pack lookups use only that pack

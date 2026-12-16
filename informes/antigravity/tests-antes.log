@@ -1,0 +1,68 @@
+test_a_hand_added_spelling_without_accents_receives_the_lookup (__main__.AdminNamesAndFormats.test_a_hand_added_spelling_without_accents_receives_the_lookup) ... ok
+test_a_value_in_another_format_says_what_the_table_takes (__main__.AdminNamesAndFormats.test_a_value_in_another_format_says_what_the_table_takes) ... ok
+test_an_alias_is_found_next_to_an_item_with_that_exact_name (__main__.AdminNamesAndFormats.test_an_alias_is_found_next_to_an_item_with_that_exact_name) ... ok
+test_case_and_accents_are_ignored_only_when_nothing_matches_exactly (__main__.AdminNamesAndFormats.test_case_and_accents_are_ignored_only_when_nothing_matches_exactly) ... ok
+test_chain_ends_whatever_the_item_order_and_on_bad_data (__main__.AdminNamesAndFormats.test_chain_ends_whatever_the_item_order_and_on_bad_data) ... ok
+test_chain_follows_each_items_own_parent (__main__.AdminNamesAndFormats.test_chain_follows_each_items_own_parent) ... ok
+test_cli_and_board_name_a_value_in_another_format (__main__.AdminNamesAndFormats.test_cli_and_board_name_a_value_in_another_format) ... ok
+test_drop_prefix_only_drops_a_written_international_prefix (__main__.AdminNamesAndFormats.test_drop_prefix_only_drops_a_written_international_prefix) ... ok
+test_exact_switch_gives_the_admin_lookup_as_it_was (__main__.AdminNamesAndFormats.test_exact_switch_gives_the_admin_lookup_as_it_was) ... ok
+test_folding_covers_dotless_i_and_suffixes_written_with_a_space (__main__.AdminNamesAndFormats.test_folding_covers_dotless_i_and_suffixes_written_with_a_space) ... ok
+test_lint_rejects_a_malformed_drop_prefix (__main__.AdminNamesAndFormats.test_lint_rejects_a_malformed_drop_prefix) ... ok
+test_bundled_packs_pass_lint (__main__.BundledPacks.test_bundled_packs_pass_lint) ... ok
+test_cn_lookups_keep_their_answers (__main__.BundledPacks.test_cn_lookups_keep_their_answers) ... ok
+test_country_without_that_table_is_unsupported (__main__.BundledPacks.test_country_without_that_table_is_unsupported) ... ok
+test_descriptions_are_not_places (__main__.BundledPacks.test_descriptions_are_not_places) ... ok
+test_foreign_plate_format_is_not_matched_against_cn (__main__.BundledPacks.test_foreign_plate_format_is_not_matched_against_cn) ... ok
+test_foreign_plate_format_reaches_the_agent_with_each_table_usage (__main__.BundledPacks.test_foreign_plate_format_reaches_the_agent_with_each_table_usage) ... ok
+test_malformed_optional_settings_do_not_break_other_packs (__main__.BundledPacks.test_malformed_optional_settings_do_not_break_other_packs) ... ok
+test_poi_default_sources_come_from_the_pack_that_claims_the_script (__main__.BundledPacks.test_poi_default_sources_come_from_the_pack_that_claims_the_script) ... ok
+test_same_name_districts_stay_apart (__main__.BundledPacks.test_same_name_districts_stay_apart) ... ok
+test_script_names_must_be_a_list_not_an_accidental_character_prefix_set (__main__.BundledPacks.test_script_names_must_be_a_list_not_an_accidental_character_prefix_set) ... ok
+test_unknown_country_is_unsupported_not_china (__main__.BundledPacks.test_unknown_country_is_unsupported_not_china) ... ok
+test_codes_listed_only_with_a_sub_prefix_are_found (__main__.CallingCodeSubOnlyKeys.test_codes_listed_only_with_a_sub_prefix_are_found) ... ok
+test_shared_codes_still_pick_the_area_code (__main__.CallingCodeSubOnlyKeys.test_shared_codes_still_pick_the_area_code) ... ok
+test_admin_alias_finds_the_table_name (__main__.FixturePack.test_admin_alias_finds_the_table_name) ... ok
+test_board_country_drives_apply_and_next (__main__.FixturePack.test_board_country_drives_apply_and_next) ... ok
+test_broken_pack_doesnt_break_other_countries (__main__.FixturePack.test_broken_pack_doesnt_break_other_countries) ... ok
+test_country_context_doesnt_overwrite_global_observations (__main__.FixturePack.test_country_context_doesnt_overwrite_global_observations) ... ok
+test_country_context_doesnt_stand_in_for_unknown_countries (__main__.FixturePack.test_country_context_doesnt_stand_in_for_unknown_countries) ... ok
+test_country_restricts (__main__.FixturePack.test_country_restricts) ... ok
+test_country_without_the_table_is_not_down_weighted (__main__.FixturePack.test_country_without_the_table_is_not_down_weighted) ... ok
+test_lint_rejects_code_merged_names_and_missing_sources (__main__.FixturePack.test_lint_rejects_code_merged_names_and_missing_sources) ... ok
+test_lint_reports_malformed_optional_manifest_settings (__main__.FixturePack.test_lint_reports_malformed_optional_manifest_settings) ... ok
+test_malformed_aliases_fail_lint_and_leave_lookups_working (__main__.FixturePack.test_malformed_aliases_fail_lint_and_leave_lookups_working) ... ok
+test_multi_place_key_gives_one_candidate_each (__main__.FixturePack.test_multi_place_key_gives_one_candidate_each) ... ok
+test_no_country_returns_every_country (__main__.FixturePack.test_no_country_returns_every_country) ... ok
+test_province_and_same_stem_city_are_two_places (__main__.FixturePack.test_province_and_same_stem_city_are_two_places) ... ok
+test_removing_the_pack_leaves_cn_unchanged (__main__.FixturePack.test_removing_the_pack_leaves_cn_unchanged) ... ok
+test_same_name_elsewhere_gets_its_own_candidate (__main__.FixturePack.test_same_name_elsewhere_gets_its_own_candidate) ... ok
+test_siblings_listed_by_children_are_down_weighted (__main__.FixturePack.test_siblings_listed_by_children_are_down_weighted) ... ok
+test_driving_side_of_split_countries (__main__.GlobalTables.test_driving_side_of_split_countries) ... ok
+test_foreign_tables_do_not_read_an_international_number (__main__.InternationalNumbers.test_foreign_tables_do_not_read_an_international_number) ... ok
+test_kazakh_number_written_with_plus_seven (__main__.InternationalNumbers.test_kazakh_number_written_with_plus_seven) ... ok
+test_own_international_forms_still_work (__main__.InternationalNumbers.test_own_international_forms_still_work) ... ok
+test_with_country_the_table_says_what_it_takes (__main__.InternationalNumbers.test_with_country_the_table_says_what_it_takes) ... ok
+test_a_kind_no_pack_declares_is_unsupported (__main__.MixedFormatPacks.test_a_kind_no_pack_declares_is_unsupported) ... ok
+test_matches_from_healthy_tables_survive_a_broken_one (__main__.MixedFormatPacks.test_matches_from_healthy_tables_survive_a_broken_one) ... ok
+test_no_table_could_search_the_value_is_an_error_not_a_format_verdict (__main__.MixedFormatPacks.test_no_table_could_search_the_value_is_an_error_not_a_format_verdict) ... ok
+test_poi_region_without_pack_keeps_the_country_filter (__main__.SameNamesAndPoi.test_poi_region_without_pack_keeps_the_country_filter) ... ok
+test_same_name_under_another_parent_is_kept (__main__.SameNamesAndPoi.test_same_name_under_another_parent_is_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 6.795s
+
+OK
+
+0 candidates with coordinates (WGS84):
+  None. Try another spelling (drop the "小区/花园" (compound/garden) suffix, add the district name), or use revimg.py --query to search the web for an address
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.188s
+
+OK
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 4.401s
+
+OK

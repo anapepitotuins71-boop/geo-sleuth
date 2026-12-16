@@ -5,6 +5,7 @@ This repository holds **orbis-terrae**, a skill for geolocating and chronolocati
 ## If the user gives you a photo to locate (or asks where/when a photo was taken)
 
 1. Read `skills/orbis-terrae/SKILL.md` in full and follow it. It is the method; this file only adds what differs outside Claude Code.
+1b. **Measure first.** The first command on any photo is `uv run "$CLAUDE_SKILL_DIR/scripts/measure.py" survey --image <photo> --source phone|eye|streetview|unknown --out-dir measure/` (`intake.py` does it as its first step). Quote its numbers, with ranges and assumptions, in the report; see Step 0 of SKILL.md.
 2. Set the skill directory once per shell: `export CLAUDE_SKILL_DIR="$(git rev-parse --show-toplevel)/skills/orbis-terrae"`. If your shell doesn't keep variables between commands, put that `export` in front of every command.
 3. Run scripts with `uv run "$CLAUDE_SKILL_DIR/scripts/<script>.py"`. If `uv` is missing: `pip install uv` (or `curl -LsSf https://astral.sh/uv/install.sh | sh`). First time: `uv run "$CLAUDE_SKILL_DIR/scripts/doctor.py" --network`.
 4. Where the photo is:

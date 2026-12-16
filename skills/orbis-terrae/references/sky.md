@@ -62,7 +62,7 @@ The points where the sun's elevation angle is the same at the same moment form a
 uv run scripts/sun.py locate --time 2023-08-15T16:20 --tz Asia/Shanghai --ratio 1.2 --tol 1 \
         --bbox 34,110,42,122 --step 0.05 --mosaic north.jpg --out band.jpg
 # Add the shadow bearing (northeast, 60°±10°) and the band shrinks to a segment
-uv run scripts/sun.py locate ... --shadow-bearing 60 --az-tol 10
+uv run scripts/sun.py locate --time 2023-08-15T16:20 --tz Asia/Shanghai --ratio 1.2 --tol 1 --bbox 34,110,42,122 --step 0.05 --shadow-bearing 60 --az-tol 10
 ```
 
 - When the time is uncertain, add `--time-tol 30` (±30 minutes).

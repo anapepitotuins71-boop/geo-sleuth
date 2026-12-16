@@ -1,0 +1,63 @@
+{
+ "lat": 40.21074951014857,
+ "lon": -8.429293955472994,
+ "radius_m": 50,
+ "confidence": "media",
+ "board": {
+  "blockers": [],
+  "candidate_levels": {
+   "point": [
+    {
+     "name": "Coimbra",
+     "share": 1.0,
+     "evidence": 2,
+     "verified": 2,
+     "excluded": false
+    }
+   ]
+  },
+  "main": {
+   "level": "point",
+   "name": "Coimbra",
+   "share": 1.0,
+   "evidence": [
+    {
+     "clue": "Optica 2004 and Coisas e Sabores",
+     "status": "read",
+     "lr": 3.0,
+     "why": "Optica 2004 and Coisas e Sabores",
+     "file": ""
+    },
+    {
+     "clue": "Street View returned a georeferenced panorama at the candidate",
+     "status": "computed",
+     "lr": 3.0,
+     "why": "Fanlight, one-way sign, tiled corner and adjacent fountain square",
+     "file": ""
+    }
+   ]
+  },
+  "alternatives": [],
+  "excluded": [],
+  "unused_clues": [
+   "{'row': 348.7, 'roll_deg': 0.39, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 54%, 45%)\", 'reliable': True, 'support_fraction': 0.45, 'assumed_sigma_px': 15.36}",
+   "Optician"
+  ],
+  "downweighted_not_excluded": [],
+  "falsify": {
+   "Coimbra": [
+    {
+     "text": "Reject if street layout or facade order differs",
+     "after_evidence": 0
+    }
+   ]
+  },
+  "unexamined": [],
+  "level_gaps": []
+ },
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 348.7, 'roll_deg': 0.39, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 54%, 45%)\", 'reliable': True, 'support_fraction': 0.45, 'assumed_sigma_px': 15.36}",
+  "Optician"
+ ]
+}

@@ -1,0 +1,278 @@
+{
+  "t01": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Garage with red pillars"
+    ]
+  },
+  "t02": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Fenced playground"
+    ]
+  },
+  "t03": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Dirt track"
+    ]
+  },
+  "t04": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Overhanging rock and parking"
+    ]
+  },
+  "t05": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Pine trees"
+    ]
+  },
+  "t06": {
+    "lat": 42.63493934098082,
+    "lon": 11.668009724026126,
+    "radius_m": 50,
+    "confidence": "media",
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Terrace"
+    ]
+  },
+  "t07": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Scrub"
+    ]
+  },
+  "t08": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Stone wall"
+    ]
+  },
+  "t09": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Guardrail"
+    ]
+  },
+  "t10": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Meadow"
+    ]
+  },
+  "t11": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Grass slope"
+    ]
+  },
+  "t12": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Road shoulder"
+    ]
+  },
+  "t13": {
+    "lat": 42.46556753442637,
+    "lon": -2.447176352746284,
+    "radius_m": 50,
+    "confidence": "media",
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Fruit market"
+    ]
+  },
+  "t14": {
+    "lat": 41.503468422184405,
+    "lon": -5.745422572437616,
+    "radius_m": 50,
+    "confidence": "media",
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Cafe"
+    ]
+  },
+  "t15": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Park fountain"
+    ]
+  },
+  "t16": {
+    "lat": null,
+    "lon": null,
+    "radius_m": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ],
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+      "Stone buttress"
+    ]
+  },
+  "t17": {
+    "lat": 43.112181512579596,
+    "lon": 12.388976719850948,
+    "radius_m": 50,
+    "confidence": "media",
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 366.5, 'roll_deg': 0.95, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 42%, 24%)\", 'reliable': True, 'support_fraction': 0.237, 'assumed_sigma_px': 15.36}",
+      "Cathedral"
+    ]
+  },
+  "t18": {
+    "lat": 40.21074951014857,
+    "lon": -8.429293955472994,
+    "radius_m": 50,
+    "confidence": "media",
+    "excluded": [],
+    "unused_clues": [
+      "{'row': 348.7, 'roll_deg': 0.39, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 54%, 45%)\", 'reliable': True, 'support_fraction': 0.45, 'assumed_sigma_px': 15.36}",
+      "Optician"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+skills/orbis-terrae/scripts/_timeclues.py:263:    offset_source: exif (OffsetTimeOriginal/OffsetTime), gps (derived from the GPS clock), gps-zone (nearest zone to the
+skills/orbis-terrae/scripts/_timeclues.py:270:    off = parse_offset(t.get("offset_original") or exif.get("OffsetTimeOriginal") or t.get("offset"))
+skills/orbis-terrae/scripts/evidence.py:151:            pim.thumbnail((pw, ph))                        # keep aspect ratio, centered with black borders
+skills/orbis-terrae/scripts/exif.py:7:the embedded thumbnail. The first thing to do before geolocating.
+skills/orbis-terrae/scripts/exif.py:15:  local time, UTC offset and where the offset came from (exif = OffsetTimeOriginal, gps = camera clock vs GPS clock,
+skills/orbis-terrae/scripts/exif.py:24:- thumbnail: the small preview inside EXIF. When its aspect ratio differs from the image, the photo was cropped after it was taken
+skills/orbis-terrae/scripts/exif.py:25:  and the thumbnail may show what was cut off: with --thumb-dir it is saved as <stem>_exif_thumb.jpg, look at it.
+skills/orbis-terrae/scripts/exif.py:196:def thumbnail(im: Image.Image, ex, path: Path, thumb_dir: Path | None) -> dict | None:
+skills/orbis-terrae/scripts/exif.py:216:    W, H = im.size                 # the thumbnail is stored like the main image: compare stored frames
+skills/orbis-terrae/scripts/exif.py:312:    for k in ("DateTimeOriginal", "OffsetTimeOriginal"):
+skills/orbis-terrae/scripts/exif.py:332:                           ("offset_original", sub, "OffsetTimeOriginal"), ("offset", sub, "OffsetTime"),
+skills/orbis-terrae/scripts/exif.py:333:                           ("offset_digitized", sub, "OffsetTimeDigitized"), ("subsec", sub, "SubsecTimeOriginal")):
+skills/orbis-terrae/scripts/exif.py:402:    th = thumbnail(im, ex, path, thumb_dir)
+skills/orbis-terrae/scripts/exif.py:404:        out["thumbnail"] = th
+skills/orbis-terrae/scripts/exif.py:406:            hints.append("the EXIF thumbnail has a different aspect ratio: the photo was cropped after capture; the thumbnail may show what was cut"
+skills/orbis-terrae/scripts/exif.py:434:    ap.add_argument("--thumb-dir", type=Path, help="save an EXIF thumbnail whose aspect ratio differs from the image (cropped photo) here")
+skills/orbis-terrae/scripts/gsv.py:44:THUMB = ("https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid={id}&cb_client=maps_sv.tactile"
+skills/orbis-terrae/scripts/intake.py:14:  <stem>_exif_thumb.jpg  the EXIF thumbnail, only when its shape differs from the photo (cropped after capture: look at it)
+skills/orbis-terrae/scripts/intake.py:373:        src = {"exif": "OffsetTimeOriginal", "gps": "camera clock vs GPS clock", "gps-zone": f"time zone of the nearest zone city ({cap.get('zone')}), approximate",
+skills/orbis-terrae/scripts/intake.py:678:    if (exif_json.get("thumbnail") or {}).get("file"):
+skills/orbis-terrae/scripts/intake.py:679:        L.append(f"- Open `{Path(exif_json['thumbnail']['file']).name}`: the EXIF thumbnail of the uncropped frame.")
+skills/orbis-terrae/scripts/match.py:6:"""Similarity ranking of a photo against a batch of candidate real-scene images (street-view renders, satellite thumbnails, reference images): the machine ranks first, you look only at the top few.
+skills/orbis-terrae/scripts/match.py:10:- Satellite thumbnails: compare the top-down views of candidate points with the top-down features visible in the photo (weaker than street view; coarse ranking only).
+skills/orbis-terrae/scripts/osm.py:18:  along      take points at a step along any road / river / line (optionally offset to one side of the road), for satellite thumbnails or street view scans of the roadside
+skills/orbis-terrae/scripts/osm.py:475:    For tiles.py sheet (satellite thumbnails scanning roadside factories, shops, fields) and gsv.py / baidu_pano.py sheet --points (street view scanning storefronts).
+skills/orbis-terrae/scripts/osm.py:854:    al = sub.add_parser("along", help="take points at a step along a road / river / power line (optionally offset to one side), for satellite thumbnails or street view scans of the roadside")
+skills/orbis-terrae/scripts/osm.py:856:    al.add_argument("--step", type=float, default=150, help="take a point every this many meters; ≤150 for finding storefronts in street view, 300–500 is fine for satellite thumbnails")
+skills/orbis-terrae/scripts/pose.py:13:           only robust Δchi2 > 9 (dropping any one point can't rescue it) counts as inconsistent with the photo
+skills/orbis-terrae/scripts/pose.py:219:    For a misidentified point (wrong feature, wrong coordinates, inconsistent height datum), the remaining points fit very well once it is dropped, but it is itself far off."""
+skills/orbis-terrae/scripts/pose.py:262:    robust_delta_chi2 takes the smallest over all drops; only candidates where that is also large count as inconsistent."""
+skills/orbis-terrae/scripts/pose.py:407:            print("Note: reprojection error is high; a point may be mismatched, the height datum inconsistent, or the initial value too far off (increase --search-radius / --restarts)")
+skills/orbis-terrae/scripts/pose.py:427:        print(f"-> {args.save} (only robust Δchi2 > 9 counts as inconsistent: dropping any one point can't rescue it; when two candidates differ only on one point, verify that point first)")
+skills/orbis-terrae/scripts/revimg.py:105:    """Query image + thumbnails of the first N similar images → numbered contact sheet (number = index in the similar array). Returns how many downloaded successfully."""
+skills/orbis-terrae/scripts/revimg.py:135:        im.thumbnail((tile - 4, tile - 4))
+skills/orbis-terrae/scripts/revimg.py:193:            res["similar_sheet_note"] = f"{min(sheet_n, len(similar)) - ok} thumbnails failed to download"
+skills/orbis-terrae/scripts/sat_scan.py:9:  grid     tile a bbox with a grid and score cell by cell → ranked.json + contact sheet of top-N thumbnails + score heatmap
+skills/orbis-terrae/scripts/sat_scan.py:13:The score is an ordering by "how alike", not a verdict: you still have to look at the thumbnails of the top few, then check them against the bearing and shape in the photo.
+skills/orbis-terrae/scripts/tiles.py:19:  tiles.py sheet --points cands.json --zoom 18 --out cands_sheet.jpg     # one centered thumbnail per candidate point, numbered
+skills/orbis-terrae/scripts/tiles.py:211:    """One size×size satellite thumbnail centered on each candidate point, with number and name, laid out on one page (more pages automatically when there are too many)."""
+skills/orbis-terrae/scripts/tiles.py:278:    sh = sub.add_parser("sheet", help="centered satellite thumbnail for each candidate point, laid out as a numbered comparison page")

@@ -1,0 +1,13 @@
+narrow: 2/2 after 55 draws
+  narrow rejected: 91 x pixel class check failed at every heading
+  narrow rejected: 24 x seed: no OSM place node near the panorama (or Overpass failed)
+  narrow rejected: 12 x no panorama near the seed
+  narrow rejected: 10 x OSM buildings unknown (Overpass failed)
+  narrow rejected: 8 x no OSM buildings on both sides
+  narrow rejected: 1 x panorama too far from the seed
+city: 2/2 after 5 draws
+  city rejected: 2 x no panorama near the seed
+  city rejected: 1 x seed: no OSM place node near the panorama (or Overpass failed)
+mountain: 2/2 after 5 draws
+  mountain rejected: 3 x seed: relief below --min-relief at the panorama
+built 6 tests in casos/opus6/tanda12; answer key in /home/pepito/.cache/opus6/key12.json (do not put it in the repo)

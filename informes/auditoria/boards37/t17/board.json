@@ -1,0 +1,114 @@
+{
+ "case": "t17",
+ "photo": "/tmp/orbis-extra37/t17.jpg",
+ "created": "2026-12-13T17:15:13",
+ "country": null,
+ "candidates": {
+  "Perugia": {
+   "level": "point",
+   "parent": null,
+   "bbox": [
+    43.1115815125796,
+    12.388176719850948,
+    43.112781512579595,
+    12.389776719850948
+   ],
+   "scan_bbox": null,
+   "prior": 1.0,
+   "status": "open",
+   "note": ""
+  }
+ },
+ "clues": {
+  "K1": {
+   "text": "{'row': 366.5, 'roll_deg': 0.95, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 42%, 24%)\", 'reliable': True, 'support_fraction': 0.237, 'assumed_sigma_px': 15.36}",
+   "kind": "measure",
+   "status": "computed",
+   "file": "survey.json",
+   "source": "",
+   "used": false
+  },
+  "K2": {
+   "text": "Cathedral",
+   "kind": "infra",
+   "status": "observed",
+   "file": "",
+   "source": "",
+   "used": false
+  },
+  "K3": {
+   "text": "San Lorenzo and Fontana Maggiore",
+   "kind": "infra",
+   "status": "observed",
+   "file": "evidence.jpg",
+   "source": "",
+   "used": true
+  },
+  "K4": {
+   "text": "Street View returned a georeferenced panorama at the candidate",
+   "kind": "network",
+   "status": "computed",
+   "file": "views.json",
+   "source": "",
+   "used": true
+  },
+  "K5": {
+   "text": "Piazza IV Novembre, Perugia, published coordinates 43°6′43.88 N 12°23′20.17 E",
+   "kind": "text",
+   "status": "read",
+   "file": "reference.txt",
+   "source": "",
+   "used": true
+  }
+ },
+ "evidence": [
+  {
+   "id": "E1",
+   "clue": "K3",
+   "candidate": "Perugia",
+   "lr": 3.0,
+   "why": "San Lorenzo and Fontana Maggiore",
+   "file": "",
+   "cmd": ""
+  },
+  {
+   "id": "E2",
+   "clue": "K4",
+   "candidate": "Perugia",
+   "lr": 3.0,
+   "why": "Diamond stonework, stair corner, fountain fence and arcades",
+   "file": "",
+   "cmd": ""
+  },
+  {
+   "id": "E3",
+   "clue": "K5",
+   "candidate": "Perugia",
+   "lr": 2.0,
+   "why": "Published square position agrees with panorama",
+   "file": "",
+   "cmd": ""
+  }
+ ],
+ "falsify": {
+  "Perugia": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "log": [
+  "17:15 clue K1 [measure/computed] {'row': 366.5, 'roll_deg': 0.95, 'source': \"from 2 vanishing point(s) of the photo's straight lines (agreement 42%, 24%)\", 'reliable': True, 'support_fraction': 0.237, 'assumed_sigma_px': 15.36}",
+  "17:15 clue K2 [infra/observed] Cathedral",
+  "17:15 add Perugia (point)",
+  "17:15 falsify Perugia: Reject if street layout or facade order differs",
+  "17:15 clue K3 [infra/observed] San Lorenzo and Fontana Maggiore",
+  "17:15 clue K4 [network/computed] Street View returned a georeferenced panorama at the candidate",
+  "17:15 evidence K3 → Perugia:3",
+  "17:15 evidence K4 → Perugia:3",
+  "17:15 clue K5 [text/read] Piazza IV Novembre, Perugia, published coordinates 43°6′43.88 N 12°23′20.17 E",
+  "17:15 evidence K5 → Perugia:2"
+ ],
+ "updated": "2026-12-13T17:15:14"
+}

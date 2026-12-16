@@ -1,0 +1,44 @@
+usage: pose.py [-h] {solve,check,project} ...
+
+Solve the camera position (camera resection): ≥4 points in the photo whose locations you can identify → camera lat/lon, height, heading, pitch, roll, field of view + error radius.
+
+Suited to window views, high-rise downward shots, views across a river and other photos where "you can pick out several points on satellite imagery". Compared with a two-sight-line intersection it also uses height and pitch information, and can work out the floor.
+Level shots (standing on the ground photographing a distant tower, bridge, pier) also work: fix height and give the eye height.
+
+  solve    solve the camera position; the output includes a per-point check (leave_one_out): drop one point at a time, re-solve, and see how far off the other points' prediction of it is
+  check    score discrete candidate camera positions: use when several places all fit and you must pick one; each candidate solves only the heading, then is rescored with each point dropped in turn;
+           only robust Δchi2 > 9 (dropping any one point can't rescue it) counts as inconsistent with the photo
+  project  with a known camera position, project a set of lat/lon points onto the photo (check whether riverbanks, roads, buildings line up);
+           with --horizon <sea horizon row> it validates pitch: the target's depression angle is not the camera's pitch; a sea horizon at the frame center means pitch≈0
+
+spec.json format:
+{
+  "frame": "upright",
+  "image_size": [1476, 827],
+  "points": [
+    {"name": "bridgehead", "px": [212, 431], "ll": [lat, lon], "h": 470},
+    {"name": "spire", "px": [1180, 120], "ll": [lat, lon], "h": 620}
+  ],
+  "init": {"at": [lat, lon], "height": 560, "heading": 190, "pitch": -8, "hfov": 65},
+  "fix": ["hfov"]
+}
+- frame: "upright" for new specs measured on the photo as a viewer shows it (EXIF orientation applied), matching imgprep.py and ocr.py.
+  "stored" uses the unrotated stored pixels. Specs without this key keep the legacy "stored" frame when solved again.
+  The solved pose.json keeps the frame in _frame, and `project` draws in it; a pose.json without the key also uses "stored".
+- px and image_size: pixel coordinates and full photo size in the declared frame (top-left is 0,0).
+- h: height of the point, **on the same datum as the camera height**. Using elevation above sea level throughout is the most reliable: ground points via `terrain.py elev`, rooftop = ground elevation + building height.
+- init: rough camera position and heading; if unknown, give the center of the candidate area, and --restarts will start from multiple points within --search-radius.
+- fix: parameters that can be fixed (hfov, roll, height); if you know the focal length, fix hfov; more stable with few points.
+
+Examples:
+  pose.py solve spec.json --photo photo.jpg --out pose.png --search-radius 500
+  pose.py check spec.json --cands cands.json        # cands.json: {"candA": [lat, lon], "candB": [lat, lon, eye_elevation]}
+  pose.py project --pose pose.json --points river.json --photo photo.jpg --out check.png
+
+positional arguments:
+  {solve,check,project}
+    check               compare reprojection errors at fixed positions,
+                        fitting orientation and any free focal length
+
+options:
+  -h, --help            show this help message and exit

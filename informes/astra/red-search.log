@@ -1,0 +1,62 @@
+.Warning: cannot fingerprint /tmp/tmpub6vkg6a/1. Supply a readable nonempty file.
+FFFF..
+======================================================================
+FAIL: test_empty_file_never_releases_city (__main__.Provenance.test_empty_file_never_releases_city)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_osint.py", line 85, in test_empty_file_never_releases_city
+    self.assertIsNone(board._city_release(data, [row], [row], ["no road or point match"]))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'level': 'city', 'name': 'A', 'lat': 42.005, 'lon': -3.995, 'radius_m': 690, 'max_confidence': 'media', 'read_clues': ['K1'], 'street_blockers': ['no road or point match']} is not None
+
+======================================================================
+FAIL: test_miss_is_coverage_only (__main__.Provenance.test_miss_is_coverage_only) (kind='search-miss')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_osint.py", line 71, in test_miss_is_coverage_only
+    with self.subTest(kind=kind), self.assertRaisesRegex(SystemExit, "coverage"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_miss_is_coverage_only (__main__.Provenance.test_miss_is_coverage_only) (kind='search-failed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_osint.py", line 71, in test_miss_is_coverage_only
+    with self.subTest(kind=kind), self.assertRaisesRegex(SystemExit, "coverage"):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_miss_is_coverage_only (__main__.Provenance.test_miss_is_coverage_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_osint.py", line 74, in test_miss_is_coverage_only
+    self.assertEqual(data["evidence"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'id': 'E1', 'clue': 'K1', 'candidate': '[165 chars] ''}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'id': 'E1', 'clue': 'K1', 'candidate': 'A', 'lr': 0.3333333333333333, 'why': '', 'file': '', 'cmd': ''}
+
++ []
+- [{'candidate': 'A',
+-   'clue': 'K1',
+-   'cmd': '',
+-   'file': '',
+-   'id': 'E1',
+-   'lr': 0.3333333333333333,
+-   'why': ''},
+-  {'candidate': 'A',
+-   'clue': 'K2',
+-   'cmd': '',
+-   'file': '',
+-   'id': 'E2',
+-   'lr': 0.3333333333333333,
+-   'why': ''}]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.106s
+
+FAILED (failures=4)

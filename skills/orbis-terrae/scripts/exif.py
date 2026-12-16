@@ -31,12 +31,13 @@ the embedded thumbnail. The first thing to do before geolocating.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 import re
 import sys
 from pathlib import Path
 
-from PIL import ExifTags, Image
+from PIL import ExifTags, Image, ImageChops, ImageStat
 
 sys.path.insert(0, str(Path(__file__).parent))
 import geo  # noqa: E402
@@ -216,6 +217,11 @@ def thumbnail(im: Image.Image, ex, path: Path, thumb_dir: Path | None) -> dict |
     W, H = im.size                 # the thumbnail is stored like the main image: compare stored frames
     ra, rt = W / H, th.width / th.height
     out = {"size": [th.width, th.height], "aspect_differs": abs(ra - rt) / ra > 0.03}
+    # Compare stored frames. Heavy cropping and tone mapping can also cause a mismatch.
+    size = (24, 24)
+    small = im.resize(size).convert("RGB")
+    delta = ImageChops.difference(small, th.resize(size).convert("RGB"))
+    out["mean_rgb_difference"] = round(sum(ImageStat.Stat(delta).mean) / 3, 2)
     if thumb_dir and out["aspect_differs"]:
         thumb_dir.mkdir(parents=True, exist_ok=True)
         f = thumb_dir / f"{path.stem}_exif_thumb.jpg"
@@ -428,16 +434,120 @@ def _read(im: Image.Image, path: Path, thumb_dir: Path | None) -> dict:
     return out
 
 
+def consistency(data: dict, shadow=None, tolerance=20.0) -> dict:
+    """Screen for conflicts. Zone cities and image differences are approximate signals."""
+    checks, issues, skipped = {}, [], {}
+
+    def flag(name, severity, message):
+        issues.append(dict(check=name, severity=severity, message=message))
+
+    clocks = data.get("time", {})
+    cap = data.get("capture") or tc.resolve_utc(data)
+    for field in ("original", "digitized", "modified"):
+        if clocks.get(field):
+            checks[field] = clocks[field]
+            if tc.parse_exif_dt(clocks[field]) is None:
+                flag(field, "high", "Impossible or unsupported camera date")
+    if "gps_date" in clocks:
+        checks["gps_date"] = clocks["gps_date"]
+        if not tc.gps_utc(clocks["gps_date"], clocks.get("gps_time")):
+            flag("gps_date", "high", "Unusable GPS date or time")
+    for field in ("offset_original", "offset", "offset_digitized"):
+        if clocks.get(field):
+            checks[field] = clocks[field]
+            if tc.parse_offset(clocks[field]) is None:
+                flag(field, "high", "Malformed UTC offset")
+    if not checks:
+        skipped["clocks"] = "No EXIF dates or offsets"
+    for note in cap.get("notes", []):
+        if "clock" in note.lower():
+            flag("clocks", "medium", note)
+    for note in data.get("warnings", []):
+        flag("metadata", "medium", note)
+    gps = data.get("gps_wgs84")
+    utc = datetime.fromisoformat(cap["utc"]) if cap.get("utc") else None
+    if gps and utc and cap.get("offset_source") == "exif" and any(gps):
+        nearby = []
+        for zone, km in tc.nearest_zones(*gps):
+            try:
+                offset = utc.astimezone(tc.ZoneInfo(zone)).utcoffset()
+            except (tc.ZoneInfoNotFoundError, ValueError, OSError):
+                continue
+            nearby.append(dict(zone=zone, km=km, offset=tc.fmt_offset(int(offset.total_seconds() // 60))))
+        if nearby:
+            checks["gps_offset"] = dict(exif=cap["offset"], nearby_zone_cities=nearby)
+            if not any(z["offset"] == cap["offset"] for z in nearby):
+                flag("gps_offset", "medium", "Offset differs from nearby zone cities. Check borders and camera home time.")
+        else:
+            skipped["gps_offset"] = "No zone data available"
+    else:
+        skipped["gps_offset"] = "Requires GPS, a timestamp and an explicit camera offset"
+    if shadow is None:
+        skipped["shadow"] = "No measured shadow bearing"
+    elif not gps or not any(gps) or not utc or cap.get("offset_source") in ("none", "gps-zone"):
+        skipped["shadow"] = "Needs GPS and UTC independent of the estimated local zone"
+    else:
+        solar = tc.sun_check(*gps, utc)
+        predicted = solar.get("shadow_bearing")
+        if solar.get("warning"):
+            skipped["shadow"] = solar["warning"]
+        elif predicted is None:
+            checks["shadow"] = solar
+            flag("shadow", "high", "Measured daylight shadow while the sun was below the horizon")
+        else:
+            delta = abs((predicted - shadow + 180) % 360 - 180)
+            checks["shadow"] = dict(expected=predicted, measured=shadow, difference=round(delta, 2), tolerance=tolerance)
+            if delta > tolerance:
+                flag("shadow", "medium", "Shadow disagrees. Verify north, ground slope, clock and position.")
+    if data.get("software") or data.get("edits") or data.get("xmp", {}).get("creator_tool"):
+        checks["editing"] = data.get("edits", [])
+        if data.get("edits"):
+            flag("editing", "info", "Editor markers alone do not prove alteration")
+    else:
+        skipped["editing"] = "No software marker"
+    thumb = data.get("thumbnail")
+    if thumb:
+        checks["thumbnail"] = thumb
+        if thumb.get("aspect_differs") or thumb.get("mean_rgb_difference", 0) > 45:
+            flag("thumbnail", "medium", "Preview aspect or pixels differ. Inspect the crop and colour processing.")
+    else:
+        skipped["thumbnail"] = "No readable embedded preview"
+    return dict(file=data.get("file"), checked=checks, issues=issues, skipped=skipped)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("photos", nargs="+")
     ap.add_argument("--thumb-dir", type=Path, help="save an EXIF thumbnail whose aspect ratio differs from the image (cropped photo) here")
+    ap.add_argument("--check", action="store_true", help="offline consistency audit as JSON, including skipped checks")
+    ap.add_argument("--text", action="store_true", help="print a readable audit instead of JSON (implies --check)")
+    ap.add_argument("--shadow-bearing", type=float, help="measured base-to-tip ground bearing clockwise from true north (implies --check)")
+    ap.add_argument("--tolerance", type=float, default=20, help="shadow tolerance in degrees (default 20)")
     args = ap.parse_args()
+    audit = args.check or args.text or args.shadow_bearing is not None
+    if not 0 <= args.tolerance <= 180 or (args.shadow_bearing is not None and not 0 <= args.shadow_bearing < 360):
+        ap.error("Use a bearing in [0,360) and a tolerance in [0,180].")
+    failed = False
     for p in args.photos:
         try:
-            print(json.dumps(read(Path(p), args.thumb_dir), ensure_ascii=False))
+            data = read(Path(p), args.thumb_dir)
+            if audit:
+                data = consistency(data, args.shadow_bearing, args.tolerance)
+            if args.text:
+                print(p)
+                for key, value in data["checked"].items():
+                    print(f"Checked {key}: {value}")
+                for item in data["issues"]:
+                    print(f"{item['severity']} {item['check']}: {item['message']}")
+                for key, value in data["skipped"].items():
+                    print(f"Skipped {key}: {value}")
+            else:
+                print(json.dumps(data, ensure_ascii=False))
         except Exception as e:  # noqa: BLE001
+            failed = True
             print(json.dumps({"file": p, "error": str(e)}, ensure_ascii=False))
+    if audit and failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

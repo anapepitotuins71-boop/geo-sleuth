@@ -42,7 +42,7 @@ Examples (江苏省 = Jiangsu Province, 长江 = Yangtze River):
 from __future__ import annotations
 
 import argparse
-from _net import curl_args, resolve_proxy, PROXY_HELP
+from _net import warn_stale, curl_args, resolve_proxy, PROXY_HELP
 import hashlib
 import json
 import math
@@ -58,6 +58,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import regions  # noqa: E402
+from geo import wrap_lon  # noqa: E402
 
 # Independent services only: overpass.kumi.systems is the old name of private.coffee (same server), so it can't confirm or replace it
 ENDPOINTS = [
@@ -97,7 +98,13 @@ def _post(ep: str, ql: str, proxy: str | None, timeout: int) -> tuple[dict | Non
     except json.JSONDecodeError:
         text = " ".join(re.sub(r"<[^>]+>", " ", body).split())
         return None, f"HTTP {code}: {text[:160]}"
-    return (data, "") if isinstance(data, dict) else (None, f"HTTP {code}: {str(data)[:160]}")
+    if not code.startswith("2") or not _valid_reply(data):
+        return None, f"HTTP {code}: unexpected Overpass response: {body[:160]}"
+    return data, ""
+
+
+def _valid_reply(data) -> bool:
+    return isinstance(data, dict) and not data.get("error") and isinstance(data.get("elements"), list)
 
 
 def _area_empty(data: dict, ql: str) -> bool:
@@ -123,11 +130,12 @@ def run(ql: str, proxy: str | None, cache: Path, timeout: int = 180, rounds: int
             cached = json.loads(key.read_text(encoding="utf-8"))
         except (ValueError, OSError):            # truncated by an interrupted write: query again instead of crashing on every rerun
             cached = None
-        if not isinstance(cached, dict):
+        if not _valid_reply(cached) or cached.get("remark"):
             cached = None
     if cached is not None:
         confirmed = cached.pop("_geo_empty_confirmed", False)
         if not _area_empty(cached, ql) or confirmed is True:
+            warn_stale(key)
             return cached
         # Older releases cached single-mirror empty results. They need the same check as a fresh response.
         print("Rechecking an old empty area cache against the mirrors", file=sys.stderr)
@@ -150,6 +158,7 @@ def run(ql: str, proxy: str | None, cache: Path, timeout: int = 180, rounds: int
                 continue
             if remark:
                 print(f"Overpass remark (results may be incomplete): {remark[:200]}", file=sys.stderr)
+                return data  # never give a partial result the status of a cache hit
             stored = dict(data)
             if empty_from is not None and _area_empty(data, ql):
                 stored["_geo_empty_confirmed"] = True
@@ -233,7 +242,8 @@ def _cluster(items: list[tuple[str, list[float], dict]], radius: float) -> list[
             if _dist(g["center"], ll) <= radius:
                 g["members"].append((name, ll, tags))
                 n = len(g["members"])
-                g["center"] = [(g["center"][0] * (n - 1) + ll[0]) / n, (g["center"][1] * (n - 1) + ll[1]) / n]
+                lat, lon = g["center"]
+                g["center"] = [lat + (ll[0] - lat) / n, wrap_lon(lon + wrap_lon(ll[1] - lon) / n)]
                 break
         else:
             groups.append({"center": list(ll), "members": [(name, ll, tags)]})
@@ -242,6 +252,8 @@ def _cluster(items: list[tuple[str, list[float], dict]], radius: float) -> list[
 
 def _sample(elements: list[dict], step: float) -> list[list[float]]:
     """Take a point every step meters along the lines from out geom."""
+    if not math.isfinite(step) or step <= 0:
+        raise ValueError("Sampling step must be positive and finite")
     pts = []
     for el in elements:
         geom = el.get("geometry") or []
@@ -251,7 +263,7 @@ def _sample(elements: list[dict], step: float) -> list[list[float]]:
             seg = _dist(pa, pb)
             while seg > 0 and acc <= seg:
                 t = acc / seg
-                pts.append([round(pa[0] + (pb[0] - pa[0]) * t, 6), round(pa[1] + (pb[1] - pa[1]) * t, 6)])
+                pts.append([round(pa[0] + (pb[0] - pa[0]) * t, 6), round(wrap_lon(pa[1] + wrap_lon(pb[1] - pa[1]) * t), 6)])
                 acc += step
             acc -= seg
     return pts
@@ -487,17 +499,18 @@ def cmd_along(args) -> dict:
             if seg <= 0:
                 continue
             kx = 111320 * math.cos(math.radians(a[0]))
-            ux, uy = (b[1] - a[1]) * kx / seg, (b[0] - a[0]) * 110574 / seg  # unit vector (east, north components)
+            dlon = wrap_lon(b[1] - a[1])
+            ux, uy = dlon * kx / seg, (b[0] - a[0]) * 110574 / seg  # unit vector (east, north components)
             while acc <= seg:
                 t = acc / seg
-                lat, lon = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+                lat, lon = a[0] + (b[0] - a[0]) * t, a[1] + dlon * t
                 if side and args.offset:
                     nx, ny = -uy, ux  # left normal
                     if nx * side[0] + ny * side[1] < 0:
                         nx, ny = uy, -ux
                     lat += ny * args.offset / 110574
                     lon += nx * args.offset / kx
-                ll = (round(lat, 6), round(lon, 6))
+                ll = (round(lat, 6), round(wrap_lon(lon), 6))
                 inside = not args.bbox or (args.bbox[0] <= ll[0] <= args.bbox[2] and args.bbox[1] <= ll[1] <= args.bbox[3])
                 if inside and not any(_dist(ll, s) < args.step * 0.5 for s in seen[-200:]):
                     seen.append(ll)
@@ -782,6 +795,100 @@ def cmd_street_scan(args) -> dict:
 
 
 
+# Street words can precede the name or follow it (e.g. Basque). Expand only
+# readings that actually contain a type, keeping the proper name literal.
+_TYPES = (("calle", "carrer", "rua", "kalea"), ("plaza", "placa", "praza", "praca"),
+          ("avenida", "avinguda", "etorbidea"), ("puente", "pont", "ponte", "zubia"),
+          ("estacion", "estacio", "estacao", "geltokia"))
+_ACCENTS = dict(a="[aáàâãä]", e="[eéèêë]", i="[iíìîï]", o="[oóòôõö]", u="[uúùûü]", n="[nñ]", c="[cç]")
+
+
+def _ocr_pattern(text):
+    import unicodedata
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.casefold()) if not unicodedata.combining(c))
+    words = re.findall(r"[^\W_]+", plain)
+    aliases = ()
+    for group in _TYPES:
+        if words and (words[0] in group or words[-1] in group):
+            aliases = tuple(dict.fromkeys(group))
+            words.pop(0 if words[0] in group else -1)
+            break
+    if sum(c.isalpha() for w in words for c in w) < 3 or len(plain) > 80:
+        return None
+
+    def literal(w):
+        return "".join(_ACCENTS.get(c, c) for c in w)
+
+    sep = "[[:space:][:punct:]]+"
+    core = sep.join(map(literal, words))
+    if not aliases:
+        return core
+    kind = "(" + "|".join(map(literal, aliases)) + ")"
+    return f"({kind}{sep}{core}|{core}{sep}{kind})"
+
+
+def cmd_ocr(args):
+    board = json.loads(args.board.read_text(encoding="utf-8"))
+    candidate = board.get("candidates", {}).get(args.candidate)
+    if not candidate or candidate.get("status") == "excluded":
+        sys.exit("Choose an existing, open --candidate from the board.")
+    box = candidate.get("scan_bbox") or candidate.get("bbox")
+    if not isinstance(box, list) or len(box) != 4:
+        sys.exit("Candidate needs a bbox or scan_bbox. Set board.py scan-bbox first.")
+    s, w, n, e = map(float, box)
+    span = e - w if e >= w else e + 360 - w
+    if not (-90 <= s < n <= 90 and -180 <= w <= 180 and -180 <= e <= 180 and 0 < span <= 2 and n - s <= 2):
+        sys.exit("Use a smaller scan_bbox (at most 2 degrees per side). Check coordinate order.")
+    data = json.loads(args.intake.read_text(encoding="utf-8"))
+    if data.get("status", {}).get("ocr", "ok") != "ok":
+        sys.exit("OCR failed. Rerun intake before searching.")
+    terms = {}
+    for item in data.get("ocr") or []:
+        text = item.get("text")
+        if isinstance(text, str) and (pattern := _ocr_pattern(text)):
+            terms.setdefault(pattern, text)
+        if len(terms) >= args.max_terms:
+            break
+    if not terms:
+        sys.exit("No usable OCR text in intake.json. Read a tighter crop first.")
+    regex = "(" + "|".join(terms) + ")"
+    keys = "^(name(:[a-z-]+)?|brand|operator|addr:street)$"
+    boxes = [(s, w, n, e)] if e > w else [(s, w, n, 180), (s, -180, n, e)]
+    clauses = "".join(f'nwr[~"{keys}"~"{regex}",i]({a},{b},{c},{d});' for a,b,c,d in boxes if b < d)
+    ql = f"[out:json][timeout:60];({clauses});out center 101;"
+    report = dict(candidate=args.candidate, bbox=box, terms=list(terms.values()), query=ql, status="planned")
+    if not args.dry_run:
+        reply = run(ql, args.proxy, args.cache, timeout=60)
+        if reply.get("remark"):
+            sys.exit("Incomplete Overpass response. Narrow the board box and retry.")
+        hits = []
+        for element in reply["elements"][:100]:
+            ll = _center(element)
+            if not ll or not (-90 <= ll[0] <= 90 and -180 <= ll[1] <= 180):
+                sys.exit("Malformed Overpass location. Check the response before using it.")
+            tags = {k: v for k, v in element.get("tags", {}).items() if re.fullmatch(keys, k)}
+            if not tags:
+                sys.exit("Missing matching tags in Overpass response.")
+            hits.append(dict(osm=f"{element['type']}/{element['id']}", center=ll, tags=tags))
+        report.update(status="partial" if len(reply["elements"]) > 100 else "searched", hits=hits)
+        if report["status"] == "partial":
+            print("Warning: only the first 100 matches are shown. Narrow the search.", file=sys.stderr)
+        if not hits:
+            report["note"] = "No matches for these readings. This cannot exclude the candidate."
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.out:
+        args.out.write_text(rendered, encoding="utf-8")
+    if args.json:
+        print(rendered)
+    else:
+        print(f"{report['status']} {args.candidate}: {', '.join(terms.values())}")
+        print(ql)
+        for hit in report.get("hits", []):
+            print(hit["osm"], hit["center"], hit["tags"])
+        if report.get("note"):
+            print(report["note"])
+
+
 def _neg_coords(argv: list[str]) -> list[str]:
     """argparse treats negative coordinates like -1.45,-48.5 as option names; a leading space makes them plain values (float ignores the space). Every southern- or western-hemisphere case needs this."""
     return [" " + a if re.match(r"^-\d[\d.]*(,-?[\d.]+)+$", a) else a for a in argv]
@@ -800,6 +907,17 @@ def main() -> None:
         sp.add_argument("--area", help='OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu Province), "深圳市" (Shenzhen)')
         sp.add_argument("--out", type=Path, help="write {name:[lat,lon]}")
         sp.add_argument("--limit", type=int, default=30, help="max rows printed to the terminal")
+
+    o = sub.add_parser("ocr", help="search OCR names, brands, operators and street names inside a board candidate")
+    o.add_argument("intake", type=Path, help="intake.json with OCR text")
+    o.add_argument("--board", type=Path, default=Path("board.json"))
+    o.add_argument("--candidate", required=True, help="open board candidate with a local scan_bbox or bbox")
+    o.add_argument("--max-terms", type=int, choices=range(1, 9), default=4, help="maximum distinct readings to send")
+    o.add_argument("--dry-run", action="store_true", help="review the query without contacting Overpass")
+    o.add_argument("--json", action="store_true", help="print JSON instead of text")
+    o.add_argument("--out", type=Path, help="save a JSON audit of the query and any hits")
+    o.add_argument("--proxy", default=argparse.SUPPRESS)
+    o.add_argument("--cache", type=Path, default=argparse.SUPPRESS)
 
     f = sub.add_parser("find")
     f.add_argument("filter", help='Overpass tag filter, e.g. \'["amenity"="fuel"]\'')
@@ -884,6 +1002,10 @@ def main() -> None:
     scope(ss)
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    if args.cmd == "ocr":
+        return cmd_ocr(args)
+    if args.cmd in ("route", "along") and not (0 < args.step < math.inf):
+        ap.error("--step must be positive and finite")
     if args.cmd == "crossings":
         pts = cmd_crossings(args)
     elif args.cmd == "route":

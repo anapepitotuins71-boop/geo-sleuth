@@ -1,0 +1,25 @@
+usage: osm.py along [-h] --line LINE [--step STEP]
+                    [--side {north,south,east,west}] [--offset OFFSET]
+                    [--proxy PROXY] [--cache CACHE] [--bbox BBOX]
+                    [--area AREA] [--out OUT] [--limit LIMIT]
+
+options:
+  -h, --help            show this help message and exit
+  --line LINE           linear feature filter, e.g. '["highway"]["ref"="<road
+                        number>"]', '["highway"]["name"~"<road name
+                        fragment>"]'
+  --step STEP           take a point every this many meters; ≤150 for finding
+                        storefronts in street view, 300–500 is fine for
+                        satellite thumbnails
+  --side {north,south,east,west}
+                        which side of the road to offset to (by compass
+                        direction)
+  --offset OFFSET       offset in meters; when looking at factories on one
+                        side of the road, use the building-to-road distance
+  --proxy PROXY         can also go after the subcommand
+  --cache CACHE
+  --bbox BBOX           south,west,north,east
+  --area AREA           OSM admin area name, e.g. "Bayern", "江苏省" (Jiangsu
+                        Province), "深圳市" (Shenzhen)
+  --out OUT             write {name:[lat,lon]}
+  --limit LIMIT         max rows printed to the terminal

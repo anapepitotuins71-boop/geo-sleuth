@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
+import time
+from pathlib import Path
 
 PROXY_HELP = "proxy URL or 'direct'"
 
@@ -39,3 +42,13 @@ def model_proxy_env(proxy: str | None = None) -> None:
         os.environ.update(HTTP_PROXY=value, HTTPS_PROXY=value, ALL_PROXY=value)
     else:
         os.environ["NO_PROXY"] = "*"
+
+def warn_stale(path: Path, days: int = 30) -> None:
+    """Age is about the download, not the capture date. Keep offline caches usable."""
+    try:
+        age = (time.time() - path.stat().st_mtime) / 86400
+    except FileNotFoundError:
+        return
+    if age >= days:
+        print(f"Warning: stale cache ({int(age)} days): {path}. Check the source date or rerun with a fresh --cache directory.",
+              file=sys.stderr)

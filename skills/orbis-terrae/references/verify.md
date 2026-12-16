@@ -50,7 +50,7 @@ If any item fails, exclude, or downgrade and write down why.
 | Mountains, outskirts, looking across a river from afar | `terrain.py view --photo` renders the candidate camera position; compare ridgeline outlines; remember the outline only proves "on this sight line", you still need a second constraint. With many candidates, batch-score first, then overlay (`geometry.md` 7.4) |
 | Suburban hotels, factory compounds, scenic areas | Map POI photos, real photos of the hotel/scenic area online, tourist photos; compare the type, number and spacing of the pylons on the skyline (v011) |
 | New housing developments, commercial complexes | Development photo albums on real-estate sites (v010-5) |
-| Outside China | `gsv.py near / sheet --headings / render` (Google Street View, no key); when the puzzle image is a street view screenshot, use the watermark year with `sheet --date <year>` to get the same capture; clouds and season can also be compared |
+| Outside China | `gsv.py near / sheet --headings / render` (Google Street View, no key); when the puzzle image is a street view screenshot, try the watermark year first with `sheet --date <year>` (unverified whether it is the capture year or the screenshot year: if that capture doesn't match, try the others in `dates_seen`); clouds and season can also be compared |
 | Rural areas, factory compounds, farms outside China, with no street view | **First find a name for the facility**: OSM name, nearby place name + the local-language word for the facility type (sawmill: scierie / aserradero and the like), search the web, and compare facade details in images from news, encyclopedias, company websites and blogs (v013's creator confirmed it this way); then try Wikimedia Commons image search by coordinates (no key, see `data-sources.md`); Mapillary needs a token, KartaView has little coverage |
 | No ground photos of any kind | ≥3 top-down features uniquely matched on satellite imagery + bearing self-check passed: report area level as high, road as medium, building as low, and state that ground-level imagery is missing; don't fall back to district level overall just because there's no street view |
 
@@ -60,7 +60,11 @@ When you know the road name (address from a news article, the street given by re
 
 ```bash
 uv run scripts/osm.py along --bbox <s,w,n,e> --line '["highway"]["name"~"<road name fragment>"]' --step 120 --out pts.json
-uv run scripts/gsv.py sheet --points pts.json --headings 30,90 --out road.jpg   # in China use baidu_pano.py instead
+uv run scripts/gsv.py sheet --points pts.json --headings 30,90 --out road.jpg
+
+# For Baidu coverage, use a local centre and its returned panorama dictionary.
+uv run scripts/baidu_pano.py scan <lat,lon> --radius 300 --out panos.json
+uv run scripts/baidu_pano.py sheet --panos panos.json --headings 30,90 --out road-cn.jpg
 ```
 
 - Spacing ≤150 m: a storefront is only visible within a very narrow angle; at 400 m spacing you can easily miss every single one.
@@ -93,7 +97,7 @@ uv run scripts/evidence.py spec.json --out evidence.jpg      # satellite image +
 ## 7. When there are many candidate cities or candidate points
 
 - Make a candidate table: one row per candidate, one column per criterion, fill in "matches / doesn't match / can't tell", and in the last column write the reason for exclusion.
-- Look at candidate points one page at a time: `tiles.py sheet --points cands.json --zoom 18`; each cell is centered and numbered, more accurate than finding points in a large mosaic (reading pixels off a large mosaic displayed scaled down is off by 50–100 px).
+- Look at candidate points one page at a time: `tiles.py sheet --points cands.json --zoom 18 --out comparison.jpg`; each cell is centered and numbered, more accurate than finding points in a large mosaic (reading pixels off a large mosaic displayed scaled down is off by 50–100 px).
 - Criteria use only things directly visible within the photo's field of view.
 - Go through all of them once before looking closely at what remains; don't stop at the first one that "looks like it".
 - When candidates come from OSM, first check each candidate area's data volume with `osm.py coverage`; an area with sparse data being absent from the candidate table doesn't mean it isn't the one — scan it separately with `tiles.py sheet --grid`.

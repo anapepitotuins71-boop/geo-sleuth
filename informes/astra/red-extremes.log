@@ -1,0 +1,164 @@
+Installed 3 packages in 94ms
+test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) ... 
+  test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) (t='2026-03-20T14:00:00+02:00') ... FAIL
+  test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) (t='2026-03-20T12:00:51+00:00') ... FAIL
+  test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) (t='2026-03-20T12:00Z') ... ERROR
+test_pos_timestamp_not_truncated (__main__.Clock.test_pos_timestamp_not_truncated) ... FAIL
+test_shadow_bearings (__main__.Clock.test_shadow_bearings) ... 
+  test_shadow_bearings (__main__.Clock.test_shadow_bearings) (lat=23.435657331341666) ... FAIL
+  test_shadow_bearings (__main__.Clock.test_shadow_bearings) (lat=0) ... FAIL
+test_zenith_compass_abstains (__main__.Clock.test_zenith_compass_abstains) ... FAIL
+test_grid_and_cost (__main__.Wrap.test_grid_and_cost) ... FAIL
+test_long_sight_lines (__main__.Wrap.test_long_sight_lines) ... ok
+test_mosaic_crosses_both_ways (__main__.Wrap.test_mosaic_crosses_both_ways) ... 
+  test_mosaic_crosses_both_ways (__main__.Wrap.test_mosaic_crosses_both_ways) (lon=-179.99) ... FAIL
+  test_mosaic_crosses_both_ways (__main__.Wrap.test_mosaic_crosses_both_ways) (lon=179.99) ... FAIL
+test_reversed_local_box (__main__.Wrap.test_reversed_local_box) ... 
+  test_reversed_local_box (__main__.Wrap.test_reversed_local_box) (bbox='1,3,1.01,2.99') ... FAIL
+  test_reversed_local_box (__main__.Wrap.test_reversed_local_box) (bbox='2,3,1.99,3.01') ... FAIL
+  test_reversed_local_box (__main__.Wrap.test_reversed_local_box) (bbox='89,3,89.01,3.01') ... FAIL
+test_sheet_wrap (__main__.Wrap.test_sheet_wrap) ... FAIL
+
+======================================================================
+ERROR: test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) (t='2026-03-20T12:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 89, in test_compass_offsets_and_seconds
+    out = solar("compass", "--at", "40,-3", "--time", t, "--width", "900", "--sun-x", "450")
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 79, in solar
+    sun.main()
+    ~~~~~~~~^^
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 843, in main
+    {"pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "street": cmd_street, "facing": cmd_facing, "compass": cmd_compass, "panel": cmd_panel, "reflect": cmd_reflect, "overlay": cmd_overlay}[args.cmd](args)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/sun.py", line 478, in cmd_compass
+    lt = datetime(d.year, d.month, d.day, int(hh), int(mm), tzinfo=tz)
+                                                   ~~~^^^^
+ValueError: invalid literal for int() with base 10: '00Z'
+
+======================================================================
+FAIL: test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) (t='2026-03-20T14:00:00+02:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 90, in test_compass_offsets_and_seconds
+    self.assertIn(f"sun azimuth {expected:.1f}°", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sun azimuth 172.5°' not found in "14:00: sun azimuth 216.1°–216.1°; sun at frame x=450 (offset from center +0.0° to +0.0°) → camera heading about 216°–216°\nWhen a range crosses north (e.g. 350°–10°), read it clockwise. If the field of view is uncertain, widen --hfov; when the sunrise and sunset groups can't be told apart, you must build top-down templates for both headings.\n"
+
+======================================================================
+FAIL: test_compass_offsets_and_seconds (__main__.Clock.test_compass_offsets_and_seconds) (t='2026-03-20T12:00:51+00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 90, in test_compass_offsets_and_seconds
+    self.assertIn(f"sun azimuth {expected:.1f}°", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sun azimuth 172.8°' not found in "12:00: sun azimuth 172.5°–172.5°; sun at frame x=450 (offset from center +0.0° to +0.0°) → camera heading about 172°–172°\nWhen a range crosses north (e.g. 350°–10°), read it clockwise. If the field of view is uncertain, widen --hfov; when the sunrise and sunset groups can't be told apart, you must build top-down templates for both headings.\n"
+
+======================================================================
+FAIL: test_pos_timestamp_not_truncated (__main__.Clock.test_pos_timestamp_not_truncated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 117, in test_pos_timestamp_not_truncated
+    self.assertEqual(datetime.fromisoformat(data["utc"]).second, 51)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 51
+
+======================================================================
+FAIL: test_shadow_bearings (__main__.Clock.test_shadow_bearings) (lat=23.435657331341666)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 109, in test_shadow_bearings
+    self.assertIsNone(data["shadow_bearing"])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_shadow_bearings (__main__.Clock.test_shadow_bearings) (lat=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 109, in test_shadow_bearings
+    self.assertIsNone(data["shadow_bearing"])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 179.1 is not None
+
+======================================================================
+FAIL: test_zenith_compass_abstains (__main__.Clock.test_zenith_compass_abstains)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 97, in test_zenith_compass_abstains
+    self.assertNotIn("camera heading about", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'camera heading about' unexpectedly found in "12:00: sun azimuth 180.0°–180.0°; sun at frame x=450 (offset from center +0.0° to +0.0°) → camera heading about 180°–180°\nWhen a range crosses north (e.g. 350°–10°), read it clockwise. If the field of view is uncertain, widen --hfov; when the sunrise and sunset groups can't be told apart, you must build top-down templates for both headings.\n"
+
+======================================================================
+FAIL: test_grid_and_cost (__main__.Wrap.test_grid_and_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 36, in test_grid_and_cost
+    self.assertTrue(all(179.98 < abs(lon) <= 180 for _, lon in cells.values()), cells)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'r00c00': [0.008445, 0.0], 'r01c00': [0.005334, 0.0], 'r02c00': [0.002223, 0.0], 'r03c00': [-0.000888, 0.0]}
+
+======================================================================
+FAIL: test_mosaic_crosses_both_ways (__main__.Wrap.test_mosaic_crosses_both_ways) (lon=-179.99)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 55, in test_mosaic_crosses_both_ways
+    self.assertAlmostEqual(u, x, delta=.06)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: -1535.9431111111112 != 512 within 0.06 delta (2047.9431111111112 difference)
+
+======================================================================
+FAIL: test_mosaic_crosses_both_ways (__main__.Wrap.test_mosaic_crosses_both_ways) (lon=179.99)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 55, in test_mosaic_crosses_both_ways
+    self.assertAlmostEqual(u, x, delta=.06)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 2303.943111111111 != 256 within 0.06 delta (2047.9431111111112 difference)
+
+======================================================================
+FAIL: test_reversed_local_box (__main__.Wrap.test_reversed_local_box) (bbox='1,3,1.01,2.99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 45, in test_reversed_local_box
+    with self.subTest(bbox=bbox), self.assertRaises((ValueError, SystemExit)):
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'SystemExit'>) not raised
+
+======================================================================
+FAIL: test_reversed_local_box (__main__.Wrap.test_reversed_local_box) (bbox='2,3,1.99,3.01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 45, in test_reversed_local_box
+    with self.subTest(bbox=bbox), self.assertRaises((ValueError, SystemExit)):
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'SystemExit'>) not raised
+
+======================================================================
+FAIL: test_reversed_local_box (__main__.Wrap.test_reversed_local_box) (bbox='89,3,89.01,3.01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 45, in test_reversed_local_box
+    with self.subTest(bbox=bbox), self.assertRaises((ValueError, SystemExit)):
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'SystemExit'>) not raised
+
+======================================================================
+FAIL: test_sheet_wrap (__main__.Wrap.test_sheet_wrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 67, in test_sheet_wrap
+    self.assertEqual(set(seen), {7, 0})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+8
+Items in the second set but not the first:
+0
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.117s
+
+FAILED (failures=13, errors=1)

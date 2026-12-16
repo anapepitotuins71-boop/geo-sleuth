@@ -1,0 +1,43 @@
+{
+ "command": "survey",
+ "image_size": [
+  1602,
+  736
+ ],
+ "focal": {
+  "hfov_deg": [
+   65.0,
+   80.0,
+   95.0,
+   110.0
+  ],
+  "source": "assumed range"
+ },
+ "camera_height": {
+  "m": 1.5,
+  "sigma_m": 0.5,
+  "source": "assumed for --source unknown: source unknown: a standing person's camera is assumed, widely"
+ },
+ "risks": [
+  "no_horizon"
+ ],
+ "horizon": {
+  "row": null,
+  "roll_deg": null,
+  "source": "unconfirmed level",
+  "reliable": false,
+  "support_fraction": null,
+  "assumed_sigma_px": null
+ },
+ "ground_distances": [],
+ "horizon_distance": null,
+ "assumptions": [
+  "focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it",
+  "camera height 1.5 ± 0.5 m is an assumption (unknown); `camheight` fixes it from a car, a door or a person in the frame",
+  "horizon NOT found automatically (missing or conflicting level references): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun"
+ ],
+ "notes": [
+  "a flat ground plane is assumed; distances to anything above the ground (a roof, a mast) are not measured here"
+ ],
+ "image": "informes/astra2/measure/survey.png"
+}

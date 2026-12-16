@@ -1,0 +1,11 @@
+usage: gsv.py near [-h] [--proxy PROXY] [--cache CACHE] [--radius RADIUS]
+                   latlon
+
+positional arguments:
+  latlon
+
+options:
+  -h, --help       show this help message and exit
+  --proxy PROXY    can go before or after the subcommand
+  --cache CACHE
+  --radius RADIUS

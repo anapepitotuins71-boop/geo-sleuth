@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_isolated_transition_is_not_level_evidence (__main__.Survey.test_isolated_transition_is_not_level_evidence) (row=240)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_measure.py", line 262, in test_isolated_transition_is_not_level_evidence
+    self.assertFalse(m["horizon"]["reliable"], m["ground_distances"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : [{'row': 321.9, 'low': {'m': 3.14, 'km': 0.0031, 'ft': 10.3, 'mi': 0.002, 'text': '3.14 m (10.3 ft)'}, 'high': {'m': 20.2, 'km': 0.0202, 'ft': 66.3, 'mi': 0.0126, 'text': '20 m (66 ft, 0.01 mi)'}, 'text': '3.14 m to 20 m'}, {'row': 462.5, 'low': {'m': 1.23, 'km': 0.0012, 'ft': 4.0, 'mi': 0.0008, 'text': '1.23 m (4.0 ft)'}, 'high': {'m': 6.62, 'km': 0.0066, 'ft': 21.7, 'mi': 0.0041, 'text': '6.62 m (21.7 ft)'}, 'text': '1.23 m to 6.62 m'}, {'row': 631.2, 'low': {'m': 0.53, 'km': 0.0005, 'ft': 1.7, 'mi': 0.0003, 'text': '53 cm (1.7 ft)'}, 'high': {'m': 3.57, 'km': 0.0036, 'ft': 11.7, 'mi': 0.0022, 'text': '3.57 m (11.7 ft)'}, 'text': '53 cm to 3.57 m'}, {'row': 771.9, 'low': {'m': 0.27, 'km': 0.0003, 'ft': 0.9, 'mi': 0.0002, 'text': '27 cm (0.9 ft)'}, 'high': {'m': 2.52, 'km': 0.0025, 'ft': 8.3, 'mi': 0.0016, 'text': '2.52 m (8.3 ft)'}, 'text': '27 cm to 2.52 m'}]
+
+======================================================================
+FAIL: test_isolated_transition_is_not_level_evidence (__main__.Survey.test_isolated_transition_is_not_level_evidence) (row=400)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_measure.py", line 262, in test_isolated_transition_is_not_level_evidence
+    self.assertFalse(m["horizon"]["reliable"], m["ground_distances"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : [{'row': 458.2, 'low': {'m': 2.63, 'km': 0.0026, 'ft': 8.6, 'mi': 0.0016, 'text': '2.63 m (8.6 ft)'}, 'high': {'m': 30.34, 'km': 0.0303, 'ft': 99.5, 'mi': 0.0189, 'text': '30 m (100 ft, 0.02 mi)'}, 'text': '2.63 m to 30 m'}, {'row': 558.8, 'low': {'m': 1.75, 'km': 0.0018, 'ft': 5.7, 'mi': 0.0011, 'text': '1.75 m (5.7 ft)'}, 'high': {'m': 9.6, 'km': 0.0096, 'ft': 31.5, 'mi': 0.006, 'text': '9.60 m (31.5 ft)'}, 'text': '1.75 m to 9.60 m'}, {'row': 679.4, 'low': {'m': 1.05, 'km': 0.001, 'ft': 3.4, 'mi': 0.0007, 'text': '1.05 m (3.4 ft)'}, 'high': {'m': 5.35, 'km': 0.0054, 'ft': 17.6, 'mi': 0.0033, 'text': '5.35 m (17.6 ft)'}, 'text': '1.05 m to 5.35 m'}, {'row': 779.9, 'low': {'m': 0.77, 'km': 0.0008, 'ft': 2.5, 'mi': 0.0005, 'text': '77 cm (2.5 ft)'}, 'high': {'m': 3.92, 'km': 0.0039, 'ft': 12.9, 'mi': 0.0024, 'text': '3.92 m (12.9 ft)'}, 'text': '77 cm to 3.92 m'}]
+
+----------------------------------------------------------------------
+Ran 1 test in 1.052s
+
+FAILED (failures=2)

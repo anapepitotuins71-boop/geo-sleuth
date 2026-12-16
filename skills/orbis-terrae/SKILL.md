@@ -14,7 +14,7 @@ The work is split into three layers. Remember this first, then read the flow:
 | Layer | Who | Tools |
 |---|---|---|
 | Decision: which candidates exist, how evidence is scored, whether a candidate can be excluded, what to scan next | **Script** (candidate board) | `board.py` |
-| Perception: reading text, table lookups, finding targets in satellite imagery, street-view matching | **Scripts compute and rank first; you look only at the top few** | `intake.py` `ocr.py` `clues.py` `sat_scan.py` `match.py` `geo.py bearings` |
+| Perception: measuring (`measure.py survey`, always first), reading text, table lookups, finding targets in satellite imagery, street-view matching | **Scripts compute and rank first; you look only at the top few** | `intake.py` `ocr.py` `clues.py` `sat_scan.py` `match.py` `geo.py bearings` |
 | Judgment: pulling clues out of the image, proposing hypotheses when the tables have nothing, deciding among the machine's top few | **You** | — |
 
 The method comes from breaking down 14 photo-geolocation (网络迷踪) creator videos and 22 puzzles, plus several rounds of blind-test comparisons; the breakdown notes are not published with the repo. The lesson of v1: rules written as prose don't get executed, and two runs of the same skill version gave very different results; so v2 puts every rule that can be written as code into `board.py`.
@@ -30,14 +30,30 @@ The method comes from breaking down 14 photo-geolocation (网络迷踪) creator 
 6. **Metadata and hints are hypotheses**: when EXIF, IP location, location tags or the puzzle setter's words conflict with the image, the image wins; don't invent a story to reconcile them. IP says country A but the hint or the regulation designs (plates, signs) point to another continent: intersect with `clues.py lookup territories <country A> --continent <continent>`.
 7. **Self-consistency**: redo each key judgment once with a different crop or keyword set; if the two results differ by tens of kilometers or more, lower the tier.
 8. ★ **If you can't pin a point, give a range + what information is missing**; when the candidates are a few discrete ones, don't take the midpoint: the main answer of `board.py report` is always the top-ranked candidate; the rest go into alternatives with discriminating tests.
-9. ★ **Exclusion and confirmation use the same standard**: `board.py exclude` only accepts read/computed clues + a computed file (output of `geo.py frame`, `terrain.py`, etc.); observed and inferred clues can only down-weight via `evidence --against`, with the likelihood ratio clamped to 1/3–3 (inferred) or 1/5–5 (observed). Generating candidates from "there's an X nearby" is also filtering, and X must be something confirmed in the image. Fine-level candidates such as campuses, residential compounds and street segments must go on the board too: add a batch at once with `board.py add --from <poi.py --out / osm.py geom output> --level area/road`, don't hand-pick; when you drop one, write `evidence --against` with a comparison image, and `check` lists candidates without a single piece of evidence (meaning nobody looked at them); a finer candidate goes under the one that contains it (a point under its street segment: `--parent`, or `board.py move`), so its support counts in that level's ranking, and `check` fails when it skips a level; labels from third-party data (tree species in a municipal inventory, an exact school-name match) can only down-weight, never justify exclusion (in two cases the ground truth was skipped by hand exactly this way). **The excluded extent must be ≤ the evidence extent**: for candidates with extent, such as districts, areas and roads, `exclude` needs `--covers lat,lon[:lat,lon]` stating which stretch the evidence covers; the script rejects coverage below half (excluding a whole road after looking at one point on it failed in two cases).
+9. ★ **Exclusion and confirmation use the same standard**: `board.py exclude` only accepts read/computed clues + a computed file (output of `geo.py frame`, `terrain.py`, etc.); observed and inferred clues can only down-weight via `evidence --against`, with the likelihood ratio clamped to 1/3–3 (inferred) or 1/5–5 (observed). Generating candidates from "there's an X nearby" is also filtering, and X must be something confirmed in the image. Fine-level candidates such as campuses, residential compounds and street segments must go on the board too: add a batch at once with `board.py add --from candidates.json --level area` or `board.py add --from roads.geojson --level road`, don't hand-pick; when you drop one, write `evidence --against` with a comparison image, and `check` lists candidates without a single piece of evidence (meaning nobody looked at them); a finer candidate goes under the one that contains it (a point under its street segment: `--parent`, or `board.py move`), so its support counts in that level's ranking, and `check` fails when it skips a level; labels from third-party data (tree species in a municipal inventory, an exact school-name match) can only down-weight, never justify exclusion (in two cases the ground truth was skipped by hand exactly this way). **The excluded extent must be ≤ the evidence extent**: for candidates with extent, such as districts, areas and roads, `exclude` needs `--covers lat,lon[:lat,lon]` stating which stretch the evidence covers; the script rejects coverage below half (excluding a whole road after looking at one point on it failed in two cases).
 10. ★ **Population and fame are not evidence**; scan order follows "share ÷ pages" (`board.py next`): finish the small districts first, put large districts last with a page cap.
 
 ## Flow
 
 Every step's output goes on the candidate board.
 
-### Step 0: triage (30 seconds, before any command)
+### Step 0: measure first (before triage, before anything else)
+
+The first command on every photo is the measurement, because every later judgment (how far is that tower, how tall is that wall, from how high was it taken, is the shadow consistent) needs numbers with their uncertainty:
+
+```bash
+uv run ${CLAUDE_SKILL_DIR}/scripts/measure.py survey --image photo.jpg --source phone|eye|streetview|unknown --out-dir measure/
+```
+
+`intake.py` (Step 1) runs it as its very first step and puts the result at the top of `intake.md` (pass `--source` when you know how the photo was taken). It gives the camera height, the horizon row, the field of view (from EXIF, or a stated range) and a table of ground distances in m, km, ft and miles, **each with the assumptions it rests on**. Then:
+
+- Inspect the selected line before trusting distances. A single vanishing direction, an interface bar or a roof edge cannot establish level ground. The support fraction measures line agreement. The approximate 95% intervals assume independent Gaussian inputs, fixed roll and a valid camera model. Verify the effective field of view after cropping.
+- Put the numbers in your report, with their ranges; say which are assumptions. Never quote a single distance when the field of view or the camera height was assumed.
+- When the survey says "horizon NOT found" it computes no distances: get the horizon with `measure.py vanishing` (road edges, facade lines, kerbs) or by eye and rerun with `--horizon-row`.
+- Tighten as soon as the photo allows: a car, a door or a person of known size → `measure.py camheight`; two groups of perpendicular lines → `vanishing` gives the focal length; a known-size object → `range` / `height` / `scale`; a known bearing → `bearing`; shadows → `height --shadow-m`.
+- Record them: `board.py clue "<what the numbers say>" --kind measure --status computed --file measure/survey.json` (`board.py check` warns when nothing was measured).
+
+### Step 0b: triage after measurement
 
 Decide which path the photo needs; say which one you took at the top of the work.
 
@@ -48,7 +64,9 @@ Decide which path the photo needs; say which one you took at the top of the work
 | Several photos | Full path with one board for the set: the "photo series" row of `references/branches.md` |
 | The question is *when*, not *where* | Locate first if the place is unknown (shadows and dated imagery need it), then the "chronolocation" row of `references/branches.md` |
 
-The fast path never skips confirmation: a famous landmark has copies (replicas, theme parks, film sets, same chain), so Step 5 still needs ≥2 invariant features.
+The fast path never skips confirmation: a famous landmark has copies (replicas, theme parks, film sets, same chain), so Step 5 still needs ≥2 independent invariant features for a road and ≥3 for a building.
+
+**Short executable form of Steps 0–3** (hypotheses with priors, falsify before searching, cheapest decisive test first, stop rule and budget per photo type): `references/judgment.md`. When reverse search finds nothing and the place seems to be in no database: `references/no-database.md`.
 
 For generic streets with sparse clues, read `references/streets.md` before Step 1 and apply it throughout the full path. Compare street layout and small fixtures, account for correlated clues, and report street status separately from region confidence.
 
@@ -75,6 +93,7 @@ Google Lens and Bing international cover Western sources (TripAdvisor, Google Ma
 
 `intake.md` contains: metadata (GPS with its warnings, XMP/IPTC place fields, drone telemetry, editing and AI-generation traces, the EXIF thumbnail when the photo was cropped); the capture time with its UTC offset and where that offset came from, the countries whose clocks showed it that day, the time hidden in the file name, and the **sun check** (where the sun and the shadows had to be if the metadata is true: compare with the photo, a mismatch means the clock, the time zone or the position is wrong); OCR text with the number of passes and backends that agree (pass=up/tile with agree 1 is a hypothesis) and what the text points to (writing system, language letters, calling codes, country-code domains, currency, street words, place names); Baidu similar images (source-site counts + numbered contact sheet); reverse-image-search labels with tiered vote counts (country, city, place) and the country-code domains of the result pages; keyword-search results for the domains and sign names read; a coverage table (which image went to which engine; what was not searched); the clue list for the board; the list of edge crops, and failed items. Search variants are the tight crops, then crops around the signs OCR found, then the flipped image. Then you do four things:
 
+- Run `exif.py photo.jpg --check` when clocks, GPS or editing matter. Add `--shadow-bearing DEG` only for a measured ground direction from base to tip relative to true north. Report skipped checks.
 - **Look at the image**: go through every crop in `edges/` (four edges, four corners); run through the checklist in `references/observe.md`; log each clue with `board.py clue "<text>" --kind <kind> --status observed|read|inferred|computed --file <zoomed crop>`. Be honest about status: text you read is read; "the building is probably 8 floors", "the road goes uphill" are inferred.
 - **Read the patterns** while the country is open: `patterns.py checklist` lists designs you can recognize without reading a word (letters and diacritics, plate design, roadside bollards, warning-sign shape, stop-sign word, utility poles, road-line colors, post boxes, roof habits). Go through it with the crops, then `patterns.py search <words>` for an id and `patterns.py show <id>` for its counterexamples. Record only what you clearly see: `board.py pattern <id> [<id> ...] --file <zoomed crop>` adds one observed clue per pattern and country evidence (capped at 5, never excludes). Add `--official` only when the writing is on official/public signs or repeated across the scene: then a script pattern also down-weights the other countries (a Japanese restaurant abroad shows kana too). `patterns.py match <ids>` ranks countries before the board has any; `patterns.py country <cc>` lists what a candidate country should show, for falsification conditions.
 - When a computed result actually tests an earlier clue, link it with `clue "<result>" --kind <kind> --status computed --file <output> --resolves K1` (repeat `--resolves` for multiple clues). An unrelated computation does not resolve a pending infrastructure clue; this link records the test, not support for a location.
@@ -84,6 +103,8 @@ Google Lens and Bing international cover Western sources (TripAdvisor, Google Ma
 - **Country-specific material**: while the country is still open, check `references/clues/global.md` (clues that separate countries). Country-specific clues, tables, preferred services and tips are in region packs (`regions/<cc>/`). Once a country is a candidate, run `regions.py show <cc>`: it prints the pack's lookups, services and a one-line index of its clue entries with line numbers; read only the entries you need. When the country is settled, `board.py country <cc>` and stop consulting `global.md`. `regions.py list` shows which packs exist; with no pack, use the global tools.
 
 ### Step 2: list all candidates, score evidence, check the next step
+
+Give derived clues the same `board.py clue --origin ID` and attach the real file. Run `board.py provenance` before ranking. Check any changed files and count shared causes once.
 
 ```bash
 uv run ${CLAUDE_SKILL_DIR}/scripts/board.py children <parent admin area>          # municipality → all districts; country → first-level admin divisions (gazetteer.py queries OSM, with bbox)
@@ -96,13 +117,15 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/board.py next
 - **Can't separate**: run discriminating tests from cheap to expensive, each one on all candidates at once — lookup tables → terrain (plain vs. hill city, `tiles.py fetch --zoom 13` or `terrain.py`) → vehicle livery (image search for "<city> <color> bus" in the local language; read route signs from the result images, compare the stripe along the bus rear by district) → street fixtures (street view per candidate built-up area) → river/road-network templates. Still can't separate after all of them: don't stop; scan in the "share ÷ pages" order it gives. `next` replaces these lines with the region pack's tips when the board's country is known.
 - **Ready to narrow**: first narrow the extent to the built-up area with `board.py urban <candidate>` (or give it by hand with `scan-bbox`), then write 2–3 falsification conditions with `board.py falsify <candidate> --text "…"` (how to write them so they don't kill the right answer: `references/verify.md` section 1), then go to Step 3.
 
-The coarse environmental-location rules still apply: terrain before river width and building color; phenology must be paired with the month; take the intersection of rare facility combinations; recognizable species are only an exclusion tool; when all you have is a land type, first narrow to that type of land with a land-cover map (`references/clues/`).
+The coarse environmental-location rules still apply: terrain before river width and building color; phenology must be paired with the month; take the intersection of rare facility combinations; use species to rank regions and keep alternative habitats in play; when all you have is a land type, first narrow to that type of land with a land-cover map (`references/clues/`).
 
 ### Step 3: pick a branch to narrow down
 
+For OCR signs, review `osm.py ocr intake/intake.json --candidate NAME --dry-run` before sending text. Remove `--dry-run` to search within the board box. See [search](references/search.md).
+
 Open `references/branches.md` and pick every row that matches the photo; each row names its commands and the reference to read. The rows, so you know when to open it:
 
-- unique anchor → sight-line geometry · distant mountains or skyline → `terrain.py view` · shadows or sun → `sun.py` · route numbers, rails, power lines, rivers → corridors · two or three infrastructure types → `osm.py near/intersect` · infrastructure + unnamed mountains → `terrain.py scan/ridge/fit` (ridge detector failing on cloud or snow → `references/skyline-fallback.md`) · street layout only → `osm.py street-scan` · scene elements only → `sat_scan.py grid --query` · ≥4 known points → `pose.py solve` · "X should be visible" → `geo.py frame` first · unnamed building of a known class → `osm.py find` + `gsv.py targets` + `match.py` · industrial facility type → `osm.py buildings` + `sat_scan.py points` · chain store → press releases + store locator · aerial or drone → `references/aerial.md` · **when was it taken** → chronolocation row · **several photos** → photo-series row
+- unique anchor → sight-line geometry · distant mountains or skyline → `terrain.py view` · shadows or sun → `sun.py` · route numbers, rails, power lines, rivers → corridors · two or three infrastructure types → `osm.py near/intersect` · infrastructure + unnamed mountains → `terrain.py scan/ridge/fit` (ridge detector failing on cloud or snow → `references/skyline-fallback.md`) · street layout only → `osm.py street-scan` · scene elements only → `sat_scan.py grid --query` · ≥4 known points → `pose.py solve` · "X should be visible" → `geo.py frame` first · unnamed building of a known class → `osm.py find` + `gsv.py targets` + `match.py` · industrial facility type → `osm.py buildings` + `sat_scan.py points` · chain store → press releases + store locator · aerial or drone → `references/aerial.md` · how far / how tall / how deep (person, car or door of known size; camera height) → `measure.py` · walls, floors, soil, solar panels, glare, glitter paths → `patterns.py checklist --category walls|floors|ground|light`, `sun.py overlay/reflect/panel` · **when was it taken** → chronolocation row · **several photos** → photo-series row
 
 ### Step 4: finding the spot in satellite imagery — the machine ranks first
 
@@ -135,9 +158,14 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/match.py rank --query photo.jpg --items aroun
 
 ### Step 6: fix the camera position and write the output
 
+Before releasing a point, record each unresolved risk with `board.py check --risk mirror --risk clock` (repeat as needed). Check for a reflected image, replica, homonym, synthetic scene, screenshot UI, crop or zoom, night or backlight, ambiguous hemisphere, absent horizon, wrong clock and false GPS. These flags persist on the board. The command cannot detect them from pixels. If later resolved, document the counter-evidence and remove only the resolved entries from the board's `risks` array.
+
+A share measures rank among listed candidates. It cannot establish confidence. Use positive, independent observations and a counter-test. `report --merge` clears the top-level point and radius on a blocked result, with `confidence: unlocated`. Supply a defensible `search_bbox` (south, west, north, east) or leave the worldwide default. Report “sin ubicar” in Spanish. Only an explicit `CITY POINT ALLOWED` permits a labelled city extent with its radius, at most `media`. See [judgment](references/judgment.md). Check for remaining failures in `check` separately. File existence alone cannot establish independence.
+
+
 - Look back: at the matching street-view point, turn 180° and see what's on the photographer's side.
 - A camera position needs two independent constraints (`geo.py intersect` sight-line intersection, `geo.py line` alignment line, `pose.py` multi-point solve, camera height, reverse street view); with only one, building-level confidence is at most "medium".
-- When there's no measurable shadow, use lit faces for the heading: `sun.py facing --lit left --shaded camera`. For photos taken from a car, boat or train, state the direction of travel.
+- When there's no measurable shadow, use lit faces for the heading: `sun.py facing --at <lat,lon> --time <ISO-with-offset> --lit left --shaded camera`. For photos taken from a car, boat or train, state the direction of travel.
 
 ```bash
 uv run ${CLAUDE_SKILL_DIR}/scripts/board.py check                      # before concluding: do exclusions have files, does the main answer have verified evidence, which clues went unused
@@ -167,6 +195,7 @@ Use English for tool messages and generated labels. Preserve source text (OCR, p
 Report skeleton (in the user's language; Spanish shown):
 
 ```
+**Medidas:** altura de cámara <m>, horizonte, distancias clave en m/km/ft/mi con su rango y qué se supuso
 **Conclusión:** <lugar>, cámara en <punto>, mirando al <rumbo>° (<hora/fecha si aplica>)
 **Coordenadas:** <lat, lon> WGS84 ± <radio> m
 **Confianza:** ciudad alta · zona alta · calle media · edificio baja → nivel reportado: calle
@@ -185,7 +214,7 @@ Report skeleton (in the user's language; Spanish shown):
 
 ## Budget and stopping conditions
 
-- `intake.py` counts as one call; if reverse image search with 3 different keyword sets finds nothing, stop and go back to the checklist for other clues.
+- `intake.py` counts as one call; after three distinct keyword sets without useful hits, leave that branch and try a different clue.
 - **While candidates still can't be separated, don't scan any point one by one** (when `board.py next` says "can't separate", do the discriminating tests first); if they still can't be separated after the cheap tests, scan in the order it gives, the first 3 pages of each candidate's built-up area first.
 - Scanning and confirmation always rank first: look at the top 30 cells from `sat_scan.py` and the top 10 images from `match.py`; widen only when all of the top ones are wrong, instead of paging through.
 - Run `osm.py coverage` before enumerating candidates with OSM: districts with sparse data get silently excluded; switch to `sat_scan.py grid` and say so in the conclusion.

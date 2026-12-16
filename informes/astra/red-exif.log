@@ -1,0 +1,14 @@
+..F......
+======================================================================
+FAIL: test_impossible_gps_time (__main__.Consistency.test_impossible_gps_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_osint.py", line 136, in test_impossible_gps_time
+    self.assertIsNone(tc.gps_utc("2026:03:21", [42, 91, 0]))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: datetime.datetime(2026, 3, 22, 19, 31, tzinfo=datetime.timezone.utc) is not None
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.545s
+
+FAILED (failures=1)

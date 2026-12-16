@@ -1,0 +1,7 @@
+FIRST MEASUREMENTS
+  camera height 1.5 ± 0.5 m (assumed for --source unknown: source unknown: a standing person's camera is assumed, widely)
+  field of view 65° to 110° (assumed)
+  ASSUMPTION: focal length unknown (no EXIF): distances are given over a field of view of 65°-110°; give --hfov, or --focal-35mm, to narrow it
+  ASSUMPTION: camera height 1.5 ± 0.5 m is an assumption (unknown); `camheight` fixes it from a car, a door or a person in the frame
+  ASSUMPTION: horizon NOT found automatically (missing or conflicting level references): ground distances are NOT computed, because a guessed horizon would give wrong numbers. Pass --horizon-row (from `measure.py vanishing` on road edges or facade lines, or by eye) and rerun
+wrote informes/astra2/measure/survey.json and informes/astra2/measure/survey.png

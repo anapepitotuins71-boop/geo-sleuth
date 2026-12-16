@@ -1,0 +1,7 @@
+usage: sun.py pos [-h] --at AT --time TIME [--tz TZ]
+
+options:
+  -h, --help   show this help message and exit
+  --at AT      lat,lon
+  --time TIME  2024-06-06T15:39, may include +08:00
+  --tz TZ      IANA time zone, e.g. Asia/Shanghai, Europe/Berlin

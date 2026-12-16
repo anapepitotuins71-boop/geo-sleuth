@@ -1,0 +1,22 @@
+usage: gsv.py targets [-h] [--proxy PROXY] [--cache CACHE] --points POINTS
+                      [--per PER] [--min-dist MIN_DIST] [--max-dist MAX_DIST]
+                      [--spacing SPACING] [--pitch PITCH] [--fov FOV]
+                      [--sheet SHEET] [--limit LIMIT] --out OUT
+
+options:
+  -h, --help           show this help message and exit
+  --proxy PROXY        can go before or after the subcommand
+  --cache CACHE
+  --points POINTS      JSON {name:[lat,lon]}, e.g. osm.py find output (every
+                       church in a region)
+  --per PER            panoramas per target
+  --min-dist MIN_DIST  skip panoramas closer than this (m): too close shows
+                       only a wall
+  --max-dist MAX_DIST  m
+  --spacing SPACING    minimum distance between the panoramas picked for one
+                       target (m)
+  --pitch PITCH
+  --fov FOV
+  --sheet SHEET        also draw the first --limit items as a contact sheet
+  --limit LIMIT
+  --out OUT            writes the .index.json for match.py rank --items

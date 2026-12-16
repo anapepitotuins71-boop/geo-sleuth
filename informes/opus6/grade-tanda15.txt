@@ -1,0 +1,22 @@
+t01	city	range-hit	None	baja
+t02	city	range-hit	None	media
+t03	mountain	range-hit	None	media
+t04	mountain	range-hit	None	media
+t05	city	range-hit	None	media
+t06	mountain	range-hit	None	media
+
+calibration (confidence -> hit rate):
+  alta: 0/0
+  media: 0/0
+  baja: 0/0
+range answers (true spot inside search_bbox, by range confidence):
+  baja: 1/1 = 100%
+  media: 5/5 = 100%
+blocked points (what the solver would have said; error m, hit within max(100 m, radius), confidence):
+  t01	5251713	miss	baja
+  t02	302383	hit	baja
+  t03	301998	hit	baja
+  t04	560298	hit	baja
+  t05	70712	hit	baja
+  t06	679331	miss	baja
+confidently wrong ('alta' and wrong): 0  <- the number that must be 0

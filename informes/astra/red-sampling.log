@@ -1,0 +1,166 @@
+test_dem_does_not_extrapolate (__main__.Sampling.test_dem_does_not_extrapolate) ... 
+  test_dem_does_not_extrapolate (__main__.Sampling.test_dem_does_not_extrapolate) (cls=<class 'terrain.DEM'>) ... FAIL
+  test_dem_does_not_extrapolate (__main__.Sampling.test_dem_does_not_extrapolate) (cls=<class 'terrain._Mosaic'>) ... FAIL
+test_osm_along (__main__.Sampling.test_osm_along) ... FAIL
+test_osm_cluster_at_date_line (__main__.Sampling.test_osm_cluster_at_date_line) ... FAIL
+test_osm_short_route (__main__.Sampling.test_osm_short_route) ... FAIL
+test_step_must_advance (__main__.Sampling.test_step_must_advance) ... 
+  test_step_must_advance (__main__.Sampling.test_step_must_advance) (mode='route', step='0') ... FAIL
+  test_step_must_advance (__main__.Sampling.test_step_must_advance) (mode='along', step='-1') ... FAIL
+  test_step_must_advance (__main__.Sampling.test_step_must_advance) (mode='route', step='nan') ... FAIL
+test_terrain_short_route (__main__.Sampling.test_terrain_short_route) ... 1 lines (0 skipped by --skip-tag), 4 sample points
+FAIL
+test_unsupported_terrain_box_rejected (__main__.Sampling.test_unsupported_terrain_box_rejected) ... FAIL
+test_xyz_fetch_wrap (__main__.Sampling.test_xyz_fetch_wrap) ... FAIL
+
+======================================================================
+FAIL: test_dem_does_not_extrapolate (__main__.Sampling.test_dem_does_not_extrapolate) (cls=<class 'terrain.DEM'>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 128, in test_dem_does_not_extrapolate
+    self.assertAlmostEqual(values[0], 296)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.0) != 296 within 7 places (np.float64(296.0) difference)
+
+======================================================================
+FAIL: test_dem_does_not_extrapolate (__main__.Sampling.test_dem_does_not_extrapolate) (cls=<class 'terrain._Mosaic'>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 128, in test_dem_does_not_extrapolate
+    self.assertAlmostEqual(values[0], 296)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: np.float32(0.0) != 296 within 7 places (np.float32(296.0) difference)
+
+======================================================================
+FAIL: test_osm_along (__main__.Sampling.test_osm_along)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 98, in test_osm_along
+    self.assertTrue(all(179.998 <= abs(x) <= 180 and 14 < y * 110574 < 16 for y, x in rows.values()), rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'0000 w1': [24.445333, 179.999], '0001 w1': [24.445333, 99.060617], '0002 w1': [24.445333, 18.122234], '0003 w1': [24.445333, -62.816149], '0004 w1': [24.445333, -143.754532]}
+
+======================================================================
+FAIL: test_osm_cluster_at_date_line (__main__.Sampling.test_osm_cluster_at_date_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 91, in test_osm_cluster_at_date_line
+    self.assertAlmostEqual(abs(cluster["center"][1]), 180)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 180 within 7 places (180.0 difference)
+
+======================================================================
+FAIL: test_osm_short_route (__main__.Sampling.test_osm_short_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 87, in test_osm_short_route
+    self.assertTrue(all(179.998 <= abs(x) <= 180 for y, x in rows), rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [[0.0, 179.999], [0.0, 99.060617], [0.0, 18.122234], [0.0, -62.816149], [0.0, -143.754532]]
+
+======================================================================
+FAIL: test_step_must_advance (__main__.Sampling.test_step_must_advance) (mode='route', step='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 111, in test_step_must_advance
+    osm.main()
+    ~~~~~~~~^^
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/osm.py", line 898, in main
+    pts = cmd_route(args)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/osm.py", line 330, in cmd_route
+    pts = _sample(ways, args.step)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/osm.py", line 262, in _sample
+    pts.append([round(pa[0] + (pb[0] - pa[0]) * t, 6), round(pa[1] + (pb[1] - pa[1]) * t, 6)])
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1245, in _execute_mock_call
+    raise result
+AssertionError: non-advancing loop
+
+======================================================================
+FAIL: test_step_must_advance (__main__.Sampling.test_step_must_advance) (mode='along', step='-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 111, in test_step_must_advance
+    osm.main()
+    ~~~~~~~~^^
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/osm.py", line 907, in main
+    pts = cmd_along(args)
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/osm.py", line 508, in cmd_along
+    ll = (round(lat, 6), round(lon, 6))
+          ~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1245, in _execute_mock_call
+    raise result
+AssertionError: non-advancing loop
+
+======================================================================
+FAIL: test_step_must_advance (__main__.Sampling.test_step_must_advance) (mode='route', step='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 110, in test_step_must_advance
+    with self.assertRaises(SystemExit) as exc:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_terrain_short_route (__main__.Sampling.test_terrain_short_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 118, in test_terrain_short_route
+    self.assertTrue(all(179.998 <= abs(x) <= 180 for y, x, _ in pts), pts)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [(0.0, 99.0606169263601, {}), (0.0, 18.1222338527202, {}), (0.0, -62.8161492209197, {}), (0.0, -143.7545322945596, {})]
+
+======================================================================
+FAIL: test_unsupported_terrain_box_rejected (__main__.Sampling.test_unsupported_terrain_box_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 142, in test_unsupported_terrain_box_rejected
+    terrain.main()
+    ~~~~~~~~~~~~^^
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/terrain.py", line 1408, in main
+    _cmd_scan(args)
+    ~~~~~~~~~^^^^^^
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/scripts/terrain.py", line 396, in _cmd_scan
+    gj = json.loads(Path(args.lines).read_text(encoding="utf-8"))
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+AssertionError: box was silently reversed
+
+======================================================================
+FAIL: test_xyz_fetch_wrap (__main__.Sampling.test_xyz_fetch_wrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_extremes.py", line 136, in test_xyz_fetch_wrap
+    self.assertEqual(result, {(-1, 0): 15, (16, 0): 0})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {(-1, 0): -1, (16, 0): 16} != {(-1, 0): 15, (16, 0): 0}
+- {(-1, 0): -1, (16, 0): 16}
+?           -            ^^
+
++ {(-1, 0): 15, (16, 0): 0}
+?            +           ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.071s
+
+FAILED (failures=11)

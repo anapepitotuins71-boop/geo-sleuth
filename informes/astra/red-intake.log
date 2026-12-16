@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_failed_search_never_votes (__main__.Integrity.test_failed_search_never_votes) (failure={'error': 'quota'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 170, in test_failed_search_never_votes
+    self.assertEqual(bool(votes["country"]), not failure)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_failed_search_never_votes (__main__.Integrity.test_failed_search_never_votes) (failure={'refused': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth/skills/orbis-terrae/tests/test_service_integrity.py", line 170, in test_failed_search_never_votes
+    self.assertEqual(bool(votes["country"]), not failure)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+FAILED (failures=2)

@@ -1,0 +1,7 @@
+usage: board.py country [-h] code
+
+positional arguments:
+  code
+
+options:
+  -h, --help  show this help message and exit

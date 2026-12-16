@@ -1,0 +1,14 @@
+narrow: 2/2 after 134 draws
+  narrow rejected: 127 x no seed (sea, no coverage, no place or relief)
+  narrow rejected: 23 x pixel class check failed at every heading
+  narrow rejected: 4 x OSM buildings unknown (Overpass failed)
+  narrow rejected: 1 x no panorama near the seed
+  narrow rejected: 1 x no OSM buildings on both sides
+city: 2/2 after 49 draws
+  city rejected: 43 x no seed (sea, no coverage, no place or relief)
+  city rejected: 4 x no panorama near the seed
+mountain: 1/2 after 150 draws
+  mountain rejected: 148 x no seed (sea, no coverage, no place or relief)
+  mountain rejected: 1 x pixel class check failed at every heading
+built 5 tests in casos/opus6/tanda5; answer key in /home/pepito/.cache/opus6/key5.json (do not put it in the repo)
+Incomplete benchmark: expected 6, got 5. Partial sample retained.

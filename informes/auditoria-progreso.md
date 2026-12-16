@@ -1,0 +1,8 @@
+# Auditoría
+Primera fase. Medí antes de cambiar nada. La cobertura de altura axial fue 342/500 y la de intersección 371/500. La ruta relativa del generador produjo cero casos. Con ruta absoluta salieron 16, con contaminación de categorías. Prioridad siguiente, reproducir los falsos éxitos y fijar pruebas diferenciales antes de ajustar intervalos.
+
+Segundo control. El arnés pesado final ha devuelto 0. La ronda inicial de mutaciones dio 90/112 y la final 109/112. La semilla 114 da 463–486 aciertos de 500 según la herramienta. Las semillas 11 y 23 repiten las dos escenas identificadas y aportan cuatro montañas cada una. La tanda adicional con búsqueda ampliada tiene 18 fotos. Pendiente comprobar duplicados, puntuarla y revisar límites.
+
+Tercer control. En 37 hubo 5/5 medias correctas, ninguna alta y 13 abstenciones, con 14 fotos ya vistas. Las salidas por tablero y las claves de contraste se mantuvieron separadas. Un ensayo a 0,01° mostró 29/500 intersecciones cubiertas con plano local y 481/500 tras el cruce esférico. También se reprodujo el falso horizonte de pared que queda abierto. La batería individual final tiene 508 pruebas en 21 archivos y dos pruebas adicionales del generador. Una repetición del arnés falló al iniciar el navegador. La consulta web ya pasó al repetir el arnés completo. Pendiente recoger la salida consolidada.
+
+Cierre. La repetición completa terminó con código 0, 40 OK, 4 arranques y 508 tests en verde. La cobertura angular final fue 483 de 500 al repetir la semilla 112 y 471 de 500 con la 114. La lista de límites y las trazas están en auditoria-global.md.

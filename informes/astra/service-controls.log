@@ -1,0 +1,73 @@
+service_integrity
+test_wrong_size_render (__main__.Integrity.test_wrong_size_render) ... ok
+test_wrong_size_tile (__main__.Integrity.test_wrong_size_tile) ... ok
+test_incomplete_sheet (__main__.Integrity.test_incomplete_sheet) ... ok
+test_gsv_curl_error_even_with_body (__main__.Integrity.test_gsv_curl_error_even_with_body) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.052s
+
+OK
+net
+.....Nominatim did not return JSON (check service availability with doctor.py --network): {"error": "rate limited"}
+360 Maps did not return JSON: [1, 2]
+....
+----------------------------------------------------------------------
+Ran 9 tests in 0.396s
+
+OK
+osm
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK
+gsv_sheet
+....note: --limit 5000 is more than one contact sheet can hold (a JPEG is at most 65500 px tall); using pages of 450
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.049s
+
+OK
+1 panoramas (one per 25 m) -> 2 views -> /tmp/tmp4k11fmth/town.index.json
+2 panoramas (one per 25 m) -> 4 views -> /tmp/tmpyk0zu9s0/town.index.json
+4 panoramas (one per 0 m) -> 8 views -> /tmp/tmp4txv9_ob/town.index.json
+/tmp/tmpuh1od_ni/town.jpg
+tiles
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.522s
+
+OK
+terrain
+..................../home/pepito/geo-sleuth/skills/orbis-terrae/scripts/terrain.py:501: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp6l5sz0rg/p.jpg'>
+  ifd = open_image(photo, load=False).getexif().get_ifd(0x8769)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 21 tests in 6.355s
+
+OK
+runtime
+..................................................360 Maps did not return JSON: {}
+..............................No Overpass mirror returned a result, retrying in 15 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+No Overpass mirror returned a result, retrying in 30 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+.Rechecking an old empty area cache against the mirrors
+./usr/lib/python3.14/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 504: 'Gateway Timeout'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+.Rechecking an old empty area cache against the mirrors
+Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+Rechecking an old empty area cache against the mirrors
+..............
+----------------------------------------------------------------------
+Ran 98 tests in 29.616s
+
+OK
+# Step 1 report: photo.jpg
+
+Total time 1s; per step: measure 0.3s, exif 0.1s, variants 0.1s, edges 0.8s, rev-baidu 0.0s, rev-yandex 0.0s
+
+Next: `board.py ingest /tmp/tmpeu45b4le/out/intake.json` records the 0 clues below on the board (and applies the lookups); then record what you see (`clue`), list the candidates in full first (`children`), then rank.
+
+-> /tmp/tmpeu45b4le/out/intake.md (read this)

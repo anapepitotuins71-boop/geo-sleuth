@@ -1,0 +1,40 @@
+usage: prior.py [-h] {compute,inspect,catalog} ...
+
+Geographic prior engine: turn visual, environmental, road and solar clues into a calibrated planetary probability distribution.
+
+Bridges "what is visible in the photo" and "where on Earth is worth scanning" when there is no readable sign, landmark,
+Street View match or unique OSM co-occurrence. Operates 100% offline over `data/geoprior/geoprior_025.npz` (0.25-deg cells).
+
+Statistical model:
+  - Base prior P_0(i) is proportional to terrestrial cell area (km^2). Population never enters P_0 (Hard Rule 10).
+  - Each clue k is formalized as a bounded compatibility likelihood s_k(i) in [eps_k, 1.0] with explicit uncertainty
+    and outlier floor eps_k > 0 (so no observation or inference ever hard-excludes a place: Hard Rule 9).
+  - Correlated clues are partitioned into 8 physical/institutional groups (admin_country, road_convention, road_network,
+    bioclimate_flora, phenology_season, solar_sky, topography_survey, lithology_architecture) and pooled within each
+    group by ordered diminishing-returns log-pooling:
+        ell_g(i) = sum_{m=1}^{K_g} (1 - rho)^(m - 1) * log s_{g,(m)}(i)
+    ordered by prior KL information I_k = D_KL(P_k || P_0). This prevents naive-Bayes double-counting of redundant
+    clues while guaranteeing that adding a compatible clue never widens the credible area.
+  - Global joint satisfiability S_max = max_i exp(sum_g ell_g(i)) detects contradictory clues: when clues are mutually
+    inconsistent (S_max < tau_compat), heavy-tailed floors place mass on the union of supported regions rather than a
+    fake midpoint ("no inventan"), and adaptive conflict tempering beta(S_max) < 1 widens the posterior ("ensanchan").
+
+Subcommands (default when omitted is `compute`):
+  compute   evaluate clues (CLI flags and/or --board board.json) -> JSON report + heatmap PNG/JPG + discriminating tests
+  inspect   show all offline covariates for a coordinate (`prior.py inspect 41.6,-1.9`)
+  catalog   list supported clue flags, tags and layer ablation names
+
+Examples:
+  prior.py --flora olive --flora stone-pine --flora orchard-young --pylon lattice --guardrail metal-w-beam            --road-type rural --driving-side right --relief rolling --out prior.json --heatmap heat.png
+  prior.py --board board.json --month 2 --phenology green-crops --sun-elev 34 --out prior.json --heatmap heat.png
+  prior.py inspect 41.65,-0.88
+  prior.py catalog
+
+positional arguments:
+  {compute,inspect,catalog}
+    compute             evaluate geographic prior from clues
+    inspect             inspect all offline layers at lat,lon
+    catalog             list supported clue vocabulary and layers
+
+options:
+  -h, --help            show this help message and exit

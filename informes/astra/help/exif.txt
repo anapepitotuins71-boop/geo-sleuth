@@ -1,0 +1,46 @@
+usage: exif.py [-h] [--thumb-dir THUMB_DIR] [--check] [--text]
+               [--shadow-bearing SHADOW_BEARING] [--tolerance TOLERANCE]
+               photos [photos ...]
+
+Read photo metadata: GPS, capture time and its UTC offset, camera and lens, XMP/IPTC place fields, editing traces,
+the embedded thumbnail. The first thing to do before geolocating.
+
+  exif.py <photo> [<photo> ...] [--thumb-dir DIR]
+
+- With GPS: gives WGS84 coordinates and the GCJ-02 conversion (for Amap/Tencent Maps) directly, but you still must check against the image (metadata can be edited).
+  warnings flags GPS placeholders (0,0), void fixes and non-WGS84 datums; gps_accuracy_m is the phone's own error estimate when written.
+  Inside mainland China some Android cameras store GCJ-02 instead of WGS84: if the WGS84 point is 300–600 m off the scene, try gps_if_stored_gcj02.
+- Time: `time` holds the raw EXIF clocks (camera local time, offsets, the GPS clock in UTC); `capture` is the best capture moment:
+  local time, UTC offset and where the offset came from (exif = OffsetTimeOriginal, gps = camera clock vs GPS clock,
+  gps-zone = nearest time-zone city to the GPS point, approximate), the UTC time, and notes when the clocks disagree.
+  Feed capture.utc to sun.py (`--time <utc> --tz UTC`). A camera clock is often wrong or left on the home time zone.
+- filename_time: capture/export time hidden in the file name (IMG_20240815_162011, PXL_…, WhatsApp IMG-20240815-WA0003 = day it
+  was sent, WeChat mmexport<epoch ms> = export moment in UTC, Screenshot_…). The name changes when a photo is forwarded.
+- With 35mm equivalent focal length: can be fed to geo.py range / geometry.md to compute the field of view, no need to guess the zoom factor.
+- xmp / iptc: place names a photographer or agency typed (City, State, Country, Sub-location), keywords, captions; drone
+  telemetry (DJI: position, absolute/relative altitude, gimbal yaw and pitch = camera heading and tilt); panorama heading (GPano).
+- edits / ai: editing software, modification time well after capture, AI-generation or Content Credentials (C2PA) markers.
+- thumbnail: the small preview inside EXIF. When its aspect ratio differs from the image, the photo was cropped after it was taken
+  and the thumbnail may show what was cut off: with --thumb-dir it is saved as <stem>_exif_thumb.jpg, look at it.
+- size is the stored pixel size; a photo with an EXIF orientation also gets orientation and upright_size, the size as a viewer shows it,
+  which is the frame the other scripts' pixel coordinates use (imgprep.py boxes, ocr.py, terrain.py ridge, pose.py points).
+- WeChat, QQ and most social platforms strip metadata when forwarding; screenshots and rephotographed images have no metadata. Empty output is normal and means nothing.
+  With no camera metadata, the hints (and jpeg_quality) say when the file looks recompressed by a platform or like a screenshot.
+
+positional arguments:
+  photos
+
+options:
+  -h, --help            show this help message and exit
+  --thumb-dir THUMB_DIR
+                        save an EXIF thumbnail whose aspect ratio differs from
+                        the image (cropped photo) here
+  --check               offline consistency audit as JSON, including skipped
+                        checks
+  --text                print a readable audit instead of JSON (implies
+                        --check)
+  --shadow-bearing SHADOW_BEARING
+                        measured base-to-tip ground bearing clockwise from
+                        true north (implies --check)
+  --tolerance TOLERANCE
+                        shadow tolerance in degrees (default 20)

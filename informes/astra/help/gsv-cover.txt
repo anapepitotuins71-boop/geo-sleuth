@@ -1,0 +1,18 @@
+usage: gsv.py cover [-h] [--proxy PROXY] [--cache CACHE] --bbox BBOX
+                    [--spacing SPACING] [--headings HEADINGS] [--pitch PITCH]
+                    [--fov FOV] [--history] --out OUT
+
+options:
+  -h, --help           show this help message and exit
+  --proxy PROXY        can go before or after the subcommand
+  --cache CACHE
+  --bbox BBOX          s,w,n,e
+  --spacing SPACING    keep one panorama per this many metres
+  --headings HEADINGS  one view per heading per panorama
+  --pitch PITCH
+  --fov FOV
+  --history            also add every panorama's historical captures (one
+                       lookup per panorama); the coverage layer lists current
+                       captures only
+  --out OUT            writes the .index.json for match.py rank --items
+                       [--all]

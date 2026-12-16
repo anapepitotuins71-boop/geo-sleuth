@@ -1,0 +1,154 @@
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "--help"], "rc": 0, "chars": 1903, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "near", "--help"], "rc": 0, "chars": 184, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "info", "--help"], "rc": 0, "chars": 176, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "scan", "--help"], "rc": 0, "chars": 326, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "render", "--help"], "rc": 0, "chars": 358, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "sheet", "--help"], "rc": 0, "chars": 1547, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/baidu_pano.py", "sample", "--help"], "rc": 0, "chars": 1122, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "--help"], "rc": 0, "chars": 5570, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "init", "--help"], "rc": 0, "chars": 345, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "country", "--help"], "rc": 0, "chars": 120, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "add", "--help"], "rc": 0, "chars": 718, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "children", "--help"], "rc": 0, "chars": 711, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "provenance", "--help"], "rc": 0, "chars": 135, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "clue", "--help"], "rc": 0, "chars": 1348, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "evidence", "--help"], "rc": 0, "chars": 533, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "exclude", "--help"], "rc": 0, "chars": 495, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "scan-bbox", "--help"], "rc": 0, "chars": 149, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "urban", "--help"], "rc": 0, "chars": 216, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "falsify", "--help"], "rc": 0, "chars": 147, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "rank", "--help"], "rc": 0, "chars": 531, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "next", "--help"], "rc": 0, "chars": 499, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "check", "--help"], "rc": 0, "chars": 780, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "report", "--help"], "rc": 0, "chars": 578, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "apply", "--help"], "rc": 0, "chars": 671, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "move", "--help"], "rc": 0, "chars": 156, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "pattern", "--help"], "rc": 0, "chars": 753, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "ingest", "--help"], "rc": 0, "chars": 502, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/board.py", "log", "--help"], "rc": 0, "chars": 95, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/clues.py", "--help"], "rc": 0, "chars": 2545, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/clues.py", "lookup", "--help"], "rc": 0, "chars": 830, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/clues.py", "list", "--help"], "rc": 0, "chars": 82, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/doctor.py", "--help"], "rc": 0, "chars": 870, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/evidence.py", "--help"], "rc": 0, "chars": 1349, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/exif.py", "--help"], "rc": 0, "chars": 3628, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gazetteer.py", "--help"], "rc": 0, "chars": 2248, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gazetteer.py", "children", "--help"], "rc": 0, "chars": 508, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gazetteer.py", "info", "--help"], "rc": 0, "chars": 308, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gazetteer.py", "urban", "--help"], "rc": 0, "chars": 303, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gazetteer.py", "cost", "--help"], "rc": 0, "chars": 222, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "--help"], "rc": 0, "chars": 3431, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "convert", "--help"], "rc": 0, "chars": 228, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "bearing", "--help"], "rc": 0, "chars": 118, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "dest", "--help"], "rc": 0, "chars": 180, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "range", "--help"], "rc": 0, "chars": 860, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "fov", "--help"], "rc": 0, "chars": 116, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "line", "--help"], "rc": 0, "chars": 490, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "intersect", "--help"], "rc": 0, "chars": 547, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "frame", "--help"], "rc": 0, "chars": 2241, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "bearings", "--help"], "rc": 0, "chars": 797, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/geo.py", "spacing", "--help"], "rc": 0, "chars": 8511, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gsv.py", "--help"], "rc": 0, "chars": 1887, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gsv.py", "near", "--help"], "rc": 0, "chars": 284, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gsv.py", "render", "--help"], "rc": 0, "chars": 535, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gsv.py", "sheet", "--help"], "rc": 0, "chars": 1160, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gsv.py", "targets", "--help"], "rc": 0, "chars": 1032, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/gsv.py", "cover", "--help"], "rc": 0, "chars": 813, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/imgprep.py", "--help"], "rc": 0, "chars": 2610, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/imgprep.py", "zoom", "--help"], "rc": 0, "chars": 200, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/imgprep.py", "edges", "--help"], "rc": 0, "chars": 260, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/imgprep.py", "variants", "--help"], "rc": 0, "chars": 669, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/imgprep.py", "grid", "--help"], "rc": 0, "chars": 308, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/imgprep.py", "piers", "--help"], "rc": 0, "chars": 3237, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/intake.py", "--help"], "rc": 0, "chars": 4836, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/match.py", "--help"], "rc": 0, "chars": 2863, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/match.py", "rank", "--help"], "rc": 0, "chars": 2075, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/match.py", "recall", "--help"], "rc": 0, "chars": 1373, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/match.py", "rings", "--help"], "rc": 0, "chars": 1171, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/match.py", "index", "--help"], "rc": 0, "chars": 249, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "--help"], "rc": 0, "chars": 1826, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "survey", "--help"], "rc": 0, "chars": 1198, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "vanishing", "--help"], "rc": 0, "chars": 512, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "bearing", "--help"], "rc": 0, "chars": 934, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "horizon-find", "--help"], "rc": 0, "chars": 464, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "camheight", "--help"], "rc": 0, "chars": 1071, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "ground", "--help"], "rc": 0, "chars": 2635, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "scale", "--help"], "rc": 0, "chars": 568, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "range", "--help"], "rc": 0, "chars": 1386, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "height", "--help"], "rc": 0, "chars": 2720, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "horizon", "--help"], "rc": 0, "chars": 452, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "rings", "--help"], "rc": 0, "chars": 2713, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/measure.py", "depth", "--help"], "rc": 0, "chars": 2798, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/ocr.py", "--help"], "rc": 0, "chars": 2680, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "--help"], "rc": 0, "chars": 4715, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "ocr", "--help"], "rc": 0, "chars": 784, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "find", "--help"], "rc": 0, "chars": 611, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "near", "--help"], "rc": 0, "chars": 1273, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "crossings", "--help"], "rc": 0, "chars": 915, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "route", "--help"], "rc": 0, "chars": 811, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "raw", "--help"], "rc": 0, "chars": 576, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "intersect", "--help"], "rc": 0, "chars": 2153, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "coverage", "--help"], "rc": 0, "chars": 412, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "along", "--help"], "rc": 0, "chars": 1335, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "buildings", "--help"], "rc": 0, "chars": 1091, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "geom", "--help"], "rc": 0, "chars": 611, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/osm.py", "street-scan", "--help"], "rc": 0, "chars": 1853, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "--help"], "rc": 0, "chars": 2126, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "checklist", "--help"], "rc": 0, "chars": 143, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "list", "--help"], "rc": 0, "chars": 138, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "search", "--help"], "rc": 0, "chars": 171, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "show", "--help"], "rc": 0, "chars": 134, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "match", "--help"], "rc": 0, "chars": 345, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/patterns.py", "country", "--help"], "rc": 0, "chars": 123, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/plan_search.py", "--help"], "rc": 0, "chars": 2917, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/plan_search.py", "plan", "--help"], "rc": 0, "chars": 2984, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/plan_search.py", "execute", "--help"], "rc": 0, "chars": 4295, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/plan_search.py", "evaluate", "--help"], "rc": 0, "chars": 2836, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/poi.py", "--help"], "rc": 0, "chars": 3687, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/pose.py", "--help"], "rc": 0, "chars": 3318, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/pose.py", "solve", "--help"], "rc": 0, "chars": 907, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/pose.py", "check", "--help"], "rc": 0, "chars": 414, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/pose.py", "project", "--help"], "rc": 0, "chars": 500, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/prior.py", "--help"], "rc": 0, "chars": 2729, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/prior.py", "compute", "--help"], "rc": 0, "chars": 5475, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/prior.py", "inspect", "--help"], "rc": 0, "chars": 137, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/prior.py", "catalog", "--help"], "rc": 0, "chars": 85, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/refresh.py", "--help"], "rc": 0, "chars": 1163, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/regions.py", "--help"], "rc": 0, "chars": 1363, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/regions.py", "list", "--help"], "rc": 0, "chars": 84, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/regions.py", "show", "--help"], "rc": 0, "chars": 119, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/regions.py", "lint", "--help"], "rc": 0, "chars": 127, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/revimg.py", "--help"], "rc": 0, "chars": 4280, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sat_scan.py", "--help"], "rc": 0, "chars": 1720, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sat_scan.py", "grid", "--help"], "rc": 0, "chars": 1516, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sat_scan.py", "points", "--help"], "rc": 0, "chars": 1383, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sat_scan.py", "presets", "--help"], "rc": 0, "chars": 88, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/season.py", "--help"], "rc": 0, "chars": 1924, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/season.py", "table", "--help"], "rc": 0, "chars": 421, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/season.py", "date", "--help"], "rc": 0, "chars": 1607, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/season.py", "check", "--help"], "rc": 0, "chars": 910, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/signpost.py", "--help"], "rc": 0, "chars": 2504, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "--help"], "rc": 0, "chars": 4863, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "pos", "--help"], "rc": 0, "chars": 250, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "ratio", "--help"], "rc": 0, "chars": 191, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "locate", "--help"], "rc": 0, "chars": 1399, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "when", "--help"], "rc": 0, "chars": 1050, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "dish", "--help"], "rc": 0, "chars": 404, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "street", "--help"], "rc": 0, "chars": 892, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "facing", "--help"], "rc": 0, "chars": 379, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "compass", "--help"], "rc": 0, "chars": 1630, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "panel", "--help"], "rc": 0, "chars": 363, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "reflect", "--help"], "rc": 0, "chars": 566, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/sun.py", "overlay", "--help"], "rc": 0, "chars": 797, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "--help"], "rc": 0, "chars": 3801, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "elev", "--help"], "rc": 0, "chars": 450, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "view", "--help"], "rc": 0, "chars": 2228, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "profile", "--help"], "rc": 0, "chars": 1388, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "scan", "--help"], "rc": 0, "chars": 6412, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "ridge", "--help"], "rc": 0, "chars": 6213, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/terrain.py", "fit", "--help"], "rc": 0, "chars": 14893, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/tiles.py", "--help"], "rc": 0, "chars": 1801, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/tiles.py", "fetch", "--help"], "rc": 0, "chars": 618, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/tiles.py", "mark", "--help"], "rc": 0, "chars": 548, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/tiles.py", "sheet", "--help"], "rc": 0, "chars": 971, "tail": ""}
+{"command": ["skills/orbis-terrae/scripts/tiles.py", "px2ll", "--help"], "rc": 0, "chars": 667, "tail": ""}

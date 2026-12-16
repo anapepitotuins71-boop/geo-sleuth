@@ -1,0 +1,95 @@
+{
+ "case": "t06",
+ "photo": "/tmp/orbis-extra37/t06.jpg",
+ "created": "2026-12-13T17:15:08",
+ "country": null,
+ "candidates": {
+  "Pitigliano": {
+   "level": "point",
+   "parent": null,
+   "bbox": [
+    42.63433934098082,
+    11.667209724026126,
+    42.63553934098082,
+    11.668809724026126
+   ],
+   "scan_bbox": null,
+   "prior": 1.0,
+   "status": "open",
+   "note": ""
+  }
+ },
+ "clues": {
+  "K1": {
+   "text": "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+   "kind": "measure",
+   "status": "computed",
+   "file": "survey.json",
+   "source": "",
+   "used": false
+  },
+  "K2": {
+   "text": "Terrace",
+   "kind": "infra",
+   "status": "observed",
+   "file": "",
+   "source": "",
+   "used": false
+  },
+  "K3": {
+   "text": "La Rocca, piatti tipici, pizzeria",
+   "kind": "text",
+   "status": "read",
+   "file": "/tmp/orbis-extra37/t06.jpg",
+   "source": "",
+   "used": true
+  },
+  "K4": {
+   "text": "Street View returned a georeferenced panorama at the candidate",
+   "kind": "network",
+   "status": "computed",
+   "file": "views.json",
+   "source": "",
+   "used": true
+  }
+ },
+ "evidence": [
+  {
+   "id": "E1",
+   "clue": "K3",
+   "candidate": "Pitigliano",
+   "lr": 3.0,
+   "why": "La Rocca, piatti tipici, pizzeria",
+   "file": "",
+   "cmd": ""
+  },
+  {
+   "id": "E2",
+   "clue": "K4",
+   "candidate": "Pitigliano",
+   "lr": 3.0,
+   "why": "Sculpture by parapet, planter pair, terrace on right",
+   "file": "",
+   "cmd": ""
+  }
+ ],
+ "falsify": {
+  "Pitigliano": [
+   {
+    "text": "Reject if street layout or facade order differs",
+    "after_evidence": 0
+   }
+  ]
+ },
+ "log": [
+  "17:15 clue K1 [measure/computed] {'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "17:15 clue K2 [infra/observed] Terrace",
+  "17:15 add Pitigliano (point)",
+  "17:15 falsify Pitigliano: Reject if street layout or facade order differs",
+  "17:15 clue K3 [text/read] La Rocca, piatti tipici, pizzeria",
+  "17:15 clue K4 [network/computed] Street View returned a georeferenced panorama at the candidate",
+  "17:15 evidence K3 → Pitigliano:3",
+  "17:15 evidence K4 → Pitigliano:3"
+ ],
+ "updated": "2026-12-13T17:15:08"
+}

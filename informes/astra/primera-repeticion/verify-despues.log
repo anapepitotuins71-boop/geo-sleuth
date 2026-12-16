@@ -1,0 +1,75 @@
+✅ osm-ocr                OK       0.3  Created board.json
+✅ exif-check             OK       0.1  {"file": "photo.jpg", "checked": {}, "issues": [], "skipped": {"clocks": "No EXIF dates or offsets", "gps_offs
+✅ provenance             OK       0.4  Created board.json
+✅ board                  OK       0.8  Created board.json
+✅ board-apply            OK       0.5  Created board.json
+✅ clues                  OK       0.1  [calling-code] +594 → 1 matches
+✅ regions                OK       0.4  ar  Argentina [community]  lookups: plate, area-code, postal-code  clue entries: 15
+✅ patterns               OK       0.4  wall-whitewashed-trim                weak   ES, GR, PT + also CY, MA, TN, IT
+✅ exif                   OK       0.1  {"file": "photo.jpg", "size": [1600, 1200]}
+✅ imgprep                OK       1.3  z.png
+✅ geo                    OK       0.3  bearing=71.8deg distance=71.3m
+✅ pose                   OK       1.4  {
+✅ pose-check             OK       0.3  here                     rms    0.0 px  Δchi2      0.0  robust Δchi2      0.0 (all_points)  heading   20.0  pi
+✅ sun-pos                OK       0.5  {"utc": "2025-06-21T10:00:00+00:00", "sun_azimuth": 110.16, "sun_elevation": 56.72, "shadow_len_per_1m": 0.656
+✅ sun-locate             OK       0.2  2025-06-21 17:54–18:12  sun azimuth 268.3°  elevation 39.8°  shadow bearing  88.3°  shadow ratio 1:1.20  eleva
+✅ sun-overlay            OK       0.8  sun at pixel (883, 52): inside the frame, +4° from the heading, elevation 20.2°
+✅ sun-reflect            OK       0.2  Sun azimuth 262.4°, elevation 46.2° (shadow bearing 82.4°)
+✅ season-table           OK       0.1  Latitude 41.6°: temperate band. Day 15 of each month, year 2025.
+✅ season-date            OK       0.2  Declination -12.9° (noon elevation 35.5° at latitude 41.6°), ±1°:
+✅ measure-survey         OK       0.7  FIRST MEASUREMENTS
+✅ measure-camheight      OK       0.3  wrote ch.png
+✅ measure-ground         OK       0.9  wrote ground.png and ground.json
+✅ measure-rings          OK       1.8  wrote rings.png
+✅ measure-depth          OK       1.9  wrote depth.png
+✅ measure-scale          OK       0.8  wrote scale.png
+✅ measure-range          OK       2.0  wrote range.png
+✅ measure-horizon        OK       0.3  wrote horizon.png
+✅ measure-horizon-find   OK       0.7  wrote hf.png
+✅ measure-vanishing      OK       0.7  wrote vp.png
+✅ measure-bearing        OK       0.9  wrote bearing.png
+✅ tiles                  OK       0.9  {"zoom": 17, "origin_tile": [64186, 49421], "center": [40.4168, -3.7038], "source": "google", "size": [768, 76
+✅ evidence               OK       2.2  {"zoom": 17, "origin_tile": [64186, 49421], "center": [40.4168, -3.7038], "source": "google", "size": [768, 76
+✅ terrain                OK       8.7  664 m
+✅ osm                    OK      10.1  passed on the 2nd try (1st: exit 1 in `uv run osm.py find --bbox 40.4150,-3.7060,40.4185,-3.7020 "["amenity"]"
+✅ gazetteer              OK      56.7  {"name": "Madrid", "name_en": "", "osm_id": 1413026, "names": ["Madrid"], "admin_level": 6, "bbox": [4.68014, 
+✅ poi                    OK       0.7  1 candidates with coordinates (WGS84):
+✅ gsv                    OK       0.4  {
+⛔ doctor                 FAIL     5.4  exit 1 in `uv run doctor.py --network`: [PASS] Google Street View: Panorama lookup returned a panorama at a co
+✅ ocr                    OK      20.3  rapidocr+tesseract: 23 items, 20.0s (image 1200×1600)
+✅ intake                 OK      29.6  No clues in intake/intake.json: every clue has to come from looking at the image
+✅ sat-presets            OK       3.6  track:
+✅ revimg-query           OK       6.1  [bingintl] plaza mayor madrid  screenshot q/q01_bingintl.png
+✅ baidu-near             OK       3.0  {"id": "09002200122301041601221301C", "bdmc": [12959957.0, 4825499.0], "wgs": [39.90439484413449, 116.40736241
+🟡 start-revimg           START    0.1  usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]
+🟡 start-sat_scan         START    0.2  usage: sat_scan.py [-h] {grid,points,presets} ...
+🟡 start-match            START    0.2  usage: match.py [-h] [--proxy PROXY] [--cache CACHE]
+🟡 start-refresh          START    0.3  usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]
+✅ test_audit.py 27
+✅ test_board.py 54
+✅ test_clues.py 9
+✅ test_extremes.py 31
+✅ test_gazetteer.py 29
+✅ test_geo.py 12
+✅ test_gsv_sheet.py 6
+✅ test_image.py 7
+✅ test_intake_clues.py 50
+✅ test_match.py 17
+✅ test_measure.py 36
+✅ test_net.py 9
+✅ test_osint.py 14
+✅ test_osm.py 11
+✅ test_pack_overlaps.py 1
+✅ test_patterns.py 37
+✅ test_poi.py 3
+✅ test_pose.py 4
+✅ test_regions.py 50
+✅ test_runtime.py 98
+✅ test_season.py 18
+✅ test_service_integrity.py 29
+✅ test_signpost.py 2
+✅ test_sun.py 20
+✅ test_terrain.py 21
+✅ test_tiles.py 10
+
+wrote informes/astra/despues/INFORME-HERRAMIENTAS.md

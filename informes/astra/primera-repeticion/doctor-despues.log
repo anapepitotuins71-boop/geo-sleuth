@@ -1,0 +1,57 @@
+[PASS] Python: 3.13.16
+[PASS] uv: Available.
+[PASS] curl: Available.
+[PASS] Working directory: Writable; reports and .geo-cache can be created here.
+[PASS] Global lookup tables: All 4 tables are readable.
+[PASS] Region pack ar: Argentina: lookups plate, area-code, postal-code.
+[PASS] Region pack au: Australia: lookups area-code, postal-code.
+[PASS] Region pack br: Brazil: lookups plate, area-code, postal-code.
+[PASS] Region pack ca: Canada: lookups area-code, postal-code.
+[PASS] Region pack cn: China (mainland): lookups plate, area-code.
+[PASS] Region pack de: Germany: lookups plate, area-code, postal-code.
+[PASS] Region pack es: Spain: lookups plate, area-code, postal-code.
+[PASS] Region pack fr: France: lookups plate, area-code, postal-code.
+[PASS] Region pack gb: United Kingdom: lookups plate, area-code, postal-code.
+[PASS] Region pack id: Indonesia: lookups plate, area-code, postal-code.
+[PASS] Region pack il: Israel: lookups area-code.
+[PASS] Region pack in: India: lookups plate, area-code, postal-code.
+[PASS] Region pack it: Italy: lookups plate, area-code, postal-code.
+[PASS] Region pack jp: Japan: lookups none.
+[PASS] Region pack kg: Kyrgyzstan: lookups plate, plate-1994, area-code.
+[PASS] Region pack kr: South Korea: lookups area-code, plate.
+[PASS] Region pack kz: Kazakhstan: lookups plate, area-code.
+[PASS] Region pack lk: Sri Lanka: lookups area-code, plate.
+[PASS] Region pack mm: Myanmar: lookups none.
+[PASS] Region pack mx: Mexico: lookups area-code, postal-code.
+[PASS] Region pack nz: New Zealand: lookups none.
+[PASS] Region pack ph: Philippines: lookups plate, area-code.
+[PASS] Region pack pl: Poland: lookups plate, area-code, postal-code.
+[PASS] Region pack pt: Portugal: lookups none.
+[PASS] Region pack ru: Russia: lookups plate, area-code, postal-code.
+[PASS] Region pack th: Thailand: lookups area-code, postal-code.
+[PASS] Region pack tj: Tajikistan: lookups plate, plate-1996, area-code.
+[PASS] Region pack tm: Turkmenistan: lookups plate, area-code.
+[PASS] Region pack tr: Turkey: lookups plate, area-code.
+[PASS] Region pack ua: Ukraine: lookups plate, area-code, postal-code.
+[PASS] Region pack us: United States: lookups area-code, postal-code.
+[PASS] Region pack uz: Uzbekistan: lookups plate, plate-1998, area-code.
+[PASS] Region pack vn: Vietnam: lookups plate, area-code.
+[PASS] Region pack za: South Africa: lookups plate, area-code, postal-code.
+[PASS] Service connection: Using direct.
+[PASS] Reverse-search browser: Playwright Chromium launched successfully.
+[INFO] OCR: RapidOCR backend (Chinese and English).
+  Next: uv run ocr.py <photo> tests recognition; this check does not install or run OCR.
+[PASS] Tesseract OCR: Second OCR reader, languages: eng.
+[INFO] ML models: Not loaded. match.py and sat_scan.py download model weights on first use; allow time and disk space.
+[PASS] Baidu image search: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[FAIL] Baidu panoramas: Connection failed (curl exit 6).
+  Next: Check DNS, TLS certificates and network access.
+[PASS] Yandex Images: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Google satellite tiles: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[FAIL] Overpass: Connection failed (curl exit 7).
+  Next: Check DNS, TLS certificates and network access.
+[PASS] Elevation tiles: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Hugging Face: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Google Street View: Panorama lookup returned a panorama at a covered test point.
+
+Some checks failed. Follow the suggested fixes and rerun doctor.py.

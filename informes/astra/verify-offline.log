@@ -1,0 +1,49 @@
+✅ osm-ocr                OK       0.4  Created board.json
+✅ exif-check             OK       0.1  {"file": "photo.jpg", "checked": {}, "issues": [], "skipped": {"clocks": "No EXIF dates or offsets", "gps_offs
+✅ provenance             OK       0.4  Created board.json
+✅ board                  OK       0.8  Created board.json
+✅ board-apply            OK       0.6  Created board.json
+✅ clues                  OK       0.2  [calling-code] +594 → 1 matches
+✅ regions                OK       0.4  ar  Argentina [community]  lookups: plate, area-code, postal-code  clue entries: 15
+✅ patterns               OK       0.4  wall-whitewashed-trim                weak   ES, GR, PT + also CY, MA, TN, IT
+✅ exif                   OK       0.2  {"file": "photo.jpg", "size": [1600, 1200]}
+✅ imgprep                OK       1.4  z.png
+✅ geo                    OK       0.3  bearing=71.8deg distance=71.3m
+✅ pose                   OK       0.9  {
+✅ pose-check             OK       0.3  here                     rms    0.0 px  Δchi2      0.0  robust Δchi2      0.0 (all_points)  heading   20.0  pi
+✅ sun-pos                OK       0.5  {"utc": "2025-06-21T10:00:00+00:00", "sun_azimuth": 110.16, "sun_elevation": 56.72, "shadow_len_per_1m": 0.656
+✅ sun-locate             OK       0.2  2025-06-21 17:54–18:12  sun azimuth 268.3°  elevation 39.8°  shadow bearing  88.3°  shadow ratio 1:1.20  eleva
+✅ sun-overlay            OK       0.8  sun at pixel (883, 52): inside the frame, +4° from the heading, elevation 20.2°
+✅ sun-reflect            OK       0.2  Sun azimuth 262.4°, elevation 46.2° (shadow bearing 82.4°)
+✅ season-table           OK       0.1  Latitude 41.6°: temperate band. Day 15 of each month, year 2025.
+✅ season-date            OK       0.2  Declination -12.9° (noon elevation 35.5° at latitude 41.6°), ±1°:
+✅ measure-survey         OK       0.8  FIRST MEASUREMENTS
+✅ measure-camheight      OK       0.3  wrote ch.png
+✅ measure-ground         OK       0.9  wrote ground.png and ground.json
+✅ measure-rings          OK       1.9  wrote rings.png
+✅ measure-depth          OK       2.0  wrote depth.png
+✅ measure-scale          OK       0.8  wrote scale.png
+✅ measure-range          OK       2.0  wrote range.png
+✅ measure-horizon        OK       0.3  wrote horizon.png
+✅ measure-horizon-find   OK       0.7  wrote hf.png
+✅ measure-vanishing      OK       0.7  wrote vp.png
+✅ measure-bearing        OK       0.8  wrote bearing.png
+⏭ tiles                  SKIP          needs network (--no-network)
+⏭ evidence               SKIP          needs network (--no-network)
+⏭ terrain                SKIP          needs network (--no-network)
+⏭ osm                    SKIP          needs network (--no-network)
+⏭ gazetteer              SKIP          needs network (--no-network)
+⏭ poi                    SKIP          needs network (--no-network)
+⏭ gsv                    SKIP          needs network (--no-network)
+⏭ doctor                 SKIP          needs network (--no-network)
+✅ ocr                    OK      19.4  rapidocr+tesseract: 23 items, 19.1s (image 1200×1600)
+✅ intake                 OK      37.7  No clues in intake/intake.json: every clue has to come from looking at the image
+✅ sat-presets            OK       0.2  track:
+⏭ revimg-query           SKIP          needs network (--no-network)
+⏭ baidu-near             SKIP          needs network (--no-network)
+🟡 start-revimg           START    0.2  usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]
+🟡 start-sat_scan         START    0.3  usage: sat_scan.py [-h] {grid,points,presets} ...
+🟡 start-match            START    0.3  usage: match.py [-h] [--proxy PROXY] [--cache CACHE]
+🟡 start-refresh          START    0.1  usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]
+
+wrote informes/astra/offline/INFORME-HERRAMIENTAS.md

@@ -1,0 +1,13 @@
+usage: imgprep.py grid [-h] [--rows ROWS] [--cols COLS] [--overlap OVERLAP]
+                       --out-dir OUT_DIR
+                       image
+
+positional arguments:
+  image
+
+options:
+  -h, --help         show this help message and exit
+  --rows ROWS
+  --cols COLS
+  --overlap OVERLAP
+  --out-dir OUT_DIR

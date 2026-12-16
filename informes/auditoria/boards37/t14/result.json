@@ -1,0 +1,63 @@
+{
+ "lat": 41.503468422184405,
+ "lon": -5.745422572437616,
+ "radius_m": 50,
+ "confidence": "media",
+ "board": {
+  "blockers": [],
+  "candidate_levels": {
+   "point": [
+    {
+     "name": "Zamora",
+     "share": 1.0,
+     "evidence": 2,
+     "verified": 2,
+     "excluded": false
+    }
+   ]
+  },
+  "main": {
+   "level": "point",
+   "name": "Zamora",
+   "share": 1.0,
+   "evidence": [
+    {
+     "clue": "Cafe Viriato",
+     "status": "read",
+     "lr": 3.0,
+     "why": "Cafe Viriato",
+     "file": ""
+    },
+    {
+     "clue": "Street View returned a georeferenced panorama at the candidate",
+     "status": "computed",
+     "lr": 3.0,
+     "why": "Line of tree guards, shutters and corner balconies",
+     "file": ""
+    }
+   ]
+  },
+  "alternatives": [],
+  "excluded": [],
+  "unused_clues": [
+   "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+   "Cafe"
+  ],
+  "downweighted_not_excluded": [],
+  "falsify": {
+   "Zamora": [
+    {
+     "text": "Reject if street layout or facade order differs",
+     "after_evidence": 0
+    }
+   ]
+  },
+  "unexamined": [],
+  "level_gaps": []
+ },
+ "excluded": [],
+ "unused_clues": [
+  "{'row': 384.0, 'roll_deg': 0.0, 'source': 'not found: the centre row is a placeholder', 'reliable': False, 'support_fraction': None, 'assumed_sigma_px': None}",
+  "Cafe"
+ ]
+}

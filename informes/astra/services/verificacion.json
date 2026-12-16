@@ -1,0 +1,135 @@
+{
+ "results": [
+  {
+   "id": "tiles",
+   "tool": "tiles.py fetch / px2ll",
+   "what": "satellite mosaic of a place, pixel → lat/lon",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"zoom\": 17, \"origin_tile\": [64186, 49421], \"center\": [40.4168, -3.7038], \"source\": \"google\", \"size\": [768, 768], \"m_per_px\": 0.9092999477555432, \"failed_tiles\": 0}",
+   "seconds": 1.0,
+   "commands": [
+    "uv run tiles.py fetch 40.4168,-3.7038 --zoom 17 --radius 1 --out area.jpg",
+    "uv run tiles.py px2ll area.jpg --px 100,100"
+   ],
+   "files": [
+    "area.jpg"
+   ]
+  },
+  {
+   "id": "terrain",
+   "tool": "terrain.py elev / view",
+   "what": "elevation and a rendered skyline from a camera position",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "664 m",
+   "seconds": 12.2,
+   "commands": [
+    "uv run terrain.py elev --at 40.4168,-3.7038",
+    "uv run terrain.py view --at 40.9,-4.0 --heading 180 --hfov 60 --range 20000 --out view.png"
+   ],
+   "files": [
+    "view.png"
+   ]
+  },
+  {
+   "id": "osm",
+   "tool": "osm.py find",
+   "what": "OpenStreetMap features in a bounding box (Overpass)",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "177 results",
+   "seconds": 42.7,
+   "commands": [
+    "uv run osm.py find --bbox 40.4150,-3.7060,40.4185,-3.7020 \"[\"amenity\"]\""
+   ],
+   "files": []
+  },
+  {
+   "id": "gazetteer",
+   "tool": "gazetteer.py info",
+   "what": "administrative areas from OpenStreetMap",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"name\": \"Madrid\", \"name_en\": \"\", \"osm_id\": 1413026, \"names\": [\"Madrid\"], \"admin_level\": 6, \"bbox\": [4.68014, -74.32871, 4.85961, -74.17276], \"bbox_km2\": 343.3, \"center\": [4.76987, -74.25073], \"popula",
+   "seconds": 33.8,
+   "commands": [
+    "uv run gazetteer.py info Madrid"
+   ],
+   "files": []
+  },
+  {
+   "id": "poi",
+   "tool": "poi.py",
+   "what": "place names to coordinates",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "1 candidates with coordinates (WGS84):",
+   "seconds": 6.7,
+   "commands": [
+    "uv run poi.py \"Plaza Mayor\" --city Madrid --region es --out pois.json"
+   ],
+   "files": []
+  },
+  {
+   "id": "gsv",
+   "tool": "gsv.py near",
+   "what": "nearest street-view panorama",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{",
+   "seconds": 0.5,
+   "commands": [
+    "uv run gsv.py near 40.4155,-3.7074 --radius 60"
+   ],
+   "files": []
+  },
+  {
+   "id": "revimg-query",
+   "tool": "revimg.py --query",
+   "what": "keyword web search through a real headless browser (text only, no photo is sent)",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "[bingintl] plaza mayor madrid  screenshot q/q01_bingintl.png",
+   "seconds": 6.8,
+   "commands": [
+    "uv run revimg.py --query \"plaza mayor madrid\" --text-engines bingintl --out-dir q"
+   ],
+   "files": [
+    "q"
+   ]
+  },
+  {
+   "id": "baidu-near",
+   "tool": "baidu_pano.py near",
+   "what": "nearest Baidu panorama (Beijing)",
+   "net": true,
+   "level": "OK",
+   "status": "OK",
+   "note": "{\"id\": \"09002200122301041601221301C\", \"bdmc\": [12959957.0, 4825499.0], \"wgs\": [39.90439484413449, 116.40736241697034], \"road\": \"台基厂头条\"}",
+   "seconds": 2.6,
+   "commands": [
+    "uv run baidu_pano.py near 39.9042,116.4074"
+   ],
+   "files": []
+  }
+ ],
+ "unit_tests": [],
+ "tools_ok": [
+  "baidu_pano.py near",
+  "gazetteer.py info",
+  "gsv.py near",
+  "osm.py find",
+  "poi.py",
+  "revimg.py --query",
+  "terrain.py elev / view",
+  "tiles.py fetch / px2ll"
+ ]
+}

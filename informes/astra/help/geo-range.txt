@@ -1,0 +1,17 @@
+usage: geo.py range [-h] --real REAL --pixels PIXELS --image-width IMAGE_WIDTH
+                    [--hfov HFOV] [--equiv-focal EQUIV_FOCAL]
+                    [--side {long,short}]
+
+options:
+  -h, --help            show this help message and exit
+  --real REAL           real size, meters
+  --pixels PIXELS       pixel size in the frame
+  --image-width IMAGE_WIDTH
+                        pixel count of the side that hfov refers to
+  --hfov HFOV           field of view of that side (degrees); if the zoom is
+                        unknown give a range, e.g. 12:70, to output a distance
+                        range
+  --equiv-focal EQUIV_FOCAL
+                        35mm equivalent focal length; if given, the field of
+                        view is computed automatically
+  --side {long,short}   whether image-width is the long side or the short side

@@ -1,0 +1,10 @@
+usage: sun.py dish [-h] [--sat SAT] [--at AT] [--lat LAT] [--azimuth AZIMUTH]
+                   [--az-tol AZ_TOL]
+
+options:
+  -h, --help         show this help message and exit
+  --sat SAT          satellite longitude, default ChinaSat-9 92.2
+  --at AT            lat,lon: forward calculation
+  --lat LAT          work back: known latitude
+  --azimuth AZIMUTH  work back: dish azimuth
+  --az-tol AZ_TOL

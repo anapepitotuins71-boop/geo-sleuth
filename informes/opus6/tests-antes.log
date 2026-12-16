@@ -1,0 +1,143 @@
+=== tests/test_audit.py
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]
+exit=0
+=== tests/test_board.py
+----------------------------------------------------------------------
+Ran 47 tests in 15.711s
+
+OK
+exit=0
+=== tests/test_clues.py
+----------------------------------------------------------------------
+Ran 9 tests in 0.040s
+
+OK
+exit=0
+=== tests/test_extremes.py
+----------------------------------------------------------------------
+Ran 31 tests in 1.626s
+
+OK
+exit=0
+=== tests/test_gazetteer.py
+----------------------------------------------------------------------
+Ran 29 tests in 0.112s
+
+OK
+exit=0
+=== tests/test_geo.py
+----------------------------------------------------------------------
+Ran 12 tests in 0.014s
+
+OK
+exit=0
+=== tests/test_gsv_sheet.py
+2 panoramas (one per 25 m) -> 4 views -> /tmp/tmpdw1m7qoj/town.index.json
+4 panoramas (one per 0 m) -> 8 views -> /tmp/tmporeij4db/town.index.json
+2 panoramas (one per 0 m) + 1 historical captures -> 3 views -> /tmp/tmp6qk8k0nb/town.index.json
+/tmp/tmpi5ysj_38/town.jpg
+exit=0
+=== tests/test_image.py
+----------------------------------------------------------------------
+Ran 7 tests in 0.067s
+
+OK
+exit=0
+=== tests/test_intake_clues.py
+----------------------------------------------------------------------
+Ran 50 tests in 3.462s
+
+OK
+exit=0
+=== tests/test_match.py
+----------------------------------------------------------------------
+Ran 15 tests in 1.061s
+
+OK
+exit=0
+=== tests/test_measure.py
+----------------------------------------------------------------------
+Ran 36 tests in 10.319s
+
+OK
+exit=0
+=== tests/test_net.py
+----------------------------------------------------------------------
+Ran 9 tests in 0.181s
+
+OK
+exit=0
+=== tests/test_osm.py
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK
+exit=0
+=== tests/test_pack_overlaps.py
+----------------------------------------------------------------------
+Ran 1 test in 0.174s
+
+OK
+exit=0
+=== tests/test_patterns.py
+----------------------------------------------------------------------
+Ran 37 tests in 3.567s
+
+OK
+exit=0
+=== tests/test_pose.py
+----------------------------------------------------------------------
+Ran 4 tests in 0.199s
+
+OK
+exit=0
+=== tests/test_regions.py
+OK
+
+0 candidates with coordinates (WGS84):
+  None. Try another spelling (drop the "小区/花园" (compound/garden) suffix, add the district name), or use revimg.py --query to search the web for an address
+exit=0
+=== tests/test_runtime.py
+
+Next: `board.py ingest /tmp/tmpkbaebdvp/out/intake.json` records the 0 clues below on the board (and applies the lookups); then record what you see (`clue`), list the candidates in full first (`children`), then rank.
+
+-> /tmp/tmpkbaebdvp/out/intake.md (read this)
+exit=0
+=== tests/test_season.py
+----------------------------------------------------------------------
+Ran 18 tests in 1.430s
+
+OK
+exit=0
+=== tests/test_service_integrity.py
+Ran 28 tests in 0.402s
+
+OK
+calling_codes.json: 1 entries (0 KB)
+exit=0
+=== tests/test_sun.py
+----------------------------------------------------------------------
+Ran 20 tests in 0.136s
+
+OK
+exit=0
+=== tests/test_terrain.py
+----------------------------------------------------------------------
+Ran 21 tests in 4.185s
+
+OK
+exit=0
+=== tests/test_tiles.py
+----------------------------------------------------------------------
+Ran 10 tests in 0.361s
+
+OK
+exit=0
+=== tools/test_benchmark.py
+built 3 tests in /tmp/tmpl0b1onma/out; answer key in /tmp/tmpl0b1onma/key.json (do not put it in the repo)
+built 1 tests in /tmp/tmpm5ik1u6m/out; answer key in /tmp/tmpm5ik1u6m/key.json (do not put it in the repo)
+built 6 tests in /tmp/tmp3t83wdyd/out; answer key in /tmp/tmp3t83wdyd/key.json (do not put it in the repo)
+built 1 tests in /tmp/tmpn8svh90o/out; answer key in /tmp/tmpn8svh90o/key.json (do not put it in the repo)

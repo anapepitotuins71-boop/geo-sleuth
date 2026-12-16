@@ -1,0 +1,12 @@
+families 0 agree 0 of 720 err_gt_2pct 0 max_fraction None
+families 0 corroborated 0 of 720 err_gt_2pct 0 max_fraction None
+families 0 old 576 of 720 err_gt_2pct 0 max_fraction 0.0055555555555553025
+families 0 vp 0 of 720 err_gt_2pct 0 max_fraction None
+families 1 agree 0 of 720 err_gt_2pct 0 max_fraction None
+families 1 corroborated 0 of 720 err_gt_2pct 0 max_fraction None
+families 1 old 576 of 720 err_gt_2pct 0 max_fraction 0.0055555555555553025
+families 1 vp 0 of 720 err_gt_2pct 0 max_fraction None
+families 2 agree 537 of 720 err_gt_2pct 0 max_fraction 0.0055555555555553025
+families 2 corroborated 678 of 720 err_gt_2pct 0 max_fraction 0.0055555555555553025
+families 2 old 717 of 720 err_gt_2pct 0 max_fraction 0.0055555555555553025
+families 2 vp 678 of 720 err_gt_2pct 0 max_fraction 0.013393047354341785

@@ -1,0 +1,128 @@
+usage: geo.py spacing [-h] --cols COLS --line LINE [--line-name LINE_NAME]
+                      [--line-index LINE_INDEX] --span SPAN --center CENTER
+                      [--radius RADIUS] [--grid GRID] [--headings HEADINGS]
+                      [--heading-step HEADING_STEP] --focals FOCALS
+                      [--focal-step FOCAL_STEP] [--cx CX]
+                      [--min-dist MIN_DIST] [--pier-max PIER_MAX]
+                      [--mono-penalty MONO_PENALTY] [--top TOP]
+                      [--progress PROGRESS] [--out OUT] [--ridge RIDGE]
+                      [--hrow HROW] [--flat FLAT] [--flat-step FLAT_STEP]
+                      [--flat-margin FLAT_MARGIN] [--flat-weight FLAT_WEIGHT]
+                      [--ridge-weight RIDGE_WEIGHT] [--cc-max CC_MAX]
+                      [--eye EYE] [--dem-zoom DEM_ZOOM]
+                      [--dem-range DEM_RANGE] [--sky-range SKY_RANGE]
+                      [--sky-near SKY_NEAR] [--sky-samples SKY_SAMPLES]
+                      [--az-step AZ_STEP] [--cache CACHE] [--proxy PROXY]
+
+When a row of evenly spaced structures in the frame (viaduct piers, utility poles, street lights, guardrail posts) lies on a known line on the map,
+solve for camera position, heading and focal length. Method in references/geometry.md 7.7.
+
+Principle: each structure's pixel column x → offset angle from the frame center atan((x-cx)/f) → a ray; intersect the ray with the GeoJSON polyline
+to get that structure's chainage (distance along the line). When camera position/heading/focal length are all right, the chainage difference between neighbors is constant and equals the standard span (--span).
+Score pier = dispersion CV of the chainage differences + |log(mean chainage difference / span)| (plus --mono-penalty if the chainage is not monotonic).
+
+With spacing alone, the solution is a band along the sight-line direction (in practice scattered within about 800 m). Give --ridge to score jointly with the skyline
+(as in joint.py: tot = skyline rms + --flat-weight × flat-horizon penalty + --ridge-weight × spacing score),
+which in practice narrows it to about 300 m. The skyline part downloads elevation tiles (the AWS Terrain Tiles used by terrain.py, cached in --cache).
+
+Grouping in --cols: when the foreground breaks the structures into segments, group them with ';'; neighbor differences are only computed within a group (the difference across a break is not one span).
+The monotonicity check still runs across all columns: the chainage of the whole row along the line must increase all the way or decrease all the way.
+
+Output JSON:
+  {"line": {…the selected line…},
+   "params": {…all parameters of this run…},
+   "best": <candidates[0]>,
+   "candidates": [{"tot": total score, "rms": skyline rms (null without --ridge),
+                   "pier": spacing score, "cam": [lat, lon], "f": focal length px, "H": heading°,
+                   "cc": skyline pitch correction° (null without --ridge),
+                   "span_m": mean solved span m, "d_first": distance to the first structure m,
+                   "d_last": distance to the last structure m}, …top --top sorted by tot ascending]}
+  The field names cam/f/H/cc follow the output of the script written on the spot in that real case (joint.py), so results from both can be compared directly.
+
+options:
+  -h, --help            show this help message and exit
+  --cols COLS           pixel columns of the structures, comma-separated; when
+                        blocked into segments, group with ';' (remember the
+                        quotes), e.g. '39,133,219,296,369;745,788,829'. Can
+                        also be a JSON file (@cols.json); the output of
+                        imgprep.py piers (piers field) works directly. First
+                        check the piers --sheet to remove peaks that aren't
+                        structures and split into segments by foreground
+                        occlusion; these two are the top reasons for getting
+                        no solution
+  --line LINE           the line the structures are on, GeoJSON (railway/power
+                        line fetched by osm.py)
+  --line-name LINE_NAME
+                        pick a line by substring of properties.name; if not
+                        given, use the longest line in the file
+  --line-index LINE_INDEX
+                        which one to pick when several lines share the name
+                        (one track per direction), default 0
+  --span SPAN           standard span m (high-speed rail simply supported box
+                        girder 32, utility poles per local standard); if
+                        unsure, run once with each of several values
+  --center CENTER       center of the candidate area lat,lon (also the origin
+                        of the local plane coordinates)
+  --radius RADIUS       half side length of the candidate area m, default 1500
+                        (searches a ±radius square)
+  --grid GRID           camera-position grid spacing m, default 50
+  --headings HEADINGS   heading search range lo:hi (degrees), default 0:360;
+                        narrow it if you know the rough heading, much faster
+  --heading-step HEADING_STEP
+                        heading step (degrees), default 0.25
+  --focals FOCALS       focal lengths (pixels), list 1200,1281,1350,1430,1500
+                        or range 1200:1500[:step]
+  --focal-step FOCAL_STEP
+                        step when --focals is a range, default 50
+  --cx CX               horizontal center pixel of the frame, default 640
+                        (photo 1280 wide); for a cropped photo compute it from
+                        the crop
+  --min-dist MIN_DIST   minimum distance for an intersection to count m,
+                        default 100 (filters out false intersections at the
+                        camera's feet)
+  --pier-max PIER_MAX   solutions with a spacing score above this are dropped,
+                        default 0.08
+  --mono-penalty MONO_PENALTY
+                        penalty for non-monotonic chainage (rays hitting both
+                        sides of the line), default 1.0
+  --top TOP             number of top results to output, default 25
+  --progress PROGRESS   report progress to stderr every this many grid rows,
+                        0=off
+  --out OUT             write the result as JSON (structure above)
+  --ridge RIDGE         ridgeline pixel points JSON (output of terrain.py
+                        ridge); if given, score jointly with the skyline,
+                        downloads elevation tiles
+  --hrow HROW           pixel row of the horizon in the photo; not needed if
+                        the --ridge file has hrow
+  --flat FLAT           column range in the frame that should be a flat
+                        horizon x0:x1 (e.g. 0:280); defaults to flat from the
+                        --ridge file
+  --flat-step FLAT_STEP
+                        sampling step for flat-horizon columns px, default 20
+  --flat-margin FLAT_MARGIN
+                        how many degrees the flat horizon may rise above the
+                        corrected horizon, default 1.0
+  --flat-weight FLAT_WEIGHT
+                        weight of the flat-horizon penalty, default 1.5
+  --ridge-weight, --pier-weight RIDGE_WEIGHT
+                        weight of the spacing score in joint scoring, default
+                        2.0 (tot = skyline rms + flat-weight×flat-horizon
+                        penalty + this weight×spacing score)
+  --cc-max CC_MAX       maximum absolute pitch correction (degrees), default
+                        0.8
+  --eye EYE             camera height above ground m, default 1.6
+  --dem-zoom DEM_ZOOM   elevation tile zoom level, default 13
+  --dem-range DEM_RANGE
+                        DEM mosaic radius m, default 18000 (must cover the
+                        candidate area + the visible mountains)
+  --sky-range SKY_RANGE
+                        how far out the skyline looks m, default 16000
+  --sky-near SKY_NEAR   how near the skyline sampling starts m, default 100
+  --sky-samples SKY_SAMPLES
+                        number of distances sampled per bearing, default 400
+                        (dense near, sparse far)
+  --az-step AZ_STEP     step of the horizon bearing table (degrees), default
+                        0.1
+  --cache CACHE         elevation tile cache directory, default .geo-cache/dem
+                        (same as terrain.py)
+  --proxy PROXY         proxy URL or 'direct'

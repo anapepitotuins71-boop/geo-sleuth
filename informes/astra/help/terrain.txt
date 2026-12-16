@@ -1,0 +1,43 @@
+usage: terrain.py [-h] [--proxy PROXY] [--cache CACHE]
+                  {elev,view,profile,scan,ridge,fit} ...
+
+Use elevation data to "look" out from a candidate camera position: synthesize a layered terrain view and skyline to compare ridgelines with the photo.
+
+When there is no street view, only distant mountains (group photos in the mountains, views across a river, aerial shots, a ridgeline outside a window), this replaces Google Earth oblique 3D.
+Elevation comes from AWS Terrain Tiles (Terrarium encoding, ~30 m worldwide, no key).
+
+  view     render from one camera position by heading and field of view: shading layered by distance + red skyline + bearing ticks; can be stacked above/below the photo
+  profile  output the skyline elevation angle and distance at each bearing (JSON), for numeric comparison
+  elev     look up the ground elevation at a point
+  scan     along linear infrastructure (railway, road, power line), compute the 360° horizon point by point, keep the points that are "flat nearby + a mountain + the mountain right next to a stretch of flat horizon"
+           and cluster them — when the frame shows only one piece of infrastructure and a mountain you can't recognize, use it to cut a whole large region down to a few hundred patches
+  ridge    sample the photo's ridgeline: per column, find the sky-to-mountain brightness jump; output a pixel point list + flat-horizon column range + horizon row + focal length (ridge.json)
+  fit      score each scan cluster against ridge.json: lay a camera-position grid in each cluster, search heading × focal length × horizon offset,
+           skyline RMS + flat-horizon penalty (+ optional: near layer of a two-layer photo, heading perpendicular to a line, how far the linear
+           infrastructure is at the frame's left/center/right), sort by score, --sheet draws overlays of the top N
+
+Important: a matching skyline outline only shows that the camera position is near some sight line — moving a few hundred meters forward or back along the sight line barely changes the distant mountain outline.
+To pin a point you need a second independent constraint (another near–far object alignment, a road or riverbank on the map). See references/geometry.md.
+
+Examples:
+  terrain.py elev --at 35.3606,138.7274
+  terrain.py view --at 35.4983,138.7688 --heading 194 --hfov 50 --range 30000 --out fuji.png   # Mt. Fuji from Lake Kawaguchi
+  terrain.py view --at <candidate camera position> --height 20 --heading <heading> --hfov 65 --out v.png --photo photo.jpg
+  terrain.py profile --at 35.4983,138.7688 --heading 194 --hfov 50 --out prof.json
+  terrain.py scan --lines rail_bridges.geojson --bbox 35.1,138.3,36.0,139.2 --out hits.json   # get the lines with osm.py geom first
+  terrain.py ridge photo.jpg --x0 760 --x1 1260 --step 20 --flat 0:280 --out ridge.json --png ridge.png
+  terrain.py ridge photo.jpg --points "X,Y;X,Y;..." --near "X,Y;X,Y;..." --near-clear X0:X1@ROW --hrow ROW --out ridge.json   # two-layer
+  terrain.py fit --hits hits.json --ridge ridge.json --out fit.json --sheet top.jpg            # coarse search: per cluster 2 km / 250 m / z11
+  terrain.py fit --at 35.4983,138.7688 --ridge ridge.json --radius 800 --grid 100 --zoom 13 --az-step 0.25 \
+             --line rail.geojson --line-dist 350-750:550-900:800-1700 --out fine.json          # fine search + infrastructure distance constraint
+  terrain.py fit --hits hits.json --ridge ridge.json --range 45000 --min-peak 2 --perp-line lines.geojson --out fit.json   # far range + wires overhead
+
+For the fields of ridge.json and fit.json, see each subcommand's --help.
+
+positional arguments:
+  {elev,view,profile,scan,ridge,fit}
+
+options:
+  -h, --help            show this help message and exit
+  --proxy PROXY         proxy URL or 'direct'
+  --cache CACHE

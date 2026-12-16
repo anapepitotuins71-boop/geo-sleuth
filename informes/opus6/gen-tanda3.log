@@ -1,0 +1,5 @@
+narrow: 0/2 after 150 draws
+city: 2/2 after 37 draws
+mountain: 1/2 after 150 draws
+built 3 tests in casos/opus6/tanda3; answer key in /home/pepito/.cache/opus6/key3.json (do not put it in the repo)
+Incomplete benchmark: expected 6, got 3. Partial sample retained.

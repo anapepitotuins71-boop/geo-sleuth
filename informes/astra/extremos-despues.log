@@ -1,0 +1,29 @@
+distance_km 1 max_exact_error_m 7.127002243634889e-09 median_reverse_error_m 0.11483134530301373 no_crossing [0, 0]
+distance_km 100 max_exact_error_m 6.437989023867203e-09 median_reverse_error_m 1144.264379562424 no_crossing [0, 0]
+distance_km 500 max_exact_error_m 6.582928723648574e-09 median_reverse_error_m 27022.360382433548 no_crossing [0, 3]
+distance_km 2000 max_exact_error_m 2.7527466660439995e-08 median_reverse_error_m 381604.9997974767 no_crossing [0, 108]
+distance_km 5000 max_exact_error_m 1.8635876845021806e-08 median_reverse_error_m 1653574.8526963117 no_crossing [0, 367]
+distance_km 9000 max_exact_error_m 1.9336995251844483e-08 median_reverse_error_m 3897178.6979857534 no_crossing [0, 634]
+zenith 2026-06-20 00:00:00+00:00 (23.431875786897145, -179.62558402940863) [(-30, (89.97676130898515, 89.88532566461562)), (-1, (90.00078266748471, 89.99617752218187)), (0, (180.0, 90.0)), (1, (270.0024393128583, 89.99617752208653)), (30, (270.0264606903834, 89.88532566741567))]
+zenith 2026-06-20 06:00:00+00:00 (23.43398193127156, 90.38803392973375) [(-30, (89.97646031203095, 89.88532749092246)), (-1, (90.00048370967113, 89.99617758301423)), (0, (180.0, 90.0)), (1, (270.0021404959378, 89.99617758301423)), (30, (270.026163909142, 89.88532749319815))]
+zenith 2026-06-20 12:00:00+00:00 (23.435657331341666, 0.4016503573718637) [(-30, (89.9761597296847, 89.885328941726)), (-1, (90.00018475041509, 89.99617763126128)), (0, (180.0, 90.0)), (1, (270.0018416483266, 89.99617763126128)), (30, (270.02586668117175, 89.8853289434741))]
+zenith 2026-06-20 18:00:00+00:00 (23.436901987814174, -89.58473628404568) [(-30, (89.97585957224862, 89.88533001693567)), (-1, (89.99988579989883, 89.99617766711323)), (0, (89.99999976736376, 89.99999914622636)), (1, (270.0015427807091, 89.99617766711323)), (30, (270.0255690168824, 89.88533001816887))]
+box [0, 179.99, 0.01, -179.99] cost {'bbox': [0, 179.99, 0.01, -179.99], 'km2': 2.5, 'zoom': 17, 'cell_px': 320, 'cell_m': 382, 'cells': 28, 'pages': 2, 'per_page': 25} cell_count 28 centres [[0.008445, 179.991545], [0.008445, 179.994635], [0.008445, 179.997725]]
+box [45, 179.99, 45.01, -179.99] cost {'bbox': [45, 179.99, 45.01, -179.99], 'km2': 1.7, 'zoom': 17, 'cell_px': 320, 'cell_m': 270, 'cells': 35, 'pages': 2, 'per_page': 25} cell_count 35 centres [[45.0089, 179.991545], [45.0089, 179.994635], [45.0089, 179.997725]]
+box [75, 179.99, 75.01, -179.99] cost {'bbox': [75, 179.99, 75.01, -179.99], 'km2': 0.6, 'zoom': 17, 'cell_px': 320, 'cell_m': 99, 'cells': 91, 'pages': 4, 'per_page': 25} cell_count 91 centres [[75.009598, 179.991545], [75.009598, 179.994635], [75.009598, 179.997725]]
+swap None rms_px 0.0 radius 22.6 suspect [] camera_delta_m 0.0
+swap (0, 1) rms_px 204.18 radius 780.8 suspect [] camera_delta_m 274.02
+swap (0, 2) rms_px 239.84 radius 415953.6 suspect [] camera_delta_m 1505.779
+swap (0, 3) rms_px 68.34 radius 64.7 suspect ['P0'] camera_delta_m 40.03
+swap (0, 4) rms_px 162.84 radius 645.0 suspect [] camera_delta_m 144.292
+swap (0, 5) rms_px 28.2 radius 34.5 suspect [] camera_delta_m 4.387
+swap (1, 2) rms_px 138.56 radius 290.8 suspect ['P1'] camera_delta_m 70.617
+swap (1, 3) rms_px 107.98 radius 140.1 suspect ['P1'] camera_delta_m 102.656
+swap (1, 4) rms_px 63.1 radius 64.7 suspect [] camera_delta_m 10.117
+swap (1, 5) rms_px 220.14 radius 1576069.5 suspect [] camera_delta_m 227.193
+swap (2, 3) rms_px 200.14 radius 650.3 suspect ['P2'] camera_delta_m 338.231
+swap (2, 4) rms_px 167.62 radius 604.8 suspect [] camera_delta_m 199.874
+swap (2, 5) rms_px 165.58 radius 583.7 suspect [] camera_delta_m 527.177
+swap (3, 4) rms_px 57.43 radius 63.7 suspect [] camera_delta_m 60.613
+swap (3, 5) rms_px 44.02 radius 39.4 suspect [] camera_delta_m 65.229
+swap (4, 5) rms_px 185.57 radius 646.1 suspect [] camera_delta_m 89.691

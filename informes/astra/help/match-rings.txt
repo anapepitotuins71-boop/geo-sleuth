@@ -1,0 +1,29 @@
+usage: match.py rings [-h] --query QUERY --center CENTER [--radii RADII]
+                      [--spacing SPACING] [--headings HEADINGS]
+                      [--render {baidu,gsv}] [--pitch PITCH] [--fov FOV]
+                      [--max-candidates MAX_CANDIDATES] [--keep KEEP]
+                      [--method {dino,clip,both}] [--refine-top REFINE_TOP]
+                      [--min-inliers MIN_INLIERS] [--top TOP] --out OUT
+                      [--proxy PROXY] [--cache CACHE]
+
+options:
+  -h, --help            show this help message and exit
+  --query QUERY
+  --center CENTER       lat,lon: the geocoded address, the press article's
+                        street, …
+  --radii RADII         outer radius of each ring, m
+  --spacing SPACING     keep one panorama per this many metres (gsv.py cover)
+  --headings HEADINGS
+  --render {baidu,gsv}
+  --pitch PITCH
+  --fov FOV
+  --max-candidates MAX_CANDIDATES
+  --keep KEEP
+  --method {dino,clip,both}
+  --refine-top REFINE_TOP
+  --min-inliers MIN_INLIERS
+  --top TOP
+  --out OUT             summary JSON; per ring: <out>.ringN.index.json,
+                        .ringN.json, .ringN.jpg
+  --proxy PROXY
+  --cache CACHE

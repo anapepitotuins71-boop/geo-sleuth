@@ -1,0 +1,69 @@
+usage: intake.py [-h] --out-dir OUT_DIR [--box BOX] [--engines ENGINES]
+                 [--exclude EXCLUDE] [--no-rev] [--no-ocr] [--no-text-search]
+                 [--ocr-crops OCR_CROPS] [--max-variants MAX_VARIANTS]
+                 [--source {unknown,phone,eye,streetview}] [--board BOARD]
+                 [--proxy PROXY]
+                 photo
+
+Step 1 of geolocation in one command: metadata, zoomed four edges and four corners, search variants, OCR, reverse image search,
+keyword search of the text read, the sun check, run in parallel, one report, and the clues ready for the candidate board.
+
+Outputs (all in --out-dir):
+  exif.json  edges/  variants/  ocr.json ocr.png  rev/<name>_<engine>.png + .json  q/  sun.json  intake.md  intake.json
+  work/<name>.png  only when the photo needs it: HEIC/WebP/... decoded, or an EXIF orientation applied. A lossless upright
+                   copy with the original's EXIF (orientation reset); every step below then uses it, and intake.json "input"
+                   records it. Metadata is always read from the original. Pixel coordinates are in the upright frame either way.
+  <stem>_exif_thumb.jpg  the EXIF thumbnail, only when its shape differs from the photo (cropped after capture: look at it)
+Exit status: 0 ok or partial (the report says which steps failed), 1 every enabled visual step (edges, variants, OCR)
+failed, 2 the photo itself can't be read (metadata is still tried and reported). Steps turned off with --no-* don't count.
+
+intake.md is for humans (and the LLM): metadata with the capture time, its UTC offset and the countries that used that offset
+on that date; OCR text (with how many passes agree) and what it points to (writing system, language letters, phone calling
+codes, country-code domains, currency, street words, place names); the sun check (where the sun had to be if the metadata is
+true); Baidu similar images (count, source sites, numbered contact sheet rev/<name>_baidu_similar.jpg); tiered vote count of
+image-search tags (country, city, specific place) and of country-code domains among the result pages; keyword-search results
+for the text read; a coverage table (which image went to which engine, and what was not searched); the clues ready for
+`board.py ingest`; list of outputs, items skipped and failed.
+Always open the image-search screenshots and the similar-image contact sheets; "searched, nothing found" and "not searched" are written separately in the report.
+
+Engines (--engines auto, the default): Chinese, Japanese or Korean text, a GPS fix in China or a WeChat file name → baidu,yandex;
+other text or a GPS fix elsewhere → yandex, then baidu for the original when Yandex comes back empty; no hint → baidu,yandex.
+Search variants: the tight crops (--box), then crops around the signs OCR found, then the flipped image, then colour fixes.
+
+  intake.py photo.jpg --out-dir intake/ [--box x0,y0,x1,y1 ...] [--engines auto|baidu,yandex] [--exclude word1,word2]
+            [--no-rev] [--no-ocr] [--no-text-search] [--max-variants 4] [--board board.json]
+
+Examples:
+  intake.py photo.jpg --out-dir intake/
+  intake.py photo.jpg --out-dir intake/ --box 300,120,900,760 --exclude 网络迷踪,<creator name>   # in blind tests, exclude walkthrough posts (网络迷踪 = photo geolocation)
+  intake.py photo.jpg --out-dir intake/ --no-rev                                                   # only metadata, edge crops, OCR (under 30 seconds)
+  intake.py photo.jpg --out-dir intake/ --board board.json                                         # also record the clues on the board (board.py ingest)
+
+positional arguments:
+  photo
+
+options:
+  -h, --help            show this help message and exit
+  --out-dir OUT_DIR
+  --box BOX             x0,y0,x1,y1: tight-crop variant, repeatable
+  --engines ENGINES     auto (by the text read and the GPS fix), or a list:
+                        baidu,yandex
+  --exclude EXCLUDE     words to exclude from reverse image search results
+                        (for blind tests)
+  --no-rev
+  --no-ocr
+  --no-text-search      don't run keyword searches on the text read (domains,
+                        sign names)
+  --ocr-crops OCR_CROPS
+                        search variants cropped around the text OCR found (0 =
+                        none)
+  --max-variants MAX_VARIANTS
+                        max number of variants each engine searches (besides
+                        the original)
+  --source {unknown,phone,eye,streetview}
+                        how the photo was taken: sets the camera height of the
+                        first measurements (default unknown: a standing person
+                        is assumed, widely)
+  --board BOARD         record the clues on this candidate board too (board.py
+                        ingest; created with init if missing)
+  --proxy PROXY         proxy URL or 'direct'

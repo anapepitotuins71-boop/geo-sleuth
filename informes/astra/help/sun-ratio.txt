@@ -1,0 +1,6 @@
+usage: sun.py ratio [-h] (--shadow SHADOW | --elev ELEV)
+
+options:
+  -h, --help       show this help message and exit
+  --shadow SHADOW  shadow length for an object of height 1
+  --elev ELEV

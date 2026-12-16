@@ -41,6 +41,7 @@ from _net import PROXY_HELP
 from _net import model_proxy_env
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -262,6 +263,23 @@ def _load_candidates(args) -> tuple[list[dict], list[Image.Image]]:
             sys.exit(f"--images has no images: {args.images}")
         files, ims = _open_images(files)
         return [{"id": f.stem, "file": str(f)} for f in files], ims
+    items = _candidate_items(args)
+    if len(items) > args.max_candidates:
+        if args.toward and all(it.get("wgs") for it in items):
+            tgt = tuple(float(v) for v in args.toward.split(","))
+            items.sort(key=lambda it: geo.distance(tuple(it["wgs"]), tgt))
+            how = "nearest to the --toward target first"
+        else:
+            how = "in list order"
+        print(f"WARNING: {len(items)} candidates, more than --max-candidates {args.max_candidates}; taking {args.max_candidates} {how}. "
+              f"The other {len(items) - args.max_candidates} are NOT searched, so a miss here proves nothing about them: "
+              f"rerun with --all to rank every candidate in batches, or narrow with --within/--spread", file=sys.stderr)
+        items = items[: args.max_candidates]
+    return _render_candidates(items, args)
+
+
+def _candidate_items(args) -> list[dict]:
+    """Candidate list from --items / --panos (with --spread-headings applied), no cap and nothing rendered yet."""
     if args.items:
         items = json.loads(Path(args.items).read_text(encoding="utf-8"))
         if args.spread_headings:
@@ -271,17 +289,13 @@ def _load_candidates(args) -> tuple[list[dict], list[Image.Image]]:
         items = _items_from_panos(args)
     else:
         sys.exit("candidate source: pick one of --images / --items / --panos")
-    if len(items) > args.max_candidates:
-        if args.toward and all(it.get("wgs") for it in items):
-            tgt = tuple(float(v) for v in args.toward.split(","))
-            items.sort(key=lambda it: geo.distance(tuple(it["wgs"]), tgt))
-            how = "nearest to the --toward target first"
-        else:
-            how = "in list order"
-        print(f"{len(items)} candidates, more than --max-candidates {args.max_candidates}; taking {args.max_candidates} {how} (narrow first with --within/--spread)", file=sys.stderr)
-        items = items[: args.max_candidates]
     if not items:
         sys.exit("no candidates: the --items / --panos source is empty (or --within / --spread removed every point)")
+    return items
+
+
+def _render_candidates(items: list[dict], args) -> tuple[list[dict], list[Image.Image]]:
+    cache = Path(args.cache)
     first_id = str(items[0].get("id", ""))
     engine = args.render or ("gsv" if first_id.startswith(("CAoS", "CIHM")) or len(first_id) == 22 else "baidu")
     ims = _render_items(items, engine, args.proxy, cache)
@@ -295,6 +309,30 @@ def _load_candidates(args) -> tuple[list[dict], list[Image.Image]]:
     if len(ok_ims) < len(items):
         print(f"{len(items) - len(ok_ims)} failed to render, skipped", file=sys.stderr)
     return ok_items, ok_ims
+
+
+def _load_all_in_batches(args, q: Image.Image) -> tuple[list[dict], list[Image.Image]]:
+    """--all: score every candidate in batches of --max-candidates and keep the best --keep of the whole run (the usual path would drop
+    everything past the cap). The final ranking then runs on the kept ones only, so memory stays bounded."""
+    if args.images:
+        sys.exit("--all is for --items / --panos candidates; --images has no cap")
+    items = _candidate_items(args)
+    methods = ["dino", "clip"] if args.method == "both" else [args.method]
+    embs = {m: Embedder(m) for m in methods}
+    qfs = {m: embs[m].embed([q], multi=True)[0] for m in methods}
+    keep: list[tuple[float, dict, Image.Image]] = []
+    n = max(1, args.max_candidates)
+    for b in range(0, len(items), n):
+        ok_items, ok_ims = _render_candidates(items[b:b + n], args)
+        sims = np.zeros(len(ok_ims))
+        for m in methods:
+            sims += (embs[m].embed(ok_ims, multi=False)[:, 0] @ qfs[m].T).max(axis=1) / len(methods)
+        keep += [(float(s), it, im) for s, it, im in zip(sims, ok_items, ok_ims)]
+        keep.sort(key=lambda t: -t[0])
+        del keep[args.keep:]
+        print(f"batch {b // n + 1}/{(len(items) + n - 1) // n}: {min(b + n, len(items))} of {len(items)} candidates scored, "
+              f"best so far {keep[0][0]:.3f}", file=sys.stderr)
+    return [k[1] for k in keep], [k[2] for k in keep]
 
 
 def _sheet(rows: list[dict], ims: dict, out: Path, cols: int = 3, tw: int = 480, th: int = 360) -> None:
@@ -320,7 +358,7 @@ def cmd_rank(args) -> None:
     if args.query_box:
         x0, y0, x1, y1 = (int(float(v)) for v in args.query_box.split(","))
         q = q.crop((x0, y0, x1, y1))
-    items, ims = _load_candidates(args)
+    items, ims = _load_all_in_batches(args, q) if args.all else _load_candidates(args)
     t0 = time.time()
     methods = ["dino", "clip"] if args.method == "both" else [args.method]
     sims = np.zeros(len(ims))
@@ -372,6 +410,91 @@ def cmd_rank(args) -> None:
         print(f"-> {args.sheet}")
 
 
+def _pick_probes(items: list[dict], n: int, seed: int) -> list[dict]:
+    """n distinct panoramas (by id) from an index, reproducibly."""
+    import random
+    uniq = list({it["id"]: it for it in items if it.get("id")}.values())
+    return random.Random(seed).sample(uniq, min(n, len(uniq)))
+
+
+def _recall_summary(probes: list[dict], k: int = 5) -> dict:
+    """probes: [{id, rank (None = not ranked), inliers}] → counts found within the top k."""
+    hit = sum(1 for p in probes if p.get("rank") is not None and p["rank"] <= k)
+    return {"probes": probes, f"top{k}": hit, "n": len(probes)}
+
+
+def _panos_around(lat: float, lon: float, min_d: float, max_d: float, proxy, cache: Path) -> list:
+    import gsv
+    return gsv.panos_around(lat, lon, min_d, max_d, 20, 0, proxy, cache)
+
+
+def _shift_query(item: dict, shift: float, proxy, cache: Path):
+    """Another panorama about `shift` m from the probe item, as (id, lat, lon, distance): the place seen from where a real
+    photo is usually taken, between or beside the panoramas of the index. None when there is none."""
+    la, lo = item["wgs"]
+    near = [a for a in _panos_around(la, lo, shift * 0.5, shift * 1.5, proxy, cache) if a[0] != item["id"]]
+    return min(near, key=lambda a: abs(a[3] - shift)) if near else None
+
+
+def _found_near(rows: list[dict], cam: tuple, radius: float):
+    """Best rank among rows within radius m of the query camera, or None."""
+    import gsv
+    hit = [r["rank"] for r in rows if r.get("wgs") and gsv.geo.distance(tuple(r["wgs"]), cam) <= radius]
+    return min(hit) if hit else None
+
+
+def cmd_recall(args) -> None:
+    """Can this ranking find a panorama that IS in the items? Render a few of them as wide pseudo-queries and rank each.
+    'Nothing matched' is negative evidence only when this passes on the same items with the same options."""
+    import tempfile
+    items = json.loads(Path(args.items).read_text(encoding="utf-8"))
+    engine = args.render or ("baidu" if items and str(items[0].get("id", "")).startswith("0") else "gsv")
+    probes, tmp = [], Path(tempfile.mkdtemp(prefix="recall_"))
+    shift = getattr(args, "shift_m", 0) or 0
+    if shift and engine != "gsv":
+        sys.exit("--shift-m needs Google Street View items (--render gsv)")
+    for k, it in enumerate(_pick_probes(items, args.n, args.seed)):
+        hd = (float(it.get("heading") or 0) + args.offset) % 360
+        src, cam = it["id"], tuple(it.get("wgs") or (0, 0))
+        if shift:
+            q = _shift_query(it, shift, args.proxy, args.cache / "gsv")
+            if not q:
+                print(f"probe {it['id']}: no other panorama {shift * 0.5:.0f}-{shift * 1.5:.0f} m away; skipped")
+                continue
+            src, cam = q[0], (q[1], q[2])
+        try:
+            if engine == "gsv":
+                import gsv
+                im = gsv.render(src, hd, 0, args.qfov, 1024, 470, args.proxy, args.cache / "gsv", strict=True)
+            else:
+                import baidu_pano as bp
+                im = bp.render(it["id"], hd, 0, args.qfov, cache=args.cache / "pano", proxy=args.proxy, strict=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"probe {it['id']}: render failed ({e}); skipped")
+            continue
+        qp, op = tmp / f"q{k}.jpg", tmp / f"r{k}.json"
+        im.convert("RGB").save(qp, quality=92)
+        sub = argparse.Namespace(**{**vars(args), "query": str(qp), "query_box": None, "images": None, "panos": None, "toward": None,
+                                    "headings": None, "within": None, "spread": None, "out": str(op), "sheet": None, "top": 5})
+        print(f"--- probe {k + 1}: {it['id']} rendered at h{hd:.0f}, fov {args.qfov:g}")
+        cmd_rank(sub)
+        ranked = json.loads(op.read_text(encoding="utf-8"))
+        if shift:   # a hit is any indexed view taken near the query camera (the probe's own panorama is not the query)
+            rk = _found_near(ranked, cam, shift + 15)
+            best = next((r for r in ranked if r["rank"] == rk), None) if rk else None
+        else:
+            rows = [r for r in ranked if r.get("id") == it["id"]]
+            best = min(rows, key=lambda r: r["rank"]) if rows else None
+        probes.append({"id": it["id"], "rank": best["rank"] if best else None, "inliers": best["inliers"] if best else None,
+                       **({"query": src, "shift_m": shift} if shift else {})})
+    res = _recall_summary(probes)
+    print(f"recall {res['top5']}/{res['n']} in top 5: " + ", ".join(f"{p['id'][-8:]} rank {p['rank']} ({p['inliers']} inliers)" for p in probes))
+    if res["n"] and res["top5"] < res["n"]:
+        print("A known panorama was missed: 'no match' from this ranking is weak evidence; change headings, fov or query box before trusting it.")
+    Path(args.out).write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(f"-> {args.out}")
+
+
 def cmd_index(args) -> None:
     _proxy_env(args.proxy)
     p = Path(args.images)
@@ -383,6 +506,59 @@ def cmd_index(args) -> None:
     feats = emb.embed(ims, multi=False)[:, 0]
     np.savez(args.out, ids=np.array([f.stem for f in files]), files=np.array([str(f) for f in files]), feats=feats, method=args.method)
     print(f"{len(files)} images -> {args.out}")
+
+
+def _ring_items(lat: float, lon: float, inner: float, outer: float, args) -> list[dict]:
+    """Every panorama between inner and outer metres of (lat, lon), from the coverage layer (gsv.py cover), one view per heading."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    import gsv
+    dy, dx = outer / 110574, outer / (111320 * math.cos(math.radians(lat)))
+    panos, failed = gsv.panos_in_bbox(lat - dy, lon - dx, lat + dy, lon + dx, args.spacing, args.proxy, Path(args.cache) / "gsv")
+    if failed:
+        print(f"coverage lookup failed for {failed} tiles of this ring: those areas are missing", file=sys.stderr)
+    heads = [float(h) for h in args.headings.split(",")]
+    out = []
+    for pid, la, lo in panos:
+        d = math.hypot((la - lat) * 110574, (lo - lon) * 111320 * math.cos(math.radians(lat)))
+        if inner <= d < outer:
+            out += [{"id": pid, "heading": h, "pitch": args.pitch, "fov": args.fov, "wgs": [la, lo], "date": "", "dist": round(d),
+                     "label": f"{la:.5f},{lo:.5f} {d:.0f}m h{h:.0f}"} for h in heads]
+    return out
+
+
+def cmd_rings(args) -> None:
+    """Rank the panoramas around a point ring by ring (0–r1, r1–r2, …) and stop at the first ring with a candidate of
+    >= --min-inliers. opus5 bench2 t04: the box drawn around 'the Bulevar' from a press article ended ~800 m short of the mural."""
+    lat, lon = map(float, args.center.split(","))
+    radii = [float(r) for r in args.radii.split(",")]
+    stem = Path(args.out).with_suffix("")
+    summary = {"center": [lat, lon], "rings": [], "found": None}
+    inner = 0.0
+    for k, outer in enumerate(radii, 1):
+        items = _ring_items(lat, lon, inner, outer, args)
+        idx = Path(f"{stem}.ring{k}.index.json")
+        idx.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+        row = {"ring": k, "inner_m": inner, "outer_m": outer, "views": len(items), "index": str(idx)}
+        if items:
+            rk = argparse.Namespace(**{**vars(args), "items": str(idx), "out": f"{stem}.ring{k}.json", "sheet": f"{stem}.ring{k}.jpg",
+                                       "query_box": None, "images": None, "spread_headings": None, "panos": None, "toward": None,
+                                       "headings": None, "offset": 0, "within": None, "spread": None, "all": True, "refine": "sift"})
+            print(f"ring {k}: {inner:.0f}–{outer:.0f} m, {len(items)} views", file=sys.stderr)
+            cmd_rank(rk)
+            rows = json.loads(Path(rk.out).read_text(encoding="utf-8"))
+            best = max(rows, key=lambda r: r.get("inliers") or 0) if rows else None
+            row.update(best_inliers=(best or {}).get("inliers") or 0, best=(best or {}).get("wgs"), ranking=rk.out)
+            if row["best_inliers"] >= args.min_inliers:
+                summary["found"] = {"ring": k, "wgs": best["wgs"], "heading": best.get("heading"), "inliers": row["best_inliers"], "id": best.get("id")}
+        summary["rings"].append(row)
+        print(f"ring {k} ({inner:.0f}–{outer:.0f} m): {len(items)} views, best inliers {row.get('best_inliers', '-')}")
+        if summary["found"]:
+            break
+        inner = outer
+    Path(args.out).write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    f = summary["found"]
+    print(f"found in ring {f['ring']}: {f['wgs']} with {f['inliers']} inliers -> {args.out}" if f else
+          f"no candidate with >= {args.min_inliers} inliers within {radii[-1]:.0f} m -> {args.out} (a negative only after a recall probe on these indexes)")
 
 
 def _neg_coords(argv: list[str]) -> list[str]:
@@ -410,7 +586,9 @@ def main() -> None:
     r.add_argument("--spread", type=float, help="thinning spacing in meters")
     r.add_argument("--pitch", type=float, default=10)
     r.add_argument("--fov", type=float, default=80)
-    r.add_argument("--max-candidates", type=int, default=400)
+    r.add_argument("--max-candidates", type=int, default=400, help="candidates rendered at once (and the cap when --all is not given)")
+    r.add_argument("--all", action="store_true", help="rank EVERY candidate in batches of --max-candidates instead of dropping those past the cap")
+    r.add_argument("--keep", type=int, default=80, help="with --all: how many of the best candidates to carry between batches (default 80)")
     r.add_argument("--method", choices=["dino", "clip", "both"], default="dino")
     r.add_argument("--refine", choices=["none", "sift"], default="sift")
     r.add_argument("--refine-top", type=int, default=30)
@@ -421,6 +599,48 @@ def main() -> None:
     r.add_argument("--proxy", default=argparse.SUPPRESS)
     r.add_argument("--cache", type=Path, default=argparse.SUPPRESS)
 
+    rc = sub.add_parser("recall", help="probe: render known items as wide queries and check the ranking finds them")
+    rc.add_argument("--items", required=True)
+    rc.add_argument("--render", choices=["baidu", "gsv"])
+    rc.add_argument("--n", type=int, default=3)
+    rc.add_argument("--seed", type=int, default=1)
+    rc.add_argument("--offset", type=float, default=45, help="probe heading = item heading + this")
+    rc.add_argument("--qfov", type=float, default=105, help="probe horizontal field of view (screenshots are wide)")
+    rc.add_argument("--shift-m", type=float, default=0, help="render each probe from ANOTHER panorama about this far away (gsv): "
+                    "a real photo is rarely taken at an indexed panorama; a hit is a ranked view within shift+15 m of that camera")
+    rc.add_argument("--spread-headings")
+    rc.add_argument("--pitch", type=float, default=10)
+    rc.add_argument("--fov", type=float, default=80)
+    rc.add_argument("--max-candidates", type=int, default=400)
+    rc.add_argument("--all", action="store_true")
+    rc.add_argument("--keep", type=int, default=80)
+    rc.add_argument("--method", choices=["dino", "clip", "both"], default="dino")
+    rc.add_argument("--refine", choices=["none", "sift"], default="sift")
+    rc.add_argument("--refine-top", type=int, default=30)
+    rc.add_argument("--min-inliers", type=int, default=15)
+    rc.add_argument("--out", required=True)
+    rc.add_argument("--proxy", default=argparse.SUPPRESS)
+    rc.add_argument("--cache", type=Path, default=argparse.SUPPRESS)
+
+    rg = sub.add_parser("rings", help="rank the panoramas around a point ring by ring and stop at the first ring with a match")
+    rg.add_argument("--query", required=True)
+    rg.add_argument("--center", required=True, help="lat,lon: the geocoded address, the press article's street, …")
+    rg.add_argument("--radii", default="300,600,1200,2400", help="outer radius of each ring, m")
+    rg.add_argument("--spacing", type=float, default=25, help="keep one panorama per this many metres (gsv.py cover)")
+    rg.add_argument("--headings", default="0,90,180,270")
+    rg.add_argument("--render", choices=["baidu", "gsv"], default="gsv")
+    rg.add_argument("--pitch", type=float, default=0)
+    rg.add_argument("--fov", type=float, default=100)
+    rg.add_argument("--max-candidates", type=int, default=400)
+    rg.add_argument("--keep", type=int, default=80)
+    rg.add_argument("--method", choices=["dino", "clip", "both"], default="dino")
+    rg.add_argument("--refine-top", type=int, default=30)
+    rg.add_argument("--min-inliers", type=int, default=15)
+    rg.add_argument("--top", type=int, default=10)
+    rg.add_argument("--out", required=True, help="summary JSON; per ring: <out>.ringN.index.json, .ringN.json, .ringN.jpg")
+    rg.add_argument("--proxy", default=argparse.SUPPRESS)
+    rg.add_argument("--cache", type=Path, default=argparse.SUPPRESS)
+
     i = sub.add_parser("index")
     i.add_argument("--images", required=True)
     i.add_argument("--method", choices=["dino", "clip"], default="dino")
@@ -430,6 +650,10 @@ def main() -> None:
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     if args.cmd == "rank":
         cmd_rank(args)
+    elif args.cmd == "recall":
+        cmd_recall(args)
+    elif args.cmd == "rings":
+        cmd_rings(args)
     else:
         cmd_index(args)
 

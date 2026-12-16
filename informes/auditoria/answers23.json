@@ -1,0 +1,168 @@
+{
+  "t01": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t02": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t03": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t04": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t05": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t06": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t07": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t08": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t09": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t10": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t11": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t12": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t13": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t14": {
+    "lat": 43.11219,
+    "lon": 12.38894,
+    "confidence": "media",
+    "radius_m": 50
+  },
+  "t15": {
+    "lat": null,
+    "lon": null,
+    "confidence": "sin ubicar",
+    "search_bbox": [
+      -90,
+      -180,
+      90,
+      180
+    ]
+  },
+  "t16": {
+    "lat": 41.50344,
+    "lon": -5.74551,
+    "confidence": "media",
+    "radius_m": 50
+  }
+}

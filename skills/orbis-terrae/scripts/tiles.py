@@ -23,7 +23,8 @@ Examples:
 from __future__ import annotations
 
 import argparse
-from _net import curl_args, PROXY_HELP
+from _image import check_raster
+from _net import warn_stale, curl_args, PROXY_HELP
 import json
 import os
 import re
@@ -50,6 +51,7 @@ def _get(url: str, path: Path, proxy: str | None) -> bool:
     """Download one tile into the cache. The file appears at `path` only after a complete, successful (HTTP 2xx) download:
     a timed-out transfer or an HTTP error page used to be left at `path` and then served from the cache forever."""
     if path.exists() and path.stat().st_size > 1000:
+        warn_stale(path)
         return True
     tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.part")   # unique per thread: fetch runs 16 workers
     cmd = ["curl", "-q", "-s", "-f", "-m", "60", "-o", str(tmp), url]
@@ -64,8 +66,21 @@ def _get(url: str, path: Path, proxy: str | None) -> bool:
         tmp.unlink(missing_ok=True)
 
 
+def _paste_tile(image: Image.Image, path: Path, offset: tuple[int, int]) -> bool:
+    try:
+        with Image.open(path) as part:
+            check_raster(part, (256, 256))
+            image.paste(part, offset)
+        return True
+    except (OSError, ValueError):
+        path.unlink(missing_ok=True)
+        return False
+
+
 def fetch(center: tuple[float, float], zoom: int, radius: int, out: Path, source: str,
           proxy: str | None, cache: Path) -> dict:
+    if not (-85.05112878 < center[0] < 85.05112878 and -180 <= center[1] <= 180):
+        raise ValueError("Center outside Web Mercator. Use latitude within ±85.051° and longitude within ±180°.")
     cache.mkdir(parents=True, exist_ok=True)
     gx, gy = geo.ll2px(zoom, *center)
     cx, cy = int(gx // 256), int(gy // 256)
@@ -84,21 +99,22 @@ def fetch(center: tuple[float, float], zoom: int, radius: int, out: Path, source
         return t, p, ok
 
     img = Image.new("RGB", (256 * len(xs), 256 * len(ys)), "black")
-    failed = 0
+    failed = outside = 0
     with ThreadPoolExecutor(16) as ex:
         for (x, y), p, ok in ex.map(job, jobs):
             if ok is None:
+                outside += 1
                 continue
             if not ok:
                 failed += 1
                 continue
-            try:
-                img.paste(Image.open(p), ((x - xs[0]) * 256, (y - ys[0]) * 256))
-            except Exception:
+            if not _paste_tile(img, p, ((x - xs[0]) * 256, (y - ys[0]) * 256)):
                 failed += 1
+    if outside:
+        print(f"Warning: {outside} tile(s) outside Web Mercator. Black padding is not imagery.", file=sys.stderr)
     img.save(out, quality=90)
     meta = {"zoom": zoom, "origin_tile": [xs[0], ys[0]], "center": list(center), "source": source,
-            "size": list(img.size), "m_per_px": geo.meters_per_px(zoom, center[0]), "failed_tiles": failed}
+            "size": list(img.size), "m_per_px": geo.meters_per_px(zoom, center[0]), "failed_tiles": failed, "outside_tiles": outside}
     out.with_suffix(".json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta
 
@@ -113,10 +129,15 @@ class Mosaic:
 
     def to_px(self, lat: float, lon: float) -> tuple[float, float]:
         x, y = geo.ll2px(self.z, lat, lon)
+        world = 256 * 2 ** self.z
+        width = getattr(self, "meta", {}).get("size", [0])[0]
+        if self.ox < 0 or self.ox * 256 + width > world:
+            centre = self.ox * 256 + width / 2
+            x += round((centre - x) / world) * world
         return x - self.ox * 256, y - self.oy * 256
 
     def to_ll(self, x: float, y: float) -> tuple[float, float]:
-        return geo.px2ll(self.z, x + self.ox * 256, y + self.oy * 256)
+        return geo.px2ll(self.z, (x + self.ox * 256) % (256 * 2 ** self.z), y + self.oy * 256)
 
 
 PALETTE = ["yellow", "cyan", "magenta", "lime", "orange", "white", "red", "deepskyblue"]
@@ -190,7 +211,7 @@ def grid_points(bbox: str, zoom: int, size: int, step: float | None) -> dict:
     """Tile s,w,n,e into grid points; default spacing = 90% of the width each cell covers."""
     import math
 
-    s, w, n, e = (float(v) for v in bbox.split(","))
+    s, w, n, e = geo.grid_bounds(map(float, bbox.split(",")))
     mpp = 156543.03392 * math.cos(math.radians((s + n) / 2)) / 2 ** zoom
     step = step or size * mpp * 0.9
     dlat, dlon = step / 110574, step / (111320 * math.cos(math.radians((s + n) / 2)))
@@ -203,7 +224,7 @@ def grid_points(bbox: str, zoom: int, size: int, step: float | None) -> dict:
         lat = n - dlat * (r + 0.5) if nr > 1 else (s + n) / 2
         for c in range(nc):
             lon = w + dlon * (c + 0.5) if nc > 1 else (w + e) / 2
-            pts[f"r{r:02d}c{c:02d}"] = [round(lat, 6), round(lon, 6)]
+            pts[f"r{r:02d}c{c:02d}"] = [round(lat, 6), round((lon + 180) % 360 - 180, 6)]
     return pts
 
 
@@ -221,15 +242,24 @@ def sheet(points: dict, zoom: int, size: int, cols: int, out: Path, source: str,
         for k, (name, ll) in enumerate(chunk):
             gx, gy = geo.ll2px(zoom, ll[0], ll[1])
             x0, y0 = gx - size / 2, gy - size / 2
+            loaded = failed = 0
             tile = Image.new("RGB", (size, size), "gray")
-            for tx in range(int(x0 // 256), int((x0 + size) // 256) + 1):
-                for ty in range(int(y0 // 256), int((y0 + size) // 256) + 1):
-                    p = cache / f"{source}_{zoom}_{tx}_{ty}.jpg"
-                    if _get(SOURCES[source].format(x=tx, y=ty, z=zoom), p, proxy):
-                        try:
-                            tile.paste(Image.open(p), (int(tx * 256 - x0), int(ty * 256 - y0)))
-                        except Exception:  # noqa: BLE001
-                            pass
+            for tx in range(int(x0 // 256), int((x0 + size - 1) // 256) + 1):
+                for ty in range(int(y0 // 256), int((y0 + size - 1) // 256) + 1):
+                    if not 0 <= ty < 2 ** zoom:
+                        failed += 1
+                        continue
+                    column = tx % (2 ** zoom)
+                    p = cache / f"{source}_{zoom}_{column}_{ty}.jpg"
+                    if (_get(SOURCES[source].format(x=column, y=ty, z=zoom), p, proxy)
+                            and _paste_tile(tile, p, (int(tx * 256 - x0), int(ty * 256 - y0)))):
+                        loaded += 1
+                    else:
+                        failed += 1
+            if not loaded:
+                raise RuntimeError(f"No satellite imagery for {name}")
+            if failed:
+                print(f"Warning: {name} has {failed}/{loaded + failed} missing tiles. Gray gaps are not imagery.", file=sys.stderr)
             cx, cy = (k % cols) * size, (k // cols) * size
             S.paste(tile, (cx, cy))
             c = size / 2
@@ -316,6 +346,12 @@ def main() -> None:
         lat, lon = map(float, args.center.split(","))
         meta = fetch((lat, lon), args.zoom, args.radius, args.out, args.source, args.proxy, args.cache)
         print(json.dumps(meta))
+        total = (2 * args.radius + 1) ** 2 - meta.get("outside_tiles", 0)
+        if meta["failed_tiles"] >= total:                # every tile failed: the saved image is one flat colour, not imagery
+            sys.exit(f"error: all {total} tile(s) failed to download from '{args.source}' (no network, DNS or blocked source): "
+                     f"{args.out} is a blank placeholder, not satellite imagery. Check `doctor.py --network` before using it")
+        if meta["failed_tiles"]:
+            print(f"warning: {meta['failed_tiles']} of {total} tile(s) failed; the missing ones are black in {args.out}", file=sys.stderr)
     elif args.cmd == "mark":
         if not (args.points or args.geojson or args.sector):
             ap.error("mark needs at least one of --points, --geojson, --sector")

@@ -1,0 +1,22 @@
+t08	mountain	unlocated	None	None
+t07	mountain	unlocated	None	None
+t03	closed	unlocated	None	None
+t02	closed	unlocated	None	None
+t14	city	hit	15	media
+t01	closed	unlocated	None	None
+t09	mountain	unlocated	None	None
+t11	city	unlocated	None	None
+t05	closed	unlocated	None	None
+t13	city	unlocated	None	None
+t15	city	unlocated	None	None
+t16	city	hit	12	media
+t12	city	unlocated	None	None
+t04	closed	unlocated	None	None
+t10	mountain	unlocated	None	None
+t06	closed	unlocated	None	None
+
+calibration (confidence -> hit rate):
+  alta: 0/0
+  media: 2/2 = 100%
+  baja: 0/0
+confidently wrong ('alta' and wrong): 0  <- the number that must be 0

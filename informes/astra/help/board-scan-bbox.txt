@@ -1,0 +1,8 @@
+usage: board.py scan-bbox [-h] --bbox BBOX name
+
+positional arguments:
+  name
+
+options:
+  -h, --help   show this help message and exit
+  --bbox BBOX

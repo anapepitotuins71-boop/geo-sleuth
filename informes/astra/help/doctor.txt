@@ -1,0 +1,17 @@
+usage: doctor.py [-h] [--network] [--proxy PROXY] [--json]
+
+Check orbis-terrae setup without uploading photos or downloading ML models.
+
+  uv run scripts/doctor.py                   local tools, data, browser, writable directory
+  uv run scripts/doctor.py --network         also probe public service endpoints
+  uv run scripts/doctor.py --json            machine-readable results on stdout
+
+uv may install this script's Playwright dependency on first use. Network probes only
+check reachability, not image uploads, API stability, coverage, or model inference.
+Exit codes: 0 = no failed checks (warnings may remain); 1 = at least one failed check.
+
+options:
+  -h, --help     show this help message and exit
+  --network      probe public endpoints without uploading photos
+  --proxy PROXY  proxy URL or 'direct'
+  --json         print JSON for issue reports or automation

@@ -1,0 +1,388 @@
+[PASS] Python: 3.13.16
+[PASS] uv: Available.
+[PASS] curl: Available.
+[PASS] Working directory: Writable; reports and .geo-cache can be created here.
+[PASS] Global lookup tables: All 4 tables are readable.
+[PASS] Region pack ar: Argentina: lookups plate, area-code, postal-code.
+[PASS] Region pack au: Australia: lookups area-code, postal-code.
+[PASS] Region pack br: Brazil: lookups plate, area-code, postal-code.
+[PASS] Region pack ca: Canada: lookups area-code, postal-code.
+[PASS] Region pack cn: China (mainland): lookups plate, area-code.
+[PASS] Region pack de: Germany: lookups plate, area-code, postal-code.
+[PASS] Region pack es: Spain: lookups plate, area-code, postal-code.
+[PASS] Region pack fr: France: lookups plate, area-code, postal-code.
+[PASS] Region pack gb: United Kingdom: lookups plate, area-code, postal-code.
+[PASS] Region pack id: Indonesia: lookups plate, area-code, postal-code.
+[PASS] Region pack il: Israel: lookups area-code.
+[PASS] Region pack in: India: lookups plate, area-code, postal-code.
+[PASS] Region pack it: Italy: lookups plate, area-code, postal-code.
+[PASS] Region pack jp: Japan: lookups none.
+[PASS] Region pack kg: Kyrgyzstan: lookups plate, plate-1994, area-code.
+[PASS] Region pack kr: South Korea: lookups area-code, plate.
+[PASS] Region pack kz: Kazakhstan: lookups plate, area-code.
+[PASS] Region pack lk: Sri Lanka: lookups area-code, plate.
+[PASS] Region pack mm: Myanmar: lookups none.
+[PASS] Region pack mx: Mexico: lookups area-code, postal-code.
+[PASS] Region pack nz: New Zealand: lookups none.
+[PASS] Region pack ph: Philippines: lookups plate, area-code.
+[PASS] Region pack pl: Poland: lookups plate, area-code, postal-code.
+[PASS] Region pack pt: Portugal: lookups none.
+[PASS] Region pack ru: Russia: lookups plate, area-code, postal-code.
+[PASS] Region pack th: Thailand: lookups area-code, postal-code.
+[PASS] Region pack tj: Tajikistan: lookups plate, plate-1996, area-code.
+[PASS] Region pack tm: Turkmenistan: lookups plate, area-code.
+[PASS] Region pack tr: Turkey: lookups plate, area-code.
+[PASS] Region pack ua: Ukraine: lookups plate, area-code, postal-code.
+[PASS] Region pack us: United States: lookups area-code, postal-code.
+[PASS] Region pack uz: Uzbekistan: lookups plate, plate-1998, area-code.
+[PASS] Region pack vn: Vietnam: lookups plate, area-code.
+[PASS] Region pack za: South Africa: lookups plate, area-code, postal-code.
+[PASS] Service connection: Using direct.
+[PASS] Reverse-search browser: Playwright Chromium launched successfully.
+[INFO] OCR: RapidOCR backend (Chinese and English).
+  Next: uv run ocr.py <photo> tests recognition; this check does not install or run OCR.
+[PASS] Tesseract OCR: Second OCR reader, languages: eng.
+[INFO] ML models: Not loaded. match.py and sat_scan.py download model weights on first use; allow time and disk space.
+[PASS] Baidu image search: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Baidu panoramas: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Yandex Images: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Google satellite tiles: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[WARN] Overpass: HTTP 502; server reached, but service access was not confirmed.
+  Next: Retry later or inspect the service in a browser. HTTP 403/429 may mean a challenge or rate limit.
+[PASS] Elevation tiles: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Hugging Face: HTTP 200; reachable (a live operation can still be blocked or rate-limited).
+[PASS] Google Street View: Panorama lookup returned a panorama at a covered test point.
+
+No failed checks. Review warnings before using optional features.
+doctor=0
+tests/test_audit.py
+................Nominatim did not return JSON (check service availability with doctor.py --network): {}
+...........
+----------------------------------------------------------------------
+Ran 27 tests in 1.208s
+
+OK
+WGS84 maxima (relative, degrees, relative) [0.00545349 0.1825931  0.00551345]
+Astral maxima [5.68434189e-14 4.26325641e-14]
+tests/test_board.py
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 19.809s
+
+OK
+tests/test_clues.py
+test_a_code_listed_only_with_sub_prefixes_alone_names_all_of_them (__main__.CallingCodes.test_a_code_listed_only_with_sub_prefixes_alone_names_all_of_them) ... ok
+test_written_forms_of_an_international_number (__main__.CallingCodes.test_written_forms_of_an_international_number) ... ok
+test_json_contract_for_a_bad_driving_side_value (__main__.Cli.test_json_contract_for_a_bad_driving_side_value) ... ok
+test_a_value_that_is_not_a_side_is_not_read_as_right (__main__.DrivingSide.test_a_value_that_is_not_a_side_is_not_read_as_right) ... ok
+test_country_form_is_unchanged (__main__.DrivingSide.test_country_form_is_unchanged) ... ok
+test_side_words_in_other_languages (__main__.DrivingSide.test_side_words_in_other_languages) ... ok
+test_continent_names_in_spanish_and_chinese (__main__.Territories.test_continent_names_in_spanish_and_chinese) ... ok
+test_north_america_includes_the_caribbean_and_northern_america (__main__.Territories.test_north_america_includes_the_caribbean_and_northern_america) ... ok
+test_subregion_still_filters (__main__.Territories.test_subregion_still_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.053s
+
+OK
+tests/test_gazetteer.py
+........Skipping Beni: its ISO 3166-2 code BO-B is not in QQ
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping 忻州市: CN admin table places it outside 内蒙古自治区
+.Skipping Outside: QQ admin table places it outside North
+..Skipping Outside: QQ admin table places it outside North
+.Skipping Across: its ISO 3166-2 code ZZ-1 is not in QQ
+.Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in GP
+Skipping Neighbour: its ISO 3166-2 code ZZ-1 is not in AX
+..............
+----------------------------------------------------------------------
+Ran 29 tests in 0.092s
+
+OK
+tests/test_geo.py
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+OK
+tests/test_gsv_sheet.py
+.note: --limit 5000 is more than one contact sheet can hold (a JPEG is at most 65500 px tall); using pages of 450
+.
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+/tmp/tmppgo89nqk/town.jpg
+tests/test_image.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 1.623s
+
+OK
+tests/test_intake_clues.py
+..................................................
+----------------------------------------------------------------------
+Ran 50 tests in 13.168s
+
+OK
+tests/test_match.py
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 3.241s
+
+OK
+tests/test_measure.py
+...................................
+----------------------------------------------------------------------
+Ran 35 tests in 8.928s
+
+OK
+tests/test_net.py
+.....Nominatim did not return JSON (check service availability with doctor.py --network): {"error": "rate limited"}
+360 Maps did not return JSON: [1, 2]
+....
+----------------------------------------------------------------------
+Ran 9 tests in 0.657s
+
+OK
+tests/test_osm.py
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK
+tests/test_pack_overlaps.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.253s
+
+OK
+tests/test_patterns.py
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 5.080s
+
+OK
+tests/test_pose.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.155s
+
+OK
+tests/test_regions.py
+test_a_hand_added_spelling_without_accents_receives_the_lookup (__main__.AdminNamesAndFormats.test_a_hand_added_spelling_without_accents_receives_the_lookup) ... ok
+test_a_value_in_another_format_says_what_the_table_takes (__main__.AdminNamesAndFormats.test_a_value_in_another_format_says_what_the_table_takes) ... ok
+test_an_alias_is_found_next_to_an_item_with_that_exact_name (__main__.AdminNamesAndFormats.test_an_alias_is_found_next_to_an_item_with_that_exact_name) ... ok
+test_case_and_accents_are_ignored_only_when_nothing_matches_exactly (__main__.AdminNamesAndFormats.test_case_and_accents_are_ignored_only_when_nothing_matches_exactly) ... ok
+test_chain_ends_whatever_the_item_order_and_on_bad_data (__main__.AdminNamesAndFormats.test_chain_ends_whatever_the_item_order_and_on_bad_data) ... ok
+test_chain_follows_each_items_own_parent (__main__.AdminNamesAndFormats.test_chain_follows_each_items_own_parent) ... ok
+test_cli_and_board_name_a_value_in_another_format (__main__.AdminNamesAndFormats.test_cli_and_board_name_a_value_in_another_format) ... ok
+test_drop_prefix_only_drops_a_written_international_prefix (__main__.AdminNamesAndFormats.test_drop_prefix_only_drops_a_written_international_prefix) ... ok
+test_exact_switch_gives_the_admin_lookup_as_it_was (__main__.AdminNamesAndFormats.test_exact_switch_gives_the_admin_lookup_as_it_was) ... ok
+test_folding_covers_dotless_i_and_suffixes_written_with_a_space (__main__.AdminNamesAndFormats.test_folding_covers_dotless_i_and_suffixes_written_with_a_space) ... ok
+test_lint_rejects_a_malformed_drop_prefix (__main__.AdminNamesAndFormats.test_lint_rejects_a_malformed_drop_prefix) ... ok
+test_bundled_packs_pass_lint (__main__.BundledPacks.test_bundled_packs_pass_lint) ... ok
+test_cn_lookups_keep_their_answers (__main__.BundledPacks.test_cn_lookups_keep_their_answers) ... ok
+test_country_without_that_table_is_unsupported (__main__.BundledPacks.test_country_without_that_table_is_unsupported) ... ok
+test_descriptions_are_not_places (__main__.BundledPacks.test_descriptions_are_not_places) ... ok
+test_foreign_plate_format_is_not_matched_against_cn (__main__.BundledPacks.test_foreign_plate_format_is_not_matched_against_cn) ... ok
+test_foreign_plate_format_reaches_the_agent_with_each_table_usage (__main__.BundledPacks.test_foreign_plate_format_reaches_the_agent_with_each_table_usage) ... ok
+test_malformed_optional_settings_do_not_break_other_packs (__main__.BundledPacks.test_malformed_optional_settings_do_not_break_other_packs) ... ok
+test_poi_default_sources_come_from_the_pack_that_claims_the_script (__main__.BundledPacks.test_poi_default_sources_come_from_the_pack_that_claims_the_script) ... ok
+test_same_name_districts_stay_apart (__main__.BundledPacks.test_same_name_districts_stay_apart) ... ok
+test_script_names_must_be_a_list_not_an_accidental_character_prefix_set (__main__.BundledPacks.test_script_names_must_be_a_list_not_an_accidental_character_prefix_set) ... ok
+test_unknown_country_is_unsupported_not_china (__main__.BundledPacks.test_unknown_country_is_unsupported_not_china) ... ok
+test_codes_listed_only_with_a_sub_prefix_are_found (__main__.CallingCodeSubOnlyKeys.test_codes_listed_only_with_a_sub_prefix_are_found) ... ok
+test_shared_codes_still_pick_the_area_code (__main__.CallingCodeSubOnlyKeys.test_shared_codes_still_pick_the_area_code) ... ok
+test_admin_alias_finds_the_table_name (__main__.FixturePack.test_admin_alias_finds_the_table_name) ... ok
+test_board_country_drives_apply_and_next (__main__.FixturePack.test_board_country_drives_apply_and_next) ... ok
+test_broken_pack_doesnt_break_other_countries (__main__.FixturePack.test_broken_pack_doesnt_break_other_countries) ... ok
+test_country_context_doesnt_overwrite_global_observations (__main__.FixturePack.test_country_context_doesnt_overwrite_global_observations) ... ok
+test_country_context_doesnt_stand_in_for_unknown_countries (__main__.FixturePack.test_country_context_doesnt_stand_in_for_unknown_countries) ... ok
+test_country_restricts (__main__.FixturePack.test_country_restricts) ... ok
+test_country_without_the_table_is_not_down_weighted (__main__.FixturePack.test_country_without_the_table_is_not_down_weighted) ... ok
+test_lint_rejects_code_merged_names_and_missing_sources (__main__.FixturePack.test_lint_rejects_code_merged_names_and_missing_sources) ... ok
+test_lint_reports_malformed_optional_manifest_settings (__main__.FixturePack.test_lint_reports_malformed_optional_manifest_settings) ... ok
+test_malformed_aliases_fail_lint_and_leave_lookups_working (__main__.FixturePack.test_malformed_aliases_fail_lint_and_leave_lookups_working) ... ok
+test_multi_place_key_gives_one_candidate_each (__main__.FixturePack.test_multi_place_key_gives_one_candidate_each) ... ok
+test_no_country_returns_every_country (__main__.FixturePack.test_no_country_returns_every_country) ... ok
+test_province_and_same_stem_city_are_two_places (__main__.FixturePack.test_province_and_same_stem_city_are_two_places) ... ok
+test_removing_the_pack_leaves_cn_unchanged (__main__.FixturePack.test_removing_the_pack_leaves_cn_unchanged) ... ok
+test_same_name_elsewhere_gets_its_own_candidate (__main__.FixturePack.test_same_name_elsewhere_gets_its_own_candidate) ... ok
+test_siblings_listed_by_children_are_down_weighted (__main__.FixturePack.test_siblings_listed_by_children_are_down_weighted) ... ok
+test_driving_side_of_split_countries (__main__.GlobalTables.test_driving_side_of_split_countries) ... ok
+test_foreign_tables_do_not_read_an_international_number (__main__.InternationalNumbers.test_foreign_tables_do_not_read_an_international_number) ... ok
+test_kazakh_number_written_with_plus_seven (__main__.InternationalNumbers.test_kazakh_number_written_with_plus_seven) ... ok
+test_own_international_forms_still_work (__main__.InternationalNumbers.test_own_international_forms_still_work) ... ok
+test_with_country_the_table_says_what_it_takes (__main__.InternationalNumbers.test_with_country_the_table_says_what_it_takes) ... ok
+test_a_kind_no_pack_declares_is_unsupported (__main__.MixedFormatPacks.test_a_kind_no_pack_declares_is_unsupported) ... ok
+test_matches_from_healthy_tables_survive_a_broken_one (__main__.MixedFormatPacks.test_matches_from_healthy_tables_survive_a_broken_one) ... ok
+test_no_table_could_search_the_value_is_an_error_not_a_format_verdict (__main__.MixedFormatPacks.test_no_table_could_search_the_value_is_an_error_not_a_format_verdict) ... ok
+test_poi_region_without_pack_keeps_the_country_filter (__main__.SameNamesAndPoi.test_poi_region_without_pack_keeps_the_country_filter) ... ok
+test_same_name_under_another_parent_is_kept (__main__.SameNamesAndPoi.test_same_name_under_another_parent_is_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 7.265s
+
+OK
+
+0 candidates with coordinates (WGS84):
+  None. Try another spelling (drop the "小区/花园" (compound/garden) suffix, add the district name), or use revimg.py --query to search the web for an address
+tests/test_runtime.py
+................................................................................No Overpass mirror returned a result, retrying in 15 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+No Overpass mirror returned a result, retrying in 30 s: overpass-api.de HTTP 406: Not Acceptable; overpass.private.coffee HTTP 500: Internal Server Error; maps.mail.ru HTTP 504: server too busy
+.Rechecking an old empty area cache against the mirrors
+./usr/lib/python3.14/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 504: 'Gateway Timeout'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+.Rechecking an old empty area cache against the mirrors
+Only https://overpass-api.de/api/interpreter answered, with an empty --area result; not confirmed by a second mirror, so not cached. Rerun later, or use --bbox, before treating it as "none".
+Rechecking an old empty area cache against the mirrors
+..............
+----------------------------------------------------------------------
+Ran 98 tests in 22.270s
+
+OK
+# Step 1 report: photo.jpg
+
+Total time 1s; per step: measure 0.2s, exif 0.2s, variants 0.2s, edges 0.9s, rev-baidu 0.0s, rev-yandex 0.0s
+
+Next: `board.py ingest /tmp/tmp1982d7iw/out/intake.json` records the 0 clues below on the board (and applies the lookups); then record what you see (`clue`), list the candidates in full first (`children`), then rank.
+
+-> /tmp/tmp1982d7iw/out/intake.md (read this)
+tests/test_season.py
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.541s
+
+OK
+tests/test_sun.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.223s
+
+OK
+tests/test_terrain.py
+..................../home/pepito/geo-sleuth/skills/orbis-terrae/scripts/terrain.py:500: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpd6bf1d8l/p.jpg'>
+  ifd = open_image(photo, load=False).getexif().get_ifd(0x8769)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 21 tests in 2.233s
+
+OK
+tests/test_tiles.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.188s
+
+OK
+✅ board                  OK       0.8  Created board.json
+✅ board-apply            OK       0.5  Created board.json
+✅ clues                  OK       0.1  [calling-code] +594 → 1 matches
+✅ regions                OK       0.7  ar  Argentina [community]  lookups: plate, area-code, postal-code  clue entries: 15
+✅ patterns               OK       0.6  wall-whitewashed-trim                weak   ES, GR, PT + also CY, MA, TN, IT
+✅ exif                   OK       1.5  {"file": "photo.jpg", "size": [1600, 1200]}
+✅ imgprep                OK       3.5  z.png
+✅ geo                    OK       0.5  bearing=71.8deg distance=71.3m
+✅ pose                   OK       9.9  {
+✅ pose-check             OK       0.4  here                     rms    0.0 px  Δchi2      0.0  robust Δchi2      0.0 (all_points)  heading   20.0  pi
+✅ sun-pos                OK       0.6  {"utc": "2025-06-21T10:00+00:00", "sun_azimuth": 110.16, "sun_elevation": 56.72, "shadow_len_per_1m": 0.656, "
+✅ sun-locate             OK       0.3  2025-06-21 17:54–18:12  sun azimuth 268.3°  elevation 39.8°  shadow bearing  88.3°  shadow ratio 1:1.20  eleva
+✅ sun-overlay            OK       1.4  sun at pixel (883, 52): inside the frame, +4° from the heading, elevation 20.2°
+✅ sun-reflect            OK       0.3  Sun azimuth 262.4°, elevation 46.2° (shadow bearing 82.4°)
+✅ season-table           OK       0.2  Latitude 41.6°: temperate band. Day 15 of each month, year 2025.
+✅ season-date            OK       0.3  Declination -12.9° (noon elevation 35.5° at latitude 41.6°), ±1°:
+✅ measure-survey         OK       2.2  FIRST MEASUREMENTS
+✅ measure-camheight      OK       0.3  wrote ch.png
+✅ measure-ground         OK       0.9  wrote ground.png and ground.json
+✅ measure-rings          OK       2.1  wrote rings.png
+✅ measure-depth          OK       2.0  wrote depth.png
+✅ measure-scale          OK       0.9  wrote scale.png
+✅ measure-range          OK       2.2  wrote range.png
+✅ measure-horizon        OK       0.4  wrote horizon.png
+✅ measure-horizon-find   OK       0.8  wrote hf.png
+✅ measure-vanishing      OK       0.7  wrote vp.png
+✅ measure-bearing        OK       0.9  wrote bearing.png
+✅ tiles                  OK       0.8  {"zoom": 17, "origin_tile": [64186, 49421], "center": [40.4168, -3.7038], "source": "google", "size": [768, 76
+✅ evidence               OK       1.6  {"zoom": 17, "origin_tile": [64186, 49421], "center": [40.4168, -3.7038], "source": "google", "size": [768, 76
+✅ terrain                OK      11.9  664 m
+✅ osm                    OK      41.4  177 results
+✅ gazetteer              OK      51.2  {"name": "Madrid", "name_en": "", "osm_id": 1413026, "names": ["Madrid"], "admin_level": 6, "bbox": [4.68014, 
+✅ poi                    OK      60.7  1 candidates with coordinates (WGS84):
+✅ gsv                    OK      50.7  {
+✅ doctor                 OK       1.8  passed on the 2nd try (1st: exit 1 in `uv run doctor.py --network`: [PASS] Google Street View: Panorama lookup
+✅ ocr                    OK      58.6  rapidocr+tesseract: 23 items, 54.0s (image 1200×1600)
+✅ intake                 OK      44.3  No clues in intake/intake.json: every clue has to come from looking at the image
+✅ sat-presets            OK      30.8  track:
+✅ revimg-query           OK       6.6  passed on the 2nd try (1st: exit 1 in `uv run revimg.py --query "plaza mayor madrid" --text-engines bingintl -
+✅ baidu-near             OK       3.3  {"id": "09002200122301041601221301C", "bdmc": [12959957.0, 4825499.0], "wgs": [39.90439484413449, 116.40736241
+🟡 start-revimg           START    0.1  usage: revimg.py [-h] --out-dir OUT_DIR [--engines ENGINES] [--query QUERY]
+🟡 start-sat_scan         START    0.2  usage: sat_scan.py [-h] {grid,points,presets} ...
+🟡 start-match            START   16.0  usage: match.py [-h] [--proxy PROXY] [--cache CACHE] {rank,recall,index} ...
+🟡 start-refresh          START    0.4  usage: refresh.py [-h] [--proxy PROXY] [--from-dir FROM_DIR] [table]
+✅ test_audit.py 27
+✅ test_board.py 45
+✅ test_clues.py 9
+✅ test_gazetteer.py 29
+✅ test_geo.py 12
+✅ test_gsv_sheet.py 2
+✅ test_image.py 7
+✅ test_intake_clues.py 50
+✅ test_match.py 13
+✅ test_measure.py 35
+✅ test_net.py 9
+✅ test_osm.py 11
+✅ test_pack_overlaps.py 1
+✅ test_patterns.py 37
+✅ test_pose.py 4
+✅ test_regions.py 50
+✅ test_runtime.py 98
+✅ test_season.py 18
+✅ test_sun.py 20
+✅ test_terrain.py 21
+✅ test_tiles.py 10
+
+wrote informes/astra/antes/INFORME-HERRAMIENTAS.md
+verify=0
+AR: ok
+AU: ok
+BR: ok
+CA: ok
+CN: ok
+DE: ok
+ES: ok
+FR: ok
+GB: ok
+ID: ok
+IL: ok
+IN: ok
+IT: ok
+JP: ok
+KG: ok
+KR: ok
+KZ: ok
+LK: ok
+MM: ok
+MX: ok
+NZ: ok
+PH: ok
+PL: ok
+PT: ok
+RU: ok
+TH: ok
+TJ: ok
+TM: ok
+TR: ok
+UA: ok
+US: ok
+UZ: ok
+VN: ok
+ZA: ok
+lint=0
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.833s
+
+OK
+packs=0
