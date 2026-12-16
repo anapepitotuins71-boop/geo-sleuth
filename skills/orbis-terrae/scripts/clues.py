@@ -113,7 +113,21 @@ def _country_en(name: str) -> str:
     for en, zh in en2zh.items():
         if zh == n:
             return en
+    # An ISO 3166 alpha-2 code ("us", "DE") names its own country; as a substring it used to hit another one
+    # ("us" → Australia, "de" → Bangladesh, "NL" → Finland's Åland).
+    iso = (_CN_NAMES.get("iso3166") or {}).get(n.upper()) if len(n) == 2 else None
+    if iso:
+        return iso[0]
     return n
+
+
+def _match_names(keys, en: str) -> list[str]:
+    """Table keys for a country name: exact (case-insensitive) first; substring only for names of 4+ characters,
+    so a short unknown token never lands on an unrelated country that happens to contain it."""
+    exact = [k for k in keys if k.lower() == en.lower()]
+    if exact or len(en) < 4:
+        return exact
+    return [k for k in keys if en.lower() in k.lower()]
 
 
 SIDE_WORDS = {"left": ("l", "left", "lht", "left-hand", "左", "靠左", "izquierda", "izq", "gauche", "esquerda", "links", "sinistra"),
@@ -131,11 +145,11 @@ def lookup_driving_side(value: str | None, country: str | None) -> dict:
     src, fetched = d["_meta"]["source"][0], d["_meta"]["fetched"]
     if country:
         en = _country_en(country)
-        hit = next(((k, v) for k, v in d.items() if k != "_meta" and k.lower() == en.lower()), None) or \
-            next(((k, v) for k, v in d.items() if k != "_meta" and en.lower() in k.lower()), None)
-        if not hit:
-            return _result("driving-side", country, [], src, fetched, "country name not in the table; try the English name")
-        k, v = hit
+        keys = _match_names([k for k in d if k != "_meta"], en)
+        if not keys:
+            return _result("driving-side", country, [], src, fetched, "country name not in the table; try the English name or the ISO code")
+        k = keys[0]
+        v = d[k]
         return _result("driving-side", country, [{"country": k, "side": v["side"], "note": v.get("note", "")}], src, fetched)
     side = _side(value)
     if not side:
@@ -152,7 +166,7 @@ def lookup_territories(value: str, continent: str | None) -> dict:
     d = load("territories")
     src, fetched = d["_meta"]["source"][0], d["_meta"]["fetched"]
     en = _country_en(value)
-    sovs = [k for k in d["by_sovereign"] if k.lower() == en.lower()] or [k for k in d["by_sovereign"] if en.lower() in k.lower()]
+    sovs = _match_names(d["by_sovereign"], en)
     if not sovs:
         return _result("territories", value, [], src, fetched, "sovereign state not in the table (or it has no territories); former colonies are not in this table")
     items = [it for k in sovs for it in d["by_sovereign"][k]]

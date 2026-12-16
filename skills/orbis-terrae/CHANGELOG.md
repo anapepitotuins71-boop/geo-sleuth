@@ -30,6 +30,7 @@ Judgment rules learnt on three street-view screenshots that resisted (u1, u2, u3
 - `match.py rings` default radii reach 2400 m (Zadar: the mural was 1485 m from the geocoded street).
 - `tools/make_blind_benchmark.py --grade` lists released city points apart ("released and wrong" must be 0); the generator prints why draws were dropped, per kind.
 - `geo.py frame --anchor` without `:px=` (or with a field that isn't `key=value`) is a usage error that says what is missing, instead of `KeyError: 'px'` (`tests/test_geo.py` `AnchorWithoutPixel`).
+- `clues.py lookup driving-side --country` / `territories`: an ISO 3166 code names its own country (`us` returned Australia/left, `de` Bangladesh, `NL` Finland's Åland by substring); names shorter than 4 characters match only exactly (`tests/test_clues.py` `CountryCodes`).
 
 ### Evidence and service integrity
 

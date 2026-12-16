@@ -83,6 +83,33 @@ class Territories(unittest.TestCase):
         self.assertNotIn("Saint Pierre and Miquelon", got)
 
 
+class CountryCodes(unittest.TestCase):
+    """An ISO 3166 code used to match by substring: "us" → Australia (left), "de" → Bangladesh, "NL" → Åland (Finland)."""
+
+    def test_iso_code_names_its_own_country_for_driving_side(self):
+        for code, country, side in (("us", "United States", "right"), ("DE", "Germany", "right"), ("jp", "Japan", "left"),
+                                    ("GB", "United Kingdom", "left"), ("es", "Spain", "right"), ("IN", "India", "left"),
+                                    ("ca", "Canada", "right"), ("it", "Italy", "right"), ("pt", "Portugal", "right"),
+                                    ("fr", "France", "right")):
+            with self.subTest(code=code):
+                m = clues.lookup_driving_side(None, code)["matches"]
+                self.assertEqual([(x["country"], x["side"]) for x in m], [(country, side)])
+
+    def test_iso_code_names_its_own_country_for_territories(self):
+        self.assertTrue(names(clues.lookup_territories("NL", None)))
+        self.assertNotIn("Åland", names(clues.lookup_territories("NL", None)))
+        self.assertTrue(names(clues.lookup_territories("dk", None)))
+        self.assertEqual(names(clues.lookup_territories("fr", None)), names(clues.lookup_territories("France", None)))
+
+    def test_short_unknown_name_is_not_matched_by_substring(self):
+        # "ri" is no country code: it must not land on "Puerto Rico"/"Central African Republic" by substring
+        self.assertEqual(clues.lookup_driving_side(None, "ri")["matches"], [])
+        self.assertEqual(clues.lookup_territories("ri", None)["matches"], [])
+
+    def test_long_partial_name_still_matches(self):
+        self.assertIn("Netherlands", {m["country"] for m in clues.lookup_driving_side(None, "netherlands")["matches"]})
+
+
 class Cli(unittest.TestCase):
     def test_json_contract_for_a_bad_driving_side_value(self):
         r = subprocess.run([sys.executable, str(SCRIPTS / "clues.py"), "lookup", "driving-side", "Japan", "--json"],
