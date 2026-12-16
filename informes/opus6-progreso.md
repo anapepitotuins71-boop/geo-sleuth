@@ -133,3 +133,71 @@ Minuto total = 47 + $(( ($(date +%s) - 1797349718) / 60 ))
 - Rango media 5/5. Sin puntos (kannada ilegible a esta resolución).
 - **Acumulado: 42 fotos** (tandas 1–9). Punto alta 3/3, rango media 36/36, rango baja 3/3. Alta equivocadas 0. Liberados 0.
 - Generador: tampoco gastan tirada los puntos de tierra sin panorama a ≤50 km (hasta 40 redibujos); test test_land_without_coverage_is_redrawn_within_one_draw. Tanda 11 (113) con este código y --avoid.
+
+## min 142 (tramo 2: 95) · signpost.py en vivo
+- Primera pasada en vivo (tanda 1 t03, ya contaminada; solo prueba de herramienta): 28 aldeas candidatas, pero **ninguna junto a Pouilly-sur-Loire**: Nominatim solo devolvió 4 de los ~11 'Pouilly-' de Francia. Fallo de generación de la herramienta, encontrado en vivo.
+- Arreglo: destinos desde **Photon** (komoot) + Nominatim, deduplicados por nombre y distancia <3 km. Photon devuelve los 11 (sur-Loire, lès-Feurs, sous-Charlieu, le-Monial, les-Nonains, sur-Meuse…). Test nuevo test_both_geocoders_are_asked (falla sin el cambio). Segunda pasada en vivo en curso (signpost3.log).
+
+## min 149 (tramo 2: 102) · Tanda 11 puntuada (informes/opus6/grade-tanda11.txt; congeladas en answers11_registradas.json)
+- 6/6 fotos con el código nuevo (narrow 2/2 en 34 tiradas, city en 3, mountain en 38). Clave: t01 Neuquén, t02 Java, t03 lago Toba (41 km del punto bloqueado), t04 Laos/NE Tailandia, t05 Ica (Perú: 'Aceros Arequipa' + móvil 9xx), t06 Cam Ranh (Vietnam: '74 LÊ DUẨN').
+- Rango media 4/4, baja 2/2. Sin puntos: 'Vietwin Solar' no está en OSM ni en la web; '74 Lê Duẩn' existe en decenas de ciudades (Nominatim sin número de casa en OSM). Generación de candidatos sin fuente.
+- **Acumulado: 48 fotos** (tandas 1–9 y 11). Punto alta 3/3, rango media 40/40, rango baja 5/5. Alta equivocadas 0. Liberados 0.
+- Tanda 12 (127) lanzada con --avoid; la 10 sigue con el código viejo.
+
+## min 152 (tramo 2: 105) · Tanda 10 puntuada (informes/opus6/grade-tanda10.txt; congeladas en answers10_registradas.json)
+- 4/6 fotos (código viejo; narrow 0/2). Clave: t01 Oklahoma, t02 Trelew (Chubut), t03 Tesino (Suiza), t04 León (España).
+- Rango media 4/4. Sin puntos.
+- **Acumulado: 52 fotos** (tandas 1–11). Punto alta 3/3, rango media 44/44, rango baja 5/5. Alta equivocadas 0. Liberados 0.
+
+## min 166 (tramo 2: 119) · Tests después y signpost
+- Batería definitiva informes/opus6/tests-despues.log: 27 archivos, todos OK, 0 fallos. Ninguno debilitado: test_board 47→54, test_match 15→17, tools/test_benchmark 17→30, nuevos test_poi (3) y test_signpost (4). (test_osint y el aumento de test_regions/test_runtime son de otras sesiones.)
+- signpost.py: si falla Overpass en un destino, sigue con los demás y sale con código 1 listando los no buscados (test test_one_failed_destination_does_not_drop_the_others). En vivo: la consulta de Pouilly-sur-Loire falló 3 veces → sin verificar si el pueblo real habría salido.
+- Paquetes de plataformas reconstruidos (tools/build_platform_packs.py, código 0). CHANGELOG +2 líneas.
+- Informe actualizado a 52 fotos. Tanda 12 (127) todavía generando.
+- Generador: `--kinds` (subconjunto de clases; test test_kinds_subset). Tanda 13 (131): --kinds city,mountain --per-kind 3, porque la 12 lleva 25 min sin una foto (las calles estrechas dependen de Overpass, saturado). tests-despues.log ampliado: test_benchmark 31 OK.
+
+## min 175 (tramo 2: 128) · Tanda 13 puntuada (informes/opus6/grade-tanda13.txt; congeladas en answers13_registradas.json)
+- 6/6 fotos (--kinds city,mountain, 7 y 8 tiradas). Clave: t01 Grand Junction (CO), t02 Swift Current (SK), t03 Puno (Perú; líder Bolivia, rango cubría Perú), t04 oeste de Mongolia, t05 Konya, t06 Volos.
+- Rango media 6/6. Sin puntos ('YAŞAR APT.' y el cartel de obra griego no nombran ciudad).
+- **Acumulado: 58 fotos** (tandas 1–11 y 13). Punto alta 3/3, rango media 50/50, rango baja 5/5. Alta equivocadas 0. Liberados 0.
+- Tanda 12 sigue atascada en 'narrow' (Overpass): pendiente. Tanda 14 (137, city+mountain) lanzada.
+
+## min 191 · Tanda 14 puntuada (informes/opus6/grade-tanda14.txt; congeladas en answers14_registradas.json)
+- 6/6 (city+mountain). Clave: t01 Aquisgrán, t02 Columbia Británica, t03 Bahía (Ipiranga: líder sur de Brasil, el rango cubría todo Brasil), t04 Apurímac (Perú), t05 Sinaloa (México; 'baja' continental), t06 Lincoln (NE).
+- Rango media 5/5, baja 1/1. Sin puntos.
+- **Acumulado: 64 fotos** (tandas 1–11, 13, 14). Punto alta 3/3, rango media 55/55, rango baja 6/6. Alta equivocadas 0. Liberados 0.
+
+## min 192 · Tanda 12 puntuada (informes/opus6/grade-tanda12.txt; congeladas en answers12_registradas.json)
+- 6/6 (terminó al fin: narrow 2/2 en 55 tiradas). Clave: t01 Sajalín, t02 Java oriental, t03 altiplano boliviano (Oruro), t04 Chile (Illapel/Coquimbo), t05 Michoacán ('baja' continental), t06 Aysén (Chile).
+- Rango media 5/5, baja 1/1. Sin puntos.
+- **Acumulado: 70 fotos** (tandas 1–14). Punto alta 3/3, rango media 60/60, rango baja 7/7. Alta equivocadas 0. Liberados 0.
+- Tanda 15 (139, city+mountain) lanzada; si no llega a resolverse antes del minuto 215, queda pendiente.
+
+## min 202 (fin del tramo 2) · Tanda 15 puntuada (informes/opus6/grade-tanda15.txt; congeladas en answers15_registradas.json)
+- 6/6 (city+mountain). Clave: t01 **Bahía/Piauí, Brasil** (líder México; rango 'baja' latinoamericano lo cubría; punto bloqueado a 5252 km), t02 Michigan, t03 Ayacucho/Ica (Perú), t04 Arequipa (Perú), t05 Saskatchewan (sureste), t06 Nuevo México (líder Grandes Llanuras; rango cubría).
+- Rango media 5/5, baja 1/1. Sin puntos.
+- **Acumulado final: 76 fotos** (tandas 1–15). Punto alta 3/3, rango media 65/65, rango baja 8/8. Alta equivocadas 0. Liberados por la regla 0.
+
+## TRAMO 3 · 2026-12-16T13:28:33Z
+REANUDA3=1797427713 (la máquina se reinició otra vez entre tramos; el tramo 2 cerró en el minuto total 202). Minuto total = 202 + $(( ($(date +%s) - 1797427713) / 60 )). Objetivo: llegar a 240 con la Fase D (informe, tests, cierre).
+
+## min 206 · Tramo 3
+- Informe actualizado a 76 fotos: criterio (e) **no se cumple en proporción** (3/76 = 3,9 % frente a 1/24 = 4,2 %; sí en número, 3 frente a 1). Añadida la tabla de las 12 fotos con texto y el eslabón donde se rompió cada una (6 de 9 fallos: el negocio no está en ninguna fuente).
+- Tras el reinicio, mis tests siguen OK: test_board 54, test_match 17, test_poi 3, test_signpost 4, test_benchmark 31.
+- Tanda 16 (149, tres clases, --avoid) generándose.
+
+## min 230 · Fase D
+- Pasada final de tests (tests-despues.log, sección 'pasada final, tramo 3'): 28 archivos, todos OK.
+- **signpost.py verificado en vivo**: con Overpass respondiendo, el anillo de Pouilly-sur-Loire da 199 aldeas y el sitio real de la tanda 1 t03 está a **103 m de Les Bertins**. Con `--road '^D ?2[0-9]$'` quedaba fuera porque la carretera es la **D 38** (y la N 151): mi lectura 'D 2x' estaba mal. Regla en judgment.md + CHANGELOG. Sin hacer: el ranking de las 199 aldeas.
+- Informe completo: informes/opus6-informe.md (76 fotos; criterio (e) no se cumple en proporción).
+- **Pendiente al cerrar**: la tanda 16 sigue generándose (1 foto; atascada en calles estrechas con Overpass). Comando: `uv run tools/make_blind_benchmark.py --per-kind 2 --seed 149 --max-tries 120 --out casos/opus6/tanda16 --key ~/.cache/opus6/key16.json --avoid ~/.cache/opus6/key*.json`. Al terminar: casos/opus6/tools/setup.sh casos/opus6/tanda16, resolver, congelar answers16_registradas.json y --grade.
+
+## CIERRE · 2026-12-16T14:06:55Z
+- Minuto total = 47 (tramo 1) + 155 (tramo 2: REANUDA 1797349718 → minuto 202) + 38 (tramo 3: REANUDA3 1797427713) = **240**.
+- Resultado: 76 fotos nuevas en 15 tandas. Punto alta 3/3 (0, 1 y 0 m), rango media 65/65, rango baja 8/8. Alta equivocadas 0. Puntos liberados por la regla 0 (desarrollo 1/23, correcto). u1 resuelto (alta, check pass).
+- Criterio (e) no se cumple en proporción: 3/76 = 3,9 % frente a 1/24 = 4,2 %.
+- Pendiente con comando: tanda 16 (ver la entrada anterior), sigue en marcha con 1 foto. Ranking de las 199 aldeas de signpost para tanda 1 t03.
+- Sin commit ni push.
+
+## Después del cierre (2026-12-16T14:41:02Z)
+- La tanda 16 terminó de generarse después del minuto 240: 5 fotos en casos/opus6/tanda16, clave en ~/.cache/opus6/key16.json. **Sin abrir ni resolver**; no cuenta en el informe. Siguiente paso: casos/opus6/tools/setup.sh casos/opus6/tanda16, resolver, congelar answers16_registradas.json y --grade.

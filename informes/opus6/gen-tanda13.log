@@ -1,0 +1,7 @@
+city: 3/3 after 7 draws
+  city rejected: 3 x seed: no OSM place node near the panorama (or Overpass failed)
+  city rejected: 1 x no panorama near the seed
+mountain: 3/3 after 8 draws
+  mountain rejected: 4 x seed: relief below --min-relief at the panorama
+  mountain rejected: 1 x terrain too low in the view (DEM horizon)
+built 6 tests in casos/opus6/tanda13; answer key in /home/pepito/.cache/opus6/key13.json (do not put it in the repo)

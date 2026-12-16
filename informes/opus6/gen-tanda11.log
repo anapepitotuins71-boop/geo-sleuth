@@ -1,1 +1,13 @@
 narrow: final render failed for an accepted draw
+narrow: 2/2 after 34 draws
+  narrow rejected: 22 x seed: no OSM place node near the panorama (or Overpass failed)
+  narrow rejected: 16 x pixel class check failed at every heading
+  narrow rejected: 7 x no panorama near the seed
+  narrow rejected: 3 x OSM buildings unknown (Overpass failed)
+city: 2/2 after 3 draws
+  city rejected: 1 x pixel class check failed at every heading
+mountain: 2/2 after 38 draws
+  mountain rejected: 32 x seed: relief below --min-relief at the panorama
+  mountain rejected: 3 x pixel class check failed at every heading
+  mountain rejected: 1 x terrain too low in the view (DEM horizon)
+built 6 tests in casos/opus6/tanda11; answer key in /home/pepito/.cache/opus6/key11.json (do not put it in the repo)
