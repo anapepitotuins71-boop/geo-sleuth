@@ -306,12 +306,21 @@ def _draw(mosaic: Path, pts, step, out: Path) -> None:
     print(f"map -> {out}")
 
 
+def _day_steps(day: date, tz, step_min: int):
+    """Every step_min minutes of one local day, as real instants labelled in local time. Stepping the wall clock scanned
+    02:xx and 03:xx as the same instant on a spring-forward day and skipped an hour on a fall-back day."""
+    t = datetime(day.year, day.month, day.day, tzinfo=tz).astimezone(timezone.utc)
+    nxt = day + timedelta(days=1)
+    end = datetime(nxt.year, nxt.month, nxt.day, tzinfo=tz).astimezone(timezone.utc)
+    while t < end:
+        yield t.astimezone(tz)
+        t += timedelta(minutes=step_min)
+
+
 def _scan_day(lat, lon, day: date, tz: ZoneInfo, tel, tol, taz, az_tol, step_min: int):
     """Returns the matching time windows in this day [(start, end, midpoint azimuth, midpoint elevation angle)]."""
-    start = datetime(day.year, day.month, day.day, tzinfo=tz)
     wins, cur = [], None
-    for i in range(0, 24 * 60, step_min):
-        lt = start + timedelta(minutes=i)
+    for lt in _day_steps(day, tz, step_min):
         az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
         ok = el > 0 and (tel is None or abs(el - tel) <= tol) and (taz is None or (el < ZENITH_LIMIT and _ang_diff(az, taz) <= az_tol))
         if ok:
@@ -430,10 +439,8 @@ def cmd_street(args) -> None:
     lat, lon = args.at
     tel = _target_elev(args)
     day = date.fromisoformat(args.date)
-    start = datetime(day.year, day.month, day.day, tzinfo=tz)
     rows = []
-    for i in range(0, 24 * 60, args.step_min):
-        lt = start + timedelta(minutes=i)
+    for lt in _day_steps(day, tz, args.step_min):
         az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
         if not 2 < el < ZENITH_LIMIT or (tel is not None and abs(el - tel) > args.tol):
             continue
@@ -492,6 +499,9 @@ def cmd_compass(args) -> None:
         a, b = date(2025, 1, 1), date(2025, 12, 31)
         print("No date given: computing over the whole year. Posting time is not capture time; when phenology, clothing or snow can pin down the season, narrow it with --dates")
     groups: dict[str, list[float]] = {}
+    if args.elev and ":" not in args.elev:
+        sys.exit(f"--elev {args.elev}: give the sun elevation as a range lo:hi (e.g. {args.elev}:{args.elev}), "
+                 "read from how high the sun stands above the horizon")
     lo_el, hi_el = (float(x) for x in args.elev.split(":")) if args.elev else (None, None)
     dropped: list[date] = []
     d = a
@@ -507,9 +517,7 @@ def cmd_compass(args) -> None:
             elif lo_el is not None:
                 dropped.append(d)
         else:
-            start = datetime(d.year, d.month, d.day, tzinfo=tz)
-            for i in range(0, 24 * 60, 4):
-                lt = start + timedelta(minutes=i)
+            for lt in _day_steps(d, tz, 4):
                 az, el = sun_position(lat, lon, lt.astimezone(timezone.utc))
                 if (0 < el <= args.elev_max) if lo_el is None else (lo_el <= el <= hi_el):
                     if el >= ZENITH_LIMIT:
@@ -531,7 +539,7 @@ def cmd_compass(args) -> None:
     if not groups:
         print("No matching sun position on these dates (sun below the horizon, or --elev / --elev-max too narrow)")
         return
-    h0, h1 = (float(x) for x in args.hfov.split(":"))
+    h0, h1 = (float(x) for x in (args.hfov.split(":") if ":" in args.hfov else (args.hfov, args.hfov)))   # one value = a known FOV
     xs = [float(v) for s in (args.x or []) for v in s.split(",")]
     for name, azs in groups.items():
         lo, hi = _arc(azs)

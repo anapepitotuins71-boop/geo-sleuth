@@ -86,6 +86,64 @@ class StreetHalves(unittest.TestCase):
             self.assertEqual(half, "morning" if float(az) < 180 else "afternoon", (half, az))
 
 
+class ClockChangeDays(unittest.TestCase):
+    """when/street stepped the local wall clock: on a spring-forward day 02:xx and 03:xx were the same instant, on a
+    fall-back day one real hour was never scanned (KNOWN_LIMITS §3.5)."""
+
+    def _instants(self, fn, day: str, step: int = 30) -> list:
+        seen = []
+
+        def fake(lat, lon, t, *a, **k):
+            seen.append(t)
+            return 180.0, 45.0
+        with unittest.mock.patch.object(sun, "sun_position", fake), contextlib.redirect_stdout(io.StringIO()):
+            fn(day, step)
+        return seen
+
+    def _scan(self, day, step):
+        from datetime import date
+        from zoneinfo import ZoneInfo
+        sun._scan_day(40.4, -3.7, date.fromisoformat(day), ZoneInfo("Europe/Madrid"), None, 3.0, None, 10.0, step)
+
+    def _street(self, day, step):
+        sun.cmd_street(argparse.Namespace(at=(40.4, -3.7), tz="Europe/Madrid", date=day, shadow_rel=90.0, both=False,
+                                          elev=None, ratio=None, tol=3.0, step_min=step))
+
+    def test_every_instant_is_scanned_once(self):
+        from datetime import timedelta
+        for fn in (self._scan, self._street):
+            for day, hours in (("2025-03-30", 23), ("2025-10-26", 25), ("2025-06-15", 24)):
+                with self.subTest(fn=fn.__name__, day=day):
+                    ts = self._instants(fn, day)
+                    self.assertEqual(len(ts), len(set(ts)), "the same instant scanned twice")
+                    self.assertTrue(all(b - a == timedelta(minutes=30) for a, b in zip(ts, ts[1:])), "an hour skipped or repeated")
+                    self.assertEqual(len(ts), hours * 2)
+
+    def test_labels_are_the_real_local_time(self):
+        from datetime import date
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Europe/Madrid")
+        with unittest.mock.patch.object(sun, "sun_position", lambda *a, **k: (180.0, 45.0)):
+            (s, e, _, _), = sun._scan_day(40.4, -3.7, date(2025, 3, 30), tz, None, 3.0, None, 10.0, 60)
+        self.assertEqual((s.strftime("%H:%M"), e.strftime("%H:%M")), ("00:00", "23:00"))
+        self.assertEqual(s.utcoffset().total_seconds(), 3600)
+        self.assertEqual(e.utcoffset().total_seconds(), 7200)
+
+
+class CompassScalarArgs(unittest.TestCase):
+    def test_single_hfov_is_a_fixed_field_of_view(self):
+        self.assertEqual(_compass(hfov="60"), _compass(hfov="60:60"))
+
+    def test_single_elev_says_it_needs_a_range(self):
+        with self.assertRaises(SystemExit) as cm:
+            _compass(elev="10")
+        self.assertIn("lo:hi", str(cm.exception.code))
+
+    def test_time_with_utc_offset_is_accepted(self):
+        out = _compass(at=(40.4, -3.7), tz=None, dates="2025-03-10:2025-03-20", time="2025-03-14T18:30+01:00")
+        self.assertIn("camera heading", out)
+
+
 class ExifTimeInput(unittest.TestCase):
     def test_exif_datetime_with_colons_in_the_date_is_accepted(self):
         # exif.py prints DateTimeOriginal as "2024:06:06 15:39:00"; its docstring says it can be fed to sun.py
