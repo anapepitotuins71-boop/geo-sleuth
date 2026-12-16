@@ -422,7 +422,8 @@ def make(args):
         prev.pop("_meta", None)
         used["panos"] |= {v["pano"] for v in prev.values() if v.get("pano")}
         used["points"] += [v["wgs"] for v in prev.values() if v.get("wgs")]
-    for kind in KINDS:
+    kinds = [k for k in (getattr(args, "kinds", None) or ",".join(KINDS)).split(",") if k in KINDS]
+    for kind in kinds:
         got = tries = 0
         while got < args.per_kind and tries < args.max_tries:
             tries += 1
@@ -464,8 +465,8 @@ def make(args):
     if bad:
         sys.exit("Leak check failed:\n  " + "\n  ".join(bad))
     print(f"built {len(key)} tests in {out}; answer key in {args.key} (do not put it in the repo)")
-    if len(key) != len(KINDS) * args.per_kind:
-        sys.exit(f"Incomplete benchmark: expected {len(KINDS) * args.per_kind}, got {len(key)}. Partial sample retained.")
+    if len(key) != len(kinds) * args.per_kind:
+        sys.exit(f"Incomplete benchmark: expected {len(kinds) * args.per_kind}, got {len(key)}. Partial sample retained.")
 
 
 def _in_box(pt, box):
@@ -532,6 +533,7 @@ def grade(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--per-kind", type=int, default=3)
+    ap.add_argument("--kinds", default=",".join(KINDS), help="comma-separated subset of narrow,city,mountain (narrow needs Overpass the most)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", default="casos/benchmark")
     ap.add_argument("--key", default="/tmp/benchmark_key.json")

@@ -321,6 +321,13 @@ class Build(unittest.TestCase):
             key = json.loads((Path(t) / "key.json").read_text())
             self.assertEqual([k for k in key if k != "_meta"], [])
 
+    def test_kinds_subset(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(benchmark, "REPO", Path("/nonexistent-repo")), \
+                patch.object(benchmark, "dhash", side_effect=lambda f: random.getrandbits(64)):
+            self.run_make(t, per_kind=1, kinds="city,mountain")
+            key = json.loads((Path(t) / "key.json").read_text())
+        self.assertEqual(sorted(v["kind"] for k, v in key.items() if k != "_meta"), ["city", "mountain"])
+
     def test_key_inside_the_repo_is_refused(self):
         with tempfile.TemporaryDirectory() as t:
             args = self.args(t, key=str(benchmark.REPO / "casos" / "key.json"))
