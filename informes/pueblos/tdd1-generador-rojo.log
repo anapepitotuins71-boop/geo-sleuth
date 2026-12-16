@@ -1,0 +1,140 @@
+Installed 2 packages in 115ms
+.narrow: 1/1 after 1 draws
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 1/1 after 1 draws
+mountain: 1/1 after 1 draws
+/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py:301: ResourceWarning: unclosed file <_io.BufferedReader name='/home/pepito/.hermes/cache/scratch/tmp2x0kmhgm/out/t02.jpg'>
+  sizes = {Image.open(f).size for f in (Path(t) / "out").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py:301: ResourceWarning: unclosed file <_io.BufferedReader name='/home/pepito/.hermes/cache/scratch/tmp2x0kmhgm/out/t01.jpg'>
+  sizes = {Image.open(f).size for f in (Path(t) / "out").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py:301: ResourceWarning: unclosed file <_io.BufferedReader name='/home/pepito/.hermes/cache/scratch/tmp2x0kmhgm/out/t03.jpg'>
+  sizes = {Image.open(f).size for f in (Path(t) / "out").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.narrow: 1/2 after 20 draws
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/2 after 20 draws
+mountain: 0/2 after 20 draws
+.narrow: 0/1 after 5 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/1 after 5 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 0/1 after 5 draws
+.narrow: 0/1 after 150 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/1 after 150 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 0/1 after 150 draws
+..city: 1/1 after 1 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 1/1 after 1 draws
+..narrow: 2/2 after 2 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 2/2 after 2 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 2/2 after 2 draws
+..narrow: 1/2 after 20 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/2 after 20 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 0/2 after 20 draws
+.....F.........FEEFEE.......
+======================================================================
+ERROR: test_rural_draw_keeps_the_road_panorama_when_no_town_is_near (__main__.Rural.test_rural_draw_keeps_the_road_panorama_when_no_town_is_near)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 531, in test_rural_draw_keeps_the_road_panorama_when_no_town_is_near
+    patch.object(benchmark, "settlement", settlement), patch.object(rng, "random", lambda: 0.9):
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'make_blind_benchmark' from '/home/pepito/geo-sleuth-pueblos/tools/make_blind_benchmark.py'> does not have the attribute 'settlement'
+
+======================================================================
+ERROR: test_rural_draw_rejects_a_town_and_an_unknown_answer (__main__.Rural.test_rural_draw_rejects_a_town_and_an_unknown_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 542, in test_rural_draw_rejects_a_town_and_an_unknown_answer
+    patch.object(benchmark, "settlement", lambda lat, lon, **k: reply):
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'make_blind_benchmark' from '/home/pepito/geo-sleuth-pueblos/tools/make_blind_benchmark.py'> does not have the attribute 'settlement'
+
+======================================================================
+ERROR: test_rural_village_draw_goes_to_a_village_or_hamlet_node (__main__.Rural.test_rural_village_draw_goes_to_a_village_or_hamlet_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 556, in test_rural_village_draw_goes_to_a_village_or_hamlet_node
+    patch.object(benchmark, "settlement", lambda lat, lon, **k: {"towns": 0, "buildings": 12}), \
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'make_blind_benchmark' from '/home/pepito/geo-sleuth-pueblos/tools/make_blind_benchmark.py'> does not have the attribute 'settlement'
+
+======================================================================
+ERROR: test_settlement_counts_towns_and_buildings (__main__.Rural.test_settlement_counts_towns_and_buildings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 568, in test_settlement_counts_towns_and_buildings
+    self.assertEqual(benchmark.settlement(10.0, 20.0), {"towns": 1, "buildings": 17})
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'make_blind_benchmark' has no attribute 'settlement'
+
+======================================================================
+FAIL: test_distance_bands_and_radius_coverage (__main__.GradeRadii.test_distance_bands_and_radius_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 593, in test_distance_bands_and_radius_coverage
+    self.assertIn("within 1 km: 1/4", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'within 1 km: 1/4' not found in "t01\trural\tunlocated\tNone\tNone\nt02\trural\tunlocated\tNone\tNone\nt03\trural\tunlocated\tNone\tNone\nt04\trural\tunlocated\tNone\tNone\n\ncalibration (confidence -> hit rate):\n  alta: 0/0\n  media: 0/0\n  baja: 0/0\nconfidently wrong ('alta' and wrong): 0  <- the number that must be 0\n"
+
+======================================================================
+FAIL: test_open_landscape_is_rural_and_a_closed_street_is_not (__main__.Rural.test_open_landscape_is_rural_and_a_closed_street_is_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 518, in test_open_landscape_is_rural_and_a_closed_street_is_not
+    self.assertTrue(benchmark.looks_like(land, "rural")[0])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_rural_is_a_kind_but_not_a_default_one (__main__.Rural.test_rural_is_a_kind_but_not_a_default_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py", line 510, in test_rural_is_a_kind_but_not_a_default_one
+    self.assertIn("rural", benchmark.KINDS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'rural' not found in ('narrow', 'city', 'mountain')
+
+----------------------------------------------------------------------
+Ran 38 tests in 102.689s
+
+FAILED (failures=3, errors=4)
+built 3 tests in /home/pepito/.hermes/cache/scratch/tmp2x0kmhgm/out; answer key in /home/pepito/.hermes/cache/scratch/tmp2x0kmhgm/key.json (do not put it in the repo)
+built 1 tests in /home/pepito/.hermes/cache/scratch/tmp65qwssee/out; answer key in /home/pepito/.hermes/cache/scratch/tmp65qwssee/key.json (do not put it in the repo)
+built 0 tests in /home/pepito/.hermes/cache/scratch/tmpr63e_iqm/out; answer key in /home/pepito/.hermes/cache/scratch/tmpr63e_iqm/key.json (do not put it in the repo)
+built 2 tests in /home/pepito/.hermes/cache/scratch/tmps838u8cc/out; answer key in /home/pepito/.hermes/cache/scratch/tmps838u8cc/key.json (do not put it in the repo)
+built 6 tests in /home/pepito/.hermes/cache/scratch/tmpuf7nmsug/out; answer key in /home/pepito/.hermes/cache/scratch/tmpuf7nmsug/key.json (do not put it in the repo)
+built 1 tests in /home/pepito/.hermes/cache/scratch/tmpj2d1s7bd/out; answer key in /home/pepito/.hermes/cache/scratch/tmpj2d1s7bd/key.json (do not put it in the repo)

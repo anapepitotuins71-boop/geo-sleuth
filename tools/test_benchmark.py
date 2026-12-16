@@ -491,5 +491,113 @@ class GradeRanges(unittest.TestCase):
             self.assertIn("released and wrong: 1", out)
 
 
+def landscape(path, w=640, h=480, seed=0):
+    """Synthetic open rural view: sky over the top ~40 %, a low uneven treeline, then fields and a road."""
+    r = np.random.default_rng(seed)
+    a = np.zeros((h, w, 3), np.uint8)
+    a[:] = (150, 190, 235)
+    line = (0.40 * h + 0.03 * h * np.sin(np.linspace(0, 5, w)) + r.normal(0, 3, w)).astype(int)
+    for x in range(w):
+        a[line[x]:, x] = (110, 120, 70) + r.integers(-25, 25, (h - line[x], 3))
+    a[int(0.75 * h):, int(0.35 * w):int(0.65 * w)] = (90, 90, 95)                  # the road
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(path)
+
+
+class Rural(unittest.TestCase):
+    """The 'rural' class: roads, hamlets and village streets with an open view and no town around (pueblos-2026-12-17)."""
+
+    def test_rural_is_a_kind_but_not_a_default_one(self):
+        self.assertIn("rural", benchmark.KINDS)
+        self.assertNotIn("rural", benchmark.DEFAULT_KINDS)        # earlier commands keep building the same three classes
+
+    def test_open_landscape_is_rural_and_a_closed_street_is_not(self):
+        with tempfile.TemporaryDirectory() as t:
+            land, st = Path(t) / "a.png", Path(t) / "b.png"
+            landscape(land)
+            street(st, narrow=True)
+            self.assertTrue(benchmark.looks_like(land, "rural")[0])
+            self.assertFalse(benchmark.looks_like(st, "rural")[0])
+
+    def test_rural_draw_keeps_the_road_panorama_when_no_town_is_near(self):
+        calls = []
+        rng = random.Random(5)
+
+        def settlement(lat, lon, **k):
+            calls.append((lat, lon))
+            return {"towns": 0, "buildings": 3}
+
+        with patch.object(benchmark, "on_land", lambda lat, lon: True), \
+                patch.object(benchmark, "near", lambda lat, lon, work, radii=None: {"id": "S" * 22, "wgs": [10.0, 20.0]}), \
+                patch.object(benchmark, "settlement", settlement), patch.object(rng, "random", lambda: 0.9):
+            args = SimpleNamespace(world_snap=50.0)
+            sp = benchmark.seed_point("rural", rng, None, args, Path("."))
+        self.assertEqual(sp[:3], (10.0, 20.0, "world"))
+        self.assertEqual(sp[3]["rural_sub"], "road")
+        self.assertEqual(calls, [(10.0, 20.0)])
+
+    def test_rural_draw_rejects_a_town_and_an_unknown_answer(self):
+        for reply in ({"towns": 1, "buildings": 3}, {"towns": 0, "buildings": 400}, None):
+            with patch.object(benchmark, "on_land", lambda lat, lon: True), \
+                    patch.object(benchmark, "near", lambda lat, lon, work, radii=None: {"id": "S" * 22, "wgs": [10.0, 20.0]}), \
+                    patch.object(benchmark, "settlement", lambda lat, lon, **k: reply):
+                sp = benchmark.seed_point("rural", random.Random(5), None, SimpleNamespace(world_snap=50.0), Path("."))
+            self.assertIsNone(sp, reply)
+
+    def test_rural_village_draw_goes_to_a_village_or_hamlet_node(self):
+        seen = {}
+
+        def overpass(ql, timeout=90):
+            seen["ql"] = ql
+            return {"elements": [{"type": "node", "id": 9, "lat": 10.2, "lon": 20.2, "tags": {"place": "hamlet"}}]}
+
+        rng = random.Random(6)
+        with patch.object(benchmark, "on_land", lambda lat, lon: True), \
+                patch.object(benchmark, "near", lambda lat, lon, work, radii=None: {"id": "S" * 22, "wgs": [10.0, 20.0]}), \
+                patch.object(benchmark, "settlement", lambda lat, lon, **k: {"towns": 0, "buildings": 12}), \
+                patch.object(benchmark, "overpass", overpass), patch.object(rng, "random", lambda: 0.1):
+            sp = benchmark.seed_point("rural", rng, None, SimpleNamespace(world_snap=50.0), Path("."))
+        self.assertIn("village|hamlet", seen["ql"])
+        self.assertEqual(sp[3]["rural_sub"], "village")
+        self.assertEqual(sp[3]["osm_node"], 9)
+        self.assertLess(benchmark.dist_m(sp[:2], (10.2, 20.2)), 200)
+
+    def test_settlement_counts_towns_and_buildings(self):
+        reply = {"elements": [{"type": "count", "tags": {"nodes": "1", "total": "1"}},
+                              {"type": "count", "tags": {"ways": "17", "total": "17"}}]}
+        with patch.object(benchmark, "overpass", lambda ql, timeout=30: reply):
+            self.assertEqual(benchmark.settlement(10.0, 20.0), {"towns": 1, "buildings": 17})
+        with patch.object(benchmark, "overpass", lambda ql, timeout=30: None):
+            self.assertIsNone(benchmark.settlement(10.0, 20.0))
+
+
+class GradeRadii(unittest.TestCase):
+    """Rural answers give a point and radii for 50/80/95 %: grade accuracy at fixed distances and whether each radius holds the
+    true spot about as often as it claims."""
+
+    def test_distance_bands_and_radius_coverage(self):
+        with tempfile.TemporaryDirectory() as t:
+            k, a = Path(t) / "k.json", Path(t) / "a.json"
+            k.write_text(json.dumps({"t01": {"kind": "rural", "wgs": [40, -3]}, "t02": {"kind": "rural", "wgs": [41, -3]},
+                                     "t03": {"kind": "rural", "wgs": [50, 10]}, "t04": {"kind": "rural", "wgs": [0, 0]}}))
+            a.write_text(json.dumps({
+                "t01": {"point": [40.001, -3], "radii_km": {"50": 5, "80": 20, "95": 100}, "confidence": "media"},       # 0.1 km
+                "t02": {"point": [41.1, -3], "radii_km": {"50": 5, "80": 20, "95": 100}, "confidence": "media"},        # ~11 km
+                "t03": {"point": [51, 10], "radii_km": {"50": 50, "80": 300, "95": 900}, "confidence": "baja"},         # ~111 km
+                "t04": {"point": [10, 0], "radii_km": {"50": 50, "80": 300, "95": 900}, "confidence": "baja"}}))      # ~1105 km
+            from io import StringIO
+            from contextlib import redirect_stdout
+            buf = StringIO()
+            with redirect_stdout(buf):
+                benchmark.grade(SimpleNamespace(key=k, grade=a))
+            out = buf.getvalue()
+        self.assertIn("within 1 km: 1/4", out)
+        self.assertIn("within 25 km: 2/4", out)
+        self.assertIn("within 200 km: 3/4", out)
+        self.assertIn("within 750 km: 3/4", out)
+        self.assertIn("r50 holds the spot: 1/4", out)
+        self.assertIn("r80 holds the spot: 3/4", out)
+        self.assertIn("r95 holds the spot: 3/4", out)
+
+
 if __name__ == "__main__":
     unittest.main()

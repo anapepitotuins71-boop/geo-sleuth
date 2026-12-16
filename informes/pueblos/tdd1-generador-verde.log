@@ -1,0 +1,55 @@
+.narrow: 1/1 after 1 draws
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 1/1 after 1 draws
+mountain: 1/1 after 1 draws
+/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py:301: ResourceWarning: unclosed file <_io.BufferedReader name='/home/pepito/.hermes/cache/scratch/tmppk2l1psn/out/t02.jpg'>
+  sizes = {Image.open(f).size for f in (Path(t) / "out").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py:301: ResourceWarning: unclosed file <_io.BufferedReader name='/home/pepito/.hermes/cache/scratch/tmppk2l1psn/out/t01.jpg'>
+  sizes = {Image.open(f).size for f in (Path(t) / "out").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/pepito/geo-sleuth-pueblos/tools/test_benchmark.py:301: ResourceWarning: unclosed file <_io.BufferedReader name='/home/pepito/.hermes/cache/scratch/tmppk2l1psn/out/t03.jpg'>
+  sizes = {Image.open(f).size for f in (Path(t) / "out").iterdir()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.narrow: 1/2 after 20 draws
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/2 after 20 draws
+mountain: 0/2 after 20 draws
+.narrow: 0/1 after 5 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/1 after 5 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 0/1 after 5 draws
+.narrow: 0/1 after 150 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/1 after 150 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 0/1 after 150 draws
+..city: 1/1 after 1 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 1/1 after 1 draws
+..narrow: 2/2 after 2 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 2/2 after 2 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 2/2 after 2 draws
+..narrow: 1/2 after 20 draws
+  narrow rejected: 5 x panorama too far from the seed
+  narrow rejected: 3 x pixel class check failed at every heading
+city: 0/2 after 20 draws
+  city rejected: 5 x panorama too far from the seed
+mountain: 0/2 after 20 draws
+............................
+----------------------------------------------------------------------
+Ran 38 tests in 89.478s
+
+OK
+built 3 tests in /home/pepito/.hermes/cache/scratch/tmppk2l1psn/out; answer key in /home/pepito/.hermes/cache/scratch/tmppk2l1psn/key.json (do not put it in the repo)
+built 1 tests in /home/pepito/.hermes/cache/scratch/tmpm4ioc9mm/out; answer key in /home/pepito/.hermes/cache/scratch/tmpm4ioc9mm/key.json (do not put it in the repo)
+built 0 tests in /home/pepito/.hermes/cache/scratch/tmpv91mm63w/out; answer key in /home/pepito/.hermes/cache/scratch/tmpv91mm63w/key.json (do not put it in the repo)
+built 2 tests in /home/pepito/.hermes/cache/scratch/tmpqo80ybc9/out; answer key in /home/pepito/.hermes/cache/scratch/tmpqo80ybc9/key.json (do not put it in the repo)
+built 6 tests in /home/pepito/.hermes/cache/scratch/tmpjhetjzx6/out; answer key in /home/pepito/.hermes/cache/scratch/tmpjhetjzx6/key.json (do not put it in the repo)
+built 1 tests in /home/pepito/.hermes/cache/scratch/tmptuo0ei8v/out; answer key in /home/pepito/.hermes/cache/scratch/tmptuo0ei8v/key.json (do not put it in the repo)

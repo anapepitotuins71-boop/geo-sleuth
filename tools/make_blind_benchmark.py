@@ -15,6 +15,9 @@ kept outside the repo> samples your own boxes instead. Then, per kind:
   city      the same with city/town nodes and a wider offset; the render must show built frontage, not mostly trees
   mountain  a panorama whose DEM relief within ~2.5 km is >= --min-relief m; the render must show an open, uneven skyline and the
             DEM terrain must rise >= --min-horizon degrees (mean over the view) in the direction it looks
+  rural     (opt-in, --kinds rural) the panorama nearest the random land point itself (a road) or, half of the draws, one near a
+            random village/hamlet node around it; OSM must show no city/town node within 3 km and at most RURAL_MAX_BUILDINGS
+            buildings within 150 m; the render must show open sky and ground, not a walled street
 Narrow renders must also have OpenStreetMap buildings within 18 m on both sides of the view.
 Rejected: renders that fail the class check, panoramas already used, near-duplicate images (dHash), tests closer than
 --min-gap-km to another, output files that carry metadata, and a --key inside the repository. The seed, the regions used and
@@ -50,7 +53,9 @@ REPO = Path(__file__).resolve().parent.parent
 # Latitudes sampled when no --regions file is given: the whole inhabited world (no Street View south of Tierra del Fuego or
 # north of Svalbard). Not a list of places.
 WORLD = (-56, 72)
-KINDS = ("narrow", "city", "mountain")
+KINDS = ("narrow", "city", "mountain", "rural")
+DEFAULT_KINDS = ("narrow", "city", "mountain")   # rural is opt-in (--kinds rural): earlier commands build the same sample
+RURAL_MAX_BUILDINGS = 60                         # OSM buildings within 150 m: more is a town street, not a hamlet or a road
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 UA = "orbis-terrae benchmark (+https://github.com/Oldcircle/orbis-terrae)"
@@ -167,6 +172,20 @@ def walls(lat, lon, heading, r=18):
     return sides == {"L", "R"}
 
 
+def settlement(lat, lon, town_m=3000, build_m=150):
+    """{'towns': city/town nodes within town_m, 'buildings': OSM buildings within build_m} in one Overpass query; None when it
+    fails. What tells a road or hamlet from the edge of a town: the world draw alone lands in suburbs too."""
+    q = (f'[out:json][timeout:25];node["place"~"^(city|town)$"](around:{town_m},{lat},{lon});out count;'
+         f'way["building"](around:{build_m},{lat},{lon});out count;')
+    j = overpass(q, timeout=30)
+    if j is None:
+        return None
+    counts = [int((e.get("tags") or {}).get("total", 0)) for e in j.get("elements", []) if e.get("type") == "count"]
+    if len(counts) != 2:
+        return None
+    return {"towns": counts[0], "buildings": counts[1]}
+
+
 def world_point(rng):
     """A uniformly random point (area-weighted) in the WORLD latitude band, any longitude."""
     s, n = (math.sin(math.radians(v)) for v in WORLD)
@@ -219,6 +238,8 @@ def looks_like(path, kind):
         ok = left < 0.12 and right < 0.12 and d.mean() < 0.3 and m["edges"] > 10 and m["green_sides"] < 0.35 and m["green"] < 0.3
     elif kind == "city":
         ok = d.mean() < 0.45 and (d < 0.3).mean() > 0.4 and m["edges"] > 10 and m["green"] < 0.3 and m["green_sides"] < 0.4
+    elif kind == "rural":   # open sky over most of the width and ground below it; not a walled street
+        ok = 0.12 < d.mean() < 0.7 and m["open_cols"] > 0.6 and not (left < 0.12 and right < 0.12 and d.mean() < 0.3)
     else:
         ok = 0.1 < d.mean() < 0.65 and m["open_cols"] > 0.7 and m["skyline_sd"] > 0.03
     return ok, m
@@ -269,6 +290,24 @@ def world_seed(kind, rng, args, work):
         if rel is None or rel < args.min_relief:
             return _reject(kind, "seed: relief below --min-relief at the panorama")
         return pl, po, "world", {**extra, "relief_m": round(rel)}
+    if kind == "rural":
+        st = settlement(pl, po)
+        if st is None:
+            return _reject(kind, "seed: settlement check failed (Overpass)")
+        if st["towns"] or st["buildings"] > RURAL_MAX_BUILDINGS:
+            return _reject(kind, "seed: a town around the panorama")
+        if rng.random() >= 0.5:
+            return pl, po, "world", {**extra, "rural_sub": "road", "buildings_150m": st["buildings"]}
+        q = f'[out:json][timeout:60];node["place"~"^(village|hamlet)$"]({pl - 0.25},{po - 0.25},{pl + 0.25},{po + 0.25});out qt;'
+        nodes = [x for x in (overpass(q, timeout=70) or {}).get("elements", []) if "lat" in x]
+        if not nodes:
+            return _reject(kind, "seed: no village/hamlet node near the panorama (or Overpass failed)")
+        c = rng.choice(nodes)
+        la, lo = _offset(c, 150, rng)
+        st = settlement(la, lo)
+        if st is None or st["towns"] or st["buildings"] > RURAL_MAX_BUILDINGS:
+            return _reject(kind, "seed: the village is a town or its check failed")
+        return la, lo, "world", {**extra, "rural_sub": "village", "osm_node": c.get("id"), "buildings_150m": st["buildings"]}
     places, half = ("village|town", 0.25) if kind == "narrow" else ("city|town", 0.75)
     q = f'[out:json][timeout:60];node["place"~"^({places})$"]({pl - half},{po - half},{pl + half},{po + half});out qt;'
     nodes = [x for x in (overpass(q, timeout=70) or {}).get("elements", []) if "lat" in x]
@@ -325,13 +364,14 @@ def build(kind, rng, work, args, used):
     if not sp:
         return None if not args.regions_map else _reject(kind, "seed: nothing in the region draw")
     lat, lon, region, extra = sp
-    j = near(lat, lon, work, (300, 1000, 2000) if kind == "mountain" else (60, args.max_snap))
+    snap = 300.0 if kind == "rural" else args.max_snap        # a hamlet node is often off the road its panoramas are on
+    j = near(lat, lon, work, (300, 1000, 2000) if kind == "mountain" else (60, snap))
     if not j:
         return _reject(kind, "no panorama near the seed")
-    if kind != "mountain" and dist_m(j["wgs"], (lat, lon)) > args.max_snap:
+    if kind != "mountain" and dist_m(j["wgs"], (lat, lon)) > snap:
         return _reject(kind, "panorama too far from the seed")
     ph = j.get("pano_heading") or 0
-    cands = [(j["id"], j["wgs"], j.get("date"), (ph, ph + 180, ph + 90, ph + 270) if kind == "narrow" else (0, 90, 180, 270, ph))]
+    cands = [(j["id"], j["wgs"], j.get("date"), (ph, ph + 180, ph + 90, ph + 270) if kind in ("narrow", "rural") else (0, 90, 180, 270, ph))]
     if kind == "narrow":
         cands += [(pid, [la, lo], None, (0, 90, 180, 270)) for pid, la, lo in around(lat, lon, work) if pid != j["id"]][:6]
     for pid, wgs, date, heads in cands:
@@ -422,7 +462,7 @@ def make(args):
         prev.pop("_meta", None)
         used["panos"] |= {v["pano"] for v in prev.values() if v.get("pano")}
         used["points"] += [v["wgs"] for v in prev.values() if v.get("wgs")]
-    kinds = [k for k in (getattr(args, "kinds", None) or ",".join(KINDS)).split(",") if k in KINDS]
+    kinds = [k for k in (getattr(args, "kinds", None) or ",".join(DEFAULT_KINDS)).split(",") if k in KINDS]
     for kind in kinds:
         got = tries = 0
         while got < args.per_kind and tries < args.max_tries:
@@ -472,6 +512,33 @@ def make(args):
 def _in_box(pt, box):
     s, w, n, e = box
     return s <= pt[0] <= n and w <= pt[1] <= e
+
+
+BANDS_KM = (1, 25, 200, 750)
+
+
+def grade_radii(key, ans):
+    """Answers with a point and radii_km {"50", "80", "95"} (rural class): accuracy at BANDS_KM and how often each radius holds
+    the true spot. A calibrated r80 holds it about 80 % of the time; far more means radii too wide, far less overconfidence."""
+    rows = []
+    for tid, k in key.items():
+        a = ans.get(tid) or {}
+        if a.get("point") and a["point"][0] is not None:
+            rows.append((tid, dist_m(a["point"], k["wgs"]) / 1000, a.get("radii_km") or {}, a.get("confidence")))
+    if not rows:
+        return
+    n = len(key)
+    print(f"\npoint + radii answers: {len(rows)} of {n} tests (no point counts as a miss)")
+    for tid, e, r, c in rows:
+        print(f"  {tid}\terror_km={e:.1f}\tr50={r.get('50')}\tr80={r.get('80')}\tr95={r.get('95')}\t{c}")
+    for b in BANDS_KM:
+        print(f"  within {b} km: {sum(e <= b for _, e, _, _ in rows)}/{n}")
+    for lvl in ("50", "80", "95"):
+        got = [e <= float(r[lvl]) for _, e, r, _ in rows if r.get(lvl) is not None]
+        print(f"  r{lvl} holds the spot: {sum(got)}/{n}" + (f" = {sum(got) / n:.0%} (target {lvl} %)" if n else ""))
+    med = sorted(float(r["80"]) for _, _, r, _ in rows if r.get("80") is not None)
+    if med:
+        print(f"  median r80: {med[len(med) // 2]:.0f} km")
 
 
 def grade(args):
@@ -526,6 +593,7 @@ def grade(args):
         for r in released:
             print("  " + "\t".join(map(str, r)))
         print(f"  released and wrong: {sum(r[3] == 'MISS' for r in released)}  <- must be 0 too")
+    grade_radii(key, ans)
     wrong_high = sum(1 for r in rows if r[2] == "WRONG" and r[4] == "alta")
     print(f"confidently wrong ('alta' and wrong): {wrong_high}  <- the number that must be 0")
 
@@ -533,7 +601,7 @@ def grade(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--per-kind", type=int, default=3)
-    ap.add_argument("--kinds", default=",".join(KINDS), help="comma-separated subset of narrow,city,mountain (narrow needs Overpass the most)")
+    ap.add_argument("--kinds", default=",".join(DEFAULT_KINDS), help="comma-separated subset of narrow,city,mountain,rural (rural is opt-in; narrow needs Overpass the most)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", default="casos/benchmark")
     ap.add_argument("--key", default="/tmp/benchmark_key.json")
