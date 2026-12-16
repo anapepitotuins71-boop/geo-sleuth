@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -111,6 +112,24 @@ class CoverHistory(unittest.TestCase):
             items = json.loads(out.read_text())
         dates = {i["id"][0]: i["date"] for i in items}
         self.assertEqual(dates, {"A": "2024-05", "D": "2024-05", "H": "2019-01"})   # D is not added twice
+
+
+class MalformedCoordinates(unittest.TestCase):
+    """A coordinate argument without the comma ("40.1") or with a word in it ended in a ValueError traceback."""
+
+    def _usage_error(self, *argv: str) -> str:
+        import contextlib, io, os
+        err = io.StringIO()
+        with patch.dict(os.environ, {"GEO_PROXY": "http://127.0.0.1:9"}), patch.object(sys, "argv", ["gsv.py", *argv]), \
+                contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as cm:
+            gsv.main()
+        self.assertEqual(cm.exception.code, 2, err.getvalue())
+        return err.getvalue()
+
+    def test_each_malformed_value_names_its_argument(self):
+        for argv, name in [(['near', '40.1'], 'latlon')]:
+            with self.subTest(argv=" ".join(argv)):
+                self.assertIn(name, self._usage_error(*argv))
 
 
 if __name__ == "__main__":

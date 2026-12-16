@@ -329,6 +329,12 @@ def sheet(items: list[dict], out: Path, proxy: str | None, cache: Path, cols: in
     S.save(out, quality=88)
 
 
+def _latlon_ok(s: str) -> bool:
+    try:
+        return len([float(v) for v in s.split(",")]) == 2
+    except ValueError:
+        return False
+
 
 def _neg_coords(argv: list[str]) -> list[str]:
     """argparse treats negative coordinates like -1.45,-48.5 as option names; prefixing a space makes them plain values (float ignores the space). Needed for every puzzle in the southern or western hemisphere."""
@@ -403,6 +409,10 @@ def main() -> None:
     c.add_argument("--out", type=Path, required=True, help="writes the .index.json for match.py rank --items [--all]")
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    if args.cmd == "near" and not _latlon_ok(args.latlon):
+        ap.error(f"latlon {args.latlon!r}: expected lat,lon")
+    if getattr(args, "at", None) and not _latlon_ok(args.at):
+        ap.error(f"--at {args.at!r}: expected lat,lon")
     if args.cmd == "near":
         lat, lon = map(float, args.latlon.split(","))
         try:

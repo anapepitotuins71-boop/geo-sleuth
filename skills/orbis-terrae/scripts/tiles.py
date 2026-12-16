@@ -274,6 +274,25 @@ def sheet(points: dict, zoom: int, size: int, cols: int, out: Path, source: str,
 
 
 
+def _numbers_ok(s: str, n: int) -> bool:
+    try:
+        return len([float(v) for v in s.split(",")]) == n
+    except ValueError:
+        return False
+
+
+def _check_numbers(ap: argparse.ArgumentParser, args) -> None:
+    """A coordinate or pixel pair without its comma ended in a ValueError traceback; name the argument instead."""
+    if args.cmd == "fetch" and not _numbers_ok(args.center, 2):
+        ap.error(f"center {args.center!r}: expected lat,lon")
+    if args.cmd == "px2ll":
+        if not _numbers_ok(args.crop, 2):
+            ap.error(f"--crop {args.crop!r}: expected x0,y0 in pixels")
+        for s in args.px:
+            if not _numbers_ok(s, 2):
+                ap.error(f"--px {s!r}: expected x,y in pixels")
+
+
 def _neg_coords(argv: list[str]) -> list[str]:
     """argparse treats negative coordinates like -1.45,-48.5 as option names; prefixing a space makes them plain values (float ignores the space). Needed for every puzzle in the southern or western hemisphere."""
     return [" " + a if re.match(r"^-\d[\d.]*(,-?[\d.]+)+$", a) else a for a in argv]
@@ -321,6 +340,7 @@ def main() -> None:
     pl.add_argument("--out", type=Path, help="write {p1: [lat, lon], ...}")
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    _check_numbers(ap, args)
     if args.cmd == "px2ll":
         m = Mosaic(args.image)
         x0, y0 = (float(v) for v in args.crop.split(","))

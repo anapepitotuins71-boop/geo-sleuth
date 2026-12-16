@@ -1162,6 +1162,13 @@ def _cmd_fit(args) -> None:
                  f"(hit {', '.join(map(str, dem_failed))}); re-run to retry them, the ranking above is incomplete")
 
 
+def _latlon_ok(s: str) -> bool:
+    try:
+        return len([float(v) for v in s.split(",")]) == 2
+    except ValueError:
+        return False
+
+
 def _neg_coords(argv: list[str]) -> list[str]:
     """argparse treats negative coordinates like -1.45,-48.5 as option names; prefixing a space makes them plain values (float ignores spaces). Needed for any photo in the southern or western hemisphere.
     fit's --line-win -27:-21,-3:3,18:27 is the same case (a string of numbers separated by commas or colons)."""
@@ -1420,6 +1427,8 @@ cyan dots = photo near points.""")
     ft.add_argument("--allow-missing", action="store_true", help=MISSING_HELP)
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    if getattr(args, "at", None) and not _latlon_ok(args.at):
+        ap.error(f"--at {args.at!r}: expected lat,lon")
     if args.cmd == "scan":
         _cmd_scan(args)
         return
