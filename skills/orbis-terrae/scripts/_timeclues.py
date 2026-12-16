@@ -303,6 +303,19 @@ def resolve_utc(exif: dict) -> dict:
                 off = int(o.total_seconds() // 60)
                 res.update(offset=fmt_offset(off), offset_source="gps-zone", zone=near[0][0])
                 res["notes"].append(f"offset from the time zone of the nearest zone city ({near[0][0]}, {near[0][1]} km): approximate near borders")
+                # A clock change makes a wall time happen twice (autumn) or never (spring): say so instead of picking one silently
+                o1 = local.replace(tzinfo=zi, fold=1).utcoffset()
+                if o1 is not None and o1 != o:
+                    m1 = int(o1.total_seconds() // 60)
+                    back = local.replace(tzinfo=zi).astimezone(timezone.utc).astimezone(zi).replace(tzinfo=None)
+                    if back == local:
+                        res["offset_ambiguous"] = [fmt_offset(off), fmt_offset(m1)]
+                        alt = (local - timedelta(minutes=m1)).replace(tzinfo=timezone.utc).isoformat(timespec="seconds")
+                        res["notes"].append(f"{local:%Y-%m-%d %H:%M} is ambiguous in {near[0][0]}: the clock change repeats it "
+                                            f"({fmt_offset(off)} first, then {fmt_offset(m1)}); UTC is the first, or {alt}")
+                    else:
+                        res["notes"].append(f"{local:%Y-%m-%d %H:%M} does not exist in {near[0][0]} (the clock jumped past it): "
+                                            "the camera clock was probably not changed; UTC assumes the offset before the jump")
             except (ZoneInfoNotFoundError, ValueError):
                 pass
     if local and off is not None:
