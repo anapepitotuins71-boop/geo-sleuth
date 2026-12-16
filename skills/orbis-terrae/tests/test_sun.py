@@ -199,6 +199,41 @@ class NegativeValueCli(unittest.TestCase):
         self.assertIn("sun azimuth", buf.getvalue())
 
 
+class BadInputIsAUsageError(unittest.TestCase):
+    """A malformed --dates/--date/--time/--tz/--bbox ended in a traceback (ValueError, ZoneInfoNotFoundError)."""
+
+    def _usage_error(self, *argv: str) -> str:
+        err = io.StringIO()
+        with unittest.mock.patch.object(sys, "argv", ["sun.py", *argv]), contextlib.redirect_stderr(err), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as cm:
+            sun.main()
+        self.assertEqual(cm.exception.code, 2, err.getvalue())
+        return err.getvalue()
+
+    def test_each_malformed_value_names_its_option(self):
+        cases = [
+            (["when", "--at", "40,-3", "--elev", "30", "--dates", "2025-03-01"], "--dates"),
+            (["when", "--at", "40,-3", "--elev", "30", "--dates", "2025-13-01:2025-03-02"], "--dates"),
+            (["when", "--at", "40,-3", "--elev", "30", "--date", "2025-03-01", "--tz", "Europe/Madird"], "--tz"),
+            (["compass", "--at", "40,-3", "--dates", "2025-03-01", "--sun-x", "1", "--width", "10"], "--dates"),
+            (["compass", "--at", "40,-3", "--time", "7h40", "--sun-x", "1", "--width", "10"], "--time"),
+            (["street", "--at", "40,-3", "--date", "2025/03/01", "--shadow-rel", "90"], "--date"),
+            (["facing", "--at", "40,-3", "--time", "25:00", "--lit", "left"], "--time"),
+            (["locate", "--time", "2025-03-01T12:00", "--elev", "30", "--bbox", "1,2,3"], "--bbox"),
+        ]
+        for argv, opt in cases:
+            with self.subTest(argv=" ".join(argv)):
+                self.assertIn(opt, self._usage_error(*argv))
+
+    def test_valid_forms_still_pass(self):
+        argv = ["sun.py", "compass", "--at", "40.4,-3.7", "--time", "18:30", "--dates", "2025-03-10:2025-03-12",
+                "--tz", "Europe/Madrid", "--sun-x", "500", "--width", "1000", "--hfov", "70"]
+        buf = io.StringIO()
+        with unittest.mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(buf):
+            sun.main()
+        self.assertIn("camera heading", buf.getvalue())
+
+
 class PanelAndGlare(unittest.TestCase):
     def test_panel_hemisphere_follows_the_equator(self):
         self.assertEqual(sun.panel_hemisphere(180.0)[0], "N")

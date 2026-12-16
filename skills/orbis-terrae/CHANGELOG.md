@@ -32,6 +32,7 @@ Judgment rules learnt on three street-view screenshots that resisted (u1, u2, u3
 - `geo.py frame --anchor` without `:px=` (or with a field that isn't `key=value`) is a usage error that says what is missing, instead of `KeyError: 'px'` (`tests/test_geo.py` `AnchorWithoutPixel`).
 - `clues.py lookup driving-side --country` / `territories`: an ISO 3166 code names its own country (`us` returned Australia/left, `de` Bangladesh, `NL` Finland's Åland by substring); names shorter than 4 characters match only exactly (`tests/test_clues.py` `CountryCodes`).
 - `sun.py when` / `street` / `compass` (no `--time`) step real instants through the local day: on a clock-change day the wall-clock loop scanned 02:xx and 03:xx as the same instant (spring) or skipped an hour (autumn). `compass --hfov 70` takes one value as a known field of view; a single `--elev` value says it needs `lo:hi` instead of a traceback (`tests/test_sun.py` `ClockChangeDays`, `CompassScalarArgs`).
+- `sun.py`: a malformed `--dates` (one date, bad month, end before start), `--date`, `--time`, an unknown `--tz` or a `--bbox` without four numbers is a usage error naming the option, not a traceback (`tests/test_sun.py` `BadInputIsAUsageError`).
 
 ### Evidence and service integrity
 

@@ -48,7 +48,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -781,6 +781,38 @@ def _neg_coords(argv: list[str]) -> list[str]:
     return [" " + a if re.match(r"^-\d", a) else a for a in argv]
 
 
+def _check_inputs(ap: argparse.ArgumentParser, args) -> None:
+    """Turn a malformed --tz/--date/--dates/--time/--bbox into a usage error that names the option, not a traceback."""
+    tz = getattr(args, "tz", None)
+    if tz:
+        try:
+            ZoneInfo(tz)
+        except (ZoneInfoNotFoundError, ValueError):
+            ap.error(f"--tz {tz!r}: not an IANA time zone (e.g. Europe/Madrid, Asia/Kolkata, UTC)")
+    if getattr(args, "date", None):
+        try:
+            date.fromisoformat(args.date)
+        except ValueError:
+            ap.error(f"--date {args.date!r}: expected YYYY-MM-DD")
+    if getattr(args, "dates", None):
+        parts = args.dates.split(":")
+        try:
+            a, b = (date.fromisoformat(x) for x in parts) if len(parts) == 2 else (None, None)
+        except ValueError:
+            a = b = None
+        if a is None or b is None or b < a:
+            ap.error(f"--dates {args.dates!r}: expected a range YYYY-MM-DD:YYYY-MM-DD, earlier date first")
+    if getattr(args, "time", None):
+        stamp = args.time if args.cmd != "compass" or "T" in args.time else "2000-01-01T" + args.time
+        try:
+            _local_time(stamp, None)
+        except ValueError:
+            ap.error(f"--time {args.time!r}: expected an ISO time such as 2024-06-06T15:39 or 2024-06-06T15:39+02:00"
+                     + (" (compass also takes a clock time 07:40)" if args.cmd == "compass" else ""))
+    if getattr(args, "bbox", None) is not None and len(args.bbox) != 4:
+        ap.error("--bbox: expected four numbers south,west,north,east")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -886,6 +918,7 @@ def main() -> None:
     ov.add_argument("--out", default="sun_overlay.png")
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    _check_inputs(ap, args)
     {"pos": cmd_pos, "ratio": cmd_ratio, "locate": cmd_locate, "when": cmd_when, "dish": cmd_dish,
      "street": cmd_street, "facing": cmd_facing, "compass": cmd_compass, "panel": cmd_panel, "reflect": cmd_reflect, "overlay": cmd_overlay}[args.cmd](args)
 
