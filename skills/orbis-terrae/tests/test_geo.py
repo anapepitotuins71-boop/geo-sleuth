@@ -106,5 +106,31 @@ class NegativeCoordinateCli(unittest.TestCase):
         self.assertIn("bearing=", _cli("bearing", "-1.4,-48.5", "-1.5,-48.6"))
 
 
+class AnchorWithoutPixel(unittest.TestCase):
+    """`frame --anchor A:lat,lon` without :px= ended in KeyError: 'px' (KNOWN_LIMITS §3.5)."""
+
+    def _err(self, *argv: str) -> str:
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+            _cli(*argv)
+        self.assertEqual(cm.exception.code, 2)
+        return err.getvalue()
+
+    def test_missing_px_is_a_usage_error_that_names_px(self):
+        msg = self._err("frame", "--at", "22.60,114.10", "--anchor", "A:22.61,114.05", "--width", "1080", "--hfov", "60",
+                        "--pt", "B:22.62,114.06")
+        self.assertIn("px=", msg)
+
+    def test_malformed_anchor_field_is_a_usage_error(self):
+        msg = self._err("frame", "--at", "22.60,114.10", "--anchor", "A:22.61,114.05:1000", "--width", "1080", "--hfov", "60",
+                        "--pt", "B:22.62,114.06")
+        self.assertIn("--anchor", msg)
+
+    def test_anchor_with_px_still_works(self):
+        out = _cli("frame", "--at", "22.60,114.10", "--anchor", "A:22.61,114.05:px=540", "--width", "1080", "--hfov", "60",
+                   "--pt", "B:22.62,114.06")
+        self.assertIn("P1", out)
+
+
 if __name__ == "__main__":
     unittest.main()

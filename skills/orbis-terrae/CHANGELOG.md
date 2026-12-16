@@ -29,6 +29,7 @@ Judgment rules learnt on three street-view screenshots that resisted (u1, u2, u3
 - `tools/make_blind_benchmark.py`: sea points and land points without coverage are redrawn inside one draw (opus6: up to 136 of 150 draws were lost there; batches now fill in minutes); `--avoid <earlier keys>` keeps a new test away from ones already solved.
 - `match.py rings` default radii reach 2400 m (Zadar: the mural was 1485 m from the geocoded street).
 - `tools/make_blind_benchmark.py --grade` lists released city points apart ("released and wrong" must be 0); the generator prints why draws were dropped, per kind.
+- `geo.py frame --anchor` without `:px=` (or with a field that isn't `key=value`) is a usage error that says what is missing, instead of `KeyError: 'px'` (`tests/test_geo.py` `AnchorWithoutPixel`).
 
 ### Evidence and service integrity
 

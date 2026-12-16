@@ -923,7 +923,13 @@ def main() -> None:
                 cams = {k: v[:2] for k, v in json.load(fh).items()}
         else:
             cams = _ring_positions(args.ring)
-        anchor = _landmark(args.anchor) if args.anchor else None
+        try:
+            anchor = _landmark(args.anchor) if args.anchor else None
+        except (ValueError, IndexError):
+            ap.error(f"--anchor {args.anchor!r}: expected name:lat,lon:px=pixel_x (extra fields as key=value)")
+        if anchor and "px" not in anchor:
+            ap.error(f"--anchor {args.anchor!r} has no :px=<pixel x>: the heading comes from where the landmark sits in the frame "
+                     "(e.g. A:22.61,114.05:px=1000); without it give --heading instead")
         lo, hi = _band_f(args.hfov)
         hfovs = [lo] if lo == hi else [lo * (hi / lo) ** (k / 40) for k in range(41)]
         pts = args.pt + ([anchor] if anchor else [])
