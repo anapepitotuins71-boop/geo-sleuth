@@ -1,0 +1,52 @@
+........................FEEEE.............
+======================================================================
+ERROR: test_names_and_one_country (__main__.ContrastTests.test_names_and_one_country)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/skills/orbis-terrae/tests/test_patterns.py", line 175, in test_names_and_one_country
+    self.assertEqual(patterns.contrast(["Mexico", "United States"]), patterns.contrast(["MX", "US"]))
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'patterns' has no attribute 'contrast'
+
+======================================================================
+ERROR: test_only_patterns_that_split_the_candidates (__main__.ContrastTests.test_only_patterns_that_split_the_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/skills/orbis-terrae/tests/test_patterns.py", line 156, in test_only_patterns_that_split_the_candidates
+    rows = patterns.contrast(["MX", "US"])
+           ^^^^^^^^^^^^^^^^^
+AttributeError: module 'patterns' has no attribute 'contrast'
+
+======================================================================
+ERROR: test_scripts_are_left_out_unless_asked (__main__.ContrastTests.test_scripts_are_left_out_unless_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/skills/orbis-terrae/tests/test_patterns.py", line 171, in test_scripts_are_left_out_unless_asked
+    self.assertFalse([r for r in patterns.contrast(["RU", "MN"]) if r["category"] == "script"])
+                                 ^^^^^^^^^^^^^^^^^
+AttributeError: module 'patterns' has no attribute 'contrast'
+
+======================================================================
+ERROR: test_sorted_by_how_much_they_split (__main__.ContrastTests.test_sorted_by_how_much_they_split)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/skills/orbis-terrae/tests/test_patterns.py", line 166, in test_sorted_by_how_much_they_split
+    rows = patterns.contrast(["RO", "UA"])
+           ^^^^^^^^^^^^^^^^^
+AttributeError: module 'patterns' has no attribute 'contrast'
+
+======================================================================
+FAIL: test_cli_prints_the_look_for_and_the_no_exclusion_rule (__main__.ContrastTests.test_cli_prints_the_look_for_and_the_no_exclusion_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/pepito/geo-sleuth-pueblos/skills/orbis-terrae/tests/test_patterns.py", line 182, in test_cli_prints_the_look_for_and_the_no_exclusion_rule
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: patterns.py [-h] {checklist,list,search,show,match,country} ...
+patterns.py: error: argument cmd: invalid choice: 'contrast' (choose from 'checklist', 'list', 'search', 'show', 'match', 'country')
+
+
+----------------------------------------------------------------------
+Ran 42 tests in 16.046s
+
+FAILED (failures=1, errors=4)
