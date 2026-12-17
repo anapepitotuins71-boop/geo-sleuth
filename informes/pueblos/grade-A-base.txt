@@ -1,0 +1,96 @@
+t01	rural	unlocated	None	None
+t02	rural	unlocated	None	None
+t03	rural	unlocated	None	None
+t04	rural	unlocated	None	None
+t05	rural	unlocated	None	None
+t06	rural	unlocated	None	None
+t07	rural	unlocated	None	None
+t08	rural	unlocated	None	None
+t09	rural	unlocated	None	None
+t10	rural	unlocated	None	None
+t11	rural	unlocated	None	None
+t12	rural	unlocated	None	None
+t13	rural	unlocated	None	None
+t14	rural	unlocated	None	None
+t15	rural	unlocated	None	None
+t16	rural	unlocated	None	None
+t17	rural	unlocated	None	None
+t18	rural	unlocated	None	None
+t19	rural	unlocated	None	None
+t20	rural	unlocated	None	None
+t21	rural	unlocated	None	None
+t22	rural	unlocated	None	None
+t23	rural	unlocated	None	None
+t24	rural	unlocated	None	None
+t25	rural	unlocated	None	None
+t26	rural	unlocated	None	None
+t27	rural	unlocated	None	None
+t28	rural	unlocated	None	None
+t29	rural	unlocated	None	None
+t30	rural	unlocated	None	None
+t31	rural	unlocated	None	None
+t32	rural	unlocated	None	None
+t33	rural	unlocated	None	None
+t34	rural	unlocated	None	None
+t35	rural	unlocated	None	None
+t36	rural	unlocated	None	None
+t37	rural	unlocated	None	None
+t38	rural	unlocated	None	None
+t39	rural	unlocated	None	None
+t40	rural	unlocated	None	None
+
+calibration (confidence -> hit rate):
+  alta: 0/0
+  media: 0/0
+  baja: 0/0
+
+point + radii answers: 40 of 40 tests (no point counts as a miss)
+  t01	error_km=145.4	r50=500	r80=900	r95=1800	baja
+  t02	error_km=726.4	r50=450	r80=700	r95=1500	baja
+  t03	error_km=117.9	r50=250	r80=450	r95=1500	baja
+  t04	error_km=120.0	r50=300	r80=500	r95=1200	baja
+  t05	error_km=396.8	r50=600	r80=1100	r95=2500	baja
+  t06	error_km=900.9	r50=900	r80=1500	r95=2800	baja
+  t07	error_km=396.4	r50=500	r80=800	r95=1600	baja
+  t08	error_km=40.2	r50=250	r80=400	r95=900	baja
+  t09	error_km=378.5	r50=150	r80=300	r95=900	baja
+  t10	error_km=195.5	r50=250	r80=450	r95=1000	baja
+  t11	error_km=201.2	r50=550	r80=900	r95=1800	baja
+  t12	error_km=493.5	r50=400	r80=700	r95=2500	baja
+  t13	error_km=263.6	r50=250	r80=400	r95=1500	baja
+  t14	error_km=206.6	r50=300	r80=450	r95=900	baja
+  t15	error_km=188.4	r50=350	r80=550	r95=1500	baja
+  t16	error_km=66.0	r50=40	r80=70	r95=200	media
+  t17	error_km=889.4	r50=450	r80=700	r95=2000	baja
+  t18	error_km=340.7	r50=450	r80=700	r95=1500	baja
+  t19	error_km=1875.3	r50=900	r80=1300	r95=2500	baja
+  t20	error_km=98.3	r50=150	r80=250	r95=600	baja
+  t21	error_km=441.5	r50=350	r80=600	r95=1000	baja
+  t22	error_km=703.8	r50=800	r80=4000	r95=6000	baja
+  t23	error_km=9365.9	r50=600	r80=1500	r95=10000	baja
+  t24	error_km=126.4	r50=350	r80=650	r95=1100	baja
+  t25	error_km=204.6	r50=250	r80=600	r95=1200	media
+  t26	error_km=261.5	r50=200	r80=400	r95=900	media
+  t27	error_km=1470.2	r50=1500	r80=8000	r95=15000	baja
+  t28	error_km=101.2	r50=600	r80=1500	r95=9000	baja
+  t29	error_km=146.9	r50=800	r80=8000	r95=10000	baja
+  t30	error_km=130.7	r50=80	r80=180	r95=300	media
+  t31	error_km=381.9	r50=800	r80=2000	r95=3500	baja
+  t32	error_km=8943.6	r50=500	r80=9000	r95=12000	baja
+  t33	error_km=995.0	r50=400	r80=800	r95=2000	media
+  t34	error_km=325.7	r50=250	r80=500	r95=900	baja
+  t35	error_km=15.6	r50=400	r80=900	r95=1500	baja
+  t36	error_km=231.6	r50=300	r80=550	r95=900	baja
+  t37	error_km=299.2	r50=700	r80=1300	r95=2500	baja
+  t38	error_km=755.3	r50=300	r80=700	r95=1200	baja
+  t39	error_km=1740.1	r50=500	r80=1100	r95=1800	baja
+  t40	error_km=129.5	r50=800	r80=1500	r95=8000	baja
+  within 1 km: 0/40
+  within 25 km: 1/40
+  within 200 km: 14/40
+  within 750 km: 31/40
+  r50 holds the spot: 23/40 = 57% (target 50 %)
+  r80 holds the spot: 32/40 = 80% (target 80 %)
+  r95 holds the spot: 40/40 = 100% (target 95 %)
+  median r80: 700 km
+confidently wrong ('alta' and wrong): 0  <- the number that must be 0

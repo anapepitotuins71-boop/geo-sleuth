@@ -1,0 +1,9 @@
+rural: 40/40 after 217 draws
+  rural rejected: 89 x seed: settlement check failed (Overpass)
+  rural rejected: 25 x seed: no village/hamlet node near the panorama (or Overpass failed)
+  rural rejected: 23 x seed: a town around the panorama
+  rural rejected: 18 x seed: the village is a town or its check failed
+  rural rejected: 16 x no panorama near the seed
+  rural rejected: 5 x pixel class check failed at every heading
+  rural rejected: 1 x seed: 40 points in a row at sea or without coverage
+built 40 tests in casos/pueblos/B; answer key in /home/pepito/.hermes/cache/scratch/pueblos/keyB.json (do not put it in the repo)

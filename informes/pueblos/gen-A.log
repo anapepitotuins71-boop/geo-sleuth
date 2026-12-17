@@ -1,0 +1,9 @@
+Installed 2 packages in 80ms
+rural: 40/40 after 178 draws
+  rural rejected: 82 x seed: settlement check failed (Overpass)
+  rural rejected: 16 x seed: no village/hamlet node near the panorama (or Overpass failed)
+  rural rejected: 15 x seed: the village is a town or its check failed
+  rural rejected: 11 x seed: a town around the panorama
+  rural rejected: 8 x no panorama near the seed
+  rural rejected: 6 x pixel class check failed at every heading
+built 40 tests in casos/pueblos/A; answer key in /home/pepito/.hermes/cache/scratch/pueblos/keyA.json (do not put it in the repo)
