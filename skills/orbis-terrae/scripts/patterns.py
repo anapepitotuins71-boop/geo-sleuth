@@ -15,7 +15,6 @@ points to, how strong it is, when it misleads, and an image search to compare ag
   show <id>                     full entry
   match <id> [<id> ...]         combine several observed patterns into a country ranking (likelihood ratios multiply)
   country <cc|name>             what the catalog expects to see in a country: use it to write falsification conditions
-  contrast <cc> <cc> [...]      what would tell the leading candidate countries apart (no-text scenes: look again for these)
 
 Recording on the board: `board.py pattern <id> [<id> ...] --file crop.png` adds one observed clue per pattern and
 country-level evidence (observed: likelihood ratio capped at 5, can rank but never exclude). Patterns of one category
@@ -166,35 +165,6 @@ def match(ids: list[str], official: bool = False) -> dict:
                         for c in ranking]}
 
 
-def contrast(names: list[str], scripts: bool = False, min_ratio: float = 1.5) -> list[dict]:
-    """Patterns whose sighting would move the candidate countries apart: the likelihood ratio (as `match` scores it, closed lists
-    down-weighting the other candidates) differs by at least `min_ratio` between the best and the worst candidate. Sorted by
-    that ratio. Scripts are left out by default: with readable writing the photo is not a no-text case."""
-    codes = []
-    for n in names:
-        c = country_code(n)
-        if not c:
-            sys.exit(f"Unknown country '{n}': use the ISO code (ES, JP) or the English name")
-        if c not in codes:
-            codes.append(c)
-    if len(codes) < 2:
-        sys.exit("contrast needs at least two candidate countries")
-    rows = []
-    for p in patterns():
-        if p["category"] == "script" and not scripts:
-            continue
-        w = weights(p, set(codes), official=True)
-        lr = {c: w.get(c, 1.0) for c in codes}
-        hi, lo = max(lr.values()), min(lr.values())
-        if hi / lo < min_ratio:
-            continue
-        rows.append({"id": p["id"], "category": p["category"], "name": p["name"], "look_for": p["look_for"],
-                     "strength": p["strength"], "ratio": round(hi / lo, 3), "lr": {c: round(v, 3) for c, v in lr.items()},
-                     "favors": [c for c in codes if lr[c] == hi]})
-    rows.sort(key=lambda r: (-r["ratio"], r["category"], r["id"]))
-    return rows
-
-
 def _fmt_countries(p: dict) -> str:
     out = ", ".join(p.get("countries", []))
     if p.get("also"):
@@ -305,24 +275,6 @@ def cmd_country(args) -> None:
               + (f" + {len(closed) - len(other)} script patterns" if len(closed) > len(other) else ""))
 
 
-def cmd_contrast(args) -> None:
-    rows = contrast(args.names, scripts=args.scripts)
-    codes = list(rows[0]["lr"]) if rows else [country_code(n) for n in args.names]
-    if args.json:
-        print(json.dumps(rows, ensure_ascii=False, indent=1))
-        return
-    print(f"What would tell {', '.join(f'{c} {country_name(c)}' for c in codes)} apart ({len(rows)} patterns):")
-    for r in rows[: args.limit]:
-        lrs = " ".join(f"{c}×{v:g}" for c, v in r["lr"].items())
-        print(f"- [{r['id']}] ({r['category']}, {r['strength']}) favors {', '.join(r['favors'])}  [{lrs}]\n    look for: {r['look_for']}")
-    if len(rows) > args.limit:
-        print(f"  … {len(rows)} in total; raise --limit")
-    if not rows:
-        print("  The catalog has no pattern that splits these candidates: keep their shares and say so in the answer.")
-    print("Zoom into the edges, poles, road lines and roofs for each one. Seen → `board.py pattern <id> --file crop.png`; "
-          "not seeing it proves nothing (it may be out of frame or the catalog may miss it), so shares change only on a sighting.")
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -343,14 +295,9 @@ def main() -> None:
     m.add_argument("--official", action="store_true", help="the writing is on official/public signage or repeated: script patterns' closed lists apply")
     co = sub.add_parser("country")
     co.add_argument("name")
-    ct = sub.add_parser("contrast", help="patterns that would tell two or more candidate countries apart")
-    ct.add_argument("names", nargs="+")
-    ct.add_argument("--scripts", action="store_true", help="include writing systems")
-    ct.add_argument("--limit", type=int, default=25)
-    ct.add_argument("--json", action="store_true")
     args = ap.parse_args()
     {"checklist": cmd_checklist, "list": cmd_list, "search": cmd_search, "show": cmd_show, "match": cmd_match,
-     "country": cmd_country, "contrast": cmd_contrast}[args.cmd](args)
+     "country": cmd_country}[args.cmd](args)
 
 
 if __name__ == "__main__":

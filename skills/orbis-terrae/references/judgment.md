@@ -40,14 +40,6 @@ When `check` blocks coordinates the answer is a range, and a range is a claim to
 - **A whole-town ranking that finds nothing**: check first that the box covers the whole built-up area. u1 was 50 m outside the box opus5 ranked; the same ranking over a wider box found it at rank 1 with 259 inliers.
 - **Address → panoramas**: rank around the geocoded point with `match.py rings` (rings up to 2400 m) instead of one hand-drawn box; a box drawn from a press description missed by ~800 m (bench2 t04).
 
-## Rural scenes with no text (pueblos, 40 blind rural renders)
-
-Roads, hamlets and village edges with no readable sign. Baseline: 14/40 within 200 km, 31/40 within 750 km, r80 held the spot 32/40 (calibrated); the truth sat in one of the candidate boxes 38/40 times but in the top one only 25/40.
-
-- **Tell the top candidates apart before answering**: `patterns.py contrast <cc> <cc> [<cc>]` lists the designs that would move the leading countries apart (bollards, poles, line colours, sign shapes, plates). Zoom on each one and record only a sighting; not seeing it changes nothing. For candidates in the same country read the in-country sections of `regions/<cc>/clues.md` (biome, crops, architecture) for the same purpose.
-- **Place the point in the top candidate and let r80 cover the rest**: moving the point to the middle of several candidates, or re-weighting the candidates with `prior.py` built from the same observations, did not beat this (measured on the 40 photos: same or fewer within 200 km, wider radii).
-- **Say what is missing**: name the sighting that would settle the top two (from `contrast`) and what a readable sign or plate would bring (country → state → town).
-
 ## Review points by photo type
 
 | Photo | Before the first fine search | Total | Typical decisive test |

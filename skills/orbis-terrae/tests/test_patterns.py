@@ -148,43 +148,6 @@ class ScoringTests(unittest.TestCase):
         self.assertIsNone(patterns.country_code("Atlantis"))
 
 
-class ContrastTests(unittest.TestCase):
-    """Rural photos with no text: the truth was in one of the solver's candidate countries 38/40 times but the top one only 25/40
-    (pueblos baseline). `contrast` lists what to look for again to tell the leading candidates apart."""
-
-    def test_only_patterns_that_split_the_candidates(self):
-        rows = patterns.contrast(["MX", "US"])
-        ids = [r["id"] for r in rows]
-        self.assertIn("bollard-mexico", ids)                  # MX x3, US x1
-        self.assertNotIn("marking-yellow-center", ids)        # both listed: seeing it does not move MX against US
-        self.assertNotIn("script-kana", ids)                  # no candidate is touched
-        b = next(r for r in rows if r["id"] == "bollard-mexico")
-        self.assertEqual(b["favors"], ["MX"])
-        self.assertAlmostEqual(b["ratio"], 3.0)
-
-    def test_sorted_by_how_much_they_split(self):
-        rows = patterns.contrast(["RO", "UA"])
-        self.assertTrue(rows)
-        self.assertEqual([r["ratio"] for r in rows], sorted((r["ratio"] for r in rows), reverse=True))
-
-    def test_scripts_are_left_out_unless_asked(self):
-        self.assertFalse([r for r in patterns.contrast(["RU", "MN"]) if r["category"] == "script"])
-        self.assertTrue([r for r in patterns.contrast(["RU", "MN"], scripts=True) if r["category"] == "script"])
-
-    def test_names_and_one_country(self):
-        self.assertEqual(patterns.contrast(["Mexico", "United States"]), patterns.contrast(["MX", "US"]))
-        with self.assertRaises(SystemExit):
-            patterns.contrast(["MX"])
-
-    def test_cli_prints_the_look_for_and_the_no_exclusion_rule(self):
-        r = subprocess.run([sys.executable, str(SCRIPTS / "patterns.py"), "contrast", "MX", "US"],
-                           capture_output=True, text=True, encoding="utf-8")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("bollard-mexico", r.stdout)
-        self.assertIn("yellow section on the back", r.stdout)
-        self.assertIn("not seeing it proves nothing", r.stdout)
-
-
 class BoardTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
