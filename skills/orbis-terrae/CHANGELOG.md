@@ -3,6 +3,8 @@
 ## Unreleased: rural scenes with almost no clues (pueblos)
 
 - `tools/make_blind_benchmark.py --kinds rural`: opt-in class of roads, hamlets and village streets drawn from the world sample (no city/town node within 3 km, at most 60 OSM buildings within 150 m, open sky in the render); `--grade` reports accuracy within 1/25/200/750 km and how often each declared radius (`radii_km` 50/80/95) holds the true spot, with great-circle errors (`tools/test_benchmark.py` `Rural`, `GradeRadii`).
+- `patterns.py contrast <cc> <cc> [...]`: the catalog patterns whose sighting would move two or more candidate countries apart, sorted by the likelihood-ratio gap, scripts left out unless `--scripts` (`tests/test_patterns.py` `ContrastTests`).
+- `references/judgment.md` "Rural scenes with no text" and a pointer in SKILL.md: contrast the top candidates before answering; measured alternatives that did not help (point between candidates, prior re-weighting).
 
 ## v2.3 (draft)
 
