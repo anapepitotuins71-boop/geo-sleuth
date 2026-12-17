@@ -598,6 +598,11 @@ class GradeRadii(unittest.TestCase):
         self.assertIn("r80 holds the spot: 3/4", out)
         self.assertIn("r95 holds the spot: 3/4", out)
 
+    def test_long_errors_are_great_circle(self):
+        # the flat formula gave 18,876 km for Colorado -> eastern Mongolia (more than half the globe); the real one is ~9,370 km
+        self.assertAlmostEqual(benchmark.gc_km((40.5, -104.0), (47.41, 118.81)), 9366, delta=30)
+        self.assertAlmostEqual(benchmark.gc_km((0.0, 179.5), (0.0, -179.5)), 111, delta=2)          # across the date line
+
 
 if __name__ == "__main__":
     unittest.main()

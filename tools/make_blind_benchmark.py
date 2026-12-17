@@ -254,6 +254,13 @@ def dist_m(a, b):
     return math.hypot((a[0] - b[0]) * 110540, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
 
 
+def gc_km(a, b):
+    """Great-circle distance in km. dist_m is a flat formula for metres around a panorama; graded errors span continents."""
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(min(1.0, h)))
+
+
 def sub_box(rng, box, size=0.5):
     s, w, n, e = box
     la = rng.uniform(s, max(s, n - size))
@@ -524,7 +531,7 @@ def grade_radii(key, ans):
     for tid, k in key.items():
         a = ans.get(tid) or {}
         if a.get("point") and a["point"][0] is not None:
-            rows.append((tid, dist_m(a["point"], k["wgs"]) / 1000, a.get("radii_km") or {}, a.get("confidence")))
+            rows.append((tid, gc_km(a["point"], k["wgs"]), a.get("radii_km") or {}, a.get("confidence")))
     if not rows:
         return
     n = len(key)

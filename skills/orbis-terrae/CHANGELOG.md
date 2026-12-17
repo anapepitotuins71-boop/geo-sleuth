@@ -2,7 +2,7 @@
 
 ## Unreleased: rural scenes with almost no clues (pueblos)
 
-- `tools/make_blind_benchmark.py --kinds rural`: opt-in class of roads, hamlets and village streets drawn from the world sample (no city/town node within 3 km, at most 60 OSM buildings within 150 m, open sky in the render); `--grade` reports accuracy within 1/25/200/750 km and how often each declared radius (`radii_km` 50/80/95) holds the true spot (`tools/test_benchmark.py` `Rural`, `GradeRadii`).
+- `tools/make_blind_benchmark.py --kinds rural`: opt-in class of roads, hamlets and village streets drawn from the world sample (no city/town node within 3 km, at most 60 OSM buildings within 150 m, open sky in the render); `--grade` reports accuracy within 1/25/200/750 km and how often each declared radius (`radii_km` 50/80/95) holds the true spot, with great-circle errors (`tools/test_benchmark.py` `Rural`, `GradeRadii`).
 
 ## v2.3 (draft)
 
