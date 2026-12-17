@@ -73,7 +73,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Po
 
 ### National road numbers: DK 1 to DK 97
 - Look for: a route number between 1 and 97 (`7`, `8`, `94`) on a direction sign or a kilometre post, and `A` or `S` for motorways and expressways
-- Points to: national roads have 1–2 digit numbers; DK 1 goes from the Gdańsk area through Toruń, Łódź and Częstochowa to Zwardoń on the Slovak border, DK 7 from Gdynia through Warsaw, Kielce and Kraków to Chyżne, DK 8 from Kudowa-Zdrój through Wrocław and Warsaw to Raczki → `osm.py route --ref 7`
+- Points to: national roads have 1–2 digit numbers; DK 1 goes from the Gdańsk area through Toruń, Łódź and Częstochowa to Zwardoń on the Slovak border, DK 7 from Gdynia through Warsaw, Kielce and Kraków to Chyżne, DK 8 from Kudowa-Zdrój through Wrocław and Warsaw to Raczki → `osm.py route --kind road --ref 7`
 - Strength: weak (a number is a long corridor; page gives no sign colours, so combine with a town name)
 - Counterexamples: 99 is unused and 98 was downgraded; all motorways (A) and expressways (S) count as part of the national network, so a route number can be a short expressway ring; voivodeship roads are three-digit
 - Sources: en.wikipedia "National roads in Poland" (96 national roads 1–68 and 70–97, 99 unused, DK 1, DK 7, DK 8 routes), https://en.wikipedia.org/wiki/National_roads_in_Poland; en.wikipedia "Roads in Poland" (categories of roads by administrative level, motorway and expressway lengths), https://en.wikipedia.org/wiki/Roads_in_Poland

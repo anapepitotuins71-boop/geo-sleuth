@@ -29,7 +29,7 @@ Entries use the shared format (`references/clues/README.md`). Cross-country clue
 
 ### National Highway (`QL`) route markers and kilometre stones
 - Look for: white-and-red or yellow-and-black roadside kilometre posts and directional signs labelled `QL` + number (e.g. `QL1A`, `QL5`, `QL14`, `QL20`)
-- Points to: the numbered National Highway (*Quốc lộ*) corridor → `osm.py route --ref QL<number>`
+- Points to: the numbered National Highway (*Quốc lộ*) corridor → `osm.py route --kind road --ref QL<number>`
 - Strength: medium (single source; narrows to a single highway corridor, and kilometre posts give distance along it)
 - Counterexamples: `QL1A` runs almost the entire length of the country from Lạng Sơn to Cà Mau, so it needs a second clue (km value, town name or plate) to narrow down; provincial roads use `ĐT` (*Đường tỉnh*) or `TL` (*Tỉnh lộ*) with numbers that repeat across different provinces
 - Sources: en.wikipedia "National Routes (Vietnam)", https://en.wikipedia.org/wiki/National_Routes_(Vietnam)

@@ -51,6 +51,6 @@
   "plate/area-code/calling-code": "postcode (shop signs, vans, letterheads; the letters before the first digit are the post-town area), landline (020/0161/01xxx on vans and shopfronts) or plate memory tag (first two letters of AB12 CDE) → `clues.py lookup postal-code|area-code|plate <value> --country gb` + `board.py apply`; plate tags say where the car was first registered and the two digits after them are a date, not a place",
   "livery": "city buses → `revimg.py --query \"<city> bus livery\" --text-engines bingintl`; operators are local and recognisable (Lothian madder and white in Edinburgh, TfL in London, Translink Metro/Ulsterbus in Northern Ireland, Stagecoach and First in many towns); read the operator name and route numbers first, colour alone is weak",
   "municipal": "street-name plates and furniture (Welsh and Gaelic names, wynd/gate/ginnel suffixes, post boxes with the Scottish crown, painted kerbs) → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
-  "network": "road IDs: the first digit of an A or B road is its zone (radial from London in England and Wales, from Edinburgh in Scotland), M roads are national → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
+  "network": "road IDs: the first digit of an A or B road is its zone (radial from London in England and Wales, from Edinburgh in Scotland), M roads are national → `osm.py route --kind road --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
  }
 }

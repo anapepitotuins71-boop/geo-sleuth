@@ -22,6 +22,6 @@
  },
  "tips": {
   "municipal": "Read fixed place names and telephone prefixes before comparing roadside fixtures; generic pole and bollard shapes are weak evidence.",
-  "network": "Read the complete signed road number and destinations, then resolve the corridor with osm.py route --ref <ID>."
+  "network": "Read the complete signed road number and destinations, then resolve the corridor with osm.py route --kind road --ref <ID>."
  }
 }

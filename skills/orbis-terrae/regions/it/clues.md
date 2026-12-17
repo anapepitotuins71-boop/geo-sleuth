@@ -59,14 +59,14 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell It
 
 ### State road ID: SS number, SP and SR prefixes
 - Look for: a road ID `SS 16` (strada statale), `SP 12` (strada provinciale) or `SR 69` (strada regionale) on a kilometre post, a blue direction sign or a map; the old state roads also have a name (`SS 1 Aurelia`, `SS 7 Appia`, `SS 4 Salaria`)
-- Points to: a corridor; low SS numbers (1–137 date from 1928 and follow ancient routes, numbering from city centres) vs numbers up to 700 added later; SP and SR roads were handed to provinces and regions in 2001, so the prefix names the tier; `osm.py route --ref "SS 1"`
+- Points to: a corridor; low SS numbers (1–137 date from 1928 and follow ancient routes, numbering from city centres) vs numbers up to 700 added later; SP and SR roads were handed to provinces and regions in 2001, so the prefix names the tier; `osm.py route --kind road --ref "SS 1"`
 - Strength: medium (an ID is a corridor of hundreds of km; pair it with a kilometre number)
 - Counterexamples: since 2018 about 7,000 km of roads were returned to ANAS and took back their SS numbers, so an old SP sign and a new SS sign can describe the same road; the same number repeats with `dir`, `bis`, `ter` suffixes; NSA roads are ANAS roads outside the SS list
 - Sources: en.wikipedia "State highway (Italy)" (SS numbering 1 to 700, 1928 numbering from Aurelia/Appia/Salaria, 2001 handover to regions and provinces, 2018 return of about 7,000 km), https://en.wikipedia.org/wiki/State_highway_(Italy)
 
 ### Motorway ID in a green octagon, sign colours by road class
 - Look for: `A1`, `A14`, `A4` … in a green octagon on a green sign; blue signs with white letters on main roads, white with black in cities, brown for tourist sites; `T1`, `T2`, `T4` for Alpine tunnels
-- Points to: one national numbering for all concessionaires (A1 Milan to Naples, A14 Adriatic coast, A16 Naples to Canosa, A30 Caserta to Salerno); `osm.py route --ref A14`
+- Points to: one national numbering for all concessionaires (A1 Milan to Naples, A14 Adriatic coast, A16 Naples to Canosa, A30 Caserta to Salerno); `osm.py route --kind road --ref A14`
 - Strength: medium (an ID names a corridor; operator logos and toll plazas help to place the section)
 - Counterexamples: a motorway junction takes a combination of numbers or the RA prefix; Alpine tunnels with France or Switzerland (T1, T2, T4) are signed like motorways; blue and green signs also appear on roads outside Italy with Italian names (Ticino, Slovenia, San Marino)
 - Sources: en.wikipedia "Autostrade of Italy" (single numbering, green octagon, T-tunnels, A2 renamed after 2017, A14, A16, A30 laws of 1961), https://en.wikipedia.org/wiki/Autostrade_of_Italy; en.wikipedia "Road signs in Italy" (directional sign colours), https://en.wikipedia.org/wiki/Road_signs_in_Italy

@@ -49,6 +49,6 @@
   "plate/area-code/calling-code": "ZIP code (shop signs, vans, storefront windows: the first three digits name a state) or area code on a van or shopfront (+1 212 …) → `clues.py lookup postal-code|area-code <value> --country us` + `board.py apply`; the state name printed on the plate is the cheapest state clue, plate slogans and graphics a fallback (no plate table: US plates have no state code in the number)",
   "livery": "city buses and transit agency names (MTA, CTA, SEPTA, Metro, RTD, Muni): read the agency and route number first, then `revimg.py --query \"<city> bus livery\" --text-engines bingintl`",
   "municipal": "street-name blades and shield style: Interstate shield number, US route shield and the state's own route marker (California spade, Pennsylvania keystone, Washington's head, Ohio and Michigan formats) → `gsv.py sheet --points` per candidate; sheriff and police decals name the county",
-  "network": "Interstate numbers are a grid (odd north-south, even east-west; low numbers west and south) and exit numbers equal the mile in most states → `osm.py route --ref \"I 80\"`; mile marker + state + road fixes a position on the road"
+  "network": "Interstate numbers are a grid (odd north-south, even east-west; low numbers west and south) and exit numbers equal the mile in most states → `osm.py route --kind road --ref \"I 80\"`; mile marker + state + road fixes a position on the road"
  }
 }

@@ -46,6 +46,6 @@
   "plate/area-code/calling-code": "CP (código postal, five digits on shop signs, vans, street-name plates: the first two digits name the state) or the clave LADA of a phone number (55, 33, 81 or three digits) → `clues.py lookup postal-code|area-code <value> --country mx` + `board.py apply`; the state name printed on the plate is the state clue (no letter-range table exists)",
   "livery": "city buses and combis → `revimg.py --query \"transporte público <ciudad>\" --text-engines bingintl`; Metrobús lines and peseros/colectivos are colour-coded per city",
   "municipal": "street-name plates carry the colonia and the CP in Mexico City and many cities; public-works signs name the state government and logo → `gsv.py sheet --points` per candidate; Mérida and the Yucatán peninsula number their streets and name cross streets with `x`",
-  "network": "federal highways are `MEX nn` (odd north-south, even east-west), toll roads `cuota` vs `libre`; kilometre posts carry the highway number → `osm.py route --ref \"MEX 15\"`"
+  "network": "federal highways are `MEX nn` (odd north-south, even east-west), toll roads `cuota` vs `libre`; kilometre posts carry the highway number → `osm.py route --kind road --ref \"MEX 15\"`"
  }
 }

@@ -36,7 +36,7 @@ Entries use the shared format (`references/clues/README.md`). Cross-country clue
 
 ### National highway numbers: first digit → region
 - Look for: white Garuda-topped route shields or kilometre posts with 1- to 4-digit highway numbers (`1`, `2`, `3`, `4`, `11`, `107`, `202`, `304`, `402`)
-- Points to: the four trunk highways radiate from Bangkok (`1` Phahonyothin north, `2` Mittraphap northeast, `3` Sukhumvit east, `4` Phet Kasem south); 2-, 3- and 4-digit national highways start with the same regional digit: `1xxx` Northern, `2xxx` Northeastern (Isan), `3xxx` Central and Eastern, `4xxx` Southern → `osm.py route --ref <number>`
+- Points to: the four trunk highways radiate from Bangkok (`1` Phahonyothin north, `2` Mittraphap northeast, `3` Sukhumvit east, `4` Phet Kasem south); 2-, 3- and 4-digit national highways start with the same regional digit: `1xxx` Northern, `2xxx` Northeastern (Isan), `3xxx` Central and Eastern, `4xxx` Southern → `osm.py route --kind road --ref <number>`
 - Strength: medium (single source; narrows immediately to one of the four major regions and often a single corridor)
 - Counterexamples: rural roads maintained by the Department of Rural Roads use a provincial Thai-letter prefix plus four digits (e.g. `ชม. 1001` for Chiang Mai) rather than the national 1–4 regional digit; motorway numbers (`M6`, `M7`, `M9`) follow a separate series
 - Sources: en.wikipedia "Thai highway network" (regional numbering 1–4 and trunk routes), https://en.wikipedia.org/wiki/Thai_highway_network

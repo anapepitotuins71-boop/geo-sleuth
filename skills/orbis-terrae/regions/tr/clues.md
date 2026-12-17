@@ -36,7 +36,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Tu
 
 ### State road numbers: first digit → direction and band
 - Look for: a state road number `D 010` … `D 990` on route markers and kilometre posts
-- Points to: `D 0xx`–`D 4xx` run west–east and are numbered from north to south (`D 010` along the Black Sea coast, `D 400` along the south); `D 5xx`–`D 9xx` run north–south and are numbered from west to east. Use the number to pick a latitude band (west–east roads) or a longitude band (north–south roads), then `osm.py route` or `osm.py along` on that road
+- Points to: `D 0xx`–`D 4xx` run west–east and are numbered from north to south (`D 010` along the Black Sea coast, `D 400` along the south); `D 5xx`–`D 9xx` run north–south and are numbered from west to east. Use the number to pick a latitude band (west–east roads) or a longitude band (north–south roads), then `osm.py route --kind road` or `osm.py along` on that road
 - Strength: medium (single source)
 - Counterexamples: branch roads (`D 014`, `D 052`) are short spurs that may lie away from the main road's band; overlapping routes share a carriageway and only one number may be signed
 - Sources: tr.wikipedia "Türkiye'deki devlet yolları listesi", section "Yolların numaralandırılması", https://tr.wikipedia.org/wiki/Türkiye'deki_devlet_yolları_listesi

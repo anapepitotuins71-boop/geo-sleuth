@@ -45,6 +45,6 @@
  "tips": {
   "plate/area-code/calling-code": "2-digit prefix on any car or motorbike plate (`29A-123.45`, `51G-12345`) or 11-digit landline (`024`, `028`, `02xx`) → `clues.py lookup plate|area-code <value> --country vn` + `board.py apply`; motorbike plates are densely visible on every street",
   "municipal": "shopfront addresses print `Đường/Phố` (street), `Phường/Xã` (ward/commune) and the province/city name; alley words split regions (`Ngõ` North, `Kiệt` Central/Huế, `Hẻm` South) → `clues.py lookup admin <name> --country vn`",
-  "network": "national highway markers (`QL1A`, `QL5`, `QL14`…) and red-topped kilometre stones → `osm.py route --ref QL<number>`"
+  "network": "national highway markers (`QL1A`, `QL5`, `QL14`…) and red-topped kilometre stones → `osm.py route --kind road --ref QL<number>`"
  }
 }

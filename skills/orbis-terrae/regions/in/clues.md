@@ -66,14 +66,14 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell In
 
 ### National Highway number: parity gives direction
 - Look for: `NH 44`, `NH 48`, `NH 27` on a blue/green sign or a milestone
-- Points to: since the April 2010 renumbering, north-south highways have even numbers and east-west highways odd numbers; even numbers rise from east to west starting at NH2, odd numbers rise from north to south starting at NH1 → `osm.py route --ref <NH>` gives the corridor (e.g. NH44 is the longest, Srinagar to Kanyakumari)
+- Points to: since the April 2010 renumbering, north-south highways have even numbers and east-west highways odd numbers; even numbers rise from east to west starting at NH2, odd numbers rise from north to south starting at NH1 → `osm.py route --kind road --ref <NH>` gives the corridor (e.g. NH44 is the longest, Srinagar to Kanyakumari)
 - Strength: medium (a corridor of hundreds of km; pair it with a kilometre marker or town)
 - Counterexamples: old three-digit and pre-2010 numbers are still painted on older boards (NH 7, NH 4 and so on mean different roads in the new system); state highways have their own prefixes
 - Sources: en.wikipedia "National highways of India" (2010 numbering, odd/even rule; NH44 longest) (single source), https://en.wikipedia.org/wiki/National_highways_of_India
 
 ### Highway location marker (milestone)
 - Look for: a roadside stone or plate with the highway number, the distance to the next big city and to the last town on the route, in the local script
-- Points to: the town named on it and the highway; the script is the state language or Hindi, so it narrows to a state group → read the town name and run `osm.py route --ref <NH>`
+- Points to: the town named on it and the highway; the script is the state language or Hindi, so it narrows to a state group → read the town name and run `osm.py route --kind road --ref <NH>`
 - Strength: medium (names the next big town and the highway)
 - Counterexamples: markers are often repainted by contractors, show districts rather than towns, or carry only the next village
 - Sources: en.wikipedia "Highway location marker" (Indian marker: highway number, distance to next big city and to last town, Hindi or state language), https://en.wikipedia.org/wiki/Highway_location_marker

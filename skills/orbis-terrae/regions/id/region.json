@@ -23,6 +23,6 @@
   "plate/area-code/calling-code": "plate prefix letters (B Jakarta area, D Bandung, L Surabaya, AB Yogyakarta, DK Bali), landline area code on shop boards (021, 022, 031, 0361) or 5-digit kode pos → `clues.py lookup plate|area-code|postal-code <value> --country id` + `board.py apply`; the plate says where the car was first registered, the area code and kode pos say where the business is",
   "livery": "angkot/minibus colours and route numbers are city-specific, so are city bus brands (Transjakarta, Trans Semarang, Trans Metro) → `revimg.py --query \"angkot <kota>\"` per candidate; horse carts (andong, delman, dokar, cidomo) and becak/bentor also pin regions",
   "municipal": "street-name signs with local script (Balinese, Javanese, Lontara) and gate styles, mosque/church/temple mix, rumah adat roof shapes → `gsv.py sheet --points` per candidate city, one contact sheet each",
-  "network": "road IDs and kilometre posts (patok km), Trans-Java and Trans-Sumatra toll roads → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
+  "network": "road IDs and kilometre posts (patok km), Trans-Java and Trans-Sumatra toll roads → `osm.py route --kind road --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers and bridges"
  }
 }

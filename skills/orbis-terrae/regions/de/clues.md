@@ -87,21 +87,21 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Ge
 
 ### Autobahn numbers: single digit is long distance, even is east–west
 - Look for: a blue road sign with `A` and a number (`A 7`, `A 24`, `A 555`) or a blue exit sign
-- Points to: A 1 to A 9 are the long-distance axes; two-digit numbers are regional (A 24 Berlin–Hamburg); three-digit numbers are short ring or connector roads whose first digit depends on the region (A 555 Cologne–Bonn); north–south roads are odd and numbers grow from west to east, east–west roads are even and numbers grow from north to south → `osm.py route --ref "A 7"` gives the corridor
+- Points to: A 1 to A 9 are the long-distance axes; two-digit numbers are regional (A 24 Berlin–Hamburg); three-digit numbers are short ring or connector roads whose first digit depends on the region (A 555 Cologne–Bonn); north–south roads are odd and numbers grow from west to east, east–west roads are even and numbers grow from north to south → `osm.py route --kind road --ref "A 7"` gives the corridor
 - Strength: medium (an ID is a corridor of hundreds of km; pair it with an exit number or a town)
 - Counterexamples: a motorway can change ID along its length; only federally built roads with two lanes per direction are `Bundesautobahn`, so a short road marked `A` is a connector, and a road in a motorway style can be a Bundesstraße with yellow signs
 - Sources: en.wikipedia "Roads in Germany" (A + number scheme, odd north–south, even east–west, three-digit rule, A 555), https://en.wikipedia.org/wiki/Roads_in_Germany
 
 ### Road prefix B, L, St, S, K
 - Look for: a yellow rectangle with a black border and `B` plus a number on direction signs (Bundesstraße), the prefix `L` (Landesstraße) or `K` (Kreisstraße) on kilometre posts and small signs, `St` or `S` on small kilometre posts
-- Points to: B odd numbers run north–south and even east–west; L roads belong to the Land; `St` means a Staatsstraße (Bavaria's wording) and `S` one in Saxony; K roads are maintained by the district; a number is unique only within its Land, so `L 1234` plus a town gives a place → `osm.py route --ref "St 2045"`
+- Points to: B odd numbers run north–south and even east–west; L roads belong to the Land; `St` means a Staatsstraße (Bavaria's wording) and `S` one in Saxony; K roads are maintained by the district; a number is unique only within its Land, so `L 1234` plus a town gives a place → `osm.py route --kind road --ref "St 2045"`
 - Strength: medium (single source; the prefix names the owner, not the sign colour)
 - Counterexamples: L, S, St and K numbers are usually not shown on direction signs, only on small posts and maps; bypasses carry suffixes `a` and `n` (`B 56n`); the same number exists in several Länder
 - Sources: en.wikipedia "Roads in Germany" (B yellow signs, odd/even rule, L/S/St/K maintained by Länder and districts, numbers unique within a Land, posts), https://en.wikipedia.org/wiki/Roads_in_Germany
 
 ### Station signs (Stationszeichen) along federal and state roads
 - Look for: small kilometre or station plates at the roadside, marked with a section number and a distance, repeated at regular spacing (every 200 or 500 m, depending on the Land)
-- Points to: the position along a road section: stationing runs by rule from west to east and from south to north and starts at a network node (a junction of classified roads) → read the section number and the station value, name the road and use `osm.py route` and `osm.py along` to place the photo
+- Points to: the position along a road section: stationing runs by rule from west to east and from south to north and starts at a network node (a junction of classified roads) → read the section number and the station value, name the road and use `osm.py route --kind road` and `osm.py along` to place the photo
 - Strength: medium (single source; very precise once road ID, section and station are all legible)
 - Counterexamples: Autobahn plates are not described by this source and follow a separate system; sections are numbered separately, so the station number alone is not unique; roads change numbers at Land borders
 - Sources: de.wikipedia "Kilometrierung" (stationing at network nodes, west to east and south to north, station sign every 200 or 500 m depending on the Bundesland, sections numbered separately), https://de.wikipedia.org/wiki/Kilometrierung

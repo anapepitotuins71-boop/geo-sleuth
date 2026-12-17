@@ -59,7 +59,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Br
 
 ### Federal road numbers BR-nnn: the first digit tells the direction
 - Look for: a road shield or kilometre post with `BR-116`, `BR-040`, `BR-262`
-- Points to: 000–099 radial roads leaving Brasília (BR-010 to Belém, BR-040 to Rio de Janeiro through Belo Horizonte, BR-050 to Santos), 100–199 north–south (BR-116 is the longest), 200–299 west–east, 300–399 diagonal (odd numbers northeast–southwest, even northwest–southeast), 400–499 connectors between two main roads, 600–699 special short links (BR-600 Itaipu, BR-610 Guarulhos airport) → `osm.py route --ref BR-116`
+- Points to: 000–099 radial roads leaving Brasília (BR-010 to Belém, BR-040 to Rio de Janeiro through Belo Horizonte, BR-050 to Santos), 100–199 north–south (BR-116 is the longest), 200–299 west–east, 300–399 diagonal (odd numbers northeast–southwest, even northwest–southeast), 400–499 connectors between two main roads, 600–699 special short links (BR-600 Itaipu, BR-610 Guarulhos airport) → `osm.py route --kind road --ref BR-116`
 - Strength: medium (the ID gives a corridor of up to thousands of km; pair it with a kilometre post or a town sign)
 - Counterexamples: sections have been transferred to states and renamed; some roads carry both a BR number and a state number (SP-280 is also Rodovia Castelo Branco); local names (Rodovia Anhanguera) are what people write on signs
 - Sources: https://en.wikipedia.org/wiki/Brazilian_Highway_System (nomenclature by hundreds, BR-010/040/050 examples)

@@ -47,7 +47,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Uk
 - Look for: a road ID on a sign or kilometre post: `М-05`, `Н-31`, `Р-65`, or a longer code such as `Т-18-22`, `О-210000`
 - Points to: the class. M (international) and H (national) two-digit roads, P (regional), T (territorial), O (oblast). In T-NN-NN and O-NNxxxx the first two digits are the oblast index, which matches the old numeric plate code (18 Rivne, 21 Kharkiv) → decode with `clues.py lookup admin <oblast> --country ua`, which prints the code
 - Strength: medium (T- and O- IDs name the oblast directly once decoded)
-- Counterexamples: IDs on older signs may predate renumbering; many local roads have no visible ID; M-06 and others change between Ukraine's Kyiv–Chop corridor and ring roads, so check with `osm.py route --ref <ID>`
+- Counterexamples: IDs on older signs may predate renumbering; many local roads have no visible ID; M-06 and others change between Ukraine's Kyiv–Chop corridor and ring roads, so check with `osm.py route --kind road --ref <ID>`
 - Sources: en.wikipedia "Roads in Ukraine" (M, H, P, T classes; T-18-22 is Rivne's road 22; O-21xxxx Kharkiv), https://en.wikipedia.org/wiki/Roads_in_Ukraine (single source)
 
 ## Vehicles and urban transport

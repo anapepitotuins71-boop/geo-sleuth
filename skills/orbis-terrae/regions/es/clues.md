@@ -45,21 +45,21 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Sp
 
 ### Road ID: A-1 to A-6 are the radials from Madrid
 - Look for: the road ID on a blue box (`A-2`, `AP-7`), a red box (`N-232`) or on a kilometre post
-- Points to: A-1 to A-6 (and AP-1 to AP-6) leave Madrid clockwise, numbered after the old N-I to N-VI; A-7 follows the Mediterranean coast and A-8 the Cantabrian coast; AP- is a toll motorway; R-2 to R-5 are toll radials near Madrid. Then `osm.py route --ref <ID>` or `osm.py along` gives the corridor
+- Points to: A-1 to A-6 (and AP-1 to AP-6) leave Madrid clockwise, numbered after the old N-I to N-VI; A-7 follows the Mediterranean coast and A-8 the Cantabrian coast; AP- is a toll motorway; R-2 to R-5 are toll radials near Madrid. Then `osm.py route --kind road --ref <ID>` or `osm.py along` gives the corridor
 - Strength: medium (an ID is a corridor of hundreds of km; pair it with a kilometre post or a town name)
 - Counterexamples: tolls were lifted on many AP- roads, but the IDs stay; the same corridor changes ID along its length (A-6 becomes AP-6 between Collado Villalba and Adanero); regional autovías also use blue boxes
 - Sources: en.wikipedia "Highways in Spain" (A-1 to A-6 radials, A-7, A-8, AP-, R-2 to R-5), https://en.wikipedia.org/wiki/Highways_in_Spain; en.wikipedia "Autovía A-6" (A-6/AP-6 sections), https://en.wikipedia.org/wiki/Autov%C3%ADa_A-6; Road numbering systems "Spain" (clockwise order, derived from N-I to N-VI), https://sites.google.com/site/roadnumberingsystems/home/countries/backup/spain-backup
 
 ### Colour of the road-ID box: tier, and the prefix names the region
 - Look for: the background colour of the box holding a road ID on direction signs and kilometre posts
-- Points to: blue = autopista or autovía; red = state national road (N-); orange = first-tier regional road; green = second tier; yellow = third tier or local. On orange, green and yellow boxes the letters before the dash name the community or province (`M-` Madrid, `CL-` Castilla y León, `CM-` Castilla-La Mancha, `CV-` Valencian Community, `CR-` Ciudad Real; Andalucía uses `A-` plus three or four digits) → `osm.py route --ref <ID>`
-- Strength: medium (the colour code is national; prefixes vary by community, so check an unknown prefix with `osm.py route` before trusting it)
+- Points to: blue = autopista or autovía; red = state national road (N-); orange = first-tier regional road; green = second tier; yellow = third tier or local. On orange, green and yellow boxes the letters before the dash name the community or province (`M-` Madrid, `CL-` Castilla y León, `CM-` Castilla-La Mancha, `CV-` Valencian Community, `CR-` Ciudad Real; Andalucía uses `A-` plus three or four digits) → `osm.py route --kind road --ref <ID>`
+- Strength: medium (the colour code is national; prefixes vary by community, so check an unknown prefix with `osm.py route --kind road` before trusting it)
 - Counterexamples: some communities sign regional autovías in orange (Madrid's M-45) and some kilometre posts use non-standard colours; brown boxes appear on some second-tier roads; `A-` with one or two digits is a state autovía, but A-92 is Andalusian; `CA-` can be Cantabria or Cádiz provincial roads
 - Sources: OpenStreetMap wiki "ES:Key:ref:colour" (tiers, M-45/M-506 orange, M-512 green, brown variant), https://wiki.openstreetmap.org/wiki/ES:Key:ref:colour; RACE "Tipos de carretera" (orange, green, yellow tiers), https://www.race.es/clasificacion-tipos-carretera; Junta de Andalucía "Red de Carreteras de Andalucía" (A-XXX numbering), https://juntadeandalucia.es/sites/default/files/inline-files/2023/10/2022_Memoria_v1.pdf; Autofácil (M-45 in orange, non-standard posts in Zamora), https://www.autofacil.es/senalizan-distintos-tipos-carreteras/
 
 ### Kilometre post (hito kilométrico)
 - Look for: a post or plate at the roadside with the road ID and a number (`N-232 / 245`), often with the box colour of the road
-- Points to: the distance in km from the road's origin → with `osm.py route --ref <ID>` it places the photo within about a kilometre along that road
-- Strength: medium (two sources); in practice the best single clue on a rural road once the ID and the number are both legible and the road is resolved with `osm.py route`
+- Points to: the distance in km from the road's origin → with `osm.py route --kind road --ref <ID>` it places the photo within about a kilometre along that road
+- Strength: medium (two sources); in practice the best single clue on a rural road once the ID and the number are both legible and the road is resolved with `osm.py route --kind road`
 - Counterexamples: roads renumbered after transfer to a community keep old posts for years; a stretch duplicated by an autovía may carry the old N- kilometre count; the origin of regional roads is not always the obvious end
 - Sources: OpenStreetMap wiki "ES:Key:ref:colour", https://wiki.openstreetmap.org/wiki/ES:Key:ref:colour; Autofácil "señalizan distintos tipos de carreteras", https://www.autofacil.es/senalizan-distintos-tipos-carreteras/

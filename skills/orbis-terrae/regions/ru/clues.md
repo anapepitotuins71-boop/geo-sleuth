@@ -52,7 +52,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Ru
 
 ### Federal road prefix: M, R, A
 - Look for: a route number on a direction sign or kilometre post: `М-4`, `Р-22`, `А-290` (Cyrillic letters on signs; the R prefix is the Cyrillic Р)
-- Points to: the road class and, with `osm.py route --ref <ID>`, a corridor: M roads link Moscow with neighbouring capitals and regional centres (M4 Moscow–Novorossiysk, M11 Moscow–Saint Petersburg); R roads link regional centres (R21 Saint Petersburg–Norwegian border); A roads are access and bridging roads (A147 Dzhubga–Sochi). Many numbers changed in 2018 (R-37 became A215, A-154 became R216)
+- Points to: the road class and, with `osm.py route --kind road --ref <ID>`, a corridor: M roads link Moscow with neighbouring capitals and regional centres (M4 Moscow–Novorossiysk, M11 Moscow–Saint Petersburg); R roads link regional centres (R21 Saint Petersburg–Norwegian border); A roads are access and bridging roads (A147 Dzhubga–Sochi). Many numbers changed in 2018 (R-37 became A215, A-154 became R216)
 - Strength: medium (an ID is a corridor of hundreds of km; add a kilometre post or a town name)
 - Counterexamples: older maps and signs may still show pre-2018 numbers; the same road can change number or class along its length; A290 (Novorossiysk–Kerch) ends in Crimea, internationally Ukraine
 - Sources: en.wikipedia "Russian federal highways" (M, R, A classes; 2018 renumbering examples), https://en.wikipedia.org/wiki/Russian_federal_highways

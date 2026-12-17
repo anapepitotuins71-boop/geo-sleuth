@@ -52,14 +52,14 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Ar
 
 ### National route numbers: RN 3 along the Atlantic, RN 9 to the north-west, RN 40 along the Andes
 - Look for: a road shield or kilometre post with `RN 3`, `RN 9`, `RN 40` (Ruta Nacional)
-- Points to: RN 3 runs from Avenida General Paz in Buenos Aires through Buenos Aires, Río Negro, Chubut, Santa Cruz to Tierra del Fuego (it is interrupted by the Strait of Magellan); RN 9 runs from General Paz across Buenos Aires, Santa Fe, Córdoba, Santiago del Estero, Tucumán, Salta and Jujuy to the bridge at La Quiaca (the Buenos Aires–Rosario–Córdoba stretch is the freeway the sources call Panamerican); RN 40 runs about 5,200 km along the Andes from Santa Cruz to Jujuy through eleven provinces → `osm.py route --ref "RN 40"`
+- Points to: RN 3 runs from Avenida General Paz in Buenos Aires through Buenos Aires, Río Negro, Chubut, Santa Cruz to Tierra del Fuego (it is interrupted by the Strait of Magellan); RN 9 runs from General Paz across Buenos Aires, Santa Fe, Córdoba, Santiago del Estero, Tucumán, Salta and Jujuy to the bridge at La Quiaca (the Buenos Aires–Rosario–Córdoba stretch is the freeway the sources call Panamerican); RN 40 runs about 5,200 km along the Andes from Santa Cruz to Jujuy through eleven provinces → `osm.py route --kind road --ref "RN 40"`
 - Strength: medium (an ID gives a corridor; RN 40 crosses eleven provinces, so it needs a km post or a town)
 - Counterexamples: sections change number or are duplicated by autopistas; provincial routes use the province's own prefix; a photo of RN 40 in the north and in the far south look nothing alike
 - Sources: https://en.wikipedia.org/wiki/National_Route_3_(Argentina); https://en.wikipedia.org/wiki/National_Route_9_(Argentina); https://en.wikipedia.org/wiki/National_Route_40_(Argentina)
 
 ### Kilometre posts count from Buenos Aires (km 0 at Plaza Congreso)
 - Look for: a kilometre post on a national route with the route number and a distance
-- Points to: the distance along that route from its start in Buenos Aires: kilometre zero is the monolith in Plaza del Congreso; RN 3 in Buenos Aires province begins at km 14 at Avenida General Paz and ends there at km 963 → with `osm.py route` the post places the photo within about a kilometre
+- Points to: the distance along that route from its start in Buenos Aires: kilometre zero is the monolith in Plaza del Congreso; RN 3 in Buenos Aires province begins at km 14 at Avenida General Paz and ends there at km 963 → with `osm.py route --kind road` the post places the photo within about a kilometre
 - Strength: medium (three sources, but none gives the post's colour: read the number only)
 - Counterexamples: roads that have been renumbered or lengthened show old posts; sections transferred to provinces have their own posts
 - Sources: https://en.wikipedia.org/wiki/Kilometre_zero (Argentina section: monolith in Plaza Congreso); https://en.wikipedia.org/wiki/National_Route_3_(Argentina) (km 14 to 963 in Buenos Aires province); https://en.wikipedia.org/wiki/Road_signs_in_Argentina (kilometre markers with road name or number since 1855)

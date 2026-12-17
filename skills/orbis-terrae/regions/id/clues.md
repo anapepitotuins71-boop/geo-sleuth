@@ -59,7 +59,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell In
 
 ### Toll road corridors
 - Look for: toll gates and signs for `Tol Trans Jawa` and `Tol Trans Sumatera`; green direction signs naming `Cikampek`, `Palimanan` and similar
-- Points to: Java (Jakarta-Surabaya toll road completed 2018; the Cikopo-Palimanan (Cipali) toll road runs through Majalengka, West Java) and Sumatra (Trans-Sumatra Toll Road, a 2,818 km network in several stages) → `osm.py route --ref <ID>` for corridor lookups
+- Points to: Java (Jakarta-Surabaya toll road completed 2018; the Cikopo-Palimanan (Cipali) toll road runs through Majalengka, West Java) and Sumatra (Trans-Sumatra Toll Road, a 2,818 km network in several stages) → `osm.py route --kind road --ref <ID>` for corridor lookups
 - Strength: weak (a long corridor; pair with a town name or interchange)
 - Counterexamples: other toll roads exist around Jakarta, Bali (Mandara), Makassar and Surabaya; a toll road is a poor discriminator inside Java
 - Sources: en.wikipedia "Transport in Indonesia" (Trans-Java highway Jakarta-Surabaya 2018, Cipali toll road), https://en.wikipedia.org/wiki/Transport_in_Indonesia; en.wikipedia "Trans-Sumatra Toll Road" (network, length), https://en.wikipedia.org/wiki/Trans-Sumatra_Toll_Road

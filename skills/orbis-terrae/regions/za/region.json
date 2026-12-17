@@ -48,6 +48,6 @@
  "tips": {
   "plate/area-code/calling-code": "check vehicle plates first — seven provinces end with a provincial suffix (`GP`, `MP`, `L`, `NW`, `FS`, `EC`, `NC`, plus newer `ZN`), while Western Cape (`C*`) and legacy KwaZulu-Natal (`N*`) use town prefixes → `clues.py lookup plate|area-code|postal-code <value> --country za` + `board.py apply`",
   "municipal": "street signs, municipal bins and security-company boards (armed-response signs print local landline codes and suburb names) → `gsv.py sheet --points` per candidate",
-  "network": "green directional signs with `N` (national), `R` (regional) and `M` (metropolitan) shields → `osm.py route --ref <ID>`"
+  "network": "green directional signs with `N` (national), `R` (regional) and `M` (metropolitan) shields → `osm.py route --kind road --ref <ID>`"
  }
 }

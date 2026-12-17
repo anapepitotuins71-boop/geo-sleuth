@@ -87,14 +87,14 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell th
 
 ### Road-number zones: the first digit of an A or B road
 - Look for: an A or B number on a green or white sign or a milestone (`A38`, `B4040`, `A82`); M-prefixed motorways and A(M) have their own series
-- Points to: the first digit is the zone, radial from London in England and Wales (and from Edinburgh in Scotland): 1 north-east of London to Edinburgh (Essex, East Anglia, Lincolnshire, north-east England), 2 south-east England, 3 the south west, 4 the Midlands, south and mid Wales, 5 north Wales and the north-west Midlands, 6 Yorkshire and the north-east, 7 south and south-west Scotland, 8 the Highlands and Western Isles, 9 Fife, the north east and the Northern Isles → `osm.py route --ref <ID>`
+- Points to: the first digit is the zone, radial from London in England and Wales (and from Edinburgh in Scotland): 1 north-east of London to Edinburgh (Essex, East Anglia, Lincolnshire, north-east England), 2 south-east England, 3 the south west, 4 the Midlands, south and mid Wales, 5 north Wales and the north-west Midlands, 6 Yorkshire and the north-east, 7 south and south-west Scotland, 8 the Highlands and Western Isles, 9 Fife, the north east and the Northern Isles → `osm.py route --kind road --ref <ID>`
 - Strength: medium (a published scheme from the Ministry of Transport; broad zones, not points)
 - Counterexamples: some roads are numbered out of zone after re-designation; two unrelated roads can share a number (A594); Northern Ireland has its own A, B and M numbers with no zone rule; the zone is a wide area (for example zone 4 spans the Midlands, Oxfordshire, Bristol and south Wales)
 - Sources: en.wikipedia "Great Britain road numbering scheme" (zones 1–9, out-of-zone exceptions, duplicate numbers), https://en.wikipedia.org/wiki/Great_Britain_road_numbering_scheme
 
 ### Direction sign colours: motorway, primary, non-primary
 - Look for: the background of a direction sign: blue with white text for motorways, green with white text for primary routes (with a yellow route number), white with black text for non-primary routes; route numbers start with M or A on the larger signs
-- Points to: the rank of the road: blue = motorway (M or A(M)), green = a primary route of the national network, white = a local or non-primary road; read the whole number and destinations, then `osm.py route --ref <ID>` to get the corridor
+- Points to: the rank of the road: blue = motorway (M or A(M)), green = a primary route of the national network, white = a local or non-primary road; read the whole number and destinations, then `osm.py route --kind road --ref <ID>` to get the corridor
 - Strength: medium (official signing system; ranks the road but does not place the photo)
 - Counterexamples: a panel can show a connecting road and not the road being photographed; A-numbered roads can be primary or non-primary, so colour alone does not pick a region; temporary and diversion signs use other colours
 - Sources: DfT "The signing system", https://www.gov.uk/government/publications/know-your-traffic-signs/the-signing-system; The Highway Code "Traffic signs", https://www.gov.uk/guidance/the-highway-code/traffic-signs

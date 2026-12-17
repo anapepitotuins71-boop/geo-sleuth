@@ -51,6 +51,6 @@
   "plate/area-code/calling-code": "postal code (shop signs, delivery vans, ads, letterboxes), landline (9xx/8xx on awnings and vans) or a provincial plate on an older car → `clues.py lookup postal-code|area-code|plate <value> --country es` + `board.py apply`; the postal code is the strongest of the three because it names where the business is",
   "livery": "city buses → `revimg.py --query \"autobús urbano <ciudad>\" --text-engines bingintl` per candidate city; each city's operator has its own livery, and interurban coaches carry the regional consortium's colours and the community's logo",
   "municipal": "street-name plates (each city has its own design and language: Carrer/Calle/Kalea/Rúa), bollards, bins, bike lanes → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
-  "network": "road IDs and kilometre posts: the prefix of a regional road names the community or province and the box colour its tier → `osm.py route --ref <ID>`; then the official orthophoto (`tiles.py fetch --source pnoa --zoom 13`) per candidate to compare rivers and bridges"
+  "network": "road IDs and kilometre posts: the prefix of a regional road names the community or province and the box colour its tier → `osm.py route --kind road --ref <ID>`; then the official orthophoto (`tiles.py fetch --source pnoa --zoom 13`) per candidate to compare rivers and bridges"
  }
 }

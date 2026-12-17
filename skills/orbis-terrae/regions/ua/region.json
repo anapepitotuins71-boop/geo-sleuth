@@ -24,7 +24,7 @@
   "terrain": "Polissia (north: flat, forest, marsh), forest-steppe (centre), steppe (south and east), Carpathians (west), Crimean mountains (south) → `terrain.py view` or z13 satellite per candidate; Dnipro and its reservoirs split east and west",
   "livery": "city trams, trolleybuses and marshrutkas → `revimg.py --query \"тролейбус <місто>\"` per candidate; each city has its own trolleybus/tram colours and route-number style; read Ukrainian-only vs Russian words on route boards",
   "municipal": "street-name plates (вулиця, проспект, провулок; blue plates with house numbers), bus stops, lamp posts → `gsv.py sheet --points` per candidate city; check Ukrainian spellings after 2022 decommunisation street renamings, which postdate older imagery",
-  "network": "state roads M-/H-/P-/T- (M-06 Kyiv–Chop, M-03 Kyiv–Kharkiv–Izvaricheve …) → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers (Dnipro, Dnister, Southern Buh, Siverskyi Donets) and rail",
+  "network": "state roads M-/H-/P-/T- (M-06 Kyiv–Chop, M-03 Kyiv–Kharkiv–Izvaricheve …) → `osm.py route --kind road --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate to compare rivers (Dnipro, Dnister, Southern Buh, Siverskyi Donets) and rail",
   "phenology": "sunflower, maize and wheat fields in the south and centre; beech and spruce in the Carpathians; pine on Polissia sand → weak evidence alone, combine with month"
  }
 }

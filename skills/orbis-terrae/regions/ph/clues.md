@@ -36,7 +36,7 @@ Entries use the shared format (`references/clues/README.md`). Cross-country clue
 
 ### DPWH national highway shields and yellow kilometre posts
 - Look for: white pentagon-shaped shields with `N` + 1–3 digits (`N1` Pan-Philippine / Maharlika Highway, `N2` MacArthur Highway, `N8` Cebu North/South Road) and yellow-and-black roadside kilometre posts showing distance from the regional zero-kilometre marker (`KM 0` Luneta/Rizal Park in Luzon)
-- Points to: the national highway corridor → `osm.py route --ref N<number>`
+- Points to: the national highway corridor → `osm.py route --kind road --ref N<number>`
 - Strength: medium (single source; narrows to a single numbered route)
 - Counterexamples: older signs omit the `N` prefix or use the highway's local name instead of its DPWH route number; Visayas and Mindanao islands use their own island zero-kilometre markers rather than Manila
 - Sources: en.wikipedia "Philippine highway network" (N-route numbering and kilometre-zero system), https://en.wikipedia.org/wiki/Philippine_highway_network

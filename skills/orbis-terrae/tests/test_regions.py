@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -652,6 +653,22 @@ class InternationalNumbers(unittest.TestCase):
                 self.assertEqual([m["admin1"] for m in regions.lookup("area-code", value, "kz")["matches"]][:1],
                                  ["Алматы" if "727" in value else "Астана"])
         self.assertEqual(regions.lookup("area-code", "+7 495 123 4567", "kz")["matches"], [])   # a Moscow number stays out
+
+
+class PackRoadCommands(unittest.TestCase):
+    """`osm.py route` defaults to --kind bus: a pack that says `osm.py route --ref A-7` for a road number searched bus lines
+    named A-7 and found nothing (review finding G10)."""
+
+    def test_every_route_command_in_a_pack_asks_for_roads(self):
+        missing = []
+        for f in sorted((SKILL / "regions").glob("*/*")):
+            if f.parent.name.startswith(("_", ".")) or f.suffix not in (".md", ".json"):
+                continue
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                for m in re.finditer(r"osm\.py route\b([^`\"\n]*)", line):
+                    if "--kind road" not in m.group(1):
+                        missing.append(f"{f.parent.name}/{f.name}:{n}: {m.group(0)[:60]}")
+        self.assertEqual(missing, [], "\n".join(missing))
 
 
 if __name__ == "__main__":

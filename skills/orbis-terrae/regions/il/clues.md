@@ -15,7 +15,7 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Is
 
 ### Road number: digit count, parity and size
 - Look for: the route number on a road sign or route shield
-- Points to: digit count gives the class (1 national, 2 inter-city, 3 regional, 4 local). Even numbers run south–north, odd numbers west–east. Among roads with the same number of digits, numbers rise from south to north (west–east roads) and from west to east (south–north roads): 1x roads are in the far south, 9x roads in the far north-east. Pick the band, then `osm.py route` along that road
+- Points to: digit count gives the class (1 national, 2 inter-city, 3 regional, 4 local). Even numbers run south–north, odd numbers west–east. Among roads with the same number of digits, numbers rise from south to north (west–east roads) and from west to east (south–north roads): 1x roads are in the far south, 9x roads in the far north-east. Pick the band, then `osm.py route --kind road` along that road
 - Strength: medium (two sources)
 - Counterexamples: there are exceptions (Highway 1 lies mostly north of Highway 3); roads in the West Bank and Golan Heights use the same scheme
 - Sources: en.wikipedia "Roads in Israel", section "Numbering of the roads", https://en.wikipedia.org/wiki/Roads_in_Israel; he.wikipedia "כבישי ישראל" (even = south–north, odd = west–east, numbers rise northward and eastward), https://he.wikipedia.org/wiki/כבישי_ישראל

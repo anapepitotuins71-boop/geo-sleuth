@@ -73,14 +73,14 @@ Entries use the shared format (`references/clues/README.md`). Clues that tell Fr
 
 ### Autoroute numbers cluster by region; routes nationales radiate from Paris
 - Look for: a blue-box motorway `A 7`, `A 35`, `A 89`; a red national road `N 7` on a kilometre post; `péage` (toll) signs
-- Points to: A1, A3, A4, A5, A6, A10, A13, A14, A15, A16 leave Paris clockwise; 20s north and north-west, 30s east, 40s Alps (A40 = the white motorway), 50s south-east, 60s south, 70s centre, 80s west; named motorways (A6/A7 du Soleil, A35 l'Alsacienne, A26 des Anglais); N 1 runs to Calais, N 7 to the Côte d'Azur; `osm.py route --ref A7`
+- Points to: A1, A3, A4, A5, A6, A10, A13, A14, A15, A16 leave Paris clockwise; 20s north and north-west, 30s east, 40s Alps (A40 = the white motorway), 50s south-east, 60s south, 70s centre, 80s west; named motorways (A6/A7 du Soleil, A35 l'Alsacienne, A26 des Anglais); N 1 runs to Calais, N 7 to the Côte d'Azur; `osm.py route --kind road --ref A7`
 - Strength: medium (an ID is a corridor; the regional band narrows it)
 - Counterexamples: A89 crosses the country from south-west to east in the 80s; many N roads were downgraded to D roads (N 7 among them), so signs and maps differ; in Brittany most motorways are free of toll, elsewhere 76 % are toll roads
 - Sources: en.wikipedia "Autoroutes of France" (clustering of numbers by region, named routes, toll share, A89), https://en.wikipedia.org/wiki/Autoroutes_of_France; en.wikipedia "Route nationale" (clockwise radial numbering from Paris, point zéro at Notre-Dame, N 7 Paris to Italy, downgrades), https://en.wikipedia.org/wiki/Route_nationale
 
 ### Départemental road `D 123`: the number belongs to the département
 - Look for: a road ID `D 790` on a road sign or a kilometre post
-- Points to: a road inside one département (378,000 km of routes départementales against 21,100 km of national roads and motorways in 2010); the same `D` number repeats in every département, so the number alone is ambiguous; combine with a commune name or a kilometre value and `osm.py route --ref "D 790"`
+- Points to: a road inside one département (378,000 km of routes départementales against 21,100 km of national roads and motorways in 2010); the same `D` number repeats in every département, so the number alone is ambiguous; combine with a commune name or a kilometre value and `osm.py route --kind road --ref "D 790"`
 - Strength: weak (the ID alone is ambiguous across 96 départements; single source for the lengths)
 - Counterexamples: former N roads transferred to the départements keep their old posts for years; motorway-parallel roads have their own D number; a few départements renumbered their roads in the 2000s
 - Sources: en.wikipedia "Route nationale" (routes départementales 378,000 km against 21,100 km of national and motorway in 2010; transfer to the départements), https://en.wikipedia.org/wiki/Route_nationale

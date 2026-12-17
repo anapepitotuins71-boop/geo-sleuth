@@ -43,6 +43,6 @@
   "plate/area-code/calling-code": "postcode (shop signs, vans, letterhead; four digits, the first one is the state) or landline (02/03/07/08 plus the first digits of the local number on vans and shopfronts) → `clues.py lookup postal-code|area-code <value> --country au` + `board.py apply`; there is no plate lookup because plates carry no place code, but plate colours and slogans name the state (see clues.md)",
   "livery": "city buses and trams → `revimg.py --query \"<city> bus livery\" --text-engines bingintl` per candidate city; Melbourne's tram network (yarra trams) and hook-turn signs are distinctive, read the operator and route number before the colour",
   "municipal": "power poles (Stobie poles in South Australia), street-name plates, bin and bollard styles, house stilts (Queenslander) → `gsv.py sheet --points` per candidate built-up area, one contact sheet per candidate",
-  "network": "route markers: alphanumeric (A1, B20, M31) and older numeric National and State Route shields differ by state → `osm.py route --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate"
+  "network": "route markers: alphanumeric (A1, B20, M31) and older numeric National and State Route shields differ by state → `osm.py route --kind road --ref <ID>`; then `tiles.py fetch --zoom 13` per candidate"
  }
 }

@@ -29,7 +29,7 @@ Entries use the shared format (`references/clues/README.md`). Cross-country clue
 
 ### National (`N`), Regional (`R`) and Metropolitan (`M`) route shields
 - Look for: white pentagon `N` shields (`N1` Cape Town–Beitbridge, `N2` Cape Town–Ermelo via coast, `N3` Johannesburg–Durban), white/yellow `R` shields (`R21`, `R44`, `R62`), and `M` metropolitan route shields on green directional gantries
-- Points to: the specific highway corridor → `osm.py route --ref <ID>`; `M` route numbers repeat across different metropolitan areas (Cape Town, Johannesburg, Pretoria, Durban, Gqeberha, Bloemfontein), so pair an `M` route with a second clue
+- Points to: the specific highway corridor → `osm.py route --kind road --ref <ID>`; `M` route numbers repeat across different metropolitan areas (Cape Town, Johannesburg, Pretoria, Durban, Gqeberha, Bloemfontein), so pair an `M` route with a second clue
 - Strength: medium (single source; `N` and `R` numbers are unique nationwide)
 - Counterexamples: `M` numbers are city-specific and repeat across South Africa's metros; long national routes like `N1` and `N2` span over 1,900 km across multiple provinces
 - Sources: en.wikipedia "Numbered routes in South Africa" (N, R and M numbering hierarchy), https://en.wikipedia.org/wiki/Numbered_routes_in_South_Africa
