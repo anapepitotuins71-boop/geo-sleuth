@@ -147,7 +147,7 @@ class MalformedCoordinates(unittest.TestCase):
         return err.getvalue()
 
     def test_each_malformed_value_names_its_argument(self):
-        for argv, name in [(['fetch', '40.1', '--out', 'x.jpg'], 'center'), (['fetch', '40.1,east', '--out', 'x.jpg'], 'center'), (['px2ll', 'missing.jpg', '--px', '10'], '--px'), (['px2ll', 'missing.jpg', '--px', '1,2', '--crop', '5'], '--crop')]:
+        for argv, name in [(['fetch', '40.1', '--out', 'x.jpg'], 'center'), (['fetch', '40.1,east', '--out', 'x.jpg'], 'center'), (['px2ll', 'missing.jpg', '--px', '10'], '--px'), (['px2ll', 'missing.jpg', '--px', '1,2', '--crop', '5'], '--crop'), (['sheet', '--grid', '1,2,3', '--out', 'x.jpg'], '--grid'), (['sheet', '--grid', '1,2,3,north', '--out', 'x.jpg'], '--grid')]:
             with self.subTest(argv=" ".join(argv)):
                 self.assertIn(name, self._usage_error(*argv))
 

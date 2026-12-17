@@ -341,6 +341,8 @@ def main() -> None:
 
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
     _check_numbers(ap, args)
+    if args.cmd == "sheet" and args.grid and not _numbers_ok(args.grid, 4):
+        ap.error(f"--grid {args.grid!r}: expected s,w,n,e")
     if args.cmd == "px2ll":
         m = Mosaic(args.image)
         x0, y0 = (float(v) for v in args.crop.split(","))

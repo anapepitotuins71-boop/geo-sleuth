@@ -219,6 +219,12 @@ def sheet(items: list[dict], out: Path, cols: int = 3, tw: int = 480, th: int = 
     S.save(out, quality=88)
 
 
+def _numbers_ok(s: str, n: int) -> bool:
+    try:
+        return len([float(v) for v in s.split(",")]) == n
+    except ValueError:
+        return False
+
 
 def _neg_coords(argv: list[str]) -> list[str]:
     """argparse treats negative coordinates like -1.45,-48.5 as option names; prefixing a space makes them plain values (float ignores the space). Needed for every puzzle in the southern or western hemisphere."""
@@ -280,6 +286,14 @@ def main() -> None:
     for parser in (n, i, s, r, sh, sp):
         parser.add_argument("--proxy", default=argparse.SUPPRESS, help=PROXY_HELP)
     args = ap.parse_args(_neg_coords(sys.argv[1:]))
+    # Check numeric arguments before any network call: a missing comma used to surface as a ValueError after the lookups
+    if args.cmd == "scan" and not _numbers_ok(args.center, 2):
+        ap.error(f"center {args.center!r}: expected lat,lon")
+    if args.cmd == "sheet":
+        if args.within and not _numbers_ok(args.within, 3):
+            ap.error(f"--within {args.within!r}: expected lat,lon,radius_m")
+        if args.toward and not _numbers_ok(args.toward, 2):
+            ap.error(f"--toward {args.toward!r}: expected lat,lon")
     if args.cmd == "sample":
         bb = tuple(map(float, args.bbox.split(",")))
         items = sample(bb, args.n, args.spread, args.seed, [k for k in args.skip.split(",") if k],

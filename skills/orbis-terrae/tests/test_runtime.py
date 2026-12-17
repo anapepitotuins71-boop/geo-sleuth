@@ -1475,5 +1475,23 @@ class IntakeStatusTests(unittest.TestCase):
         self.assertFalse(any((out / "edges").glob("*")))
 
 
+class BaiduPanoMalformedCoordinates(unittest.TestCase):
+    """scan <center> without its comma and sheet --within/--toward with the wrong count ended in ValueError tracebacks."""
+
+    def test_each_malformed_value_names_its_argument(self):
+        cases = [(["scan", "22.5", "--out", "x.json"], "center"),
+                 (["scan", "22.5,east", "--out", "x.json"], "center"),
+                 (["sheet", "--ids", "a", "--within", "22.5,114.1", "--out", "x.jpg"], "--within"),
+                 (["sheet", "--ids", "a", "--toward", "22.5", "--out", "x.jpg"], "--toward")]
+        for argv, name in cases:
+            with self.subTest(argv=" ".join(argv)):
+                err = io.StringIO()
+                with patch.object(sys, "argv", ["baidu_pano.py", *argv]), patch.object(baidu_pano, "fetch_bytes", side_effect=AssertionError("network")), \
+                        contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as cm:
+                    baidu_pano.main()
+                self.assertEqual(cm.exception.code, 2, err.getvalue())
+                self.assertIn(name, err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
